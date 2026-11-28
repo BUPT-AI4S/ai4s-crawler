@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-28T13:50:50.984285+00:00",
-  "commit": "04fdfb4179db091e269a9edb3920b795a2cf584b",
-  "repository": "https://github.com/BUPT-AI4S/ai4s-crawler/blob/04fdfb4179db091e269a9edb3920b795a2cf584b/",
+  "generated_at": "2026-11-28T14:00:09.489027+00:00",
+  "commit": "aeeed745d46ea249994cea4fe7d062925a758464",
+  "repository": "https://github.com/BUPT-AI4S/ai4s-crawler/blob/aeeed745d46ea249994cea4fe7d062925a758464/",
   "years": [
     {
       "year": 2024,
@@ -26391,18 +26391,18 @@
           "open_issues": 0,
           "status": "complete",
           "last_update": {
-            "at": "2026-11-28T05:45:38-08:00",
+            "at": "2026-11-28T05:56:38-08:00",
             "author": "ebo",
-            "subject": "Reconcile CVPR 2025 annual LFS bibliography with official 2871",
+            "subject": "Review another 2025 source and reconcile twelve Nature totals",
             "area": "reviews",
             "paths": [
-              "metadata/2025/papers.json",
-              "metadata/2025/snapshot.json",
-              "reviews/2025/audits/sync_wangwanting_cvpr_2025_annual.py",
-              "reviews/2025/feedback/Blueblue1101.json"
+              "reviews/2025/Blueblue1101.json",
+              "reviews/2025/audits/reconcile_nature_2025_totals.py",
+              "reviews/2025/audits/review_small_sources_2025.py",
+              "reviews/2025/audits/wangwanting-nature-2025-official-totals.json"
             ]
           },
-          "commits_7d": 29
+          "commits_7d": 30
         },
         {
           "owner": "王梦冉",
@@ -43558,27 +43558,28 @@
           "official_total": null,
           "official_scope": "",
           "reference_check": null,
-          "coverage_note": "",
+          "coverage_note": "22 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 552 篇，官网同口径年度目录仍待核对。",
           "evidence_urls": [],
           "decisions": {
-            "include": 0,
-            "exclude": 0,
+            "include": 18,
+            "exclude": 4,
             "pending": 0,
-            "unreviewed": 22
+            "unreviewed": 0
           },
           "issues": [
-            "官网同口径总数尚未确认。",
-            "交付中存在待定或未审论文。"
+            "官网同口径年度总量尚未核对。",
+            "官网同口径总数尚未确认。"
           ],
           "actions": [
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。",
-            "按交付文件逐篇补证并处理待定、未审记录。"
+            "按出版社年度目录与固定快照逐项核对全量，处理差异。",
+            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
           ],
           "files": [
-            "reviews/2025/Blueblue1101.json"
+            "reviews/2025/Blueblue1101.json",
+            "reviews/2025/feedback/Blueblue1101.json"
           ],
           "snapshot_at": "2026-11-09T10:51:18+08:00",
-          "final_included": 0,
+          "final_included": 18,
           "final_missing_abstract": 0,
           "unsynced_included": 0,
           "unsynced_missing_abstract": 0,
@@ -44657,11 +44658,13 @@
           "snapshot_candidates": 56,
           "candidates": 56,
           "missing_abstract": 0,
-          "official_total": null,
-          "official_scope": "",
+          "official_total": 182,
+          "official_scope": "Nature.com 2025 年在线发表年份 All 类型目录（含研究、综述、评论、新闻及勘误等全部文献类型）",
           "reference_check": null,
-          "coverage_note": "",
-          "evidence_urls": [],
+          "coverage_note": "Nature 官网 2025 All 目录 182 篇；逐源书目 182 个唯一 (venue,year,id)，年度快照 182 篇，同口径总数一致；本轮为总数核对。",
+          "evidence_urls": [
+            "https://www.nature.com/natcomputsci/articles?year=2025"
+          ],
           "decisions": {
             "include": 0,
             "exclude": 0,
@@ -44669,15 +44672,17 @@
             "unreviewed": 56
           },
           "issues": [
-            "官网同口径总数尚未确认。",
+            "尚有 56 条 AI4S 候选未完成逐篇精筛。",
             "交付中存在待定或未审论文。"
           ],
           "actions": [
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。",
+            "逐篇审核剩余 56 条候选，补充纳入项的正式元数据。",
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。",
             "按交付文件逐篇补证并处理待定、未审记录。"
           ],
           "files": [
-            "reviews/2025/Blueblue1101.json"
+            "reviews/2025/Blueblue1101.json",
+            "reviews/2025/feedback/Blueblue1101.json"
           ],
           "snapshot_at": "2026-11-09T10:51:18+08:00",
           "final_included": 0,
@@ -44701,24 +44706,22 @@
           "snapshot_candidates": 6,
           "candidates": 6,
           "missing_abstract": 0,
-          "official_total": null,
-          "official_scope": "",
+          "official_total": 324,
+          "official_scope": "Nature.com 2025 年在线发表年份 All 类型目录（含研究、综述、评论、新闻及勘误等全部文献类型）",
           "reference_check": null,
-          "coverage_note": "6 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 324 篇，官网同口径年度目录仍待核对。",
-          "evidence_urls": [],
+          "coverage_note": "6 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 324 篇，官网同口径年度目录仍待核对。 Nature 官网 2025 All 目录 324 篇；逐源书目 324 个唯一 (venue,year,id)，年度快照 324 篇，同口径总数一致；本轮为总数核对。",
+          "evidence_urls": [
+            "https://www.nature.com/natecolevol/articles?year=2025"
+          ],
           "decisions": {
             "include": 6,
             "exclude": 0,
             "pending": 0,
             "unreviewed": 0
           },
-          "issues": [
-            "官网同口径年度总量尚未核对。",
-            "官网同口径总数尚未确认。"
-          ],
+          "issues": [],
           "actions": [
-            "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
@@ -44871,24 +44874,22 @@
           "snapshot_candidates": 23,
           "candidates": 23,
           "missing_abstract": 0,
-          "official_total": null,
-          "official_scope": "",
+          "official_total": 292,
+          "official_scope": "Nature.com 2025 年在线发表年份 All 类型目录（含研究、综述、评论、新闻及勘误等全部文献类型）",
           "reference_check": null,
-          "coverage_note": "23 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 292 篇，官网同口径年度目录仍待核对。",
-          "evidence_urls": [],
+          "coverage_note": "23 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 292 篇，官网同口径年度目录仍待核对。 Nature 官网 2025 All 目录 292 篇；逐源书目 292 个唯一 (venue,year,id)，年度快照 292 篇，同口径总数一致；本轮为总数核对。",
+          "evidence_urls": [
+            "https://www.nature.com/nathumbehav/articles?year=2025"
+          ],
           "decisions": {
             "include": 17,
             "exclude": 6,
             "pending": 0,
             "unreviewed": 0
           },
-          "issues": [
-            "官网同口径年度总量尚未核对。",
-            "官网同口径总数尚未确认。"
-          ],
+          "issues": [],
           "actions": [
-            "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
@@ -45904,24 +45905,22 @@
           "snapshot_candidates": 4,
           "candidates": 4,
           "missing_abstract": 0,
-          "official_total": null,
-          "official_scope": "",
+          "official_total": 107,
+          "official_scope": "Nature.com 2025 年在线发表年份 All 类型目录（含研究、综述、评论、新闻及勘误等全部文献类型）",
           "reference_check": null,
-          "coverage_note": "4 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 107 篇，官网同口径年度目录仍待核对。",
-          "evidence_urls": [],
+          "coverage_note": "4 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 107 篇，官网同口径年度目录仍待核对。 Nature 官网 2025 All 目录 107 篇；逐源书目 107 个唯一 (venue,year,id)，年度快照 107 篇，同口径总数一致；本轮为总数核对。",
+          "evidence_urls": [
+            "https://www.nature.com/celldisc/articles?year=2025"
+          ],
           "decisions": {
             "include": 3,
             "exclude": 1,
             "pending": 0,
             "unreviewed": 0
           },
-          "issues": [
-            "官网同口径年度总量尚未核对。",
-            "官网同口径总数尚未确认。"
-          ],
+          "issues": [],
           "actions": [
-            "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
@@ -46867,24 +46866,22 @@
           "snapshot_candidates": 6,
           "candidates": 6,
           "missing_abstract": 0,
-          "official_total": null,
-          "official_scope": "",
+          "official_total": 303,
+          "official_scope": "Nature.com 2025 年在线发表年份 All 类型目录（含研究、综述、评论、新闻及勘误等全部文献类型）",
           "reference_check": null,
-          "coverage_note": "6 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 303 篇，官网同口径年度目录仍待核对。",
-          "evidence_urls": [],
+          "coverage_note": "6 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 303 篇，官网同口径年度目录仍待核对。 Nature 官网 2025 All 目录 303 篇；逐源书目 303 个唯一 (venue,year,id)，年度快照 303 篇，同口径总数一致；本轮为总数核对。",
+          "evidence_urls": [
+            "https://www.nature.com/nchembio/articles?year=2025"
+          ],
           "decisions": {
             "include": 4,
             "exclude": 2,
             "pending": 0,
             "unreviewed": 0
           },
-          "issues": [
-            "官网同口径年度总量尚未核对。",
-            "官网同口径总数尚未确认。"
-          ],
+          "issues": [],
           "actions": [
-            "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
@@ -46962,11 +46959,13 @@
           "snapshot_candidates": 865,
           "candidates": 865,
           "missing_abstract": 0,
-          "official_total": null,
-          "official_scope": "",
+          "official_total": 12633,
+          "official_scope": "Nature.com 2025 年在线发表年份 All 类型目录（含研究、综述、评论、新闻及勘误等全部文献类型）",
           "reference_check": null,
-          "coverage_note": "",
-          "evidence_urls": [],
+          "coverage_note": "Nature 官网 2025 All 目录 12633 篇；逐源书目 12633 个唯一 (venue,year,id)，年度快照 12633 篇，同口径总数一致；本轮为总数核对。",
+          "evidence_urls": [
+            "https://www.nature.com/ncomms/articles?year=2025"
+          ],
           "decisions": {
             "include": 0,
             "exclude": 0,
@@ -46974,15 +46973,17 @@
             "unreviewed": 865
           },
           "issues": [
-            "官网同口径总数尚未确认。",
+            "尚有 865 条 AI4S 候选未完成逐篇精筛。",
             "交付中存在待定或未审论文。"
           ],
           "actions": [
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。",
+            "逐篇审核剩余 865 条候选，补充纳入项的正式元数据。",
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。",
             "按交付文件逐篇补证并处理待定、未审记录。"
           ],
           "files": [
-            "reviews/2025/Blueblue1101.json"
+            "reviews/2025/Blueblue1101.json",
+            "reviews/2025/feedback/Blueblue1101.json"
           ],
           "snapshot_at": "2026-11-09T10:51:18+08:00",
           "final_included": 0,
@@ -47179,24 +47180,22 @@
           "snapshot_candidates": 17,
           "candidates": 17,
           "missing_abstract": 0,
-          "official_total": null,
-          "official_scope": "",
+          "official_total": 338,
+          "official_scope": "Nature.com 2025 年在线发表年份 All 类型目录（含研究、综述、评论、新闻及勘误等全部文献类型）",
           "reference_check": null,
-          "coverage_note": "17 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 338 篇，官网同口径年度目录仍待核对。",
-          "evidence_urls": [],
+          "coverage_note": "17 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 338 篇，官网同口径年度目录仍待核对。 Nature 官网 2025 All 目录 338 篇；逐源书目 338 个唯一 (venue,year,id)，年度快照 338 篇，同口径总数一致；本轮为总数核对。",
+          "evidence_urls": [
+            "https://www.nature.com/neuro/articles?year=2025"
+          ],
           "decisions": {
             "include": 12,
             "exclude": 5,
             "pending": 0,
             "unreviewed": 0
           },
-          "issues": [
-            "官网同口径年度总量尚未核对。",
-            "官网同口径总数尚未确认。"
-          ],
+          "issues": [],
           "actions": [
-            "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
@@ -47274,24 +47273,22 @@
           "snapshot_candidates": 4,
           "candidates": 4,
           "missing_abstract": 0,
-          "official_total": null,
-          "official_scope": "",
+          "official_total": 265,
+          "official_scope": "Nature.com 2025 年在线发表年份 All 类型目录（含研究、综述、评论、新闻及勘误等全部文献类型）",
           "reference_check": null,
-          "coverage_note": "4 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 265 篇，官网同口径年度目录仍待核对。",
-          "evidence_urls": [],
+          "coverage_note": "4 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 265 篇，官网同口径年度目录仍待核对。 Nature 官网 2025 All 目录 265 篇；逐源书目 265 个唯一 (venue,year,id)，年度快照 265 篇，同口径总数一致；本轮为总数核对。",
+          "evidence_urls": [
+            "https://www.nature.com/ngeo/articles?year=2025"
+          ],
           "decisions": {
             "include": 4,
             "exclude": 0,
             "pending": 0,
             "unreviewed": 0
           },
-          "issues": [
-            "官网同口径年度总量尚未核对。",
-            "官网同口径总数尚未确认。"
-          ],
+          "issues": [],
           "actions": [
-            "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
@@ -47642,24 +47639,22 @@
           "snapshot_candidates": 13,
           "candidates": 13,
           "missing_abstract": 0,
-          "official_total": null,
-          "official_scope": "",
+          "official_total": 343,
+          "official_scope": "Nature.com 2025 年在线发表年份 All 类型目录（含研究、综述、评论、新闻及勘误等全部文献类型）",
           "reference_check": null,
-          "coverage_note": "13 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 343 篇，官网同口径年度目录仍待核对。",
-          "evidence_urls": [],
+          "coverage_note": "13 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 343 篇，官网同口径年度目录仍待核对。 Nature 官网 2025 All 目录 343 篇；逐源书目 343 个唯一 (venue,year,id)，年度快照 343 篇，同口径总数一致；本轮为总数核对。",
+          "evidence_urls": [
+            "https://www.nature.com/nmicrobiol/articles?year=2025"
+          ],
           "decisions": {
             "include": 12,
             "exclude": 1,
             "pending": 0,
             "unreviewed": 0
           },
-          "issues": [
-            "官网同口径年度总量尚未核对。",
-            "官网同口径总数尚未确认。"
-          ],
+          "issues": [],
           "actions": [
-            "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
@@ -47798,24 +47793,22 @@
           "snapshot_candidates": 8,
           "candidates": 8,
           "missing_abstract": 0,
-          "official_total": null,
-          "official_scope": "",
+          "official_total": 410,
+          "official_scope": "Nature.com 2025 年在线发表年份 All 类型目录（含研究、综述、评论、新闻及勘误等全部文献类型）",
           "reference_check": null,
-          "coverage_note": "8 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 410 篇，官网同口径年度目录仍待核对。",
-          "evidence_urls": [],
+          "coverage_note": "8 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 410 篇，官网同口径年度目录仍待核对。 Nature 官网 2025 All 目录 410 篇；逐源书目 410 个唯一 (venue,year,id)，年度快照 410 篇，同口径总数一致；本轮为总数核对。",
+          "evidence_urls": [
+            "https://www.nature.com/nphys/articles?year=2025"
+          ],
           "decisions": {
             "include": 3,
             "exclude": 5,
             "pending": 0,
             "unreviewed": 0
           },
-          "issues": [
-            "官网同口径年度总量尚未核对。",
-            "官网同口径总数尚未确认。"
-          ],
+          "issues": [],
           "actions": [
-            "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
@@ -48776,24 +48769,22 @@
           "snapshot_candidates": 17,
           "candidates": 17,
           "missing_abstract": 0,
-          "official_total": null,
-          "official_scope": "",
+          "official_total": 101,
+          "official_scope": "Nature.com 2025 年在线发表年份 All 类型目录（含研究、综述、评论、新闻及勘误等全部文献类型）",
           "reference_check": null,
-          "coverage_note": "17 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 101 篇，官网同口径年度目录仍待核对。",
-          "evidence_urls": [],
+          "coverage_note": "17 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 101 篇，官网同口径年度目录仍待核对。 Nature 官网 2025 All 目录 101 篇；逐源书目 101 个唯一 (venue,year,id)，年度快照 101 篇，同口径总数一致；本轮为总数核对。",
+          "evidence_urls": [
+            "https://www.nature.com/npjscilearn/articles?year=2025"
+          ],
           "decisions": {
             "include": 10,
             "exclude": 7,
             "pending": 0,
             "unreviewed": 0
           },
-          "issues": [
-            "官网同口径年度总量尚未核对。",
-            "官网同口径总数尚未确认。"
-          ],
+          "issues": [],
           "actions": [
-            "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
@@ -48953,24 +48944,22 @@
           "snapshot_candidates": 10,
           "candidates": 10,
           "missing_abstract": 0,
-          "official_total": null,
-          "official_scope": "",
+          "official_total": 188,
+          "official_scope": "Nature.com 2025 年在线发表年份 All 类型目录（含研究、综述、评论、新闻及勘误等全部文献类型）",
           "reference_check": null,
-          "coverage_note": "10 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 188 篇，官网同口径年度目录仍待核对。",
-          "evidence_urls": [],
+          "coverage_note": "10 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 188 篇，官网同口径年度目录仍待核对。 Nature 官网 2025 All 目录 188 篇；逐源书目 188 个唯一 (venue,year,id)，年度快照 188 篇，同口径总数一致；本轮为总数核对。",
+          "evidence_urls": [
+            "https://www.nature.com/nprot/articles?year=2025"
+          ],
           "decisions": {
             "include": 7,
             "exclude": 3,
             "pending": 0,
             "unreviewed": 0
           },
-          "issues": [
-            "官网同口径年度总量尚未核对。",
-            "官网同口径总数尚未确认。"
-          ],
+          "issues": [],
           "actions": [
-            "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
@@ -51602,23 +51591,23 @@
           "owner": "王婉婷",
           "sources": 49,
           "delivered": 48,
-          "official": 1,
-          "pending": 1334,
-          "open_issues": 48,
+          "official": 13,
+          "pending": 1312,
+          "open_issues": 38,
           "status": "in_progress",
           "last_update": {
-            "at": "2026-11-28T05:45:38-08:00",
+            "at": "2026-11-28T05:56:38-08:00",
             "author": "ebo",
-            "subject": "Reconcile CVPR 2025 annual LFS bibliography with official 2871",
+            "subject": "Review another 2025 source and reconcile twelve Nature totals",
             "area": "reviews",
             "paths": [
-              "metadata/2025/papers.json",
-              "metadata/2025/snapshot.json",
-              "reviews/2025/audits/sync_wangwanting_cvpr_2025_annual.py",
-              "reviews/2025/feedback/Blueblue1101.json"
+              "reviews/2025/Blueblue1101.json",
+              "reviews/2025/audits/reconcile_nature_2025_totals.py",
+              "reviews/2025/audits/review_small_sources_2025.py",
+              "reviews/2025/audits/wangwanting-nature-2025-official-totals.json"
             ]
           },
-          "commits_7d": 29
+          "commits_7d": 30
         },
         {
           "owner": "龙兆科",
@@ -80543,18 +80532,18 @@
           "open_issues": 2,
           "status": "in_progress",
           "last_update": {
-            "at": "2026-11-28T05:45:38-08:00",
+            "at": "2026-11-28T05:56:38-08:00",
             "author": "ebo",
-            "subject": "Reconcile CVPR 2025 annual LFS bibliography with official 2871",
+            "subject": "Review another 2025 source and reconcile twelve Nature totals",
             "area": "reviews",
             "paths": [
-              "metadata/2025/papers.json",
-              "metadata/2025/snapshot.json",
-              "reviews/2025/audits/sync_wangwanting_cvpr_2025_annual.py",
-              "reviews/2025/feedback/Blueblue1101.json"
+              "reviews/2025/Blueblue1101.json",
+              "reviews/2025/audits/reconcile_nature_2025_totals.py",
+              "reviews/2025/audits/review_small_sources_2025.py",
+              "reviews/2025/audits/wangwanting-nature-2025-official-totals.json"
             ]
           },
-          "commits_7d": 29
+          "commits_7d": 30
         },
         {
           "owner": "龙兆科",
@@ -80948,9 +80937,9 @@
         "2025": {
           "sources": 49,
           "delivered": 48,
-          "official": 1,
-          "pending": 1334,
-          "open_issues": 48,
+          "official": 13,
+          "pending": 1312,
+          "open_issues": 38,
           "status": "in_progress"
         },
         "2026": {
@@ -80966,18 +80955,18 @@
       "delivered": 144,
       "not_started": [],
       "last_update": {
-        "at": "2026-11-28T05:45:38-08:00",
+        "at": "2026-11-28T05:56:38-08:00",
         "author": "ebo",
-        "subject": "Reconcile CVPR 2025 annual LFS bibliography with official 2871",
+        "subject": "Review another 2025 source and reconcile twelve Nature totals",
         "area": "reviews",
         "paths": [
-          "metadata/2025/papers.json",
-          "metadata/2025/snapshot.json",
-          "reviews/2025/audits/sync_wangwanting_cvpr_2025_annual.py",
-          "reviews/2025/feedback/Blueblue1101.json"
+          "reviews/2025/Blueblue1101.json",
+          "reviews/2025/audits/reconcile_nature_2025_totals.py",
+          "reviews/2025/audits/review_small_sources_2025.py",
+          "reviews/2025/audits/wangwanting-nature-2025-official-totals.json"
         ]
       },
-      "commits_7d": 29
+      "commits_7d": 30
     },
     {
       "owner": "王梦冉",
@@ -81115,9 +81104,9 @@
   ],
   "owner_activity": {
     "available": true,
-    "generated_at": "2026-11-28T13:49:51.844980+00:00",
+    "generated_at": "2026-11-28T13:58:58.636109+00:00",
     "history_available": true,
-    "commit": "04fdfb4179db091e269a9edb3920b795a2cf584b",
-    "commits_scanned": 1565
+    "commit": "aeeed745d46ea249994cea4fe7d062925a758464",
+    "commits_scanned": 1567
   }
 }
