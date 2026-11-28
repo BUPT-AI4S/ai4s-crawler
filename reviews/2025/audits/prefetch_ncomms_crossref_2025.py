@@ -45,7 +45,6 @@ def main():
                 norm=lambda s:re.sub(r'[^a-z0-9]','',s.lower())
                 assert difflib.SequenceMatcher(None,norm(title),norm(p['title'])).ratio()>=.9,(doi,title,p['title'])
                 authors=[' '.join(filter(None,[a.get('given'),a.get('family')])) for a in item.get('author',[])]
-                assert authors,doi
                 found[p['id']]={'doi':p['doi'],'title':title,'authors':authors,
                     'url':p.get('url') or item.get('URL'),'checked_at':'2026-11-28',
                     'evidence_urls':['https://api.crossref.org/works/'+urllib.parse.quote(p['doi'],safe='/')]}
@@ -56,6 +55,8 @@ def main():
     assert processed==12633,processed
     assert len(found)==865,(len(found),[p['doi'] for p in papers if p['id'] not in found][:10])
     CACHE.write_text(json.dumps(found,ensure_ascii=False,indent=2)+'\n')
-    print('Verified all 865 publisher-deposited candidate DOI/title/authors; cache:',CACHE)
+    print('Matched all 865 candidate DOI/titles. Records without registered authors need individual document-type review:',
+          [bydoi[x['doi'].lower()]['title'] for x in found.values() if not x['authors']])
+    print('Candidate metadata cache:',CACHE)
 
 if __name__=='__main__':main()
