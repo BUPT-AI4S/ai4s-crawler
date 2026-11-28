@@ -10,8 +10,9 @@ def apply(source, decisions, abstract_evidence=None):
     rows=json.loads(base.REVIEW.read_text()); feedback=json.loads(base.FEEDBACK.read_text())
     source_rows=[p for p in rows if p['venue']==source]
     assert len(decisions)==len(source_rows), (source,len(decisions),len(source_rows))
-    selected=[(p,decisions[i]) for i,p in enumerate(source_rows) if p['ai4s_review']['decision']=='unreviewed']
-    assert selected and all(x and x[0] in ('I','E') for _,x in selected)
+    assert all(x and x[0] in ('I','E','P') for x in decisions)
+    selected=[(p,decisions[i]) for i,p in enumerate(source_rows) if p['ai4s_review']['decision']=='unreviewed' and decisions[i][0]!='P']
+    assert selected
     assert all(p.get('abstract') for p,d in selected if d[0]=='I'), 'An included candidate needs an original abstract'
     tags={x['label']:x for x in json.loads(base.VOCAB.read_text())['tags']}
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
@@ -28,12 +29,16 @@ def apply(source, decisions, abstract_evidence=None):
     if f is None:
         snapshot=json.loads((base.ROOT/'metadata/2025/snapshot.json').read_text())
         count=next(x['papers'] for x in snapshot['sources'] if x['source']==source)
+        remaining=[p for p in source_rows if p['ai4s_review']['decision']=='unreviewed']
         f={'year':2025,'source_code':source,'snapshot_at':base.SNAPSHOT,
            'official_total':None,'official_scope':None,
-           'coverage_note':f'{count} 篇全量快照；{len(source_rows)} 条候选逐篇精筛，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。',
+           'coverage_note':f'{count} 篇全量快照；已审核 {len(source_rows)-len(remaining)}/{len(source_rows)} 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。',
            'evidence_urls':abstract_evidence or [],'issues':['官网同口径年度总量尚未核对。'],
            'next_actions':['按出版社年度目录与固定快照逐项核对全量，处理差异。'],
            'checked_at':str(date.today())}
+        if remaining:
+            f['issues'].append(f'{len(remaining)} 条 AI4S 候选缺少可核实的原摘要，未完成逐篇精筛。')
+            f['next_actions'].append(f'逐篇补充 {len(remaining)} 条候选的出版社摘要后审核。')
         feedback.append(f)
     elif not any(p['ai4s_review']['decision']=='unreviewed' for p in source_rows):
         f['issues']=[x for x in f['issues'] if '未完成逐篇精筛' not in x]
