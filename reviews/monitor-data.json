@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-28T15:20:30.957037+00:00",
-  "commit": "f31d96e47fc8418a1f6d53796d5c32a90e96e1b8",
-  "repository": "https://github.com/BUPT-AI4S/ai4s-crawler/blob/f31d96e47fc8418a1f6d53796d5c32a90e96e1b8/",
+  "generated_at": "2026-11-29T09:06:19.535845+00:00",
+  "commit": "8a7b5b4adcd3ee5355e3d080a88d04fb585c270f",
+  "repository": "https://github.com/BUPT-AI4S/ai4s-crawler/blob/8a7b5b4adcd3ee5355e3d080a88d04fb585c270f/",
   "years": [
     {
       "year": 2024,
@@ -26391,16 +26391,18 @@
           "open_issues": 0,
           "status": "complete",
           "last_update": {
-            "at": "2026-11-28T07:16:43-08:00",
+            "at": "2026-11-29T01:02:05-08:00",
             "author": "ebo",
-            "subject": "Record remaining 2025 journal verification gaps",
+            "subject": "Complete Wang Wanting 2025 publisher abstract screening",
             "area": "reviews",
             "paths": [
-              "reviews/2025/audits/add_pending_feedback_2025.py",
-              "reviews/2025/feedback/Blueblue1101.json"
+              "metadata/2025/ai4s.json",
+              "reviews/2025/Blueblue1101.json",
+              "reviews/2025/audits/backfill_wangwanting_adapen_2025.py",
+              "reviews/2025/audits/backfill_wangwanting_sciencedirect_2025.py"
             ]
           },
-          "commits_7d": 55
+          "commits_7d": 56
         },
         {
           "owner": "王梦冉",
@@ -26422,7 +26424,7 @@
               "reviews/2025/audits/wangmengran8789-scis-full-text-20261126.json"
             ]
           },
-          "commits_7d": 11
+          "commits_7d": 10
         },
         {
           "owner": "陈晨",
@@ -29600,38 +29602,44 @@
           "papers_missing_abstract": 346,
           "snapshot_candidates": 18,
           "candidates": 18,
-          "missing_abstract": 9,
+          "missing_abstract": 3,
           "official_total": null,
           "official_scope": "",
           "reference_check": null,
-          "coverage_note": "424 篇全量快照；已审核 12/18 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。",
-          "evidence_urls": [],
+          "coverage_note": "424 篇全量快照；已审核 12/18 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。 本轮从 ScienceDirect 正式论文页补齐摘要并核对 DOI/PII；18 条候选逐篇精筛完成，纳入论文 DOI、题名及作者经 Crossref 出版登记核对。 另三条无摘要的候选经官网核实为两封 Letter 和一篇 Editorial，已按文献类型排除，官网未提供文字摘要。",
+          "evidence_urls": [
+            "https://www.sciencedirect.com/science/article/abs/pii/S2590238525000529",
+            "https://www.sciencedirect.com/science/article/abs/pii/S259023852500181X",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2590238525002139",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2590238525002140",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2590238525002462",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2590238525002966",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2590238525003157",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2590238525004230",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2590238525005570"
+          ],
           "decisions": {
-            "include": 8,
-            "exclude": 4,
+            "include": 13,
+            "exclude": 5,
             "pending": 0,
-            "unreviewed": 6
+            "unreviewed": 0
           },
           "issues": [
             "官网同口径年度总量尚未核对。",
-            "6 条 AI4S 候选缺少可核实的原摘要，未完成逐篇精筛。",
             "官网同口径总数尚未确认。",
-            "AI4S候选缺少摘要：9 篇。",
-            "交付中存在待定或未审论文。"
+            "AI4S候选缺少摘要：3 篇。"
           ],
           "actions": [
             "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "逐篇补充 6 条候选的出版社摘要后审核。",
             "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。",
-            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。",
-            "按交付文件逐篇补证并处理待定、未审记录。"
+            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
             "reviews/2025/feedback/Blueblue1101.json"
           ],
           "snapshot_at": "2026-11-09T10:51:18+08:00",
-          "final_included": 8,
+          "final_included": 13,
           "final_missing_abstract": 0,
           "unsynced_included": 0,
           "unsynced_missing_abstract": 0,
@@ -29639,7 +29647,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 9
+          "abstract_supplement_required": 3
         },
         {
           "code": "j-0b75c492f7",
@@ -31046,82 +31054,31 @@
           "papers_missing_abstract": 965,
           "snapshot_candidates": 6,
           "candidates": 6,
-          "missing_abstract": 5,
+          "missing_abstract": 0,
           "official_total": null,
           "official_scope": "",
           "reference_check": null,
-          "coverage_note": "1077 篇全量快照；已审核 1/6 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。",
-          "evidence_urls": [],
-          "decisions": {
-            "include": 1,
-            "exclude": 0,
-            "pending": 0,
-            "unreviewed": 5
-          },
-          "issues": [
-            "官网同口径年度总量尚未核对。",
-            "5 条 AI4S 候选缺少可核实的原摘要，未完成逐篇精筛。",
-            "官网同口径总数尚未确认。",
-            "AI4S候选缺少摘要：5 篇。",
-            "交付中存在待定或未审论文。"
+          "coverage_note": "1077 篇全量快照；已审核 1/6 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。 本轮从 ScienceDirect 正式论文页补齐摘要并核对 DOI/PII；6 条候选逐篇精筛完成，纳入论文 DOI、题名及作者经 Crossref 出版登记核对。",
+          "evidence_urls": [
+            "https://www.sciencedirect.com/science/article/abs/pii/S0926337324010956",
+            "https://www.sciencedirect.com/science/article/abs/pii/S0926337325001754",
+            "https://www.sciencedirect.com/science/article/abs/pii/S0926337325002504",
+            "https://www.sciencedirect.com/science/article/abs/pii/S0926337325003054",
+            "https://www.sciencedirect.com/science/article/abs/pii/S0926337325006290"
           ],
-          "actions": [
-            "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "逐篇补充 5 条候选的出版社摘要后审核。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。",
-            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。",
-            "按交付文件逐篇补证并处理待定、未审记录。"
-          ],
-          "files": [
-            "reviews/2025/Blueblue1101.json",
-            "reviews/2025/feedback/Blueblue1101.json"
-          ],
-          "snapshot_at": "2026-11-09T10:51:18+08:00",
-          "final_included": 1,
-          "final_missing_abstract": 0,
-          "unsynced_included": 0,
-          "unsynced_missing_abstract": 0,
-          "abstract_recovered": 0,
-          "abstract_not_required": 0,
-          "abstract_full_text_reviewed": 0,
-          "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 5
-        },
-        {
-          "code": "j-23d3f85df7",
-          "title": "eTransportation",
-          "owner": "王婉婷",
-          "venue_decision": "清单保留",
-          "state": "abstract_incomplete",
-          "papers": 128,
-          "papers_missing_abstract": 102,
-          "snapshot_candidates": 13,
-          "candidates": 13,
-          "missing_abstract": 6,
-          "official_total": null,
-          "official_scope": "",
-          "reference_check": null,
-          "coverage_note": "128 篇全量快照；已审核 7/13 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。",
-          "evidence_urls": [],
           "decisions": {
             "include": 6,
-            "exclude": 1,
+            "exclude": 0,
             "pending": 0,
-            "unreviewed": 6
+            "unreviewed": 0
           },
           "issues": [
             "官网同口径年度总量尚未核对。",
-            "6 条 AI4S 候选缺少可核实的原摘要，未完成逐篇精筛。",
-            "官网同口径总数尚未确认。",
-            "AI4S候选缺少摘要：6 篇。",
-            "交付中存在待定或未审论文。"
+            "官网同口径总数尚未确认。"
           ],
           "actions": [
             "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "逐篇补充 6 条候选的出版社摘要后审核。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。",
-            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。",
-            "按交付文件逐篇补证并处理待定、未审记录。"
+            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
@@ -31136,7 +31093,59 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 6
+          "abstract_supplement_required": 0
+        },
+        {
+          "code": "j-23d3f85df7",
+          "title": "eTransportation",
+          "owner": "王婉婷",
+          "venue_decision": "清单保留",
+          "state": "abstract_incomplete",
+          "papers": 128,
+          "papers_missing_abstract": 102,
+          "snapshot_candidates": 13,
+          "candidates": 13,
+          "missing_abstract": 0,
+          "official_total": null,
+          "official_scope": "",
+          "reference_check": null,
+          "coverage_note": "128 篇全量快照；已审核 7/13 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。 本轮从 ScienceDirect 正式论文页补齐摘要并核对 DOI/PII；13 条候选逐篇精筛完成，纳入论文 DOI、题名及作者经 Crossref 出版登记核对。",
+          "evidence_urls": [
+            "https://www.sciencedirect.com/science/article/abs/pii/S2590116824000730",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2590116825000025",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2590116825000049",
+            "https://www.sciencedirect.com/science/article/abs/pii/S259011682500027X",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2590116825000670",
+            "https://www.sciencedirect.com/science/article/abs/pii/S259011682500116X"
+          ],
+          "decisions": {
+            "include": 12,
+            "exclude": 1,
+            "pending": 0,
+            "unreviewed": 0
+          },
+          "issues": [
+            "官网同口径年度总量尚未核对。",
+            "官网同口径总数尚未确认。"
+          ],
+          "actions": [
+            "按出版社年度目录与固定快照逐项核对全量，处理差异。",
+            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
+          ],
+          "files": [
+            "reviews/2025/Blueblue1101.json",
+            "reviews/2025/feedback/Blueblue1101.json"
+          ],
+          "snapshot_at": "2026-11-09T10:51:18+08:00",
+          "final_included": 12,
+          "final_missing_abstract": 0,
+          "unsynced_included": 0,
+          "unsynced_missing_abstract": 0,
+          "abstract_recovered": 0,
+          "abstract_not_required": 0,
+          "abstract_full_text_reviewed": 0,
+          "abstract_closed_by_owner": 0,
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-24652e28b9",
@@ -31891,38 +31900,43 @@
           "papers_missing_abstract": 708,
           "snapshot_candidates": 31,
           "candidates": 31,
-          "missing_abstract": 10,
+          "missing_abstract": 0,
           "official_total": null,
           "official_scope": "",
           "reference_check": null,
-          "coverage_note": "1099 篇全量快照；已审核 21/31 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。",
-          "evidence_urls": [],
+          "coverage_note": "1099 篇全量快照；已审核 21/31 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。 本轮从 ScienceDirect 正式论文页补齐摘要并核对 DOI/PII；31 条候选逐篇精筛完成，纳入论文 DOI、题名及作者经 Crossref 出版登记核对。",
+          "evidence_urls": [
+            "https://www.sciencedirect.com/science/article/abs/pii/S1364032124006245",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1364032124006518",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1364032124007718",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1364032124008256",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1364032125000310",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1364032125001510",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1364032125003533",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1364032125004587",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1364032125005684",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1364032125007981"
+          ],
           "decisions": {
-            "include": 6,
+            "include": 16,
             "exclude": 15,
             "pending": 0,
-            "unreviewed": 10
+            "unreviewed": 0
           },
           "issues": [
             "官网同口径年度总量尚未核对。",
-            "10 条 AI4S 候选缺少可核实的原摘要，未完成逐篇精筛。",
-            "官网同口径总数尚未确认。",
-            "AI4S候选缺少摘要：10 篇。",
-            "交付中存在待定或未审论文。"
+            "官网同口径总数尚未确认。"
           ],
           "actions": [
             "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "逐篇补充 10 条候选的出版社摘要后审核。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。",
-            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。",
-            "按交付文件逐篇补证并处理待定、未审记录。"
+            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
             "reviews/2025/feedback/Blueblue1101.json"
           ],
           "snapshot_at": "2026-11-09T10:51:18+08:00",
-          "final_included": 6,
+          "final_included": 16,
           "final_missing_abstract": 0,
           "unsynced_included": 0,
           "unsynced_missing_abstract": 0,
@@ -31930,7 +31944,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 10
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-3488061829",
@@ -34300,12 +34314,13 @@
           "papers_missing_abstract": 3,
           "snapshot_candidates": 12,
           "candidates": 12,
-          "missing_abstract": 1,
+          "missing_abstract": 0,
           "official_total": null,
           "official_scope": "",
           "reference_check": null,
-          "coverage_note": "56 篇全量快照；12 条候选逐篇精筛，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。",
+          "coverage_note": "56 篇全量快照；12 条候选逐篇精筛，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。 已补录出版社正式摘要；该文研究 AI 基础设施的能耗与气候影响，非 AI 用于科学任务。",
           "evidence_urls": [
+            "https://www.sciencedirect.com/science/article/abs/pii/S266679242500037X",
             "https://www.sciencedirect.com/science/article/pii/S266679242500037X"
           ],
           "decisions": {
@@ -34316,13 +34331,11 @@
           },
           "issues": [
             "官网同口径年度总量尚未核对。",
-            "官网同口径总数尚未确认。",
-            "AI4S候选缺少摘要：1 篇。"
+            "官网同口径总数尚未确认。"
           ],
           "actions": [
             "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。",
-            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。"
+            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
@@ -34337,7 +34350,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 1
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-5d396d92fa",
@@ -37929,38 +37942,36 @@
           "papers_missing_abstract": 423,
           "snapshot_candidates": 17,
           "candidates": 17,
-          "missing_abstract": 3,
+          "missing_abstract": 0,
           "official_total": null,
           "official_scope": "",
           "reference_check": null,
-          "coverage_note": "540 篇全量快照；已审核 14/17 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。",
-          "evidence_urls": [],
+          "coverage_note": "540 篇全量快照；已审核 14/17 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。 本轮从 ScienceDirect 正式论文页补齐摘要并核对 DOI/PII；17 条候选逐篇精筛完成，纳入论文 DOI、题名及作者经 Crossref 出版登记核对。",
+          "evidence_urls": [
+            "https://www.sciencedirect.com/science/article/abs/pii/S0924224424005211",
+            "https://www.sciencedirect.com/science/article/abs/pii/S0924224425001657",
+            "https://www.sciencedirect.com/science/article/abs/pii/S0924224425003528"
+          ],
           "decisions": {
-            "include": 7,
+            "include": 10,
             "exclude": 7,
             "pending": 0,
-            "unreviewed": 3
+            "unreviewed": 0
           },
           "issues": [
             "官网同口径年度总量尚未核对。",
-            "3 条 AI4S 候选缺少可核实的原摘要，未完成逐篇精筛。",
-            "官网同口径总数尚未确认。",
-            "AI4S候选缺少摘要：3 篇。",
-            "交付中存在待定或未审论文。"
+            "官网同口径总数尚未确认。"
           ],
           "actions": [
             "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "逐篇补充 3 条候选的出版社摘要后审核。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。",
-            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。",
-            "按交付文件逐篇补证并处理待定、未审记录。"
+            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
             "reviews/2025/feedback/Blueblue1101.json"
           ],
           "snapshot_at": "2026-11-09T10:51:18+08:00",
-          "final_included": 7,
+          "final_included": 10,
           "final_missing_abstract": 0,
           "unsynced_included": 0,
           "unsynced_missing_abstract": 0,
@@ -37968,7 +37979,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 3
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-9c7c2ba906",
@@ -38309,38 +38320,43 @@
           "papers_missing_abstract": 785,
           "snapshot_candidates": 16,
           "candidates": 16,
-          "missing_abstract": 10,
+          "missing_abstract": 0,
           "official_total": null,
           "official_scope": "",
           "reference_check": null,
-          "coverage_note": "871 篇全量快照；已审核 6/16 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。",
-          "evidence_urls": [],
+          "coverage_note": "871 篇全量快照；已审核 6/16 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。 本轮从 ScienceDirect 正式论文页补齐摘要并核对 DOI/PII；16 条候选逐篇精筛完成，纳入论文 DOI、题名及作者经 Crossref 出版登记核对。",
+          "evidence_urls": [
+            "https://www.sciencedirect.com/science/article/abs/pii/S2405829724008092",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2405829725000352",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2405829725002405",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2405829725002843",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2405829725003101",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2405829725005446",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2405829725007007",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2405829725007081",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2405829725007366",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2405829725007469"
+          ],
           "decisions": {
-            "include": 5,
-            "exclude": 1,
+            "include": 14,
+            "exclude": 2,
             "pending": 0,
-            "unreviewed": 10
+            "unreviewed": 0
           },
           "issues": [
             "官网同口径年度总量尚未核对。",
-            "10 条 AI4S 候选缺少可核实的原摘要，未完成逐篇精筛。",
-            "官网同口径总数尚未确认。",
-            "AI4S候选缺少摘要：10 篇。",
-            "交付中存在待定或未审论文。"
+            "官网同口径总数尚未确认。"
           ],
           "actions": [
             "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "逐篇补充 10 条候选的出版社摘要后审核。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。",
-            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。",
-            "按交付文件逐篇补证并处理待定、未审记录。"
+            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
             "reviews/2025/feedback/Blueblue1101.json"
           ],
           "snapshot_at": "2026-11-09T10:51:18+08:00",
-          "final_included": 5,
+          "final_included": 14,
           "final_missing_abstract": 0,
           "unsynced_included": 0,
           "unsynced_missing_abstract": 0,
@@ -38348,7 +38364,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 10
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-a2f9b41c54",
@@ -39502,38 +39518,39 @@
           "papers_missing_abstract": 880,
           "snapshot_candidates": 5,
           "candidates": 5,
-          "missing_abstract": 5,
+          "missing_abstract": 0,
           "official_total": null,
           "official_scope": "",
           "reference_check": null,
-          "coverage_note": "固定快照 945 篇；官网目录与出版社原摘要尚未核实。",
-          "evidence_urls": [],
+          "coverage_note": "固定快照 945 篇；官网目录与出版社原摘要尚未核实。 本轮从 ScienceDirect 正式论文页补齐摘要并核对 DOI/PII；5 条候选逐篇精筛完成，纳入论文 DOI、题名及作者经 Crossref 出版登记核对。",
+          "evidence_urls": [
+            "https://www.sciencedirect.com/science/article/abs/pii/S1005030224006741",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1005030224008624",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1005030225000052",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1005030225001690",
+            "https://www.sciencedirect.com/science/article/abs/pii/S100503022500341X"
+          ],
           "decisions": {
-            "include": 0,
+            "include": 5,
             "exclude": 0,
             "pending": 0,
-            "unreviewed": 5
+            "unreviewed": 0
           },
           "issues": [
             "官网同口径年度总量尚未核对。",
-            "5 条 AI4S 候选缺少原摘要，未完成逐篇精筛。",
-            "官网同口径总数尚未确认。",
-            "AI4S候选缺少摘要：5 篇。",
-            "交付中存在待定或未审论文。"
+            "官网同口径总数尚未确认。"
           ],
           "actions": [
             "按出版社 2025 全年目录与固定快照逐项对账。",
             "从出版社页面补齐 5 条候选原摘要，并逐篇审核。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。",
-            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。",
-            "按交付文件逐篇补证并处理待定、未审记录。"
+            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
             "reviews/2025/feedback/Blueblue1101.json"
           ],
           "snapshot_at": "2026-11-09T10:51:18+08:00",
-          "final_included": 0,
+          "final_included": 5,
           "final_missing_abstract": 0,
           "unsynced_included": 0,
           "unsynced_missing_abstract": 0,
@@ -39541,7 +39558,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 5
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-b9e88c9085",
@@ -39865,38 +39882,58 @@
           "papers_missing_abstract": 842,
           "snapshot_candidates": 34,
           "candidates": 34,
-          "missing_abstract": 25,
+          "missing_abstract": 0,
           "official_total": null,
           "official_scope": "",
           "reference_check": null,
-          "coverage_note": "905 篇全量快照；已审核 9/34 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。",
-          "evidence_urls": [],
+          "coverage_note": "905 篇全量快照；已审核 9/34 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。 本轮从 ScienceDirect 正式论文页补齐摘要并核对 DOI/PII；34 条候选逐篇精筛完成，纳入论文 DOI、题名及作者经 Crossref 出版登记核对。",
+          "evidence_urls": [
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495624006089",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495624007204",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495624007265",
+            "https://www.sciencedirect.com/science/article/abs/pii/S209549562400771X",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625000300",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625000609",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625000646",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625001214",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625001706",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625001780",
+            "https://www.sciencedirect.com/science/article/abs/pii/S209549562500186X",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625002037",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625002098",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625002165",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625003407",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625004073",
+            "https://www.sciencedirect.com/science/article/abs/pii/S209549562500422X",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625004632",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625004711",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625005479",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625005583",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625005728",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625005911",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625006424",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2095495625006722"
+          ],
           "decisions": {
-            "include": 8,
+            "include": 33,
             "exclude": 1,
             "pending": 0,
-            "unreviewed": 25
+            "unreviewed": 0
           },
           "issues": [
             "官网同口径年度总量尚未核对。",
-            "25 条 AI4S 候选缺少可核实的原摘要，未完成逐篇精筛。",
-            "官网同口径总数尚未确认。",
-            "AI4S候选缺少摘要：25 篇。",
-            "交付中存在待定或未审论文。"
+            "官网同口径总数尚未确认。"
           ],
           "actions": [
             "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "逐篇补充 25 条候选的出版社摘要后审核。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。",
-            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。",
-            "按交付文件逐篇补证并处理待定、未审记录。"
+            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
             "reviews/2025/feedback/Blueblue1101.json"
           ],
           "snapshot_at": "2026-11-09T10:51:18+08:00",
-          "final_included": 8,
+          "final_included": 33,
           "final_missing_abstract": 0,
           "unsynced_included": 0,
           "unsynced_missing_abstract": 0,
@@ -39904,7 +39941,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 25
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-c2843d80b8",
@@ -43406,38 +43443,52 @@
           "papers_missing_abstract": 556,
           "snapshot_candidates": 60,
           "candidates": 60,
-          "missing_abstract": 19,
+          "missing_abstract": 0,
           "official_total": null,
           "official_scope": "",
           "reference_check": null,
-          "coverage_note": "730 篇全量快照；已审核 41/60 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。",
-          "evidence_urls": [],
+          "coverage_note": "730 篇全量快照；已审核 41/60 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。 本轮从 ScienceDirect 正式论文页补齐摘要并核对 DOI/PII；60 条候选逐篇精筛完成，纳入论文 DOI、题名及作者经 Crossref 出版登记核对。",
+          "evidence_urls": [
+            "https://www.sciencedirect.com/science/article/abs/pii/S156625352400397X",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1566253524004251",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1566253524004482",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1566253524005396",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1566253524005621",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1566253525000107",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1566253525000387",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1566253525000533",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1566253525000818",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1566253525000922",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1566253525001046",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1566253525001927",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1566253525002441",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1566253525002556",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1566253525002817",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1566253525002908",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1566253525003008",
+            "https://www.sciencedirect.com/science/article/abs/pii/S1566253525003793",
+            "https://www.sciencedirect.com/science/article/abs/pii/S156625352500435X"
+          ],
           "decisions": {
-            "include": 23,
-            "exclude": 18,
+            "include": 37,
+            "exclude": 23,
             "pending": 0,
-            "unreviewed": 19
+            "unreviewed": 0
           },
           "issues": [
             "官网同口径年度总量尚未核对。",
-            "19 条 AI4S 候选缺少可核实的原摘要，未完成逐篇精筛。",
-            "官网同口径总数尚未确认。",
-            "AI4S候选缺少摘要：19 篇。",
-            "交付中存在待定或未审论文。"
+            "官网同口径总数尚未确认。"
           ],
           "actions": [
             "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "逐篇补充 19 条候选的出版社摘要后审核。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。",
-            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。",
-            "按交付文件逐篇补证并处理待定、未审记录。"
+            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
             "reviews/2025/feedback/Blueblue1101.json"
           ],
           "snapshot_at": "2026-11-09T10:51:18+08:00",
-          "final_included": 23,
+          "final_included": 37,
           "final_missing_abstract": 0,
           "unsynced_included": 0,
           "unsynced_missing_abstract": 0,
@@ -43445,7 +43496,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 19
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-f7041871ab",
@@ -43560,38 +43611,37 @@
           "papers_missing_abstract": 926,
           "snapshot_candidates": 9,
           "candidates": 9,
-          "missing_abstract": 4,
+          "missing_abstract": 0,
           "official_total": null,
           "official_scope": "",
           "reference_check": null,
-          "coverage_note": "1028 篇全量快照；已审核 5/9 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。",
-          "evidence_urls": [],
+          "coverage_note": "1028 篇全量快照；已审核 5/9 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。 本轮从 ScienceDirect 正式论文页补齐摘要并核对 DOI/PII；9 条候选逐篇精筛完成，纳入论文 DOI、题名及作者经 Crossref 出版登记核对。",
+          "evidence_urls": [
+            "https://www.sciencedirect.com/science/article/abs/pii/S2211285525003635",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2211285525003696",
+            "https://www.sciencedirect.com/science/article/abs/pii/S2211285525005002",
+            "https://www.sciencedirect.com/science/article/abs/pii/S221128552500583X"
+          ],
           "decisions": {
-            "include": 2,
+            "include": 6,
             "exclude": 3,
             "pending": 0,
-            "unreviewed": 4
+            "unreviewed": 0
           },
           "issues": [
             "官网同口径年度总量尚未核对。",
-            "4 条 AI4S 候选缺少可核实的原摘要，未完成逐篇精筛。",
-            "官网同口径总数尚未确认。",
-            "AI4S候选缺少摘要：4 篇。",
-            "交付中存在待定或未审论文。"
+            "官网同口径总数尚未确认。"
           ],
           "actions": [
             "按出版社年度目录与固定快照逐项核对全量，处理差异。",
-            "逐篇补充 4 条候选的出版社摘要后审核。",
-            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。",
-            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。",
-            "按交付文件逐篇补证并处理待定、未审记录。"
+            "核对官网全年目录，或使用可靠替代来源完成同口径对账并记录证据。"
           ],
           "files": [
             "reviews/2025/Blueblue1101.json",
             "reviews/2025/feedback/Blueblue1101.json"
           ],
           "snapshot_at": "2026-11-09T10:51:18+08:00",
-          "final_included": 2,
+          "final_included": 6,
           "final_missing_abstract": 0,
           "unsynced_included": 0,
           "unsynced_missing_abstract": 0,
@@ -43599,7 +43649,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 4
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-fd8b491e89",
@@ -51639,20 +51689,22 @@
           "sources": 49,
           "delivered": 48,
           "official": 14,
-          "pending": 93,
+          "pending": 0,
           "open_issues": 35,
           "status": "in_progress",
           "last_update": {
-            "at": "2026-11-28T07:16:43-08:00",
+            "at": "2026-11-29T01:02:05-08:00",
             "author": "ebo",
-            "subject": "Record remaining 2025 journal verification gaps",
+            "subject": "Complete Wang Wanting 2025 publisher abstract screening",
             "area": "reviews",
             "paths": [
-              "reviews/2025/audits/add_pending_feedback_2025.py",
-              "reviews/2025/feedback/Blueblue1101.json"
+              "metadata/2025/ai4s.json",
+              "reviews/2025/Blueblue1101.json",
+              "reviews/2025/audits/backfill_wangwanting_adapen_2025.py",
+              "reviews/2025/audits/backfill_wangwanting_sciencedirect_2025.py"
             ]
           },
-          "commits_7d": 55
+          "commits_7d": 56
         },
         {
           "owner": "龙兆科",
@@ -51696,7 +51748,7 @@
               "reviews/2025/audits/wangmengran8789-scis-full-text-20261126.json"
             ]
           },
-          "commits_7d": 11
+          "commits_7d": 10
         },
         {
           "owner": "陈晨",
@@ -80577,16 +80629,18 @@
           "open_issues": 2,
           "status": "in_progress",
           "last_update": {
-            "at": "2026-11-28T07:16:43-08:00",
+            "at": "2026-11-29T01:02:05-08:00",
             "author": "ebo",
-            "subject": "Record remaining 2025 journal verification gaps",
+            "subject": "Complete Wang Wanting 2025 publisher abstract screening",
             "area": "reviews",
             "paths": [
-              "reviews/2025/audits/add_pending_feedback_2025.py",
-              "reviews/2025/feedback/Blueblue1101.json"
+              "metadata/2025/ai4s.json",
+              "reviews/2025/Blueblue1101.json",
+              "reviews/2025/audits/backfill_wangwanting_adapen_2025.py",
+              "reviews/2025/audits/backfill_wangwanting_sciencedirect_2025.py"
             ]
           },
-          "commits_7d": 55
+          "commits_7d": 56
         },
         {
           "owner": "龙兆科",
@@ -80630,7 +80684,7 @@
               "reviews/2025/audits/wangmengran8789-scis-full-text-20261126.json"
             ]
           },
-          "commits_7d": 11
+          "commits_7d": 10
         },
         {
           "owner": "陈晨",
@@ -80981,7 +81035,7 @@
           "sources": 49,
           "delivered": 48,
           "official": 14,
-          "pending": 93,
+          "pending": 0,
           "open_issues": 35,
           "status": "in_progress"
         },
@@ -80998,16 +81052,18 @@
       "delivered": 144,
       "not_started": [],
       "last_update": {
-        "at": "2026-11-28T07:16:43-08:00",
+        "at": "2026-11-29T01:02:05-08:00",
         "author": "ebo",
-        "subject": "Record remaining 2025 journal verification gaps",
+        "subject": "Complete Wang Wanting 2025 publisher abstract screening",
         "area": "reviews",
         "paths": [
-          "reviews/2025/audits/add_pending_feedback_2025.py",
-          "reviews/2025/feedback/Blueblue1101.json"
+          "metadata/2025/ai4s.json",
+          "reviews/2025/Blueblue1101.json",
+          "reviews/2025/audits/backfill_wangwanting_adapen_2025.py",
+          "reviews/2025/audits/backfill_wangwanting_sciencedirect_2025.py"
         ]
       },
-      "commits_7d": 55
+      "commits_7d": 56
     },
     {
       "owner": "王梦冉",
@@ -81052,7 +81108,7 @@
           "reviews/2025/audits/wangmengran8789-scis-full-text-20261126.json"
         ]
       },
-      "commits_7d": 11
+      "commits_7d": 10
     },
     {
       "owner": "陈晨",
@@ -81145,9 +81201,9 @@
   ],
   "owner_activity": {
     "available": true,
-    "generated_at": "2026-11-28T15:19:35.798563+00:00",
+    "generated_at": "2026-11-29T09:05:39.691094+00:00",
     "history_available": true,
-    "commit": "f31d96e47fc8418a1f6d53796d5c32a90e96e1b8",
-    "commits_scanned": 1604
+    "commit": "8a7b5b4adcd3ee5355e3d080a88d04fb585c270f",
+    "commits_scanned": 1606
   }
 }
