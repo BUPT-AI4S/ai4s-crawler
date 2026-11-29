@@ -13,7 +13,8 @@ parser.add_argument('official_json',type=Path)
 args=parser.parse_args()
 assert re.fullmatch(r'j-[a-f0-9]{10}',args.source)
 pages=json.loads(args.official_json.read_text())
-assert pages and all('/journal/' in x['url'] and '/vol/' in x['url'] and '2025' in x['title'] for x in pages)
+assert pages and all('/journal/' in x['url'] and '/vol/' in x['url'] and
+                     '2025' in (x['title'] + x.get('issue_date', '')) for x in pages)
 official=[pii for x in pages for pii in x['piis']]
 assert len(official)==len(set(official)) and all(re.fullmatch(r'S[0-9X]+',x) for x in official)
 local=json.loads(subprocess.check_output(['git','show',f'HEAD:metadata/{args.source}/2025/papers.json'],cwd=ROOT))
