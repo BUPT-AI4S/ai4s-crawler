@@ -116,7 +116,8 @@ jobs:
           # bf3ca67: venues that did not publish this year (ICCV/IPMI 2026, ECCV 2025) are
           # no longer counted as "official total pending" — they have no papers to reconcile.
           # It descends from 81a58b9, so the audited zero-candidate delivery fix is included.
-          ref: bf3ca672488916c32726b8591165c772ca61c137
+          # 1e95602 also makes the per-owner action list say "未举办，无需处理" for those venues.
+          ref: 1e956021ee38e7c75ee2ff008d17156e8eefd26a
           path: monitor-tools
           sparse-checkout: |
             tools/build_owner_activity.py
