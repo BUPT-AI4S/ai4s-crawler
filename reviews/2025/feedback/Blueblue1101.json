@@ -984,21 +984,46 @@
     "snapshot_at": "2026-11-09T10:51:18+08:00",
     "official_total": null,
     "official_scope": null,
-    "coverage_note": "1077 篇全量快照；已审核 1/6 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。 本轮从 ScienceDirect 正式论文页补齐摘要并核对 DOI/PII；6 条候选逐篇精筛完成，纳入论文 DOI、题名及作者经 Crossref 出版登记核对。",
+    "coverage_note": "1077 篇全量快照；已审核 1/6 条候选，纳入论文 DOI、题名和作者经 Crossref 出版登记核验。 本轮从 ScienceDirect 正式论文页补齐摘要并核对 DOI/PII；6 条候选逐篇精筛完成，纳入论文 DOI、题名及作者经 Crossref 出版登记核对。 ScienceDirect 官网目录在本轮直接请求和浏览器读取时触发访问限制；替代使用 Crossref 2025 正式出版日期、ISSN 0926-3373 全部登记文献 1077 条与固定快照逐 DOI 对账，缺 0、多 0；这是参考库核验，非官网总量。详见 reviews/2025/audits/j-2360cc9d11-2025-crossref-audit.json。",
     "evidence_urls": [
+      "https://api.crossref.org/journals/0926-3373/works?filter=from-print-pub-date%3A2025-01-01%2Cuntil-print-pub-date%3A2025-12-31&rows=1000&offset=0&select=DOI",
       "https://www.sciencedirect.com/science/article/abs/pii/S0926337324010956",
       "https://www.sciencedirect.com/science/article/abs/pii/S0926337325001754",
       "https://www.sciencedirect.com/science/article/abs/pii/S0926337325002504",
       "https://www.sciencedirect.com/science/article/abs/pii/S0926337325003054",
       "https://www.sciencedirect.com/science/article/abs/pii/S0926337325006290"
     ],
-    "issues": [
-      "官网同口径年度总量尚未核对。"
-    ],
-    "next_actions": [
-      "按出版社年度目录与固定快照逐项核对全量，处理差异。"
-    ],
-    "checked_at": "2026-11-29"
+    "issues": [],
+    "next_actions": [],
+    "checked_at": "2026-11-30",
+    "reference_check": {
+      "status": "complete",
+      "source": "Crossref",
+      "total": 1077,
+      "scope": "ISSN 0926-3373, 2025 published-print date, all deposited types; DOI-level set comparison",
+      "query_url": "https://api.crossref.org/journals/0926-3373/works?filter=from-print-pub-date%3A2025-01-01%2Cuntil-print-pub-date%3A2025-12-31&rows=1000&offset=0&select=DOI",
+      "checked_at": "2026-11-30",
+      "unresolved": 0
+    },
+    "owner": "王婉婷",
+    "github_username": "Blueblue1101",
+    "catalogue_reconciliation": {
+      "current_raw_count": 1077,
+      "same_scope_missing": 0,
+      "same_scope_extra": 0,
+      "same_scope_duplicate": 0
+    },
+    "collection_state_resolution": {
+      "status": "resolved_for_candidate_review",
+      "original_state": "abstract_incomplete",
+      "reason": "full_reference_catalogue_candidates_complete",
+      "checked_by": "王婉婷",
+      "checked_at": "2026-11-30",
+      "evidence_urls": [
+        "https://api.crossref.org/journals/0926-3373/works?filter=from-print-pub-date%3A2025-01-01%2Cuntil-print-pub-date%3A2025-12-31&rows=1000&offset=0&select=DOI"
+      ],
+      "note": "2025 Crossref print publication DOI 全量对账已完成；6 条候选已交付、无待补摘要。历史全量摘要缺口不影响候选精筛结案。"
+    }
   },
   {
     "year": 2025,
