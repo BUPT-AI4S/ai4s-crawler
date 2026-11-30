@@ -117,9 +117,9 @@ jobs:
           # no longer counted as "official total pending" — they have no papers to reconcile.
           # It descends from 81a58b9, so the audited zero-candidate delivery fix is included.
           # 1e95602 also makes the per-owner action list say "未举办，无需处理" for those venues.
-          # 按 SHA 检出时，刚推完立刻跑可能遇到 upload-pack: not our ref（副本还没同步）；
-          # 遇到就隔几分钟重跑一次这个工作流，不要改回旧 ref。
-          ref: 1e956021ee38e7c75ee2ff008d17156e8eefd26a
+          # 按裸 SHA 检出会报 upload-pack: not our ref（GitHub 不允许直接 fetch 未广告的 commit），
+          # 所以这里固定到 tags/monitor-tools-20261130 = 1e95602。
+          ref: monitor-tools-20261130
           path: monitor-tools
           sparse-checkout: |
             tools/build_owner_activity.py
