@@ -910,15 +910,46 @@
     "snapshot_at": "2026-11-09T10:51:18+08:00",
     "official_total": null,
     "official_scope": null,
-    "coverage_note": "22 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 552 篇，官网同口径年度目录仍待核对。 22 条 AI4S 候选逐篇精筛完成；纳入论文 DOI、正式题名及作者以 Crossref 出版社登记核对。",
-    "evidence_urls": [],
-    "issues": [
-      "官网同口径年度总量尚未核对。"
+    "coverage_note": "22 条候选已按原摘要与文献类型逐篇精筛；纳入论文 DOI、题名、作者和正式页面经 Crossref 出版社登记核对。全量采集快照 552 篇，官网同口径年度目录仍待核对。 22 条 AI4S 候选逐篇精筛完成；纳入论文 DOI、正式题名及作者以 Crossref 出版社登记核对。 Crossref 2025 正式出版 550 个 DOI，另 2 条经出版社证实于 2025 年在线先发；按在线发表口径合计 552 条，逐 DOI 一致。此为混合口径参考核验，非官网全年正式卷期总量。",
+    "evidence_urls": [
+      "https://api.crossref.org/journals/2090-1232/works?filter=from-print-pub-date%3A2025-01-01%2Cuntil-print-pub-date%3A2025-12-31&rows=1000&offset=0&select=DOI",
+      "https://www.sciencedirect.com/science/article/pii/S2090123225006812",
+      "https://www.sciencedirect.com/science/article/pii/S2090123225008379"
     ],
-    "next_actions": [
-      "按出版社年度目录与固定快照逐项核对全量，处理差异。"
-    ],
-    "checked_at": "2026-11-28"
+    "issues": [],
+    "next_actions": [],
+    "checked_at": "2026-11-30",
+    "reference_check": {
+      "status": "complete",
+      "source": "Crossref + ScienceDirect publisher",
+      "total": 552,
+      "scope": "ISSN 2090-1232: Crossref 2025 print-publication 550 DOI plus two 2025 online-ahead articles verified on ScienceDirect publisher pages; 552 distinct DOI",
+      "query_url": "https://api.crossref.org/journals/2090-1232/works?filter=from-print-pub-date%3A2025-01-01%2Cuntil-print-pub-date%3A2025-12-31&rows=1000&offset=0&select=DOI",
+      "checked_at": "2026-11-30",
+      "unresolved": 0
+    },
+    "owner": "王婉婷",
+    "github_username": "Blueblue1101",
+    "catalogue_reconciliation": {
+      "current_raw_count": 552,
+      "same_scope_missing": 0,
+      "same_scope_extra": 0,
+      "same_scope_duplicate": 0,
+      "audit_file": "reviews/2025/audits/j-fd8b491e89-2025-mixed-audit.json"
+    },
+    "collection_state_resolution": {
+      "status": "resolved_for_candidate_review",
+      "original_state": "abstract_incomplete",
+      "reason": "full_reference_catalogue_candidates_complete",
+      "checked_by": "王婉婷",
+      "checked_at": "2026-11-30",
+      "evidence_urls": [
+        "https://api.crossref.org/journals/2090-1232/works?filter=from-print-pub-date%3A2025-01-01%2Cuntil-print-pub-date%3A2025-12-31&rows=1000&offset=0&select=DOI",
+        "https://www.sciencedirect.com/science/article/pii/S2090123225006812",
+        "https://www.sciencedirect.com/science/article/pii/S2090123225008379"
+      ],
+      "note": "正式出版 550 加 2025 在线先发 2 条，合为原始在线口径 552；候选精筛完成。"
+    }
   },
   {
     "year": 2025,
