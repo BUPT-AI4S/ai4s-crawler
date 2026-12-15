@@ -246,6 +246,10 @@ def _crawl_one_metadata(venue: str, year: int, limit: int | None, existing: dict
         from rss_meta import crawl_rss
         return crawl_rss(limit, existing, on_new, year=year)
     if key in CONFERENCES:
+        from crossref_proceedings import crawl_crossref_proceedings, spec_for
+        # DBLP 尚未收录的届次，按 crossref_proceedings.json 登记的正式论文集从 Crossref 采集。
+        if spec_for(key, year):
+            return crawl_crossref_proceedings(key, year, limit, existing, on_new)
         return crawl_conference(key, year, limit, existing, on_new)
     if key in THECVF_VENUES:
         return crawl_openaccess_metadata(key, year, limit, existing, on_new)
