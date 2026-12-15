@@ -17,7 +17,7 @@ for row in load_records(root / str(year) / 'recovery-status.json'):
 
 by_folder = {}
 for venue, state in states.items():
-    if state not in ('completed', 'abstract_queued', 'backfilling'):
+    if state not in ('completed', 'abstract_queued', 'backfilling', 'abstract_incomplete'):
         continue
     folder = _folder_name(venue)
     if _abstract_gap(root, year, folder)[0]:
