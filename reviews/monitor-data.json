@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-15T10:12:14.308493+00:00",
-  "commit": "bbd14228b75a4b45fad5beb4beb5150c04b426ee",
-  "repository": "https://github.com/BUPT-AI4S/ai4s-crawler/blob/bbd14228b75a4b45fad5beb4beb5150c04b426ee/",
+  "generated_at": "2026-12-16T12:52:13.563733+00:00",
+  "commit": "8936bbe7d1e4f97c0ff2c5241fb0e4950e5ec808",
+  "repository": "https://github.com/BUPT-AI4S/ai4s-crawler/blob/8936bbe7d1e4f97c0ff2c5241fb0e4950e5ec808/",
   "years": [
     {
       "year": 2024,
@@ -26941,18 +26941,18 @@
           "open_issues": 0,
           "status": "complete",
           "last_update": {
-            "at": "2026-12-15T02:00:25-08:00",
+            "at": "2026-12-16T04:46:18-08:00",
             "author": "Roman",
-            "subject": "NeurIPS 2026 由 DeepSeek 代李雪婷逐篇精筛",
+            "subject": "Fill 2025/2026 collection gaps from Crossref proceedings and resync stale sources",
             "area": "reviews",
             "paths": [
-              "reviews/2026/feedback/Roman100021.json",
-              "reviews/2026/feedback/zch66883-lixueting.json",
-              "reviews/2026/lixueting-neurips-deepseek.json",
-              "reviews/2026/zch66883-lixueting.json"
+              "metadata/2025/ai4s.json",
+              "metadata/2025/snapshot.json",
+              "metadata/2026/ai4s/atc.json",
+              "metadata/2026/ai4s/cikm.json"
             ]
           },
-          "commits_7d": 1
+          "commits_7d": 3
         }
       ],
       "snapshot_file": "metadata/2024/snapshot.json",
@@ -26969,9 +26969,9 @@
           "owner": "南耀笛",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 1441,
+          "papers": 3197,
           "papers_missing_abstract": 0,
-          "snapshot_candidates": 46,
+          "snapshot_candidates": 216,
           "candidates": 216,
           "missing_abstract": 0,
           "official_total": 3197,
@@ -27341,9 +27341,9 @@
           "owner": "南耀笛",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 1233,
+          "papers": 1239,
           "papers_missing_abstract": 1,
-          "snapshot_candidates": 604,
+          "snapshot_candidates": 610,
           "candidates": 610,
           "missing_abstract": 0,
           "official_total": 1239,
@@ -45324,17 +45324,18 @@
           "title": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
           "owner": "朱长昊",
           "venue_decision": "清单保留",
-          "state": "completed",
-          "papers": 601,
-          "papers_missing_abstract": 0,
-          "snapshot_candidates": 277,
-          "candidates": 277,
+          "state": "abstract_incomplete",
+          "papers": 1630,
+          "papers_missing_abstract": 2,
+          "snapshot_candidates": 845,
+          "candidates": 845,
           "missing_abstract": 0,
           "official_total": 1027,
           "official_scope": "MICCAI 2025 官方开放获取论文清单（Springer LNCS 同源）1027 篇",
           "reference_check": null,
           "coverage_note": "papers.miccai.org/miccai-2025 按论文条目计数 1027 篇（每条对应 LNCS 页码）；采集快照 601 条。",
           "evidence_urls": [
+            "https://api.crossref.org/works?filter=container-title:Medical+Image+Computing+and+Computer+Assisted+Intervention+–+MICCAI+2025",
             "https://papers.miccai.org/miccai-2025/"
           ],
           "decisions": {
@@ -45344,12 +45345,17 @@
             "unreviewed": 0
           },
           "not_held": false,
-          "issues": [],
+          "issues": [
+            "2026-12-16 补采（crossref.org、sparql.dblp.org，只追加新论文，原有记录和已审候选保留）：全量 601→1630 篇，有摘要 1628 篇；规则初筛候选 277→845 篇，候选缺摘要 0 篇。"
+          ],
           "actions": [
+            "逐篇精筛新增候选，在 reviews/2025/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
             "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
           ],
           "files": [
             "reviews/2025/zch66883.json",
+            "reviews/2025/feedback/Roman100021.json",
             "reviews/2025/feedback/zch66883.json"
           ],
           "snapshot_at": "2026-11-09T10:51:18+08:00",
@@ -45869,9 +45875,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 179,
+          "papers": 180,
           "papers_missing_abstract": 36,
-          "snapshot_candidates": 2,
+          "snapshot_candidates": 13,
           "candidates": 13,
           "missing_abstract": 0,
           "official_total": 177,
@@ -46479,9 +46485,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 126,
-          "papers_missing_abstract": 7,
-          "snapshot_candidates": 4,
+          "papers": 135,
+          "papers_missing_abstract": 13,
+          "snapshot_candidates": 5,
           "candidates": 5,
           "missing_abstract": 0,
           "official_total": null,
@@ -47239,9 +47245,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 289,
-          "papers_missing_abstract": 116,
-          "snapshot_candidates": 0,
+          "papers": 363,
+          "papers_missing_abstract": 152,
+          "snapshot_candidates": 4,
           "candidates": 4,
           "missing_abstract": 1,
           "official_total": null,
@@ -47451,9 +47457,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 221,
-          "papers_missing_abstract": 29,
-          "snapshot_candidates": 6,
+          "papers": 303,
+          "papers_missing_abstract": 38,
+          "snapshot_candidates": 55,
           "candidates": 55,
           "missing_abstract": 0,
           "official_total": null,
@@ -47503,9 +47509,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 279,
-          "papers_missing_abstract": 16,
-          "snapshot_candidates": 0,
+          "papers": 371,
+          "papers_missing_abstract": 26,
+          "snapshot_candidates": 8,
           "candidates": 8,
           "missing_abstract": 0,
           "official_total": null,
@@ -48601,9 +48607,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 5286,
+          "papers": 5887,
           "papers_missing_abstract": 0,
-          "snapshot_candidates": 351,
+          "snapshot_candidates": 1420,
           "candidates": 1420,
           "missing_abstract": 0,
           "official_total": 5887,
@@ -50770,8 +50776,8 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 146,
-          "papers_missing_abstract": 61,
+          "papers": 182,
+          "papers_missing_abstract": 83,
           "snapshot_candidates": 1,
           "candidates": 1,
           "missing_abstract": 0,
@@ -50940,8 +50946,8 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 132,
-          "papers_missing_abstract": 5,
+          "papers": 162,
+          "papers_missing_abstract": 15,
           "snapshot_candidates": 1,
           "candidates": 1,
           "missing_abstract": 0,
@@ -51192,9 +51198,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 129,
-          "papers_missing_abstract": 19,
-          "snapshot_candidates": 0,
+          "papers": 136,
+          "papers_missing_abstract": 21,
+          "snapshot_candidates": 2,
           "candidates": 2,
           "missing_abstract": 0,
           "official_total": null,
@@ -51295,9 +51301,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 135,
-          "papers_missing_abstract": 7,
-          "snapshot_candidates": 2,
+          "papers": 161,
+          "papers_missing_abstract": 28,
+          "snapshot_candidates": 4,
           "candidates": 4,
           "missing_abstract": 0,
           "official_total": null,
@@ -51916,9 +51922,9 @@
           "owner": "龙兆科",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 0,
-          "papers_missing_abstract": 0,
-          "snapshot_candidates": 0,
+          "papers": 89,
+          "papers_missing_abstract": 86,
+          "snapshot_candidates": 3,
           "candidates": 3,
           "missing_abstract": 0,
           "official_total": 89,
@@ -52802,27 +52808,35 @@
           "title": "IEEE Visualization Conference",
           "owner": "朱长昊",
           "venue_decision": "清单保留",
-          "state": "completed",
-          "papers": 0,
-          "papers_missing_abstract": 0,
-          "snapshot_candidates": 0,
-          "candidates": 0,
+          "state": "abstract_incomplete",
+          "papers": 144,
+          "papers_missing_abstract": 6,
+          "snapshot_candidates": 29,
+          "candidates": 29,
           "missing_abstract": 0,
           "official_total": 131,
           "official_scope": "IEEE VIS 2025 录用论文 131 篇（537 投稿，官方录用数经 CS Conf Stats 汇总）",
           "reference_check": null,
           "coverage_note": "IEEE VIS 2025 论文以 IEEE TVCG 期刊轨出版，官网未提供可计数论文清单；采集快照 0 条。",
           "evidence_urls": [
+            "https://api.crossref.org/journals/1077-2626/works?filter=from-pub-date:2026",
             "https://ieeevis.org/year/2025/welcome",
             "https://csconfstats.xoveexu.com/conferences/vis/2025"
           ],
           "decisions": null,
           "not_held": false,
-          "issues": [],
+          "issues": [
+            "2026-12-16 补采（crossref.org，整源重采）：全量 0→144 篇，有摘要 138 篇；规则初筛候选 0→29 篇，候选缺摘要 0 篇。",
+            "尚未找到逐篇审核交付。"
+          ],
           "actions": [
-            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
+            "逐篇精筛新增候选，在 reviews/2025/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。",
+            "提交逐篇审核结果或说明当前进度。"
           ],
           "files": [
+            "reviews/2025/feedback/Roman100021.json",
             "reviews/2025/feedback/zch66883.json"
           ],
           "snapshot_at": "2026-11-09T10:51:18+08:00",
@@ -53107,7 +53121,7 @@
           "delivered": 50,
           "official": 51,
           "pending": 0,
-          "open_issues": 0,
+          "open_issues": 2,
           "status": "in_progress",
           "last_update": {
             "at": "2026-11-27T19:44:51+08:00",
@@ -53286,18 +53300,18 @@
           "open_issues": 0,
           "status": "complete",
           "last_update": {
-            "at": "2026-12-15T02:00:25-08:00",
+            "at": "2026-12-16T04:46:18-08:00",
             "author": "Roman",
-            "subject": "NeurIPS 2026 由 DeepSeek 代李雪婷逐篇精筛",
+            "subject": "Fill 2025/2026 collection gaps from Crossref proceedings and resync stale sources",
             "area": "reviews",
             "paths": [
-              "reviews/2026/feedback/Roman100021.json",
-              "reviews/2026/feedback/zch66883-lixueting.json",
-              "reviews/2026/lixueting-neurips-deepseek.json",
-              "reviews/2026/zch66883-lixueting.json"
+              "metadata/2025/ai4s.json",
+              "metadata/2025/snapshot.json",
+              "metadata/2026/ai4s/atc.json",
+              "metadata/2026/ai4s/cikm.json"
             ]
           },
-          "commits_7d": 1
+          "commits_7d": 3
         }
       ],
       "snapshot_file": "metadata/2025/snapshot.json",
@@ -53314,9 +53328,9 @@
           "owner": "南耀笛",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 2060,
+          "papers": 4446,
           "papers_missing_abstract": 0,
-          "snapshot_candidates": 513,
+          "snapshot_candidates": 933,
           "candidates": 933,
           "missing_abstract": 0,
           "official_total": 4446,
@@ -53631,26 +53645,34 @@
           "title": "ACM SIGOPS Annual Technical Conference (formerly USENIX ATC)",
           "owner": "朱长昊",
           "venue_decision": "清单保留",
-          "state": "completed",
-          "papers": 0,
-          "papers_missing_abstract": 0,
-          "snapshot_candidates": 0,
-          "candidates": 0,
+          "state": "abstract_incomplete",
+          "papers": 135,
+          "papers_missing_abstract": 1,
+          "snapshot_candidates": 5,
+          "candidates": 5,
           "missing_abstract": 0,
           "official_total": 135,
           "official_scope": "ATC 2026（2026 ACM SIGOPS Annual Technical Conference）官网 Accepted Papers 页明示录用的全部技术论文 135 篇（录用率 13.9%，约 973 篇投稿）",
           "reference_check": null,
           "coverage_note": "ATC 2026 官网 Accepted Papers 页明示录用的全部技术论文 135 篇（约 973 投稿，13.9%）。；2026 候选 0 篇已完成逐篇精筛（include 0、exclude 0）。",
           "evidence_urls": [
+            "https://api.crossref.org/works?filter=container-title:Proceedings+of+the+2026+ACM+SIGOPS+Annual+Technical+Conference",
             "https://www.sigops.org/s/conferences/atc/2026/accepted.html"
           ],
           "decisions": null,
           "not_held": false,
-          "issues": [],
+          "issues": [
+            "2026-12-16 补采（crossref.org，整源重采）：全量 0→135 篇，有摘要 134 篇；规则初筛候选 0→5 篇，候选缺摘要 0 篇。",
+            "尚未找到逐篇审核交付。"
+          ],
           "actions": [
-            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
+            "逐篇精筛新增候选，在 reviews/2026/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。",
+            "提交逐篇审核结果或说明当前进度。"
           ],
           "files": [
+            "reviews/2026/feedback/Roman100021.json",
             "reviews/2026/feedback/zch66883.json"
           ],
           "snapshot_at": "2026-11-08T21:38:12.854071+08:00",
@@ -53842,16 +53864,16 @@
           "title": "ACM International Conference on Information and Knowledge Management",
           "owner": "乔徐阳",
           "venue_decision": "清单保留",
-          "state": "completed",
-          "papers": 0,
-          "papers_missing_abstract": 0,
-          "snapshot_candidates": 0,
-          "candidates": 0,
-          "missing_abstract": 0,
+          "state": "abstract_incomplete",
+          "papers": 1081,
+          "papers_missing_abstract": 49,
+          "snapshot_candidates": 130,
+          "candidates": 130,
+          "missing_abstract": 3,
           "official_total": 1081,
           "official_scope": "Crossref 出版登记：ACM prefix 10.1145 + 出版日 2026-11-01 至 2026-11-30 + type=proceedings-article，按论文集名精确匹配（参考数）",
           "reference_check": null,
-          "coverage_note": "参考核对：Crossref 登记 CIKM '26 论文集 1,081 条、采集 0 条（差 -1,081）。论文集 2026-11-06 出版，晚于采集快照 2026-11-08 的抓取窗口，需补采。。逐篇交付 0 条：纳入 0、排除 0、待定 0、未审 0；当前候选 0 条，候选缺摘要 0 条。",
+          "coverage_note": "2026-12-16 按 Crossref 正式论文集补采：全量 1081 篇，规则初筛候选 130 篇。",
           "evidence_urls": [
             "https://api.crossref.org/works?filter=prefix:10.1145,from-pub-date:2026-11-01,until-pub-date:2026-11-30,type:proceedings-article",
             "https://api.crossref.org/works/10.1145/3799682.3839291",
@@ -53860,9 +53882,18 @@
           ],
           "decisions": null,
           "not_held": false,
-          "issues": [],
+          "issues": [
+            "2026-12-16 补采（crossref.org，整源重采）：全量 0→1081 篇，有摘要 1032 篇；规则初筛候选 0→130 篇，候选缺摘要 3 篇。",
+            "AI4S候选缺少摘要：3 篇。",
+            "尚未找到逐篇审核交付。"
+          ],
           "actions": [
-            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
+            "逐篇精筛新增候选，在 reviews/2026/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "为 3 篇缺摘要的候选补充可核实摘要，无法补到的标为待定。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。",
+            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。",
+            "提交逐篇审核结果或说明当前进度。"
           ],
           "files": [
             "reviews/2026/Roman100021/coverage.json",
@@ -53877,7 +53908,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0
+          "abstract_supplement_required": 3
         },
         {
           "code": "coling",
@@ -53983,9 +54014,9 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 407,
-          "papers_missing_abstract": 8,
-          "snapshot_candidates": 61,
+          "papers": 415,
+          "papers_missing_abstract": 14,
+          "snapshot_candidates": 62,
           "candidates": 62,
           "missing_abstract": 0,
           "official_total": 412,
@@ -54090,8 +54121,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 480,
-          "papers_missing_abstract": 5,
+          "papers": 490,
+          "papers_missing_abstract": 12,
           "snapshot_candidates": 38,
           "candidates": 38,
           "missing_abstract": 0,
@@ -55248,25 +55279,33 @@
           "owner": "朱长昊",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 0,
+          "papers": 30,
           "papers_missing_abstract": 0,
-          "snapshot_candidates": 0,
-          "candidates": 0,
+          "snapshot_candidates": 6,
+          "candidates": 6,
           "missing_abstract": 0,
           "official_total": 51,
           "official_scope": "HSCC '26 主会论文录用数（51 of 181 submissions，28%；Saint Malo，2026-05-11/14；ACM DL 官方 acceptance rate）",
           "reference_check": null,
           "coverage_note": "HSCC '26 主会论文录用 51 篇（181 投稿，28%；ACM DL 官方 acceptance rate），tool/case study 短篇另计。；2026 候选 0 篇已完成逐篇精筛（include 0、exclude 0）。",
           "evidence_urls": [
+            "https://api.crossref.org/works?filter=container-title:Proceedings+of+the+29th+ACM+International+Conference+on+Hybrid+Systems:+Computation+and+Control",
             "https://dlnext.acm.org/doi/proceedings/10.1145/3801146"
           ],
           "decisions": null,
           "not_held": false,
-          "issues": [],
+          "issues": [
+            "2026-12-16 补采（crossref.org，整源重采）：全量 0→30 篇，有摘要 30 篇；规则初筛候选 0→6 篇，候选缺摘要 0 篇。",
+            "尚未找到逐篇审核交付。"
+          ],
           "actions": [
-            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
+            "逐篇精筛新增候选，在 reviews/2026/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。",
+            "提交逐篇审核结果或说明当前进度。"
           ],
           "files": [
+            "reviews/2026/feedback/Roman100021.json",
             "reviews/2026/feedback/zch66883.json"
           ],
           "snapshot_at": "2026-11-08T21:38:12.854071+08:00",
@@ -55527,26 +55566,37 @@
           "title": "IEEE International Conference on Multimedia& Expo",
           "owner": "朱长昊",
           "venue_decision": "清单保留",
-          "state": "completed",
-          "papers": 0,
-          "papers_missing_abstract": 0,
-          "snapshot_candidates": 0,
-          "candidates": 0,
-          "missing_abstract": 0,
+          "state": "abstract_incomplete",
+          "papers": 1079,
+          "papers_missing_abstract": 58,
+          "snapshot_candidates": 177,
+          "candidates": 177,
+          "missing_abstract": 1,
           "official_total": 1101,
           "official_scope": "ICME 2026 录用论文数（3810 有效投稿，录用 1101 篇，录用率 28.89%；Bangkok，2026-07）",
           "reference_check": null,
           "coverage_note": "ICME 2026 录用论文 1101 篇（3810 有效投稿，录用率 28.89%）。；2026 候选 0 篇已完成逐篇精筛（include 0、exclude 0）。",
           "evidence_urls": [
+            "https://api.crossref.org/works?filter=container-title:2026+IEEE+International+Conference+on+Multimedia+and+Expo+(ICME)",
             "https://csconfstats.xoveexu.com/conferences/icme/2026"
           ],
           "decisions": null,
           "not_held": false,
-          "issues": [],
+          "issues": [
+            "2026-12-16 补采（crossref.org，整源重采）：全量 0→1079 篇，有摘要 1021 篇；规则初筛候选 0→177 篇，候选缺摘要 1 篇。",
+            "AI4S候选缺少摘要：1 篇。",
+            "尚未找到逐篇审核交付。"
+          ],
           "actions": [
-            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
+            "逐篇精筛新增候选，在 reviews/2026/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "为 1 篇缺摘要的候选补充可核实摘要，无法补到的标为待定。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。",
+            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。",
+            "提交逐篇审核结果或说明当前进度。"
           ],
           "files": [
+            "reviews/2026/feedback/Roman100021.json",
             "reviews/2026/feedback/zch66883.json"
           ],
           "snapshot_at": "2026-11-08T21:38:12.854071+08:00",
@@ -55558,7 +55608,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0
+          "abstract_supplement_required": 1
         },
         {
           "code": "icml",
@@ -55610,11 +55660,11 @@
           "title": "IEEE International Conference on Network Protocols",
           "owner": "龙兆科",
           "venue_decision": "清单保留",
-          "state": "completed",
-          "papers": 0,
-          "papers_missing_abstract": 0,
-          "snapshot_candidates": 0,
-          "candidates": 0,
+          "state": "abstract_incomplete",
+          "papers": 113,
+          "papers_missing_abstract": 18,
+          "snapshot_candidates": 16,
+          "candidates": 16,
           "missing_abstract": 0,
           "official_total": 0,
           "official_scope": "截至 2026-11-18 已正式出版（IEEE Xplore / Crossref 可检索）的 ICNP 2026（第 34 届 IEEE International Conference on Network Protocols） 论文集记录数；本届已于 2026-10-05/08 在美国 Tempe 举行，正式论文集尚未上线。仅为当前出版状态，不代表本届录用数或最终论文数。",
@@ -55623,16 +55673,24 @@
           "evidence_urls": [
             "https://icnp26.cs.ucr.edu/",
             "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=ICNP&ranges=2026_2026_Year",
-            "https://api.crossref.org/works?query.bibliographic=2026+IEEE+34th+International+Conference+on+Network+Protocols"
+            "https://api.crossref.org/works?query.bibliographic=2026+IEEE+34th+International+Conference+on+Network+Protocols",
+            "https://api.crossref.org/works?filter=container-title:2026+IEEE+34th+International+Conference+on+Network+Protocols+(ICNP)"
           ],
           "decisions": null,
           "not_held": false,
-          "issues": [],
+          "issues": [
+            "2026-12-16 补采（crossref.org，整源重采）：全量 0→113 篇，有摘要 95 篇；规则初筛候选 0→16 篇，候选缺摘要 0 篇。",
+            "尚未找到逐篇审核交付。"
+          ],
           "actions": [
-            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
+            "逐篇精筛新增候选，在 reviews/2026/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。",
+            "提交逐篇审核结果或说明当前进度。"
           ],
           "files": [
-            "reviews/2026/feedback/AlearnerDL.json"
+            "reviews/2026/feedback/AlearnerDL.json",
+            "reviews/2026/feedback/Roman100021.json"
           ],
           "snapshot_at": "2026-11-08T21:38:12.854071+08:00",
           "final_included": null,
@@ -55841,19 +55899,20 @@
           "title": "International Conference on Software Engineering",
           "owner": "龙兆科",
           "venue_decision": "清单保留",
-          "state": "completed",
-          "papers": 23,
-          "papers_missing_abstract": 0,
-          "snapshot_candidates": 2,
-          "candidates": 2,
-          "missing_abstract": 0,
+          "state": "abstract_incomplete",
+          "papers": 698,
+          "papers_missing_abstract": 23,
+          "snapshot_candidates": 42,
+          "candidates": 42,
+          "missing_abstract": 1,
           "official_total": 698,
           "official_scope": "ICSE 2026（第 48 届，Rio de Janeiro）全部会议出版单元：主研究论文集 321、Companion 149、SEIP 74、NIER 49、SEET 48、SEIS 23、FoSE 34，按出版方 ACM 在 Crossref 的 DOI 登记逐卷计数（DOI 前缀 10.1145/3744916、3774748、3786583、3786582、3786580、3786581、3793657），不含同期独立会议与工作坊卷。与 2024 年按出版单元计数的口径一致。核验日期 2026-11-18。",
           "reference_check": null,
           "coverage_note": "ACM DL 页面需人机验证，改按 ACM 存入 Crossref 的 2026 年 ICSE 七个出版单元逐条计数，共 698 条。快照 23 条均属 SEIS 卷（10.1145/3786581.*），与该卷 23 条一一对应；其余六个单元 675 条未进入快照，属漏采，需由采集器补采后做初筛与精筛。当前 2 篇候选（均为 SEIS）已逐篇审核：2 排除、0 待定。",
           "evidence_urls": [
             "https://api.crossref.org/works?filter=prefix:10.1145,from-pub-date:2026-01-01,until-pub-date:2026-11-18,type:proceedings-article&query.container-title=48th+International+Conference+on+Software+Engineering",
-            "https://conf.researchr.org/home/icse-2026"
+            "https://conf.researchr.org/home/icse-2026",
+            "https://api.crossref.org/works?filter=container-title:Proceedings+of+the+2026+IEEE/ACM+48th+International+Conference+on+Software+Engineering"
           ],
           "decisions": {
             "include": 0,
@@ -55862,13 +55921,21 @@
             "unreviewed": 0
           },
           "not_held": false,
-          "issues": [],
+          "issues": [
+            "2026-12-16 补采（crossref.org、sparql.dblp.org，只追加新论文，原有记录和已审候选保留）：全量 23→698 篇，有摘要 675 篇；规则初筛候选 2→42 篇，候选缺摘要 1 篇。",
+            "AI4S候选缺少摘要：1 篇。"
+          ],
           "actions": [
-            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
+            "逐篇精筛新增候选，在 reviews/2026/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "为 1 篇缺摘要的候选补充可核实摘要，无法补到的标为待定。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。",
+            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。"
           ],
           "files": [
             "reviews/2026/AlearnerDL.json",
-            "reviews/2026/feedback/AlearnerDL.json"
+            "reviews/2026/feedback/AlearnerDL.json",
+            "reviews/2026/feedback/Roman100021.json"
           ],
           "snapshot_at": "2026-11-08T21:38:12.854071+08:00",
           "final_included": 0,
@@ -55879,18 +55946,18 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0
+          "abstract_supplement_required": 1
         },
         {
           "code": "icsme",
           "title": "International Conference on Software Maintenance and Evolution",
           "owner": "龙兆科",
           "venue_decision": "清单保留",
-          "state": "completed",
-          "papers": 0,
-          "papers_missing_abstract": 0,
-          "snapshot_candidates": 0,
-          "candidates": 0,
+          "state": "abstract_incomplete",
+          "papers": 153,
+          "papers_missing_abstract": 4,
+          "snapshot_candidates": 4,
+          "candidates": 4,
           "missing_abstract": 0,
           "official_total": 153,
           "official_scope": "ICSME 2026 IEEE 主卷（Xplore punumber 11755722）全部具阿拉伯数字正文页码的出版条目（研究、工业、短文、NIER、工具展示、博士生论坛等），不含罗马页码前置项（封面、版权、目录、欢迎辞、委员会、审稿人、主旨报告）和作者索引。与 2024 年 ICSME 反馈口径一致。核验日期 2026-11-18。",
@@ -55898,16 +55965,24 @@
           "coverage_note": "2026-11-18 读取 IEEE Xplore ICSME 2026 目录（14–18 Sept. 2026）共 163 条：去掉 Title Page I/III、Copyright、Table of Contents、Welcome Message、Organizing Committee、Program Committee、Reviewers、Keynotes（罗马页码 9 项）及 Author Index 后为 153 条正文条目（DOI 10.1109/ICSME67971.2026.00010–00162）。采集快照（2026-11-08）ICSME 2026 为 0 条、候选 0 条：快照未覆盖本届已出版的 153 条，属整届漏采，需由采集器按该目录补采后再做初筛与精筛；当前候选为 0，无逐篇审核项。",
           "evidence_urls": [
             "https://ieeexplore.ieee.org/xpl/conhome/11755722/proceeding",
-            "https://conf.researchr.org/home/icsme-2026"
+            "https://conf.researchr.org/home/icsme-2026",
+            "https://sparql.dblp.org/"
           ],
           "decisions": null,
           "not_held": false,
-          "issues": [],
+          "issues": [
+            "2026-12-16 补采（sparql.dblp.org，整源重采）：全量 0→153 篇，有摘要 149 篇；规则初筛候选 0→4 篇，候选缺摘要 0 篇。",
+            "尚未找到逐篇审核交付。"
+          ],
           "actions": [
-            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
+            "逐篇精筛新增候选，在 reviews/2026/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。",
+            "提交逐篇审核结果或说明当前进度。"
           ],
           "files": [
-            "reviews/2026/feedback/AlearnerDL.json"
+            "reviews/2026/feedback/AlearnerDL.json",
+            "reviews/2026/feedback/Roman100021.json"
           ],
           "snapshot_at": "2026-11-08T21:38:12.854071+08:00",
           "final_included": null,
@@ -55926,10 +56001,10 @@
           "owner": "龙兆科",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 0,
+          "papers": 186,
           "papers_missing_abstract": 0,
-          "snapshot_candidates": 0,
-          "candidates": 0,
+          "snapshot_candidates": 23,
+          "candidates": 23,
           "missing_abstract": 0,
           "official_total": 174,
           "official_scope": "ICWSM 2026《Proceedings of the Twentieth International AAAI Conference on Web and Social Media》（AAAI OJS 第 20 卷，2026-05-25 出版）的 Full Papers 154 篇与 Dataset Papers 20 篇；不计 Poster Papers 8 篇与 Demonstration Papers 4 篇。与 2024 年 ICWSM 反馈口径（Full + Dataset）一致。核验日期 2026-11-18。",
@@ -55937,16 +56012,24 @@
           "coverage_note": "2026-11-18 读取 AAAI OJS ICWSM 第 20 卷目录（issue/view/735）共 186 条：Full Papers 154、Dataset Papers 20、Poster Papers 8、Demonstration Papers 4，均有页码。同口径官网 174 篇（全卷 186 条）。该卷出版日早于采集快照（2026-11-08），但快照中 ICWSM 2026 为 0 条、候选 0 条，属整届漏采，需由采集器按该卷目录补采后再做初筛与精筛；当前候选为 0，无逐篇审核项。",
           "evidence_urls": [
             "https://ojs.aaai.org/index.php/ICWSM/issue/view/735",
-            "https://ojs.aaai.org/index.php/ICWSM/issue/archive"
+            "https://ojs.aaai.org/index.php/ICWSM/issue/archive",
+            "https://api.crossref.org/journals/2334-0770/works?filter=from-pub-date:2026"
           ],
           "decisions": null,
           "not_held": false,
-          "issues": [],
+          "issues": [
+            "2026-12-16 补采（crossref.org，整源重采）：全量 0→186 篇，有摘要 186 篇；规则初筛候选 0→23 篇，候选缺摘要 0 篇。",
+            "尚未找到逐篇审核交付。"
+          ],
           "actions": [
-            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
+            "逐篇精筛新增候选，在 reviews/2026/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。",
+            "提交逐篇审核结果或说明当前进度。"
           ],
           "files": [
-            "reviews/2026/feedback/AlearnerDL.json"
+            "reviews/2026/feedback/AlearnerDL.json",
+            "reviews/2026/feedback/Roman100021.json"
           ],
           "snapshot_at": "2026-11-08T21:38:12.854071+08:00",
           "final_included": null,
@@ -56240,25 +56323,33 @@
           "owner": "朱长昊",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 0,
+          "papers": 69,
           "papers_missing_abstract": 0,
-          "snapshot_candidates": 0,
-          "candidates": 0,
+          "snapshot_candidates": 63,
+          "candidates": 63,
           "missing_abstract": 0,
           "official_total": 65,
           "official_scope": "ISMB 2026 Proceedings track 录用全文论文数（408 投稿，录用 65 篇，约 15.9%；Washington DC，2026-07；Bioinformatics 官方论文集社论表 1/表 2 合计）",
           "reference_check": null,
           "coverage_note": "ISMB 2026 Proceedings track 录用全文论文 65 篇（408 投稿，约 15.9%；Bioinformatics 官方论文集社论表 1 与表 2 合计）。；2026 候选 0 篇已完成逐篇精筛（include 0、exclude 0）。",
           "evidence_urls": [
+            "https://api.crossref.org/journals/1367-4811/works?filter=from-pub-date:2026",
             "https://pmc.ncbi.nlm.nih.gov/articles/PMC13340157/"
           ],
           "decisions": null,
           "not_held": false,
-          "issues": [],
+          "issues": [
+            "2026-12-16 补采（crossref.org，整源重采）：全量 0→69 篇，有摘要 69 篇；规则初筛候选 0→63 篇，候选缺摘要 0 篇。",
+            "尚未找到逐篇审核交付。"
+          ],
           "actions": [
-            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
+            "逐篇精筛新增候选，在 reviews/2026/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。",
+            "提交逐篇审核结果或说明当前进度。"
           ],
           "files": [
+            "reviews/2026/feedback/Roman100021.json",
             "reviews/2026/feedback/zch66883.json"
           ],
           "snapshot_at": "2026-11-08T21:38:12.854071+08:00",
@@ -56318,10 +56409,10 @@
           "owner": "龙兆科",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 0,
+          "papers": 211,
           "papers_missing_abstract": 0,
-          "snapshot_candidates": 0,
-          "candidates": 0,
+          "snapshot_candidates": 9,
+          "candidates": 9,
           "missing_abstract": 0,
           "official_total": 211,
           "official_scope": "ISSTA 2026 技术论文以期刊形式发表于 ACM《Proceedings of the ACM on Software Engineering》（PACMSE，ISSN 2994-970X）第 3 卷 ISSTA 期，2026-10-01 出版，共 211 篇；按出版方 ACM 在 Crossref 的 DOI 登记逐条计数。截至 2026-11-18 未检出独立的 ISSTA 2026 Companion（工具演示等）卷，故不含。核验日期 2026-11-18。",
@@ -56330,16 +56421,24 @@
           "evidence_urls": [
             "https://api.crossref.org/journals/2994-970X/works?filter=from-pub-date:2026-01-01&rows=1000",
             "https://dl.acm.org/toc/pacmse/2026/3/ISSTA",
-            "https://conf.researchr.org/home/issta-2026"
+            "https://conf.researchr.org/home/issta-2026",
+            "https://api.crossref.org/journals/2994-970X/works?filter=from-pub-date:2026"
           ],
           "decisions": null,
           "not_held": false,
-          "issues": [],
+          "issues": [
+            "2026-12-16 补采（crossref.org，整源重采）：全量 0→211 篇，有摘要 211 篇；规则初筛候选 0→9 篇，候选缺摘要 0 篇。",
+            "尚未找到逐篇审核交付。"
+          ],
           "actions": [
-            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
+            "逐篇精筛新增候选，在 reviews/2026/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。",
+            "提交逐篇审核结果或说明当前进度。"
           ],
           "files": [
-            "reviews/2026/feedback/AlearnerDL.json"
+            "reviews/2026/feedback/AlearnerDL.json",
+            "reviews/2026/feedback/Roman100021.json"
           ],
           "snapshot_at": "2026-11-08T21:38:12.854071+08:00",
           "final_included": null,
@@ -56676,8 +56775,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 161,
-          "papers_missing_abstract": 1,
+          "papers": 166,
+          "papers_missing_abstract": 5,
           "snapshot_candidates": 51,
           "candidates": 51,
           "missing_abstract": 0,
@@ -56907,8 +57006,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 1481,
-          "papers_missing_abstract": 37,
+          "papers": 1544,
+          "papers_missing_abstract": 100,
           "snapshot_candidates": 39,
           "candidates": 39,
           "missing_abstract": 0,
@@ -56958,19 +57057,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-0a4425f44b/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-0a4425f44b-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A2639-1856%2Cissn%3A2211-1247&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-0a94e1dd0b",
@@ -57636,8 +57723,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 49,
-          "papers_missing_abstract": 29,
+          "papers": 52,
+          "papers_missing_abstract": 32,
           "snapshot_candidates": 3,
           "candidates": 3,
           "missing_abstract": 0,
@@ -57687,19 +57774,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-131412d3fe/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-131412d3fe-current.json",
-              "https://api.crossref.org/journals/2452-2236/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-156db6914b",
@@ -58143,9 +58218,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 38,
+          "papers": 39,
           "papers_missing_abstract": 1,
-          "snapshot_candidates": 7,
+          "snapshot_candidates": 14,
           "candidates": 14,
           "missing_abstract": 0,
           "official_total": 37,
@@ -58606,8 +58681,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 1630,
-          "papers_missing_abstract": 1010,
+          "papers": 1652,
+          "papers_missing_abstract": 1032,
           "snapshot_candidates": 72,
           "candidates": 72,
           "missing_abstract": 9,
@@ -58657,19 +58732,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-20e3868bcd/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-20e3868bcd-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A0378-7788%2Cissn%3A1872-6178&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-216eba8f80",
@@ -58723,9 +58786,9 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 448,
-          "papers_missing_abstract": 154,
-          "snapshot_candidates": 36,
+          "papers": 458,
+          "papers_missing_abstract": 163,
+          "snapshot_candidates": 38,
           "candidates": 38,
           "missing_abstract": 2,
           "official_total": null,
@@ -58778,19 +58841,7 @@
           "abstract_not_required": 1,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-21982a54fe/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-21982a54fe-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A1674-733X%2Cissn%3A1869-1919&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-2360cc9d11",
@@ -58952,8 +59003,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 448,
-          "papers_missing_abstract": 29,
+          "papers": 456,
+          "papers_missing_abstract": 37,
           "snapshot_candidates": 136,
           "candidates": 136,
           "missing_abstract": 0,
@@ -59003,19 +59054,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-24982684ad/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-24982684ad-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A0169-2607%2Cissn%3A1872-7565&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-2787efe2f4",
@@ -59294,8 +59333,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 181,
-          "papers_missing_abstract": 3,
+          "papers": 188,
+          "papers_missing_abstract": 7,
           "snapshot_candidates": 119,
           "candidates": 119,
           "missing_abstract": 0,
@@ -59519,8 +59558,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 187,
-          "papers_missing_abstract": 24,
+          "papers": 189,
+          "papers_missing_abstract": 26,
           "snapshot_candidates": 4,
           "candidates": 4,
           "missing_abstract": 0,
@@ -59570,19 +59609,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-2ec03844e7/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-2ec03844e7-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A0002-9297%2Cissn%3A1537-6605&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-30dbcd1836",
@@ -60711,9 +60738,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 103,
+          "papers": 106,
           "papers_missing_abstract": 61,
-          "snapshot_candidates": 2,
+          "snapshot_candidates": 34,
           "candidates": 34,
           "missing_abstract": 21,
           "official_total": 105,
@@ -60792,8 +60819,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 1437,
-          "papers_missing_abstract": 984,
+          "papers": 1456,
+          "papers_missing_abstract": 1003,
           "snapshot_candidates": 75,
           "candidates": 75,
           "missing_abstract": 23,
@@ -60845,19 +60872,7 @@
           "abstract_not_required": 1,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-3fe12bcc6e/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-3fe12bcc6e-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A0360-1323%2Cissn%3A1873-684X&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-40f01ce1e2",
@@ -61225,9 +61240,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 3456,
-          "papers_missing_abstract": 3005,
-          "snapshot_candidates": 115,
+          "papers": 3462,
+          "papers_missing_abstract": 3010,
+          "snapshot_candidates": 366,
           "candidates": 366,
           "missing_abstract": 308,
           "official_total": null,
@@ -61523,8 +61538,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 139,
-          "papers_missing_abstract": 8,
+          "papers": 142,
+          "papers_missing_abstract": 11,
           "snapshot_candidates": 36,
           "candidates": 36,
           "missing_abstract": 1,
@@ -61813,8 +61828,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 359,
-          "papers_missing_abstract": 19,
+          "papers": 377,
+          "papers_missing_abstract": 37,
           "snapshot_candidates": 10,
           "candidates": 10,
           "missing_abstract": 0,
@@ -62278,8 +62293,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 459,
-          "papers_missing_abstract": 175,
+          "papers": 471,
+          "papers_missing_abstract": 187,
           "snapshot_candidates": 37,
           "candidates": 37,
           "missing_abstract": 8,
@@ -62329,19 +62344,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-5641775722/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-5641775722-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A0010-4655%2Cissn%3A1879-2944&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-56868b5aa5",
@@ -62999,9 +63002,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 42,
+          "papers": 44,
           "papers_missing_abstract": 0,
-          "snapshot_candidates": 5,
+          "snapshot_candidates": 12,
           "candidates": 12,
           "missing_abstract": 0,
           "official_total": 44,
@@ -63454,8 +63457,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 2265,
-          "papers_missing_abstract": 1900,
+          "papers": 2278,
+          "papers_missing_abstract": 1913,
           "snapshot_candidates": 125,
           "candidates": 125,
           "missing_abstract": 61,
@@ -63506,19 +63509,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-6c204bdd6e/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-6c204bdd6e-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A0950-7051%2Cissn%3A1872-7409&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-6cf9b89ec2",
@@ -63590,9 +63581,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 160,
-          "papers_missing_abstract": 22,
-          "snapshot_candidates": 26,
+          "papers": 161,
+          "papers_missing_abstract": 23,
+          "snapshot_candidates": 33,
           "candidates": 33,
           "missing_abstract": 0,
           "official_total": null,
@@ -63841,9 +63832,9 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 2080,
-          "papers_missing_abstract": 1834,
-          "snapshot_candidates": 146,
+          "papers": 2102,
+          "papers_missing_abstract": 1856,
+          "snapshot_candidates": 148,
           "candidates": 148,
           "missing_abstract": 84,
           "official_total": null,
@@ -63894,19 +63885,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-70da0b6ba3/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-70da0b6ba3-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A1568-4946%2Cissn%3A1872-9681&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-71921095d2",
@@ -64145,9 +64124,9 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 276,
-          "papers_missing_abstract": 6,
-          "snapshot_candidates": 33,
+          "papers": 289,
+          "papers_missing_abstract": 14,
+          "snapshot_candidates": 35,
           "candidates": 35,
           "missing_abstract": 0,
           "official_total": null,
@@ -64471,8 +64450,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 143,
-          "papers_missing_abstract": 14,
+          "papers": 145,
+          "papers_missing_abstract": 16,
           "snapshot_candidates": 2,
           "candidates": 2,
           "missing_abstract": 0,
@@ -64530,8 +64509,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 299,
-          "papers_missing_abstract": 43,
+          "papers": 307,
+          "papers_missing_abstract": 51,
           "snapshot_candidates": 14,
           "candidates": 14,
           "missing_abstract": 0,
@@ -64582,19 +64561,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-7b7ab0eaeb/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-7b7ab0eaeb-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A1674-7348%2Cissn%3A1869-1927&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-7bfd1ffaaf",
@@ -64730,9 +64697,9 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 132,
-          "papers_missing_abstract": 36,
-          "snapshot_candidates": 9,
+          "papers": 137,
+          "papers_missing_abstract": 40,
+          "snapshot_candidates": 10,
           "candidates": 10,
           "missing_abstract": 0,
           "official_total": null,
@@ -64781,19 +64748,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-7c6e5692e3/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-7c6e5692e3-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A2095-2228%2Cissn%3A2095-2236&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-7cb47416fb",
@@ -64801,9 +64756,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 239,
+          "papers": 241,
           "papers_missing_abstract": 7,
-          "snapshot_candidates": 7,
+          "snapshot_candidates": 8,
           "candidates": 8,
           "missing_abstract": 0,
           "official_total": 237,
@@ -64851,9 +64806,9 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 844,
-          "papers_missing_abstract": 29,
-          "snapshot_candidates": 15,
+          "papers": 878,
+          "papers_missing_abstract": 63,
+          "snapshot_candidates": 16,
           "candidates": 16,
           "missing_abstract": 1,
           "official_total": null,
@@ -64903,19 +64858,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-7cc3932475/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-7cc3932475-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A0960-9822%2Cissn%3A1879-0445&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-7db6bc49fe",
@@ -64988,8 +64931,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 534,
-          "papers_missing_abstract": 52,
+          "papers": 541,
+          "papers_missing_abstract": 59,
           "snapshot_candidates": 82,
           "candidates": 82,
           "missing_abstract": 1,
@@ -65042,19 +64985,7 @@
           "abstract_not_required": 1,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-7dead2abe6/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-7dead2abe6-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A1386-5056%2Cissn%3A1872-8243&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-7eb046a640",
@@ -65492,8 +65423,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 470,
-          "papers_missing_abstract": 290,
+          "papers": 471,
+          "papers_missing_abstract": 291,
           "snapshot_candidates": 26,
           "candidates": 26,
           "missing_abstract": 4,
@@ -65543,19 +65474,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-8340ff7e98/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-8340ff7e98-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A0968-090X%2Cissn%3A1879-2359&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-8838d520aa",
@@ -66046,8 +65965,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 183,
-          "papers_missing_abstract": 18,
+          "papers": 186,
+          "papers_missing_abstract": 21,
           "snapshot_candidates": 58,
           "candidates": 58,
           "missing_abstract": 1,
@@ -66416,8 +66335,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 168,
-          "papers_missing_abstract": 5,
+          "papers": 176,
+          "papers_missing_abstract": 13,
           "snapshot_candidates": 10,
           "candidates": 10,
           "missing_abstract": 0,
@@ -66530,9 +66449,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 162,
-          "papers_missing_abstract": 56,
-          "snapshot_candidates": 3,
+          "papers": 165,
+          "papers_missing_abstract": 59,
+          "snapshot_candidates": 5,
           "candidates": 5,
           "missing_abstract": 0,
           "official_total": 160,
@@ -67699,9 +67618,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 7220,
-          "papers_missing_abstract": 6967,
-          "snapshot_candidates": 11,
+          "papers": 7225,
+          "papers_missing_abstract": 6971,
+          "snapshot_candidates": 22,
           "candidates": 22,
           "missing_abstract": 6,
           "official_total": null,
@@ -68664,8 +68583,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 726,
-          "papers_missing_abstract": 85,
+          "papers": 738,
+          "papers_missing_abstract": 96,
           "snapshot_candidates": 24,
           "candidates": 24,
           "missing_abstract": 0,
@@ -68715,19 +68634,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-b52070b429/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-b52070b429-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A2095-8226%2Cissn%3A2199-4501&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-b55e43c0c4",
@@ -68735,8 +68642,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 462,
-          "papers_missing_abstract": 17,
+          "papers": 474,
+          "papers_missing_abstract": 29,
           "snapshot_candidates": 56,
           "candidates": 56,
           "missing_abstract": 1,
@@ -68843,9 +68750,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 3805,
-          "papers_missing_abstract": 19,
-          "snapshot_candidates": 247,
+          "papers": 3925,
+          "papers_missing_abstract": 24,
+          "snapshot_candidates": 459,
           "candidates": 459,
           "missing_abstract": 0,
           "official_total": 3916,
@@ -69647,8 +69554,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 2020,
-          "papers_missing_abstract": 1609,
+          "papers": 2021,
+          "papers_missing_abstract": 1610,
           "snapshot_candidates": 57,
           "candidates": 57,
           "missing_abstract": 32,
@@ -69698,19 +69605,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-c3975648f8/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-c3975648f8-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A0141-0296%2Cissn%3A1873-7323&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-c554736351",
@@ -70165,9 +70060,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 33,
+          "papers": 34,
           "papers_missing_abstract": 26,
-          "snapshot_candidates": 2,
+          "snapshot_candidates": 4,
           "candidates": 4,
           "missing_abstract": 0,
           "official_total": 34,
@@ -71314,8 +71209,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 293,
-          "papers_missing_abstract": 25,
+          "papers": 299,
+          "papers_missing_abstract": 31,
           "snapshot_candidates": 60,
           "candidates": 60,
           "missing_abstract": 0,
@@ -71365,19 +71260,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-d491873aa5/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-d491873aa5-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A1359-6446%2Cissn%3A1878-5832&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-d49438c2b7",
@@ -72988,9 +72871,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 1044,
+          "papers": 1056,
           "papers_missing_abstract": 115,
-          "snapshot_candidates": 33,
+          "snapshot_candidates": 48,
           "candidates": 48,
           "missing_abstract": 1,
           "official_total": null,
@@ -73177,9 +73060,9 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 2159,
-          "papers_missing_abstract": 50,
-          "snapshot_candidates": 125,
+          "papers": 2262,
+          "papers_missing_abstract": 153,
+          "snapshot_candidates": 127,
           "candidates": 127,
           "missing_abstract": 2,
           "official_total": null,
@@ -73229,19 +73112,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-eb06e3a648/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-eb06e3a648-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A0264-1275%2Cissn%3A1873-4197&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-ec40580ce8",
@@ -73408,9 +73279,9 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 1110,
-          "papers_missing_abstract": 952,
-          "snapshot_candidates": 38,
+          "papers": 1132,
+          "papers_missing_abstract": 974,
+          "snapshot_candidates": 39,
           "candidates": 39,
           "missing_abstract": 24,
           "official_total": null,
@@ -73459,19 +73330,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-ed923e2572/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-ed923e2572-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A0020-0255%2Cissn%3A1872-6291&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-ef70b31a3b",
@@ -73639,8 +73498,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 2174,
-          "papers_missing_abstract": 1651,
+          "papers": 2206,
+          "papers_missing_abstract": 1683,
           "snapshot_candidates": 178,
           "candidates": 178,
           "missing_abstract": 84,
@@ -73697,19 +73556,7 @@
           "abstract_not_required": 2,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-f18c5c6d80/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-f18c5c6d80-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A0022-1694%2Cissn%3A1879-2707&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-f26b06f4ee",
@@ -74152,8 +73999,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 125,
-          "papers_missing_abstract": 102,
+          "papers": 132,
+          "papers_missing_abstract": 109,
           "snapshot_candidates": 1,
           "candidates": 1,
           "missing_abstract": 1,
@@ -74203,19 +74050,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-f7041871ab/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-f7041871ab-current.json",
-              "https://api.crossref.org/journals/2589-5974/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-f72cff72c6",
@@ -74384,8 +74219,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 2076,
-          "papers_missing_abstract": 1856,
+          "papers": 2102,
+          "papers_missing_abstract": 1882,
           "snapshot_candidates": 31,
           "candidates": 31,
           "missing_abstract": 23,
@@ -74435,19 +74270,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/j-fe57259a51/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/j-fe57259a51-current.json",
-              "https://api.crossref.org/journals/0925-4005/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "j-fe8a45e725",
@@ -74880,17 +74703,18 @@
           "title": "ACM International Conference on Multimedia",
           "owner": "陈晨",
           "venue_decision": "清单保留",
-          "state": "completed",
-          "papers": 0,
-          "papers_missing_abstract": 0,
-          "snapshot_candidates": 0,
-          "candidates": 0,
-          "missing_abstract": 0,
+          "state": "abstract_incomplete",
+          "papers": 1919,
+          "papers_missing_abstract": 26,
+          "snapshot_candidates": 266,
+          "candidates": 266,
+          "missing_abstract": 2,
           "official_total": 0,
           "official_scope": "ACM Multimedia 2026 主会正式论文集公开发布口径，截止 2026-11-08 21:38:12 +08:00 冻结快照，排除预印本、提前登记和其他分会。",
           "reference_check": null,
           "coverage_note": "ACM 登记的主会正式论文集 DOI 10.1145/3767308 首次正式在线发布日期为 2026-11-09，印刷日期为 2026-11-10，均晚于快照；会务官网说明会议于 11 月 10–14 日举行。核查主会论文 DOI 10.1145/3767308.3835249 的 ACM 登记发布日期亦为 11 月 9 日。快照范围内无正式论文集条目，原有采集/候选均为 0；新快照应重新纳入会后正式目录。",
           "evidence_urls": [
+            "https://api.crossref.org/works?filter=container-title:Proceedings+of+the+34th+ACM+International+Conference+on+Multimedia",
             "https://api.crossref.org/works/10.1145/3767308",
             "https://api.crossref.org/works/10.1145/3767308.3835249",
             "https://2026.acmmm.org/",
@@ -74898,11 +74722,21 @@
           ],
           "decisions": null,
           "not_held": false,
-          "issues": [],
+          "issues": [
+            "2026-12-16 补采（crossref.org，整源重采）：全量 0→1919 篇，有摘要 1893 篇；规则初筛候选 0→266 篇，候选缺摘要 2 篇。",
+            "AI4S候选缺少摘要：2 篇。",
+            "尚未找到逐篇审核交付。"
+          ],
           "actions": [
-            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
+            "逐篇精筛新增候选，在 reviews/2026/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "为 2 篇缺摘要的候选补充可核实摘要，无法补到的标为待定。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。",
+            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。",
+            "提交逐篇审核结果或说明当前进度。"
           ],
           "files": [
+            "reviews/2026/feedback/Roman100021.json",
             "reviews/2026/feedback/chenchen052512.json"
           ],
           "snapshot_at": "2026-11-08T21:38:12.854071+08:00",
@@ -74914,7 +74748,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0
+          "abstract_supplement_required": 2
         },
         {
           "code": "mobihoc",
@@ -75305,9 +75139,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 140,
-          "papers_missing_abstract": 31,
-          "snapshot_candidates": 4,
+          "papers": 146,
+          "papers_missing_abstract": 33,
+          "snapshot_candidates": 28,
           "candidates": 28,
           "missing_abstract": 0,
           "official_total": 145,
@@ -75942,9 +75776,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 95,
+          "papers": 107,
           "papers_missing_abstract": 8,
-          "snapshot_candidates": 1,
+          "snapshot_candidates": 2,
           "candidates": 2,
           "missing_abstract": 0,
           "official_total": 103,
@@ -76459,8 +76293,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 341,
-          "papers_missing_abstract": 41,
+          "papers": 347,
+          "papers_missing_abstract": 45,
           "snapshot_candidates": 7,
           "candidates": 7,
           "missing_abstract": 0,
@@ -76512,19 +76346,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/nature-bjc/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/nature-bjc-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A0007-0920%2Cissn%3A1532-1827&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "nature-bmt",
@@ -76532,9 +76354,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 288,
-          "papers_missing_abstract": 126,
-          "snapshot_candidates": 3,
+          "papers": 349,
+          "papers_missing_abstract": 148,
+          "snapshot_candidates": 7,
           "candidates": 7,
           "missing_abstract": 0,
           "official_total": 295,
@@ -76753,9 +76575,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 258,
-          "papers_missing_abstract": 35,
-          "snapshot_candidates": 3,
+          "papers": 328,
+          "papers_missing_abstract": 48,
+          "snapshot_candidates": 61,
           "candidates": 61,
           "missing_abstract": 0,
           "official_total": 229,
@@ -76809,9 +76631,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 250,
-          "papers_missing_abstract": 12,
-          "snapshot_candidates": 3,
+          "papers": 326,
+          "papers_missing_abstract": 17,
+          "snapshot_candidates": 15,
           "candidates": 15,
           "missing_abstract": 0,
           "official_total": 260,
@@ -77103,8 +76925,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 275,
-          "papers_missing_abstract": 45,
+          "papers": 277,
+          "papers_missing_abstract": 47,
           "snapshot_candidates": 6,
           "candidates": 6,
           "missing_abstract": 0,
@@ -77157,19 +76979,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0,
-          "collection_state_resolution": {
-            "status": "resolved_for_candidate_review",
-            "original_state": "abstract_incomplete",
-            "reason": "full_audited_catalogue_candidates_complete",
-            "checked_by": "王梦冉",
-            "checked_at": "2026-11-23T02:42:33+00:00",
-            "evidence_urls": [
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/b8abd30d5fbc3cc23af73c425cd0a360b4cb3ed4/metadata/nature-npp/2026/papers.json",
-              "https://github.com/BUPT-AI4S/ai4s-crawler/blob/718ce556ae67a9cafcca6d43b7d413bdc3995c5f/reviews/2026/audits/wangmengran8789-catalogue-current-20261117/nature-npp-current.json",
-              "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-12-31%2Ctype%3Ajournal-article%2Cissn%3A0893-133X%2Cissn%3A1740-634X&rows=1000&cursor=%2A&select=DOI%2Ctitle%2Cpublished%2Cpublished-online%2Cpublished-print%2Cissued%2Ctype%2Cvolume%2Cissue%2CISSN%2CURL"
-            ]
-          }
+          "abstract_supplement_required": 0
         },
         {
           "code": "nature-nutd",
@@ -77177,9 +76987,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 63,
+          "papers": 64,
           "papers_missing_abstract": 0,
-          "snapshot_candidates": 0,
+          "snapshot_candidates": 2,
           "candidates": 2,
           "missing_abstract": 0,
           "official_total": 55,
@@ -77275,9 +77085,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 74,
-          "papers_missing_abstract": 0,
-          "snapshot_candidates": 1,
+          "papers": 77,
+          "papers_missing_abstract": 1,
+          "snapshot_candidates": 7,
           "candidates": 7,
           "missing_abstract": 0,
           "official_total": 62,
@@ -77460,8 +77270,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 743,
-          "papers_missing_abstract": 2,
+          "papers": 754,
+          "papers_missing_abstract": 11,
           "snapshot_candidates": 42,
           "candidates": 42,
           "missing_abstract": 0,
@@ -78644,7 +78454,7 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 99,
+          "papers": 103,
           "papers_missing_abstract": 0,
           "snapshot_candidates": 6,
           "candidates": 6,
@@ -78766,8 +78576,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 190,
-          "papers_missing_abstract": 3,
+          "papers": 195,
+          "papers_missing_abstract": 6,
           "snapshot_candidates": 19,
           "candidates": 19,
           "missing_abstract": 0,
@@ -79227,8 +79037,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 180,
-          "papers_missing_abstract": 2,
+          "papers": 189,
+          "papers_missing_abstract": 7,
           "snapshot_candidates": 21,
           "candidates": 21,
           "missing_abstract": 0,
@@ -79342,8 +79152,8 @@
           "owner": "王梦冉",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 364,
-          "papers_missing_abstract": 13,
+          "papers": 376,
+          "papers_missing_abstract": 19,
           "snapshot_candidates": 35,
           "candidates": 35,
           "missing_abstract": 0,
@@ -79401,9 +79211,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 101,
+          "papers": 108,
           "papers_missing_abstract": 0,
-          "snapshot_candidates": 1,
+          "snapshot_candidates": 6,
           "candidates": 6,
           "missing_abstract": 0,
           "official_total": 80,
@@ -79598,9 +79408,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 69,
+          "papers": 74,
           "papers_missing_abstract": 2,
-          "snapshot_candidates": 0,
+          "snapshot_candidates": 6,
           "candidates": 6,
           "missing_abstract": 0,
           "official_total": 54,
@@ -80275,9 +80085,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "abstract_incomplete",
-          "papers": 98,
-          "papers_missing_abstract": 36,
-          "snapshot_candidates": 1,
+          "papers": 137,
+          "papers_missing_abstract": 47,
+          "snapshot_candidates": 3,
           "candidates": 3,
           "missing_abstract": 0,
           "official_total": 121,
@@ -80451,9 +80261,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 115,
+          "papers": 140,
           "papers_missing_abstract": 4,
-          "snapshot_candidates": 0,
+          "snapshot_candidates": 2,
           "candidates": 2,
           "missing_abstract": 0,
           "official_total": 120,
@@ -80719,9 +80529,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 102,
+          "papers": 115,
           "papers_missing_abstract": 5,
-          "snapshot_candidates": 3,
+          "snapshot_candidates": 5,
           "candidates": 5,
           "missing_abstract": 0,
           "official_total": 106,
@@ -80842,9 +80652,9 @@
           "owner": "李雪婷",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 107,
-          "papers_missing_abstract": 5,
-          "snapshot_candidates": 3,
+          "papers": 134,
+          "papers_missing_abstract": 6,
+          "snapshot_candidates": 5,
           "candidates": 5,
           "missing_abstract": 0,
           "official_total": 121,
@@ -81328,26 +81138,37 @@
           "title": "Annual International Conference on Research inComputational Molecular Biology",
           "owner": "朱长昊",
           "venue_decision": "清单保留",
-          "state": "completed",
-          "papers": 0,
-          "papers_missing_abstract": 0,
-          "snapshot_candidates": 0,
-          "candidates": 0,
-          "missing_abstract": 0,
+          "state": "abstract_incomplete",
+          "papers": 19,
+          "papers_missing_abstract": 17,
+          "snapshot_candidates": 7,
+          "candidates": 7,
+          "missing_abstract": 5,
           "official_total": 65,
           "official_scope": "RECOMB 2026 官方录用论文清单论文数（主会同行评审录用论文，逐条计数 65 篇；Thessaloniki，2026-05）",
           "reference_check": null,
           "coverage_note": "RECOMB 2026 官方录用论文清单逐条计数 65 篇（主会同行评审录用论文）。；2026 候选 0 篇已完成逐篇精筛（include 0、exclude 0）。",
           "evidence_urls": [
+            "https://api.crossref.org/works?filter=isbn:9783032268907",
             "https://recomb.org/recomb2026/accepted_papers"
           ],
           "decisions": null,
           "not_held": false,
-          "issues": [],
+          "issues": [
+            "2026-12-16 补采（crossref.org，整源重采）：全量 0→19 篇，有摘要 2 篇；规则初筛候选 0→7 篇，候选缺摘要 5 篇。",
+            "AI4S候选缺少摘要：5 篇。",
+            "尚未找到逐篇审核交付。"
+          ],
           "actions": [
-            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
+            "逐篇精筛新增候选，在 reviews/2026/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "为 5 篇缺摘要的候选补充可核实摘要，无法补到的标为待定。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。",
+            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。",
+            "提交逐篇审核结果或说明当前进度。"
           ],
           "files": [
+            "reviews/2026/feedback/Roman100021.json",
             "reviews/2026/feedback/zch66883.json"
           ],
           "snapshot_at": "2026-11-08T21:38:12.854071+08:00",
@@ -81359,33 +81180,44 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0
+          "abstract_supplement_required": 5
         },
         {
           "code": "recsys",
           "title": "ACM Conference on Recommender Systems",
           "owner": "朱长昊",
           "venue_decision": "清单保留",
-          "state": "completed",
-          "papers": 0,
-          "papers_missing_abstract": 0,
-          "snapshot_candidates": 0,
-          "candidates": 0,
-          "missing_abstract": 0,
+          "state": "abstract_incomplete",
+          "papers": 284,
+          "papers_missing_abstract": 10,
+          "snapshot_candidates": 19,
+          "candidates": 19,
+          "missing_abstract": 1,
           "official_total": 279,
           "official_scope": "RecSys '26 官方 ACM DL 录用数（279 of 1424 submissions，20%；含 long/short/PPF/Industry/Reproducibility/RPN/Demo 各类；Minneapolis，2026-09-27/10-02）",
           "reference_check": null,
           "coverage_note": "RecSys '26 官方 ACM DL 录用数 279 篇（1424 投稿，20%；含 long/short/PPF/Industry/Reproducibility/RPN/Demo 各类）。；2026 候选 0 篇已完成逐篇精筛（include 0、exclude 0）。",
           "evidence_urls": [
+            "https://api.crossref.org/works?filter=container-title:Proceedings+of+the+20th+ACM+Conference+on+Recommender+Systems",
             "https://dlnext.acm.org/doi/proceedings/10.1145/3773078"
           ],
           "decisions": null,
           "not_held": false,
-          "issues": [],
+          "issues": [
+            "2026-12-16 补采（crossref.org，整源重采）：全量 0→284 篇，有摘要 274 篇；规则初筛候选 0→19 篇，候选缺摘要 1 篇。",
+            "AI4S候选缺少摘要：1 篇。",
+            "尚未找到逐篇审核交付。"
+          ],
           "actions": [
-            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
+            "逐篇精筛新增候选，在 reviews/2026/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "为 1 篇缺摘要的候选补充可核实摘要，无法补到的标为待定。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。",
+            "为缺摘要的AI4S候选补充可核实的摘要或证据，无法判断的论文标为待定。",
+            "提交逐篇审核结果或说明当前进度。"
           ],
           "files": [
+            "reviews/2026/feedback/Roman100021.json",
             "reviews/2026/feedback/zch66883.json"
           ],
           "snapshot_at": "2026-11-08T21:38:12.854071+08:00",
@@ -81397,7 +81229,7 @@
           "abstract_not_required": 0,
           "abstract_full_text_reviewed": 0,
           "abstract_closed_by_owner": 0,
-          "abstract_supplement_required": 0
+          "abstract_supplement_required": 1
         },
         {
           "code": "rtss",
@@ -81442,11 +81274,11 @@
           "title": "IEEE International Conference on Software Analysis, Evolution,and Reengineering",
           "owner": "龙兆科",
           "venue_decision": "清单保留",
-          "state": "completed",
-          "papers": 0,
-          "papers_missing_abstract": 0,
-          "snapshot_candidates": 0,
-          "candidates": 0,
+          "state": "abstract_incomplete",
+          "papers": 125,
+          "papers_missing_abstract": 10,
+          "snapshot_candidates": 2,
+          "candidates": 2,
           "missing_abstract": 0,
           "official_total": 169,
           "official_scope": "SANER 2026 IEEE 主卷（Xplore punumber 11576582）117 条与 Companion 卷 SANER-C（punumber 11500139）52 条：论文、分轨贡献及独立主席寄语；不计封面、半封面、版权、目录、委员会名单和作者索引。与 2024 年 SANER 反馈口径一致。核验日期 2026-11-18。",
@@ -81455,16 +81287,24 @@
           "evidence_urls": [
             "https://ieeexplore.ieee.org/xpl/conhome/11576582/proceeding",
             "https://ieeexplore.ieee.org/xpl/conhome/11500139/proceeding",
-            "https://conf.researchr.org/home/saner-2026"
+            "https://conf.researchr.org/home/saner-2026",
+            "https://api.crossref.org/works?filter=container-title:2026+IEEE+International+Conference+on+Software+Analysis,+Evolution+and+Reengineering+(SANER)"
           ],
           "decisions": null,
           "not_held": false,
-          "issues": [],
+          "issues": [
+            "2026-12-16 补采（crossref.org，整源重采）：全量 0→125 篇，有摘要 115 篇；规则初筛候选 0→2 篇，候选缺摘要 0 篇。",
+            "尚未找到逐篇审核交付。"
+          ],
           "actions": [
-            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
+            "逐篇精筛新增候选，在 reviews/2026/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
+            "核对已报告的官网总数与采集范围、年份和文献类型是否可比。",
+            "提交逐篇审核结果或说明当前进度。"
           ],
           "files": [
-            "reviews/2026/feedback/AlearnerDL.json"
+            "reviews/2026/feedback/AlearnerDL.json",
+            "reviews/2026/feedback/Roman100021.json"
           ],
           "snapshot_at": "2026-11-08T21:38:12.854071+08:00",
           "final_included": null,
@@ -81619,11 +81459,11 @@
           "title": "SIAM International Conference on Data Mining",
           "owner": "朱长昊",
           "venue_decision": "清单保留",
-          "state": "completed",
-          "papers": 0,
-          "papers_missing_abstract": 0,
-          "snapshot_candidates": 0,
-          "candidates": 0,
+          "state": "abstract_incomplete",
+          "papers": 53,
+          "papers_missing_abstract": 1,
+          "snapshot_candidates": 10,
+          "candidates": 10,
           "missing_abstract": 0,
           "official_total": null,
           "official_scope": "",
@@ -81638,15 +81478,24 @@
           },
           "coverage_note": "SDM26 会期 2026-11-19/20（Salt Lake City），论文集 2026-11-12 才上线，晚于 2026-11-08 采集快照；快照时点 DBLP 参考 stream 与采集条目均为 0，按锁定采集时点对账结项。论文集会后上线，后续若按出版社正式目录对账需重新采集。",
           "evidence_urls": [
+            "https://api.crossref.org/works?filter=container-title:Proceedings+of+the+2026+SIAM+International+Conference+on+Data+Mining+(SDM)",
             "https://sparql.dblp.org/sparql?query=SELECT+%28COUNT%28DISTINCT+%3Fs%29+AS+%3Fn%29+WHERE+%7B+%3Fs+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23publishedInStream%3E+%3Chttps%3A%2F%2Fdblp.org%2Fstreams%2Fconf%2Fsdm%3E+%3B+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23yearOfPublication%3E+%222026%22%5E%5E%3Chttp%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema%23gYear%3E+%7D&format=json",
             "https://sparql.dblp.org/sparql?query=SELECT+%28COUNT%28DISTINCT+%3Fs%29+AS+%3Fn%29+WHERE+%7B+%3Fs+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23publishedInStream%3E+%3Chttps%3A%2F%2Fdblp.org%2Fstreams%2Fconf%2Fsdm%3E+%3B+%3Chttps%3A%2F%2Fdblp.org%2Frdf%2Fschema%23yearOfPublication%3E+%222026%22%5E%5E%3Chttp%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema%23gYear%3E+%7D&format=json",
             "https://www.siam.org/conferences-events/siam-conferences/sdm26/"
           ],
           "decisions": null,
           "not_held": false,
-          "issues": [],
-          "actions": [],
+          "issues": [
+            "2026-12-16 补采（crossref.org，整源重采）：全量 0→53 篇，有摘要 52 篇；规则初筛候选 0→10 篇，候选缺摘要 0 篇。",
+            "尚未找到逐篇审核交付。"
+          ],
+          "actions": [
+            "逐篇精筛新增候选，在 reviews/2026/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
+            "提交逐篇审核结果或说明当前进度。"
+          ],
           "files": [
+            "reviews/2026/feedback/Roman100021.json",
             "reviews/2026/feedback/zch66883.json"
           ],
           "snapshot_at": "2026-11-08T21:38:12.854071+08:00",
@@ -82191,10 +82040,10 @@
           "owner": "龙兆科",
           "venue_decision": "清单保留",
           "state": "completed",
-          "papers": 26,
+          "papers": 388,
           "papers_missing_abstract": 0,
-          "snapshot_candidates": 2,
-          "candidates": 2,
+          "snapshot_candidates": 23,
+          "candidates": 23,
           "missing_abstract": 0,
           "official_total": 444,
           "official_scope": "USENIX Security 2026 主会技术议程研究论文 380 篇（去掉 1 场 Keynote）+ 同期 SOUPS 2026 研究论文 38 篇 + WOOT '26 论文 26 篇（去掉 2 场 Keynote/特邀报告）；与 2024 年本来源（主会 + SOUPS/WOOT/CSET）同口径。CSET '26 随 ACSAC 2026 于 2026-12-07 举行，尚未出版，计 0。核验日期 2026-11-18。",
@@ -82203,7 +82052,8 @@
           "evidence_urls": [
             "https://www.usenix.org/conference/usenixsecurity26/technical-sessions",
             "https://www.usenix.org/conference/soups2026/program",
-            "https://www.usenix.org/conference/woot26/technical-sessions"
+            "https://www.usenix.org/conference/woot26/technical-sessions",
+            "https://sparql.dblp.org/"
           ],
           "decisions": {
             "include": 0,
@@ -82212,13 +82062,18 @@
             "unreviewed": 0
           },
           "not_held": false,
-          "issues": [],
+          "issues": [
+            "2026-12-16 补采（sparql.dblp.org，只追加新论文，原有记录和已审候选保留）：全量 26→388 篇，有摘要 388 篇；规则初筛候选 2→23 篇，候选缺摘要 0 篇。"
+          ],
           "actions": [
+            "逐篇精筛新增候选，在 reviews/2026/<GitHub用户名>.json 交付 include/exclude/pending。",
+            "核对补采后的全量数与此前报告的官网总数是否同口径，差额写入本人反馈。",
             "核对已报告的官网总数与采集范围、年份和文献类型是否可比。"
           ],
           "files": [
             "reviews/2026/AlearnerDL.json",
-            "reviews/2026/feedback/AlearnerDL.json"
+            "reviews/2026/feedback/AlearnerDL.json",
+            "reviews/2026/feedback/Roman100021.json"
           ],
           "snapshot_at": "2026-11-08T21:38:12.854071+08:00",
           "final_included": 0,
@@ -82524,7 +82379,7 @@
           "delivered": 36,
           "official": 51,
           "pending": 0,
-          "open_issues": 0,
+          "open_issues": 7,
           "status": "in_progress",
           "last_update": {
             "at": "2026-11-27T19:44:51+08:00",
@@ -82610,7 +82465,7 @@
           "delivered": 37,
           "official": 46,
           "pending": 0,
-          "open_issues": 0,
+          "open_issues": 7,
           "status": "in_progress",
           "last_update": {
             "at": "2026-11-27T02:52:26-08:00",
@@ -82656,7 +82511,7 @@
           "delivered": 46,
           "official": 48,
           "pending": 0,
-          "open_issues": 0,
+          "open_issues": 1,
           "status": "in_progress",
           "last_update": {
             "at": "2026-11-26T00:21:54-08:00",
@@ -82677,21 +82532,21 @@
           "delivered": 35,
           "official": 36,
           "pending": 0,
-          "open_issues": 0,
+          "open_issues": 1,
           "status": "in_progress",
           "last_update": {
-            "at": "2026-12-15T02:00:25-08:00",
+            "at": "2026-12-16T04:46:18-08:00",
             "author": "Roman",
-            "subject": "NeurIPS 2026 由 DeepSeek 代李雪婷逐篇精筛",
+            "subject": "Fill 2025/2026 collection gaps from Crossref proceedings and resync stale sources",
             "area": "reviews",
             "paths": [
-              "reviews/2026/feedback/Roman100021.json",
-              "reviews/2026/feedback/zch66883-lixueting.json",
-              "reviews/2026/lixueting-neurips-deepseek.json",
-              "reviews/2026/zch66883-lixueting.json"
+              "metadata/2025/ai4s.json",
+              "metadata/2025/snapshot.json",
+              "metadata/2026/ai4s/atc.json",
+              "metadata/2026/ai4s/cikm.json"
             ]
           },
-          "commits_7d": 1
+          "commits_7d": 3
         },
         {
           "owner": "丁利军",
@@ -82718,7 +82573,7 @@
         }
       ],
       "snapshot_file": "metadata/2026/snapshot.json",
-      "candidate_file": "metadata/2026/ai4s.json",
+      "candidate_file": "metadata/2026/ai4s/",
       "assignments_file": "reviews/source-assignments-2026.json"
     }
   ],
@@ -82834,7 +82689,7 @@
           "delivered": 50,
           "official": 51,
           "pending": 0,
-          "open_issues": 0,
+          "open_issues": 2,
           "status": "in_progress"
         },
         "2026": {
@@ -82843,7 +82698,7 @@
           "delivered": 36,
           "official": 51,
           "pending": 0,
-          "open_issues": 0,
+          "open_issues": 7,
           "status": "in_progress"
         }
       },
@@ -82983,7 +82838,7 @@
           "delivered": 37,
           "official": 46,
           "pending": 0,
-          "open_issues": 0,
+          "open_issues": 7,
           "status": "in_progress"
         }
       },
@@ -83079,7 +82934,7 @@
           "delivered": 46,
           "official": 48,
           "pending": 0,
-          "open_issues": 0,
+          "open_issues": 1,
           "status": "in_progress"
         }
       },
@@ -83171,7 +83026,7 @@
           "delivered": 35,
           "official": 36,
           "pending": 0,
-          "open_issues": 0,
+          "open_issues": 1,
           "status": "in_progress"
         }
       },
@@ -83179,25 +83034,25 @@
       "delivered": 107,
       "not_started": [],
       "last_update": {
-        "at": "2026-12-15T02:00:25-08:00",
+        "at": "2026-12-16T04:46:18-08:00",
         "author": "Roman",
-        "subject": "NeurIPS 2026 由 DeepSeek 代李雪婷逐篇精筛",
+        "subject": "Fill 2025/2026 collection gaps from Crossref proceedings and resync stale sources",
         "area": "reviews",
         "paths": [
-          "reviews/2026/feedback/Roman100021.json",
-          "reviews/2026/feedback/zch66883-lixueting.json",
-          "reviews/2026/lixueting-neurips-deepseek.json",
-          "reviews/2026/zch66883-lixueting.json"
+          "metadata/2025/ai4s.json",
+          "metadata/2025/snapshot.json",
+          "metadata/2026/ai4s/atc.json",
+          "metadata/2026/ai4s/cikm.json"
         ]
       },
-      "commits_7d": 1
+      "commits_7d": 3
     }
   ],
   "owner_activity": {
     "available": true,
-    "generated_at": "2026-12-15T10:11:16.940922+00:00",
+    "generated_at": "2026-12-16T12:51:36.141050+00:00",
     "history_available": true,
-    "commit": "bbd14228b75a4b45fad5beb4beb5150c04b426ee",
-    "commits_scanned": 1697
+    "commit": "8936bbe7d1e4f97c0ff2c5241fb0e4950e5ec808",
+    "commits_scanned": 1701
   }
 }
