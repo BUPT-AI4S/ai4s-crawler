@@ -5,6 +5,8 @@ on:
     paths:
       - 'metadata/**/snapshot.json'
       - 'metadata/**/ai4s.json'
+      - 'metadata/*/ai4s/*.json'
+      - 'annual_candidates.py'
       - 'reviews/**'
       - '!reviews/**/actions/**'
       - '!reviews/monitor-data.json'
@@ -35,6 +37,9 @@ jobs:
           sparse-checkout: |
             /metadata/*/snapshot.json
             /metadata/*/ai4s.json
+            # 超过 GitHub 100 MB 上限的年份（2026）按来源拆成 metadata/<年>/ai4s/<来源>.json。
+            /metadata/*/ai4s/*.json
+            /annual_candidates.py
             /metadata/cvpr/2026/papers.json
             /metadata/cvpr/2026/ai4s.json
             /metadata/ecai/2026/papers.json
@@ -118,8 +123,10 @@ jobs:
           # It descends from 81a58b9, so the audited zero-candidate delivery fix is included.
           # 1e95602 also makes the per-owner action list say "未举办，无需处理" for those venues.
           # 按裸 SHA 检出会报 upload-pack: not our ref（GitHub 不允许直接 fetch 未广告的 commit），
-          # 所以这里固定到 tags/monitor-tools-20261130 = 1e95602。
-          ref: monitor-tools-20261130
+          # 所以这里固定到标签。
+          # monitor-tools-20261216 = e7c945d：在 1e95602 的基础上支持按来源拆分的年度候选
+          # （metadata/<年>/ai4s/<来源>.json），review_scope 的 candidate_file 旧路径和分片路径都认。
+          ref: monitor-tools-20261216
           path: monitor-tools
           sparse-checkout: |
             tools/build_owner_activity.py

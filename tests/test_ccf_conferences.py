@@ -163,9 +163,16 @@ class CCFTests(unittest.TestCase):
         self.assertEqual(len(saved), 1)
 
     def test_new_and_old_conference_routing(self):
-        with patch('academic.crawl_conference', return_value=[]) as generic:
+        with patch('academic.crawl_conference', return_value=[]) as generic, \
+                patch('crossref_proceedings.spec_for', return_value=None):
             academic._crawl_one_metadata('MICCAI', 2025, 1, {}, lambda row: None)
             self.assertEqual(generic.call_args.args[:2], ('miccai', 2025))
+        with patch('academic.crawl_conference') as generic, \
+                patch('crossref_proceedings.spec_for', return_value={'container_titles': ['X']}), \
+                patch('crossref_proceedings.crawl_crossref_proceedings', return_value=[]) as crossref:
+            academic._crawl_one_metadata('CIKM', 2026, 1, {}, lambda row: None)
+            self.assertEqual(crossref.call_args.args[:2], ('cikm', 2026))
+            generic.assert_not_called()
         with patch('academic.crawl_kdd', return_value=[]) as kdd:
             academic._crawl_one_metadata('sigkdd', 2025, 1, {}, lambda row: None)
             kdd.assert_called_once()
