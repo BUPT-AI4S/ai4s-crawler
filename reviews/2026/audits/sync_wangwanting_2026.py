@@ -6,6 +6,7 @@ review-scoped job runs in the repository's existing action-list workflow.
 
 import copy
 import json
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -13,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 YEAR = 2026
 REVIEW = ROOT / 'reviews/2026/Blueblue1101.json'
-AGGREGATE = ROOT / 'metadata/2026/ai4s.json'
+AGGREGATE = ROOT / 'metadata/2026'  # 年度候选（2026 已按来源拆成 ai4s/<来源>.json）
 
 
 def key(p):
@@ -376,7 +377,9 @@ def main():
     ensure_sle_candidate_metadata()
     ensure_npj_science_learning_metadata()
     review = read(REVIEW)
-    candidate = read(AGGREGATE)
+    sys.path.insert(0, str(ROOT))
+    import annual_candidates
+    candidate = annual_candidates.load(AGGREGATE)
     by_key = {key(p): p for p in candidate}
     # The annual aggregate already contains three unrelated ECCV duplicate keys.
     # Preserve them as-is and enforce uniqueness only for the review keys touched here.
@@ -551,7 +554,10 @@ def main():
     annual_changed = sum(map(len, additions.values())) > 0
     # Existing six candidate records may gain markers without new additions.
     if annual_changed or markers:
-        write(AGGREGATE, candidate, compact=True)
+        if annual_candidates.is_split(AGGREGATE):
+            annual_candidates.write_all(AGGREGATE, candidate)
+        else:
+            write(AGGREGATE / 'ai4s.json', candidate, compact=True)
 
     print(json.dumps({'candidate_total': len(candidate), 'new_inclusions': sum(map(len, additions.values())),
                       'official_catalog_source_backfills': sum(map(len, source_backfills.values())),

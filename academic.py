@@ -316,7 +316,12 @@ def write_merged(root: Path, year: int, venues=None) -> None:
         ai4s.extend(load_records(venue_dir / str(year) / "ai4s.json"))
     dest = root / str(year)
     dump_records(dest / "papers.json", papers)
-    dump_records(dest / "ai4s.json", ai4s)
+    import annual_candidates
+    if annual_candidates.is_split(dest):
+        # 超过 GitHub 100 MB 上限的年份按来源拆成 ai4s/<来源>.json。
+        annual_candidates.write_all(dest, ai4s)
+    else:
+        dump_records(dest / "ai4s.json", ai4s)
     logger.info(f"汇总 {dest}: 全量 {len(papers)} 篇，AI4S {len(ai4s)} 篇")
 
 

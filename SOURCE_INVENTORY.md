@@ -442,6 +442,6 @@
 | Scientific Reports | `srep` | 2025已试抓1条 |
 | Scientific Reviews | `scirev` | 已配置，待逐年核验 |
 
-所有来源仅需JSON时使用 `--metadata-only`。输出保留分来源文件与年度汇总，最终候选集合为 `metadata/<年份>/ai4s.json`。
+所有来源仅需JSON时使用 `--metadata-only`。输出保留分来源文件与年度汇总，最终候选集合为 `metadata/<年份>/ai4s.json`（2026 年候选超过 GitHub 单文件 100 MB 上限，已按来源拆成 `metadata/2026/ai4s/<来源编号>.json`，读写请用 `annual_candidates.py`）。
 
 arxiv.py为独立单篇解析脚本，不计入统一批量采集来源。

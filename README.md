@@ -13,4 +13,4 @@
 
 ## 文件与运行
 
-各年份的全量书目、初筛候选及采集快照分别位于 `metadata/<年份>/papers.json`、`metadata/<年份>/ai4s.json` 和 `metadata/<年份>/snapshot.json`。各来源按 `metadata/<来源编号>/<年份>/` 存放，实际覆盖以仓库文件和快照为准。部分文件使用 Git LFS，需要时针对目标年份执行 `git lfs pull --include="metadata/<年份>/*,metadata/*/<年份>/*"`。采集运行说明见 [CRAWLER.md](CRAWLER.md)。
+各年份的全量书目、初筛候选及采集快照分别位于 `metadata/<年份>/papers.json`、`metadata/<年份>/ai4s.json` 和 `metadata/<年份>/snapshot.json`（2026 年候选超过 GitHub 单文件 100 MB 上限，已按来源拆成 `metadata/2026/ai4s/<来源编号>.json`，读写请用 `annual_candidates.py`）。各来源按 `metadata/<来源编号>/<年份>/` 存放，实际覆盖以仓库文件和快照为准。部分文件使用 Git LFS，需要时针对目标年份执行 `git lfs pull --include="metadata/<年份>/*,metadata/*/<年份>/*"`。采集运行说明见 [CRAWLER.md](CRAWLER.md)。

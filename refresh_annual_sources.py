@@ -5,7 +5,7 @@
 --crawl  reruns academic.crawl_metadata_venue for each source into a temporary directory and
          replaces metadata/<source>/<year>/{papers,ai4s}.json and the source's block in both annual
          files (metadata/<year>/papers.json and ai4s.json).
---merge  like --crawl, but keeps the existing records and candidates of the source and only adds
+--merge  like --crawl, but keeps the committed records and candidates of the source and only adds
          crawled records whose id is new (used when the existing set was already reviewed).
 --sync   keeps the per-source files as they are (they were updated after the annual export) and
          copies their bibliography into the annual papers.json. The annual candidate list is left
@@ -19,6 +19,7 @@ Source blocks that do not exist yet are appended at the end of the annual files.
 import argparse
 import hashlib
 import json
+import subprocess
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -27,15 +28,38 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
+import annual_candidates  # noqa: E402
 
-def write_json(path, value):
+
+def write_json(path, value, trailing_newline=False):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('w', encoding='utf-8', newline='\n') as f:
-        f.write(json.dumps(value, ensure_ascii=False, indent=2))
+        f.write(json.dumps(value, ensure_ascii=False, indent=2) + ('\n' if trailing_newline else ''))
 
 
 def read_json(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
+
+
+def committed_json(path, default):
+    """The committed version of a per-source file, so an earlier partial run cannot become the base."""
+    rel = path.resolve().relative_to(ROOT).as_posix()
+    shown = subprocess.run(['git', 'show', f'HEAD:{rel}'], cwd=ROOT, capture_output=True)
+    return json.loads(shown.stdout.decode('utf-8-sig')) if shown.returncode == 0 else default
+
+
+def committed_candidates(annual, venue):
+    """A source's committed annual candidates, from its shard or from the single year file."""
+    shard = committed_json(annual / annual_candidates.SHARDS / f'{venue}.json', None)
+    if shard is not None:
+        return shard
+    return [r for r in committed_json(annual / annual_candidates.SINGLE, []) if r.get('venue') == venue]
+
+
+def committed_snapshot_newline(path):
+    rel = path.resolve().relative_to(ROOT).as_posix()
+    shown = subprocess.run(['git', 'show', f'HEAD:{rel}'], cwd=ROOT, capture_output=True)
+    return shown.returncode == 0 and shown.stdout.endswith(b'\n')
 
 
 def digest(path):
@@ -46,26 +70,45 @@ def digest(path):
     return {'sha256': h.hexdigest(), 'bytes': path.stat().st_size}
 
 
+def load_candidates(path):
+    """Annual ai4s.json: 2026 keeps one compact record per line (LF); 2025 is indent=2 with CRLF.
+    Returns the rows and a writer that reproduces the original layout exactly."""
+    raw = path.read_bytes().decode('utf-8')
+    rows = json.loads(raw)
+    newline = '\r\n' if '\r\n' in raw[:200] else '\n'
+    compact = raw.split(newline, 2)[1].startswith('{')
+
+    def render(items):
+        if compact:
+            body = (',' + newline).join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in items)
+            return '[' + newline + body + newline + ']' + newline
+        return json.dumps(items, ensure_ascii=False, indent=2).replace('\n', newline) + newline
+
+    assert render(rows) == raw, f'{path}: unrecognised layout, refusing to rewrite'
+    return rows, lambda items: path.write_bytes(render(items).encode('utf-8'))
+
+
 def replace_candidates(path, blocks):
-    """Annual ai4s.json keeps one compact record per line; swap each source's lines."""
-    lines = path.read_text(encoding='utf-8').split('\n')
-    assert lines[0] == '[' and lines[-2] == ']' and lines[-1] == '', path
-    body = [line.rstrip(',') for line in lines[1:-2]]
-    venues = [json.loads(line)['venue'] for line in body]
+    """Swap each source's candidate block in place; new sources go to the end.
+    In a year split into per-source files only those sources' files are rewritten."""
+    if annual_candidates.is_split(path.parent):
+        removed = {venue: len(json.loads(annual_candidates.shard_path(path.parent, venue).read_text(encoding='utf-8')))
+                   for venue in blocks if annual_candidates.shard_path(path.parent, venue).exists()}
+        annual_candidates.write_shards(path.parent, blocks)
+        return removed
+    rows, save = load_candidates(path)
     out, done, removed = [], set(), {}
-    for line, venue in zip(body, venues):
+    for row in rows:
+        venue = row['venue']
         if venue in blocks:
             removed[venue] = removed.get(venue, 0) + 1
             if venue not in done:
-                out += [json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in blocks[venue]]
+                out += blocks[venue]
                 done.add(venue)
             continue
-        out.append(line)
-    for venue, rows in blocks.items():
-        if venue not in done:
-            out += [json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in rows]
-    with path.open('w', encoding='utf-8', newline='\n') as f:
-        f.write('[\n' + ',\n'.join(out) + '\n]\n')
+        out.append(row)
+    out += [r for venue, items in blocks.items() if venue not in done for r in items]
+    save(out)
     return removed
 
 
@@ -131,19 +174,25 @@ def main():
     papers, candidates, methods, before = {}, {}, {}, {}
     for venue in crawl + merge:
         source_dir = ROOT / 'metadata' / venue / str(year)
-        old_candidates = read_json(source_dir / 'ai4s.json') if (source_dir / 'ai4s.json').exists() else []
+        old_candidates = committed_json(source_dir / 'ai4s.json', [])
         with tempfile.TemporaryDirectory() as tmp:
+            # 用现有来源文件打底：采集器把它当断点缓存，已补到的摘要（及其来源）会被沿用。
+            if (source_dir / 'papers.json').exists():
+                seed = Path(tmp) / academic._folder_name(venue) / str(year)
+                seed.mkdir(parents=True)
+                (seed / 'papers.json').write_bytes((source_dir / 'papers.json').read_bytes())
             records = academic.crawl_metadata_venue(venue, year, None, Path(tmp))
-            new_papers = read_json(Path(tmp) / venue / str(year) / 'papers.json')
-            new_candidates = read_json(Path(tmp) / venue / str(year) / 'ai4s.json')
+            # 直接用返回的记录（与 papers.json 相同），不回读临时文件。
+            new_papers = json.loads(json.dumps(records, ensure_ascii=False))
+            from ai4s_filter import select_ai4s
+            new_candidates = json.loads(json.dumps(select_ai4s(new_papers), ensure_ascii=False))
         assert len(new_papers) == len(records), venue
         if venue in merge:
-            old_papers = read_json(source_dir / 'papers.json')
+            old_papers = committed_json(source_dir / 'papers.json', [])
             known = {r['id'] for r in old_papers}
             added = [r for r in new_papers if r['id'] not in known]
             known_candidates = {r['id'] for r in old_candidates}
-            annual_rows = [json.loads(line.rstrip(',')) for line in
-                           (annual / 'ai4s.json').read_text(encoding='utf-8').split('\n')[1:-2]]
+            annual_rows = committed_candidates(annual, venue)
             annual_old = [r for r in annual_rows if r['venue'] == venue]
             new_added = [r for r in new_candidates if r['id'] not in known_candidates
                          and r['id'] not in {x['id'] for x in annual_old}]
@@ -167,11 +216,13 @@ def main():
     removed_papers = replace_papers(annual / 'papers.json', papers)
 
     annual_counts = {}
-    for line in (annual / 'ai4s.json').read_text(encoding='utf-8').split('\n')[1:-2]:
-        venue = json.loads(line.rstrip(','))['venue']
+    for row in annual_candidates.load(annual):
+        venue = row['venue']
         annual_counts[venue] = annual_counts.get(venue, 0) + 1
     entries = {e['source']: e for e in snapshot['sources']}
-    note = {}
+    note_key = f'roman_sources_{year}_{args.tag}_refresh'
+    previous_note = (snapshot.get(note_key) or {}).get('sources', {})
+    note = dict(previous_note)
     for venue, rows in papers.items():
         entry = entries.get(venue)
         if entry is None:
@@ -179,7 +230,9 @@ def main():
                      'with_abstract': 0, 'ai4s': 0, 'duplicate_ids': 0}
             snapshot['sources'].append(entry)
             entries[venue] = entry
-        before[venue] = {k: entry.get(k) for k in ('state', 'papers', 'with_abstract', 'ai4s')}
+        current = {k: entry.get(k) for k in ('state', 'papers', 'with_abstract', 'ai4s')}
+        # 同一标签重跑时，保留第一次运行前的数字作为“补采前”。
+        before[venue] = previous_note.get(venue, {}).get('before', current)
         with_abstract = sum(bool(str(r.get('abstract') or '').strip()) for r in rows)
         entry.update(papers=len(rows), with_abstract=with_abstract, missing_files=[],
                      ai4s=annual_counts.get(venue, 0),
@@ -187,7 +240,7 @@ def main():
         if venue in crawl or venue in merge:
             entry['state'] = 'completed' if with_abstract == len(rows) else 'abstract_incomplete'
         for key in ('papers', 'with_abstract', 'ai4s'):
-            snapshot['totals'][key] += (entry[key] or 0) - (before[venue][key] or 0)
+            snapshot['totals'][key] += (entry[key] or 0) - (current[key] or 0)
         note[venue] = {**methods[venue], 'before': before[venue],
                        'after': {k: entry.get(k) for k in ('state', 'papers', 'with_abstract', 'ai4s')},
                        'annual_papers_records_replaced': removed_papers.get(venue, 0),
@@ -197,11 +250,11 @@ def main():
         snapshot['states'][e['state']] = snapshot['states'].get(e['state'], 0) + 1
     snapshot['annual_files']['papers.json'] = digest(annual / 'papers.json')
     snapshot['annual_files']['ai4s.json'] = digest(annual / 'ai4s.json')
-    snapshot[f'roman_sources_{year}_{args.tag}_refresh'] = {
+    snapshot[note_key] = {
         'base_snapshot_at': snapshot['captured_at'],
         'checked_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
         'script': 'refresh_annual_sources.py', 'sources': note}
-    write_json(snapshot_path, snapshot)
+    write_json(snapshot_path, snapshot, trailing_newline=committed_snapshot_newline(snapshot_path))
     print(json.dumps({v: [n['before']['papers'], n['after']['papers'], n['after']['ai4s']] for v, n in note.items()}))
 
 

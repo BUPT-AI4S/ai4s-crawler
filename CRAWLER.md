@@ -49,7 +49,7 @@ python academic.py -v ccf-ab,wacv,nature-all -y 2024 --metadata-only --workers 4
 
 - 下载 PDF 时：`pdfs/<venue>/<year>/*.pdf` 和 `pdfs/<venue>/<year>/papers.json`
 - `--metadata-only` 时：`metadata/<venue>/<year>/papers.json`、`metadata/<venue>/<year>/ai4s.json`
-- 同一年汇总：`metadata/<year>/papers.json`、`metadata/<year>/ai4s.json`
+- 同一年汇总：`metadata/<year>/papers.json`、`metadata/<year>/ai4s.json`（2026 年候选超过 GitHub 单文件 100 MB 上限，已按来源拆成 `metadata/2026/ai4s/<来源编号>.json`，读写请用 `annual_candidates.py`）
 
 已存在的合法 PDF 会跳过。元数据模式按论文 id 断点续写，中断后可重跑。
 
