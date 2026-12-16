@@ -132,6 +132,7 @@ def crawl_crossref_proceedings(venue: str, year: int, limit: int | None, existin
         cached = existing.get(row['id'])
         if cached and cached.get('abstract') and not row.get('abstract'):
             row['abstract'] = cached['abstract']
+            row['source'] = cached.get('source') or row['source']
         records.append(row)
         if limit and len(records) >= limit:
             break

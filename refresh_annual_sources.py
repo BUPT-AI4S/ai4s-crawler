@@ -249,7 +249,11 @@ def main():
     for e in snapshot['sources']:
         snapshot['states'][e['state']] = snapshot['states'].get(e['state'], 0) + 1
     snapshot['annual_files']['papers.json'] = digest(annual / 'papers.json')
-    snapshot['annual_files']['ai4s.json'] = digest(annual / 'ai4s.json')
+    if annual_candidates.is_split(annual):
+        snapshot['annual_files'].pop('ai4s.json', None)
+        snapshot['annual_files']['ai4s/'] = annual_candidates.digest(annual)
+    else:
+        snapshot['annual_files']['ai4s.json'] = digest(annual / 'ai4s.json')
     snapshot[note_key] = {
         'base_snapshot_at': snapshot['captured_at'],
         'checked_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),

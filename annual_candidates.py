@@ -51,6 +51,20 @@ def shard_path(year_dir: Path, venue: str) -> Path:
     return Path(year_dir) / SHARDS / f'{venue}.json'
 
 
+def digest(year_dir: Path) -> dict:
+    """Fingerprint of a split year's candidates for snapshot.json annual_files['ai4s/']."""
+    import hashlib
+    total, files, records = hashlib.sha256(), 0, 0
+    for path in sorted((Path(year_dir) / SHARDS).glob('*.json')):
+        data = path.read_bytes()
+        total.update(path.name.encode() + b'\0' + hashlib.sha256(data).hexdigest().encode() + b'\n')
+        files += 1
+        records += len(json.loads(data))
+    return {'layout': 'per_source', 'files': files, 'records': records,
+            'sha256': total.hexdigest(),
+            'sha256_scope': 'sha256 of "<file name>\\0<file sha256>\\n" lines, files sorted by name'}
+
+
 def write_shards(year_dir: Path, blocks: dict[str, list[dict]]) -> None:
     """Write the given sources' shards; a source with no candidates loses its file."""
     for venue, rows in blocks.items():
