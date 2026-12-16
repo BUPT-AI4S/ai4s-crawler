@@ -105,7 +105,7 @@ def _local_epoch(stamp):
 
 
 def service_properties(unit="academic-crawler.service"):
-    names = ['ActiveState', 'SubState', 'Result', 'ExecMainStatus', 'MemoryCurrent',
+    names = ['LoadState', 'ActiveState', 'SubState', 'Result', 'ExecMainStatus', 'MemoryCurrent',
              'MemoryMax', 'CPUQuotaPerSecUSec',
              'ExecMainStartTimestampMonotonic', 'ExecMainExitTimestampMonotonic']
     result = subprocess.run(['systemctl', 'show', unit,
@@ -152,7 +152,8 @@ class Collector:
             pass
         service = self.service_reader()
         active = service.get('ActiveState', 'unknown')
-        state = ('running' if active == 'active' else
+        state = ('inactive' if service.get('LoadState') == 'not-found' else
+                 'running' if active == 'active' else
                  'finished' if active == 'inactive' and service.get('Result') == 'success'
                  and service.get('ExecMainStatus') == '0' else
                  'failed' if active == 'failed' or service.get('Result') not in (None, 'success') else active)
@@ -384,8 +385,11 @@ class Collector:
             time.sleep(15)
 
 
-def make_handler(secret, collector, collector_2026=None):
+def make_handler(secret, collector, collector_2026=None, *, collector_2025=None, collector_2023=None):
     asset_root = Path(__file__).resolve().parent
+    collectors = {year: dashboard for year, dashboard in
+                  ((2023, collector_2023), (2024, collector), (2025, collector_2025), (2026, collector_2026))
+                  if dashboard is not None}
     assets = {'': ('index.html', 'text/html; charset=utf-8'),
               'app.js': ('app.js', 'text/javascript; charset=utf-8'),
               'style.css': ('style.css', 'text/css; charset=utf-8')}
@@ -422,8 +426,8 @@ def make_handler(secret, collector, collector_2026=None):
                 return None
             if len(parts) == 4:
                 return 2024, parts[3]
-            if len(parts) == 5 and parts[3] == '2026' and collector_2026 is not None:
-                return 2026, parts[4]
+            if len(parts) == 5 and parts[3] in ('2023', '2025', '2026') and int(parts[3]) in collectors:
+                return int(parts[3]), parts[4]
             return None
 
         def do_GET(self):
@@ -433,14 +437,20 @@ def make_handler(secret, collector, collector_2026=None):
                 return
             year, route = authorized
             if route == 'status':
-                selected = collector_2026 if year == 2026 else collector
-                self.respond(200, json.dumps(selected.snapshot, ensure_ascii=False).encode(), 'application/json; charset=utf-8')
+                self.respond(200, json.dumps(collectors[year].snapshot, ensure_ascii=False).encode(), 'application/json; charset=utf-8')
             elif route in assets:
                 name, content_type = assets[route]
                 body = (asset_root / name).read_bytes()
-                if name == 'index.html' and year == 2026:
-                    body = body.replace(b'2024', b'2026').replace(
-                        b'<a href="2026/">2026</a>', b'<a href="../">2024</a>')
+                if name == 'index.html':
+                    root = '' if year == 2024 else '../'
+                    links = []
+                    for target in collectors:
+                        if target == year:
+                            continue
+                        href = root if target == 2024 else f'{root}{target}/'
+                        links.append(f'<a href="{href}">{target}</a>')
+                    body = body.replace(b'2024', str(year).encode()).replace(
+                        b'<!-- year-links -->', ''.join(links).encode())
                 self.respond(200, body, content_type)
             else:
                 self.respond(404, b'Not found')
@@ -459,12 +469,19 @@ if __name__ == '__main__':
         raise SystemExit('MONITOR_SECRET must contain at least 32 URL-safe characters')
     data = Path(os.environ.get('ACADEMIC_DATA', '/mnt/figure/academic'))
     collector = Collector(data / 'metadata', data / 'run-manifest-2024.json', data / 'logs/crawl.log')
+    collector_2023 = Collector(data / 'metadata', data / 'run-manifest-2023.json',
+                               data / 'logs/crawl-2023.log',
+                               lambda: service_properties('academic-crawler-2023.service'))
+    collector_2025 = Collector(data / 'metadata', data / 'run-manifest-2025.json',
+                               data / 'logs/crawl-2025.log',
+                               lambda: service_properties('academic-crawler-2025.service'))
     collector_2026 = Collector(data / 'metadata', data / 'run-manifest-2026.json',
                                data / 'logs/crawl-2026.log',
                                lambda: service_properties('academic-crawler-2026.service'))
-    for dashboard in (collector, collector_2026):
+    for dashboard in (collector_2023, collector, collector_2025, collector_2026):
         threading.Thread(target=dashboard.refresh_forever, daemon=True).start()
     server = ThreadingHTTPServer(('127.0.0.1', int(os.environ.get('MONITOR_PORT', '18765'))),
-                                 make_handler(secret, collector, collector_2026))
+                                 make_handler(secret, collector, collector_2026, collector_2025=collector_2025,
+                                              collector_2023=collector_2023))
     server.daemon_threads = True
     server.serve_forever()

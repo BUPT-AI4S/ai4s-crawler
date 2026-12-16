@@ -51,6 +51,27 @@ def _blocked_error(exc: Exception) -> bool:
     return "403" in text or "Forbidden" in text or "ChallengeRequired" in text or "challenge" in text.lower()
 
 
+def _token_expired(exc: Exception) -> bool:
+    text = str(exc)
+    return "TokenExpired" in text or "'status': 401" in text or "Unauthorized" in text
+
+
+def _drop_expired_token() -> bool:
+    """Forget an expired token; True when an account login can replace it."""
+    global _client_v2, _client_v1, _logged_in
+    username, password, _ = _credentials()
+    if not (username and password):
+        return False
+    os.environ.pop("OPENREVIEW_TOKEN", None)
+    try:
+        _TOKEN_FILE.unlink()
+    except OSError:
+        pass
+    _client_v2 = _client_v1 = None
+    _logged_in = False
+    return True
+
+
 @dataclass
 class OpenReviewPaper:
     forum_id: str
@@ -351,26 +372,41 @@ def fetch_openreview_accepted(
     limit: Optional[int] = None,
 ) -> List[OpenReviewPaper]:
     """录用稿的 content.venueid 等于会议本体 id，例如 ICLR.cc/2025/Conference。"""
+    own_client = client is None
     client = client or get_openreview_client("v2")
     notes = []
+    v2_error = v1_error = None
     try:
         notes = _query_accepted(client, venue_id, limit)
     except Exception as e:
-        if _looks_like_challenge(e) and not is_logged_in():
-            raise RuntimeError(
-                "OpenReview 匿名接口被 challenge 拦截，请先登录账号"
-            ) from e
-        if _blocked_error(e):
-            raise OpenReviewBlocked("OpenReview API v2 不可用") from None
-        logger.info(f"API v2 列表失败，回退 API v1: {e}")
+        if own_client and _token_expired(e) and _drop_expired_token():
+            logger.info("OpenReview token 已过期，改用账号密码重新登录")
+            client = get_openreview_client("v2")
+            try:
+                notes = _query_accepted(client, venue_id, limit)
+                e = None
+            except Exception as retry_error:
+                e = retry_error
+        if e is not None:
+            if _looks_like_challenge(e) and not is_logged_in():
+                raise OpenReviewBlocked("OpenReview 匿名接口被 challenge 拦截") from None
+            if _blocked_error(e):
+                raise OpenReviewBlocked("OpenReview API v2 不可用") from None
+            v2_error = e
+            logger.info(f"API v2 列表失败，回退 API v1: {e}")
     if not notes:
         try:
             notes = _query_accepted(get_openreview_client("v1"), venue_id, limit) or []
         except Exception as e:
             if _blocked_error(e):
                 raise OpenReviewBlocked("OpenReview API v1 不可用") from None
+            v1_error = e
             logger.info(f"API v1 也没有结果: {e}")
             notes = []
+    if not notes and v2_error is not None and v1_error is not None:
+        # Both APIs failed (expired token, 401, outage): this is not an empty
+        # venue. Let the caller fall back instead of recording 0 papers.
+        raise OpenReviewBlocked("OpenReview API v2 与 v1 均失败")
     papers = []
     for note in notes:
         paper = _parse_note(note)

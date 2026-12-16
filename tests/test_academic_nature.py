@@ -51,7 +51,9 @@ class NatureIntegrationTests(unittest.TestCase):
             select.assert_called_once()
 
     def test_metadata_failure_continues_other_sources_but_exits_nonzero(self):
-        argv = ['academic.py', '-v', 'ncs,nmi', '-y', '2025', '--metadata-only']
+        tmp = tempfile.TemporaryDirectory()  # keep the run's abstract step off real data
+        self.addCleanup(tmp.cleanup)
+        argv = ['academic.py', '-v', 'ncs,nmi', '-y', '2025', '--metadata-only', '--metadata-dir', tmp.name]
         with patch('sys.argv', argv), patch('academic.logger'), \
                 patch('academic.crawl_metadata_venue', side_effect=[RuntimeError('failed'), []]) as crawl, \
                 patch('academic.write_run_status'), patch('academic.write_merged') as merge:

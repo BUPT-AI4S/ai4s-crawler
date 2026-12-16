@@ -417,7 +417,9 @@ def main():
                 return 'ok'
             update(venue, 'running')
             try:
-                if venue in ('iccv', 'ipmi') and args.year % 2 == 0:
+                # Biennial venues: ICCV/IPMI meet in odd years, ECCV/PPSN in even years.
+                if ((venue in ('iccv', 'ipmi') and args.year % 2 == 0) or
+                        (venue in ('eccv', 'ppsn') and args.year % 2 == 1)):
                     dest = root / _folder_name(venue) / str(args.year)
                     dest.mkdir(parents=True, exist_ok=True)
                     dump_records(dest / 'papers.json', [])

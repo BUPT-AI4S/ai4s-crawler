@@ -11,7 +11,9 @@ from conference_meta import crawl_conference
 
 class ParallelCrawlTests(unittest.TestCase):
     def test_supported_openreview_source_is_scheduled_first(self):
-        argv = ['academic.py', '-v', 'ppopp,iclr', '-y', '2024', '--metadata-only']
+        tmp = tempfile.TemporaryDirectory()  # keep the run's abstract step off real data
+        self.addCleanup(tmp.cleanup)
+        argv = ['academic.py', '-v', 'ppopp,iclr', '-y', '2024', '--metadata-only', '--metadata-dir', tmp.name]
         with patch('sys.argv', argv), patch('academic.crawl_metadata_venue') as crawl, \
                 patch('academic.write_run_status'), patch('academic.write_merged'):
             academic.main()
