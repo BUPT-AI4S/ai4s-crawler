@@ -733,7 +733,7 @@
       "state": "abstract_incomplete",
       "missing_files": [],
       "papers": 344,
-      "with_abstract": 68,
+      "with_abstract": 69,
       "ai4s": 9,
       "duplicate_ids": 0
     },
@@ -1003,7 +1003,7 @@
       "state": "abstract_incomplete",
       "missing_files": [],
       "papers": 2328,
-      "with_abstract": 824,
+      "with_abstract": 825,
       "ai4s": 131,
       "duplicate_ids": 0
     },
@@ -1165,7 +1165,7 @@
       "state": "abstract_incomplete",
       "missing_files": [],
       "papers": 5392,
-      "with_abstract": 1678,
+      "with_abstract": 1680,
       "ai4s": 164,
       "duplicate_ids": 0
     },
@@ -1552,7 +1552,7 @@
       "state": "abstract_incomplete",
       "missing_files": [],
       "papers": 900,
-      "with_abstract": 220,
+      "with_abstract": 227,
       "ai4s": 51,
       "duplicate_ids": 0
     },
@@ -1768,7 +1768,7 @@
       "state": "abstract_incomplete",
       "missing_files": [],
       "papers": 735,
-      "with_abstract": 106,
+      "with_abstract": 107,
       "ai4s": 38,
       "duplicate_ids": 0
     },
@@ -2218,7 +2218,7 @@
       "state": "abstract_incomplete",
       "missing_files": [],
       "papers": 1126,
-      "with_abstract": 318,
+      "with_abstract": 319,
       "ai4s": 34,
       "duplicate_ids": 0
     },
@@ -2290,7 +2290,7 @@
       "state": "abstract_incomplete",
       "missing_files": [],
       "papers": 447,
-      "with_abstract": 166,
+      "with_abstract": 167,
       "ai4s": 10,
       "duplicate_ids": 0
     },
@@ -2308,7 +2308,7 @@
       "state": "abstract_incomplete",
       "missing_files": [],
       "papers": 500,
-      "with_abstract": 161,
+      "with_abstract": 162,
       "ai4s": 10,
       "duplicate_ids": 0
     },
@@ -2335,7 +2335,7 @@
       "state": "abstract_incomplete",
       "missing_files": [],
       "papers": 1607,
-      "with_abstract": 321,
+      "with_abstract": 322,
       "ai4s": 10,
       "duplicate_ids": 0
     },
@@ -4726,5 +4726,24 @@
     },
     "candidates_still_missing": 307,
     "annual_papers_json": "not_updated: 组织 Git LFS 额度用尽，年度论文总表未改"
+  },
+  "roman_candidate_abstracts_2025_20261218": {
+    "scope": "AI4S 候选缺摘要补录（Elsevier）：对统计表里标记为「Elsevier 待补（需官方 API）」的候选，按 doi.org 解析出的 PII 打开 ScienceDirect 文章页，逐篇核对 Abstract 小节原文写回；source 追加 sciencedirect.com，screening_status 由 needs_abstract 改为 needs_article_type（article_type 仍为 unknown）。",
+    "method": "doi.org 解析 PII → ScienceDirect /science/article/abs/pii/<PII> 页面读取 Abstract（本机 curl 403，改用带渲染的页面抓取）；只保留 Abstract 小节原文，去 Markdown 链接/加粗。",
+    "checked_at": "2026-12-18",
+    "papers_with_abstract_added": {
+      "j-437bcb1511": 2,
+      "j-becc8fcc40": 1,
+      "j-bb97940e03": 1,
+      "j-18fb82c92b": 1,
+      "j-b9e88c9085": 1,
+      "j-8143dc670f": 1,
+      "j-3488061829": 1,
+      "j-b4ac12ae95": 1,
+      "j-704f11b185": 7
+    },
+    "candidates_still_missing": 291,
+    "no_abstract_by_article_type": [],
+    "note": "另 8 条为 Corrigendum / Retraction notice（及 1 篇撤稿论文），ScienceDirect 页面无 Abstract 小节，摘要保持 null（未编造）；2026 年 249 篇 EMBC 2026 论文集尚未上 IEEE Xplore（2026-12-18 检索 0 条），摘要仍缺。"
   }
 }
