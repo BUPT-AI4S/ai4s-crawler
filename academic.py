@@ -304,25 +304,36 @@ def crawl_metadata_venue(venue: str, year: int, limit: int | None, root: Path, *
 
 
 def write_merged(root: Path, year: int, venues=None) -> None:
-    papers = []
     ai4s = []
     if not root.exists():
         return
     folders = {_folder_name(v) for v in venues} if venues is not None else None
-    for venue_dir in sorted(path for path in root.iterdir() if path.is_dir() and not path.name.isdigit()):
-        if folders is not None and venue_dir.name not in folders:
-            continue
-        papers.extend(load_records(venue_dir / str(year) / "papers.json"))
-        ai4s.extend(load_records(venue_dir / str(year) / "ai4s.json"))
     dest = root / str(year)
-    dump_records(dest / "papers.json", papers)
+    dest.mkdir(parents=True, exist_ok=True)
+    # Stream one source at a time: a whole year in memory exceeded the server's 6 GB limit.
+    tmp, count = dest / "papers.json.tmp", 0
+    with tmp.open("w", encoding="utf-8") as stream:
+        for venue_dir in sorted(path for path in root.iterdir() if path.is_dir() and not path.name.isdigit()):
+            if folders is not None and venue_dir.name not in folders:
+                continue
+            rows = load_records(venue_dir / str(year) / "papers.json")
+            if rows:
+                stream.write((",\n" if count else "[\n") + json.dumps(rows, ensure_ascii=False, indent=2)[2:-2])
+                count += len(rows)
+            ai4s.extend(load_records(venue_dir / str(year) / "ai4s.json"))
+        stream.write("\n]" if count else "[]")
+    tmp.replace(dest / "papers.json")
     import annual_candidates
     if annual_candidates.is_split(dest):
         # 超过 GitHub 100 MB 上限的年份按来源拆成 ai4s/<来源>.json。
         annual_candidates.write_all(dest, ai4s)
     else:
         dump_records(dest / "ai4s.json", ai4s)
-    logger.info(f"汇总 {dest}: 全量 {len(papers)} 篇，AI4S {len(ai4s)} 篇")
+    logger.info(f"汇总 {dest}: 全量 {count} 篇，AI4S {len(ai4s)} 篇")
+
+
+# Conferences without an edition in a year, beyond the biennial rule in main().
+NOT_HELD = {('coling', 2023), ('naacl', 2023)}
 
 
 def write_run_status(root: Path, year: int, states: dict) -> None:
@@ -419,7 +430,8 @@ def main():
             try:
                 # Biennial venues: ICCV/IPMI meet in odd years, ECCV/PPSN in even years.
                 if ((venue in ('iccv', 'ipmi') and args.year % 2 == 0) or
-                        (venue in ('eccv', 'ppsn') and args.year % 2 == 1)):
+                        (venue in ('eccv', 'ppsn') and args.year % 2 == 1) or
+                        (venue, args.year) in NOT_HELD):
                     dest = root / _folder_name(venue) / str(args.year)
                     dest.mkdir(parents=True, exist_ok=True)
                     dump_records(dest / 'papers.json', [])
