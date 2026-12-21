@@ -313,7 +313,9 @@ class Collector:
                  'updated_at': datetime.fromtimestamp(stat.st_mtime, timezone.utc).isoformat()}
         try:
             import sqlite3
-            conn = sqlite3.connect('file:' + path.as_posix() + '?mode=ro', uri=True, timeout=1.0)
+            # immutable: take no lock. Under this service's IO limit the scan runs for a
+            # minute, and a read lock that long makes the crawler's cache writes fail.
+            conn = sqlite3.connect('file:' + path.as_posix() + '?mode=ro&immutable=1', uri=True, timeout=1.0)
             try:
                 value['rows'] = conn.execute('SELECT COUNT(*) FROM abstracts').fetchone()[0]
                 value['by_source'] = dict(conn.execute('SELECT source, COUNT(*) FROM abstracts'
