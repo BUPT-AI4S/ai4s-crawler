@@ -295,7 +295,7 @@ class Collector:
                 'recent_warnings': sum(bool(re.search(r'\|\s*WARNING\s*\|', line)) for line in lines[-60:]),
                 'recent_errors': sum(bool(re.search(r'\|\s*ERROR\s*\|', line)) for line in lines[-60:]),
                 'outputs': {'papers': str(self.root / str(year) / 'papers.json'),
-                            'ai4s': str(self.root / str(year) / 'ai4s.json')},
+                            'ai4s': str(self.root / str(year) / ('ai4s' if (self.root / str(year) / 'ai4s').is_dir() else 'ai4s.json'))},
                 'annual_merge_exists': (self.root / str(year) / 'papers.json').exists()}
 
     def cache_stats(self):

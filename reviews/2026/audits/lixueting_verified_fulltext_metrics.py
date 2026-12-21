@@ -235,7 +235,7 @@ def main():
     read = lambda path: json.loads(path.read_text())
     path = args.repo / 'reviews/monitor-data.json'
     data, audit = resolve_metrics(read(path), read(args.repo / 'reviews/2026/zch66883-lixueting.json'),
-        read(args.repo / 'metadata/2026/ai4s.json'), monitor.full_text_abstract_exemption)
+        monitor.load_candidate_records(args.repo / 'metadata/2026'), monitor.full_text_abstract_exemption)
     data, delivery_audit = resolve_zero_candidate_delivery(data, args.repo, monitor)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
     (args.repo / 'reviews/2026/lixueting-no-abstract-content-review.json').write_text(json.dumps(audit, ensure_ascii=False, indent=2) + '\n')
