@@ -387,11 +387,14 @@ class Collector:
             time.sleep(15)
 
 
-def make_handler(secret, collector, collector_2026=None, *, collector_2025=None, collector_2023=None):
+def make_handler(secret, collector, collector_2026=None, *, others=None):
+    """collector serves 2024 at the root; collector_2026 and others ({year: collector}) under /<year>/."""
     asset_root = Path(__file__).resolve().parent
-    collectors = {year: dashboard for year, dashboard in
-                  ((2023, collector_2023), (2024, collector), (2025, collector_2025), (2026, collector_2026))
-                  if dashboard is not None}
+    collectors = dict(others or {})
+    collectors[2024] = collector
+    if collector_2026 is not None:
+        collectors[2026] = collector_2026
+    collectors = dict(sorted(collectors.items()))
     assets = {'': ('index.html', 'text/html; charset=utf-8'),
               'app.js': ('app.js', 'text/javascript; charset=utf-8'),
               'style.css': ('style.css', 'text/css; charset=utf-8')}
@@ -428,7 +431,7 @@ def make_handler(secret, collector, collector_2026=None, *, collector_2025=None,
                 return None
             if len(parts) == 4:
                 return 2024, parts[3]
-            if len(parts) == 5 and parts[3] in ('2023', '2025', '2026') and int(parts[3]) in collectors:
+            if len(parts) == 5 and parts[3].isdigit() and int(parts[3]) != 2024 and int(parts[3]) in collectors:
                 return int(parts[3]), parts[4]
             return None
 
@@ -471,19 +474,17 @@ if __name__ == '__main__':
         raise SystemExit('MONITOR_SECRET must contain at least 32 URL-safe characters')
     data = Path(os.environ.get('ACADEMIC_DATA', '/mnt/figure/academic'))
     collector = Collector(data / 'metadata', data / 'run-manifest-2024.json', data / 'logs/crawl.log')
-    collector_2023 = Collector(data / 'metadata', data / 'run-manifest-2023.json',
-                               data / 'logs/crawl-2023.log',
-                               lambda: service_properties('academic-crawler-2023.service'))
-    collector_2025 = Collector(data / 'metadata', data / 'run-manifest-2025.json',
-                               data / 'logs/crawl-2025.log',
-                               lambda: service_properties('academic-crawler-2025.service'))
+    others = {}
+    for year in (2022, 2023, 2025):
+        others[year] = Collector(data / 'metadata', data / f'run-manifest-{year}.json',
+                                 data / f'logs/crawl-{year}.log',
+                                 lambda unit=f'academic-crawler-{year}.service': service_properties(unit))
     collector_2026 = Collector(data / 'metadata', data / 'run-manifest-2026.json',
                                data / 'logs/crawl-2026.log',
                                lambda: service_properties('academic-crawler-2026.service'))
-    for dashboard in (collector_2023, collector, collector_2025, collector_2026):
+    for dashboard in (collector, collector_2026, *others.values()):
         threading.Thread(target=dashboard.refresh_forever, daemon=True).start()
     server = ThreadingHTTPServer(('127.0.0.1', int(os.environ.get('MONITOR_PORT', '18765'))),
-                                 make_handler(secret, collector, collector_2026, collector_2025=collector_2025,
-                                              collector_2023=collector_2023))
+                                 make_handler(secret, collector, collector_2026, others=others))
     server.daemon_threads = True
     server.serve_forever()
