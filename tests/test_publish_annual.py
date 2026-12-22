@@ -22,13 +22,15 @@ class PublishAnnualTests(unittest.TestCase):
                                                          {'source': 'bb', 'state': 'not_held'}])
             (base / 'm.json').write_text('{"sources": ["bb", "aa"]}')
             argv = ['publish_annual.py', str(root), '--year', '2023', '--manifest', str(base / 'm.json'),
-                    '--archive', str(base / 'o.tar.gz')]
+                    '--archive', str(base / 'o.tar.gz'), '--vocabulary-commit', 'abc1234']
             with patch('sys.argv', argv):
                 publish_annual.main()
                 with self.assertRaises(SystemExit):  # captured_at is fixed once written
                     publish_annual.main()
             snapshot = json.loads((root / '2023/snapshot.json').read_text(encoding='utf-8'))
             self.assertEqual(snapshot['totals'], {'papers': 2, 'with_abstract': 1, 'ai4s': 1})
+            self.assertEqual(snapshot['vocabulary_commit'], 'abc1234')
+            self.assertEqual(snapshot['vocabulary_sha256'], publish_annual.fingerprint(publish_annual._VOCABULARY)['sha256'])
             self.assertEqual(len(json.loads((root / '2023/papers.json').read_text(encoding='utf-8'))), 2)
             with tarfile.open(base / 'o.tar.gz') as bundle:
                 self.assertNotIn('metadata/2023/papers.json', bundle.getnames())

@@ -5,6 +5,9 @@
 Reads one source at a time, so memory stays small. The archive holds the per-source files, the
 snapshot and the annual ai4s.json, but not the annual papers.json (Git LFS): the snapshot records
 its digest. `captured_at` must never change once published, so an existing snapshot is refused.
+
+--vocabulary-commit names the crawler commit whose tag-vocabulary.json screened the candidates;
+the snapshot also records the sha256 of the file actually loaded, so the two can be checked.
 """
 import argparse
 import hashlib
@@ -14,6 +17,8 @@ import tarfile
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+from ai4s_filter import _VOCABULARY
 
 NAMES = ('papers.json', 'ai4s.json')
 GITHUB_LIMIT = 100 * 1024 * 1024
@@ -72,7 +77,8 @@ def main():
     parser.add_argument('--manifest', type=Path, required=True)
     parser.add_argument('--archive', type=Path, required=True)
     parser.add_argument('--scope', default='')
-    parser.add_argument('--vocabulary-commit', default='54590d4')
+    parser.add_argument('--vocabulary-commit', required=True,
+                        help='crawler commit whose tag-vocabulary.json matches the deployed file')
     args = parser.parse_args()
     annual = args.root / str(args.year)
     if (annual / 'snapshot.json').exists():
@@ -85,7 +91,9 @@ def main():
     snapshot = {
         'year': args.year, 'scope': args.scope or f'{args.year} source manifest',
         'captured_at': datetime.now(timezone(timedelta(hours=8))).isoformat(timespec='seconds'),
-        'vocabulary_commit': args.vocabulary_commit, 'states': Counter(row['state'] for row in rows),
+        'vocabulary_commit': args.vocabulary_commit,
+        'vocabulary_sha256': fingerprint(_VOCABULARY)['sha256'] if _VOCABULARY.exists() else None,
+        'states': Counter(row['state'] for row in rows),
         'sources': rows, 'totals': {k: sum(r[k] for r in rows) for k in ('papers', 'with_abstract', 'ai4s')},
         'annual_files': {name: fingerprint(path) for name, path in stage.items()},
     }
