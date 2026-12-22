@@ -1,0 +1,71 @@
+[
+  {
+    "id": "10.1145/3578360.3580268",
+    "venue": "cc",
+    "year": 2023,
+    "track": "unverified",
+    "title": "MOD2IR: High-Performance Code Generation for a Biophysically Detailed Neuronal Simulation DSL.",
+    "authors": [
+      "George Mitenkov",
+      "Ioannis Magkanaris",
+      "Omar Awile",
+      "Pramod S. Kumbhar",
+      "Felix Schürmann",
+      "Alastair F. Donaldson"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/340/4017",
+      "https://dblp.org/pid/255/8438",
+      "https://dblp.org/pid/21/11006",
+      "https://dblp.org/pid/146/2998",
+      "https://dblp.org/pid/39/546",
+      "https://dblp.org/pid/11/5933"
+    ],
+    "abstract": "Advances in computational capabilities and large volumes of experimental data have established computer simulations of brain tissue models as an important pillar in modern neuroscience. Alongside, a variety of domain specific languages (DSLs) have been developed to succinctly express properties of these models, ensure their portability to different platforms, and provide an abstraction that allows scientists to work in their comfort zone of mathematical equations, delegating concerns about performance optimizations to downstream compilers. One of the popular DSLs in modern neuroscience is the NEURON MODeling Language (NMODL). Until now, its compilation process has been split into first transpiling NMODL to C++ and then using a C++ toolchain to emit the efficient machine code. This approach has several drawbacks including the reliance on different programming models to target heterogeneous hardware, maintainability of multiple compiler back-ends and the lack of flexibility to use the domain information for C++ code optimization. To overcome these limitations, we present MOD2IR, a new open-source code generation pipeline for NMODL. MOD2IR leverages the LLVM toolchain to target multiple CPU and GPU hardware platforms. Generating LLVM IR allows the vector extensions of modern CPU architectures to be targeted directly, producing optimized SIMD code. Additionally, this gives MOD2IR significant potential for further optimizations based on the domain information available when LLVM IR code is generated. We present experiments showing that MOD2IR is able to produce on-par execution performance using a single compiler back-end implementation compared to code generated via state-of-the-art C++ compilers, and can even surpass them by up to 1.26×. Moreover, MOD2IR supports JIT-execution of NMODL, yielding both efficient code and an on-the-fly execution workflow.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3578360.3580268",
+    "pages": "203-215",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3578360.3580268",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Compiler Construction",
+    "ccf_rank": "B",
+    "ccf_field": "软件工程/系统软件/程序设计语言",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/cc/MitenkovMAKSD23",
+    "dblp_toc": "https://dblp.org/db/conf/cc/cc2023",
+    "booktitle": "CC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]
