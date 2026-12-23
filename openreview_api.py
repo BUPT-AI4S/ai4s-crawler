@@ -279,7 +279,9 @@ def _looks_rejected(venue_text: Optional[str]) -> bool:
     if not venue_text:
         return False
     low = venue_text.lower()
-    return any(token in low for token in ("reject", "withdraw", "desk reject"))
+    # Through 2023 rejected papers keep the conference venueid and read "Submitted to ICLR 2023"
+    # or "ICLR 2022 Submitted".
+    return any(token in low for token in ("reject", "withdraw", "submitted"))
 
 
 def _parse_note(note: Any) -> OpenReviewPaper:

@@ -213,7 +213,12 @@ def _crawl_one_metadata(venue: str, year: int, limit: int | None, existing: dict
         try:
             # The SDK has a shared authenticated client; public fallbacks run outside this lock.
             with _OPENREVIEW_LOCK:
-                return fetch_openreview_records(resolve_venue_id(key, year), folder, year, limit=limit)
+                found = fetch_openreview_records(resolve_venue_id(key, year), folder, year, limit=limit)
+            if found or key not in CONFERENCES:
+                return found
+            # e.g. ICML 2022: decisions were never public on OpenReview, the papers are in PMLR.
+            logger.warning(f"{folder} {year} 的 OpenReview 没有录用论文，改用 DBLP")
+            return crawl_conference(key, year, limit, existing, on_new)
         except OpenReviewBlocked:
             logger.warning(f"{folder} {year} 的 OpenReview 不可用，改用公开会议页面")
             return crawl_virtual(folder, year, limit, existing, on_new)
