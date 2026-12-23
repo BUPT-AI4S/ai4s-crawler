@@ -1,0 +1,887 @@
+[
+  {
+    "id": "10.1145/3545008.3545054",
+    "venue": "icpp",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Exploiting CXL-based Memory for Distributed Deep Learning.",
+    "authors": [
+      "Moiz Arif",
+      "Kevin Assogba",
+      "M. Mustafa Rafique",
+      "Sudharshan Vazhkudai"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/193/8904",
+      "https://dblp.org/pid/218/7041",
+      "https://dblp.org/pid/32/5404",
+      "https://dblp.org/pid/v/SudharshanSVazhkudai"
+    ],
+    "abstract": "Deep learning (DL) is being widely used to solve complex problems in scientific applications from diverse domains, such as weather forecasting, medical diagnostics, and fluid dynamics simulation. DL applications consume a large amount of data using large-scale high-performance computing (HPC) systems to train a given model. These workloads have large memory and storage requirements that typically go beyond the limited amount of main memory available on an HPC server. This significantly increases the overall training time as the input training data and model parameters are frequently swapped to slower storage tiers during the training process. In this paper, we use the latest advancements in the memory subsystem, specifically Compute Express Link (CXL), to provide additional memory and fast scratch space for DL workloads to reduce the overall training time while enabling DL jobs to efficiently train models using data that is much larger than the installed system memory. We propose a framework, called DeepMemoryDL, that manages the allocation of additional CXL-based memory, introduces a fast intermediate storage tier, and provides intelligent prefetching and caching mechanisms for DL workloads. We implement and integrate DeepMemoryDL with a popular DL platform, TensorFlow, to show that our approach reduces read and write latencies, improves the overall I/O throughput, and reduces the training time. Our evaluation shows a performance improvement of up to 34% and 27% compared to the default TensorFlow platform and CXL-based memory expansion approaches, respectively.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3545008.3545054",
+    "pages": "19:1-19:11",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3545008.3545054",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icpp/ArifARV22",
+    "dblp_toc": "https://dblp.org/db/conf/icpp/icpp2022",
+    "booktitle": "ICPP",
+    "ai4s_hits": [
+      "weather forecast",
+      "weather forecasting"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "流体动力学模拟",
+      "天气预报",
+      "深度学习"
+    ],
+    "ai4s_tags": [
+      "AI for 数理科学",
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "dynamical systems",
+      "weather forecasting"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "dynamical systems"
+        ],
+        "AI for 地球宇宙科学": [
+          "weather forecasting"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3545008.3545050",
+    "venue": "icpp",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Distributed-Memory Parallel Contig Generation for De Novo Long-Read Genome Assembly.",
+    "authors": [
+      "Giulia Guidi",
+      "Gabriel Raulet",
+      "Daniel Rokhsar",
+      "Leonid Oliker",
+      "Katherine A. Yelick",
+      "Aydin Buluç"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/183/8439",
+      "https://dblp.org/pid/324/2308",
+      "https://dblp.org/pid/25/1021",
+      "https://dblp.org/pid/74/1801",
+      "https://dblp.org/pid/y/KAYelick",
+      "https://dblp.org/pid/80/1552"
+    ],
+    "abstract": "De novo genome assembly, i.e., rebuilding the sequence of an unknown genome from redundant and erroneous short sequences, is a key but computationally intensive step in many genomics pipelines. The exponential growth of genomic data is increasing the computational demand and requires scalable, high-performance approaches. In this work, we present a novel distributed memory algorithm that, from a string graph representation of the genome and using sparse matrices, generates the contig set, i.e., overlapping sequences that form a map representing a region of a chromosome. Using matrix abstraction, we mask branches in the string graph, and compute the connected component to group genomic sequences that belong to the same linear chain (i.e., contig). Then, we perform multiway number partitioning to minimize the load imbalance in local assembly, i.e., concatenation of sequences from a given contig. Based on the assignment obtained by partitioning, we compute the induce subgraph function to redistribute sequences between processes, resulting in a set of local sparse matrices. Finally, we traverse each matrix using depth-first search to concatenate sequences. Our algorithm shows good scaling with parallel efficiency up to 80% on 128 nodes, resulting in uniform genome coverage and showing promising results in terms of assembly quality. Our contig generation algorithm localizes the assembly process to significantly reduce the amount of computation spent on this step. Our work is a step forward for efficient de novo long read assembly of large genomes in a distributed memory.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3545008.3545050",
+    "pages": "82:1-82:11",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3545008.3545050",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icpp/GuidiRROYB22",
+    "dblp_toc": "https://dblp.org/db/conf/icpp/icpp2022",
+    "booktitle": "ICPP",
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3545008.3545070",
+    "venue": "icpp",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Parallel Network Slicing for Multi-SP Services.",
+    "authors": [
+      "Rongxin Han",
+      "Dezhi Chen 0001",
+      "Song Guo 0001",
+      "Xiaoyuan Fu",
+      "Jingyu Wang 0001",
+      "Qi Qi 0001",
+      "Jianxin Liao"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/337/7485",
+      "https://dblp.org/pid/01/2409-1",
+      "https://dblp.org/pid/01/267-1",
+      "https://dblp.org/pid/10/575",
+      "https://dblp.org/pid/37/2749-1",
+      "https://dblp.org/pid/80/6406-1",
+      "https://dblp.org/pid/60/4951"
+    ],
+    "abstract": "Network slicing is rapidly prevailing in edge cloud, which provides computing, network and storage resources for various services. When the multiple service providers (SPs) respond to their tenants in parallel, individual decisions on the dynamic and shared edge cloud may lead to resource conflicts. The resource conflicts problem can be formulated as a multi-objective constrained optimization model; however, it is challenging to solve it due to the complexity of resource interactions caused by co-existing multi-SP policies. Therefore, we propose a CommDRL scheme based on multi-agent deep reinforcement learning (MADRL) and multi-agent communication to tackle the challenge. CommDRL can coordinate network resources between SPs with less overhead. Moreover, we design the neurons hotplugging learning in CommDRL to deal with dynamic edge cloud, which realizes scalability without a high cost of model retraining. Experiments demonstrate that CommDRL can successfully obtain deployment policies and easily adapt to various network scales. It improves the accepted requests by 7.4%, reduces resource conflicts by 14.5%, and shortens the model convergence time by 83.3%.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3545008.3545070",
+    "pages": "56:1-56:11",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3545008.3545070",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icpp/HanCGF00L22",
+    "dblp_toc": "https://dblp.org/db/conf/icpp/icpp2022",
+    "booktitle": "ICPP",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "强化学习",
+      "深度强化学习"
+    ],
+    "ai4s_tags": [
+      "科学智能体",
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "AI agent",
+      "neuroscience",
+      "reinforcement learning"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学智能体": [
+          "AI agent"
+        ],
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": [
+        "reinforcement learning"
+      ]
+    }
+  },
+  {
+    "id": "10.1145/3545008.3545092",
+    "venue": "icpp",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Accelerating Parallel First-Principles Excited-State Calculation by Low-Rank Approximation with K-Means Clustering.",
+    "authors": [
+      "Qingcai Jiang",
+      "Jielan Li",
+      "Junshi Chen 0003",
+      "Xinming Qin",
+      "Lingyun Wan",
+      "Jinlong Yang 0003",
+      "Jie Liu 0069",
+      "Wei Hu 0006",
+      "Hong An"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/262/1511",
+      "https://dblp.org/pid/328/8608",
+      "https://dblp.org/pid/120/1745-3",
+      "https://dblp.org/pid/260/9001",
+      "https://dblp.org/pid/275/8496",
+      "https://dblp.org/pid/78/11310-3",
+      "https://dblp.org/pid/03/2134-69",
+      "https://dblp.org/pid/52/173-6",
+      "https://dblp.org/pid/73/5552"
+    ],
+    "abstract": "First-principles time-dependent density functional theory (TDDFT) is a powerful tool to accurately describe the excited-state properties of molecules and solids in condensed matter physics, computational chemistry and materials science. However, a perceived drawback in TDDFT calculations is its ultrahigh computational cost and large memory usage especially for plane-wave basis set, confining its applications to large systems containing thousands of atoms. Here, we present a massively parallel implementation of linear-response TDDFT (LR-TDDFT) and reduce the complexity to by combining K-Means clustering based low-rank approximation with iterative eigensolve algorithm. Furthermore, we carefully design the parallel data and task distribution schemes to accommodate with the physical nature in different steps of the computation, also, several optimization methods are employed to effectively handle the matrix operations and data communications of constructing and diagonalizing the LR-TDDFT Hamiltonian. In particular, our method can significantly reduce the cost of computation and memory by nearly 2 orders of magnitude compared to conventional LR-TDDFT calculations. Numerical results demonstrate that our implementation can gain an overall speedup of 10x and efficiently scale up to 12,288 CPU cores for large systems up to 4,096 atoms within dozens of seconds.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3545008.3545092",
+    "pages": "85:1-85:11",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3545008.3545092",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icpp/JiangLCQWYLHA22",
+    "dblp_toc": "https://dblp.org/db/conf/icpp/icpp2022",
+    "booktitle": "ICPP",
+    "ai4s_hits": [
+      "density functional",
+      "materials science",
+      "\\bmolecules?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "低秩逼近",
+      "聚类"
+    ],
+    "ai4s_tags": [
+      "AI for 数理科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "dynamical systems",
+      "molecule",
+      "materials",
+      "density functional theory"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "dynamical systems"
+        ],
+        "AI for 物质科学": [
+          "molecule",
+          "materials",
+          "density functional theory"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3545008.3545033",
+    "venue": "icpp",
+    "year": 2022,
+    "track": "unverified",
+    "title": "BWA-MEM-SCALE: Accelerating Genome Sequence Mapping on Commodity Servers.",
+    "authors": [
+      "Changdae Kim 0001",
+      "Kwangwon Koh",
+      "Taehoon Kim 0001",
+      "Daegyu Han",
+      "Jiwon Seo 0002"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/26/9796-1",
+      "https://dblp.org/pid/232/0770",
+      "https://dblp.org/pid/49/6795-1",
+      "https://dblp.org/pid/252/7084",
+      "https://dblp.org/pid/27/229-2"
+    ],
+    "abstract": "As advances in Next-Generation Sequencing have made genome sequence data generation faster and cheaper, the acceleration of genome sequence mapping to the reference genome becomes an increasingly important problem. Much effort has been made to improve the performance of the sequence mapping process. In this paper, we propose BWA-MEM-SCALE which offers software-based acceleration techniques that fully utilize system resources to speed up genome sequence mapping. BWA-MEM-SCALE has two optimization mechanisms that exploit the system memory resource; Exact Match Filter (EMF) finds the input reads that match in full-length to the reference genome so that the expensive mapping process is bypassed for those reads. FM-index Accelerator (FMA) skips the prefix of sequences in seed matching with pre-assembled data. Moreover, we fully utilize the CPU cores in the system by carefully pipelining the mapping process and using in-memory index store. We implement the proposed mechanisms on BWA-MEM2 which is the state-of-the-art sequence mapping software. The evaluation shows that BWA-MEM-SCALE achieves substantial speedup compared to BWA-MEM2 when the system has a sufficient amount of resources. For example, with additional 104GB of memory, BWA-MEM-SCALE gives up to 3.32X speedup over BWA-MEM2. Because we support partially deploying the acceleration techniques, BWA-MEM-SCALE speeds up the mapping performance in proportion to the available system resource. Source-code: https://github.com/etri/bwa-mem-scale",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3545008.3545033",
+    "pages": "83:1-83:12",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3545008.3545033",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icpp/KimKKHS22",
+    "dblp_toc": "https://dblp.org/db/conf/icpp/icpp2022",
+    "booktitle": "ICPP",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3545008.3545019",
+    "venue": "icpp",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Regularizing Sparse and Imbalanced Communications for Voxel-based Brain Simulations on Supercomputers.",
+    "authors": [
+      "Yuhao Liu 0008",
+      "Xin Du 0002",
+      "Zhihui Lu 0002",
+      "Qiang Duan 0002",
+      "Jianfeng Feng",
+      "Minglong Wang",
+      "Jie Wu 0003"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/139/8699-8",
+      "https://dblp.org/pid/18/4833-2",
+      "https://dblp.org/pid/51/4748",
+      "https://dblp.org/pid/67/6644-2",
+      "https://dblp.org/pid/19/6212",
+      "https://dblp.org/pid/337/7367",
+      "https://dblp.org/pid/w/JieWu3"
+    ],
+    "abstract": "Inter-process communications form a performance bottleneck for large-scale brain simulations. The sparse and imbalanced communication patterns of human brain make it particularly challenging to design a communication system for supporting large-scale brain simulations. In this paper, we tackle the communication challenges posed by large-scale brain simulations with sparse and imbalanced communication patterns. We design a virtual communication topology with a merge and forward algorithm that exploits the sparsity to regularize inter-process communications. To balance the communication loads of different processes, we formulate voxel partition in brain simulations as a k-way graph partition problem and propose a constrained deterministic greedy algorithm to solve the problem effectively. We conducted extensive simulation experiments for evaluating the performance of the proposed communication scheme and found that the proposed method may significantly reduce communication overheads and shorten simulation time for large-scale brain models.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3545008.3545019",
+    "pages": "81:1-81:11",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3545008.3545019",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icpp/LiuD0DFW022",
+    "dblp_toc": "https://dblp.org/db/conf/icpp/icpp2022",
+    "booktitle": "ICPP",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3545008.3545016",
+    "venue": "icpp",
+    "year": 2022,
+    "track": "unverified",
+    "title": "ParallelDualSPHysics: supporting efficient parallel fluid simulations through MPI-enabled SPH method.",
+    "authors": [
+      "Sifan Long",
+      "Xiaowei Guo",
+      "Xiaokang Fan",
+      "Chao Li 0070",
+      "Kelvin K. L. Wong",
+      "Ran Zhao",
+      "Yi Liu 0083",
+      "Sen Zhang",
+      "Canqun Yang"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/226/5805",
+      "https://dblp.org/pid/59/6422",
+      "https://dblp.org/pid/174/4960",
+      "https://dblp.org/pid/66/190-70",
+      "https://dblp.org/pid/358/9868",
+      "https://dblp.org/pid/43/8539",
+      "https://dblp.org/pid/97/4626-83",
+      "https://dblp.org/pid/57/6221",
+      "https://dblp.org/pid/92/2942"
+    ],
+    "abstract": "Smoothed Particle Hydrodynamics (SPH) is a classical mesh-free particle method which has been successfully applied in the field of Computational Fluid Dynamics (CFD). Its advantages over traditional mesh-based methods have made it very popular in simulating problems involving large deformation and free-surface flow. The high computational cost of the SPH method has obstructed its vast application. A lot of research effort has been devoted to accelerating the SPH method using GPU and multi threading. However, developing efficient parallel SPH algorithms on modern high-performance computers (HPCs) remains significantly challenging, especially for simulating real-world engineering problems involving hundreds of millions of particles. In this paper, we proposed an MPI-enabled parallel SPH algorithm and developed the ParallelDualSPHysics1, an open-source software supporting efficient parallel fluid simulations. Based on an efficient domain decomposition scheme, the essential data structure and algorithms of DualSPHysics were refactored to build the parallel version. For collaborating with evenly distributed particles on a distributed-memory HPC system, the parallel particle interaction and particle update modules were introduced, which enabled the SPH solver to synchronize computations among multiple processors using MPI. In addition, the redesigned pre-processing and post-processing capabilities of the ParallelDualSPHysics supported the applications of this software in a wide range of areas. Real-life test cases with up to 120 million particles were simulated and analyzed on a modern HPC system. The results showed that the parallel efficiency of ParallelDualSPHysics exceeds 90 with up to 1024 CPU cores. It indicated that ParallelDualSPHysics has the potential for large-scale engineering applications.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3545008.3545016",
+    "pages": "86:1-86:11",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3545008.3545016",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icpp/LongGFLWZLZY22",
+    "dblp_toc": "https://dblp.org/db/conf/icpp/icpp2022",
+    "booktitle": "ICPP",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "光滑粒子流体动力学",
+      "区域分解"
+    ],
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "dynamical systems",
+      "computational fluid dynamics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "dynamical systems",
+          "computational fluid dynamics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3547276.3548629",
+    "venue": "icpp",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Cygnus - World First Multihybrid Accelerated Cluster with GPU and FPGA Coupling.",
+    "authors": [
+      "Taisuke Boku",
+      "Norihisa Fujita",
+      "Ryohei Kobayashi 0001",
+      "Osamu Tatebe"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/26/1323",
+      "https://dblp.org/pid/145/0600",
+      "https://dblp.org/pid/125/2868-1",
+      "https://dblp.org/pid/51/3802"
+    ],
+    "abstract": "In this paper, we describe the concept, system architecture, supporting system software, and applications on our world-first supercomputer with multihybrid accelerators using GPU and FPGA coupling, named Cygnus, which runs at Center for Computational Sciences, University of Tsukuba. A special group of 32 nodes is configured as a multihybrid accelerated computing system named Albireo part although Cygnus is constructed with over 80 computation nodes as a GPU-accelerated PC cluster. Each node of the Albireo part is equipped with four NVIDIA V100 GPU cards and two Intel Stratix10 FPGA cards in addition to two sockets of Intel Xeon Gold CPU where all nodes are connected by four lanes of InfiniBand HDR100 interconnection HCA in the full bisection bandwidth of NVIDIA HDR200 switches. Beside this ordinary interconnection network, all FPGA cards in Albireo part are connected by a special 2-Dimensional Torus network with direct optical links on each FPGA for constructing a very high throughput and low latency of FPGA-centric interconnection network. To the best of our knowledge, Cygnus is the world’s first production-level PC cluster to realize multihybrid acceleration with the GPU and FPGA combination. Unlike other GPU-accelerated clusters, users can program parallel codes where each process exploits both or either of the GPU and/or FPGA devices based on the characteristics of their applications. We developed various supporting system software such as inter-FPGA network routing system, DMA engine for GPU-FPGA direct communication managed by FPGA, and multihybrid accelerated programming framework because the programming method of such a complicated system has not been standardized. Further, we developed the first real application on Cygnus for fundamental astrophysics simulation to fully utilize GPU and FPGA together for very efficient acceleration. We describe the overall concept and construction of the Cygnus cluster with a brief introduction of the several underlying hardware and software research studies that have already been published. We summarize how such a concept of GPU/FPGA coworking will usher in a new era of accelerated supercomputing.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3547276.3548629",
+    "pages": "8:1",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3547276.3548629",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icppw/BokuFKT22",
+    "dblp_toc": "https://dblp.org/db/conf/icppw/icppw2022",
+    "booktitle": "ICPP Workshops",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "astronomy"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 地球宇宙科学": [
+          "astronomy"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3547276.3548514",
+    "venue": "icpp",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Application Showcases for TVM with NeuroPilot on Mobile Devices.",
+    "authors": [
+      "Sheng-Yuan Cheng",
+      "Chun-Ping Chung",
+      "Robert Lai",
+      "Jenq-Kuen Lee"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/337/7624",
+      "https://dblp.org/pid/337/7509",
+      "https://dblp.org/pid/58/6068",
+      "https://dblp.org/pid/42/3701"
+    ],
+    "abstract": "With the increasing demand for machine learning inference on mobile devices, more platforms are emerging to provide AI inferences on mobile devices. One of the popular ones is TVM, which is an end-to-end AI compiler. The major drawback is TVM doesn’t support all manufacturer-supplied accelerators. On the other hand, an AI solution for MediaTek’s platform, NeuroPilot, offers inference on mobile devices with high performance. Nevertheless, NeuroPilot does not support all of the common machine learning frameworks. Therefore, we want to take advantage of both sides. This way, the solution could accept a variety of machine learning frameworks, including Tensorflow, Pytorch, ONNX, and MxNet and utilize the AI accelerator from MediaTek. We adopt the TVM BYOC flow to implement the solution. In order to illustrate the ability to accept different machine learning frameworks for different tasks, we used three different models to build an application showcase in this work: the face anti-spoofing model from PyTorch, the emotion detection model from Keras, and the object detection model from Tflite. Since these models have dependencies while running inference, we propose a prototype of pipeline algorithm to improve the inference performance of the application showcase.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3547276.3548514",
+    "pages": "11:1-11:8",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3547276.3548514",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icppw/ChengCLL22",
+    "dblp_toc": "https://dblp.org/db/conf/icppw/icppw2022",
+    "booktitle": "ICPP Workshops",
+    "ai4s_hits": [],
+    "ai4s_reason": "review_vocabulary",
+    "ai4s_vocabulary_hits": [
+      "机器学习",
+      "目标检测"
+    ],
+    "ai4s_tags": [],
+    "ai4s_keywords": [],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "unclassified",
+      "evidence": {},
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3547276.3548634",
+    "venue": "icpp",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Towards a GPU accelerated selective sparsity multilayer perceptron algorithm using K-Nearest Neighbors search.",
+    "authors": [
+      "Bruno Henrique Meyer",
+      "Wagner M. Nunan Zola"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/275/7231",
+      "https://dblp.org/pid/162/0882"
+    ],
+    "abstract": "The use of artificial neural networks and deep learning is common in several areas of knowledge. In many situations, it is necessary to use neural networks with many neurons. For example, the Extreme Classification problems can use neural networks that process more than 500,000 classes and inputs with more than 100,000 dimensions, which can make the training process unfeasible due to the high computational cost required. To overcome this limitation, several techniques were proposed in past works, such as the SLIDE algorithm, whose implementation is based on the construction of hash tables and on CPU parallelism. This work proposes the SLIDE-GPU, which replaces the use of hash tables by algorithms that use GPU to search for approximate neighbors, or approximate nearest neighbors (ANN) search. In addition, SLIDE-GPU also proposes the use of GPU to accelerate the activation step of neural networks. Among the experiments carried out, it was possible to notice a training process acceleration of up to 268% in execution time considering the inference accuracy, although currently maintaining the backpropagation phase with CPU processing. This suggests that further acceleration can be obtained in future work, by using massive parallelism in the entire process. The ANN-based technique provides better inference accuracy at each epoch, which helps producing the global acceleration, besides using the GPU in the neuron activation step. The GPU neuron activation acceleration reached a 28.09 times shorter execution time compared to the CPU implementation on this step alone.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3547276.3548634",
+    "pages": "22:1-22:5",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3547276.3548634",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icppw/MeyerZ22",
+    "dblp_toc": "https://dblp.org/db/conf/icppw/icppw2022",
+    "booktitle": "ICPP Workshops",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "多层感知机",
+      "深度学习",
+      "神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3547276.3548632",
+    "venue": "icpp",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Frequency Recovery in Power Grids using High-Performance Computing.",
+    "authors": [
+      "Vishwas Rao",
+      "Anirudh Subramanyam",
+      "Michel Schanen",
+      "Youngdae Kim",
+      "Ignas Satkauskas",
+      "Mihai Anitescu"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/115/9034",
+      "https://dblp.org/pid/168/9121",
+      "https://dblp.org/pid/30/8770",
+      "https://dblp.org/pid/57/574",
+      "https://dblp.org/pid/265/5238",
+      "https://dblp.org/pid/67/4808"
+    ],
+    "abstract": "Maintaining electric power system stability is paramount, especially in extreme contingencies involving unexpected outages of multiple generators or transmission lines that are typical during severe weather events. Such outages often lead to large supply-demand mismatches followed by subsequent system frequency deviations from their nominal value. The extent of frequency deviations is an important metric of system resilience, and its timely mitigation is a central goal of power system operation and control. This paper develops a novel nonlinear model predictive control (NMPC) method to minimize frequency deviations when the grid is affected by an unforeseen loss of multiple components. Our method is based on a novel multi-period alternating current optimal power flow (ACOPF) formulation that accurately models both nonlinear electric power flow physics and the primary and secondary frequency response of generator control mechanisms. We develop a distributed parallel Julia package for solving the large-scale nonlinear optimization problems that result from our NMPC method and thereby address realistic test instances on existing high-performance computing architectures. Our method demonstrates superior performance in terms of frequency recovery over existing industry practices, where generator levels are set based on the solution of single-period classical ACOPF models.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3547276.3548632",
+    "pages": "20:1-20:6",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3547276.3548632",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icppw/RaoSSKSA22",
+    "dblp_toc": "https://dblp.org/db/conf/icppw/icppw2022",
+    "booktitle": "ICPP Workshops",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "weather forecasting"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 地球宇宙科学": [
+          "weather forecasting"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3547276.3548444",
+    "venue": "icpp",
+    "year": 2022,
+    "track": "unverified",
+    "title": "The OpenMP Cluster Programming Model.",
+    "authors": [
+      "Hervé Yviquel",
+      "Márcio Machado Pereira",
+      "Emilio Francesquini",
+      "Guilherme Valarini",
+      "Gustavo Leite",
+      "Pedro Henrique Di Francia Rosso",
+      "Rodrigo Ceccato",
+      "Carla Cusihualpa",
+      "Vitoria Dias",
+      "Sandro Rigo",
+      "Alan Souza",
+      "Guido Araujo"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/21/10574",
+      "https://dblp.org/pid/144/4917",
+      "https://dblp.org/pid/121/4593",
+      "https://dblp.org/pid/294/0916",
+      "https://dblp.org/pid/166/4441",
+      "https://dblp.org/pid/318/1310",
+      "https://dblp.org/pid/324/2889",
+      "https://dblp.org/pid/324/2954",
+      "https://dblp.org/pid/324/2730",
+      "https://dblp.org/pid/79/2208",
+      "https://dblp.org/pid/150/9939",
+      "https://dblp.org/pid/a/GuidoAraujo"
+    ],
+    "abstract": "Despite the various research initiatives and proposed programming models, efficient solutions for parallel programming in HPC clusters still rely on a complex combination of different programming models (e.g., OpenMP and MPI), languages (e.g., C++ and CUDA), and specialized runtimes (e.g., Charm++ and Legion). On the other hand, task parallelism has shown to be an efficient and seamless programming model for clusters. This paper introduces OpenMP Cluster (OMPC), a task-parallel model that extends OpenMP for cluster programming. OMPC leverages OpenMP’s offloading standard to distribute annotated regions of code across the nodes of a distributed system. To achieve that it hides MPI-based data distribution and load-balancing mechanisms behind OpenMP task dependencies. Given its compliance with OpenMP, OMPC allows applications to use the same programming model to exploit intra- and inter-node parallelism, thus simplifying the development process and maintenance. We evaluated OMPC using Task Bench, a synthetic benchmark focused on task parallelism, comparing its performance against other distributed runtimes. Experimental results show that OMPC can deliver up to 1.53x and 2.43x better performance than Charm++ on CCR and scalability experiments, respectively. Experiments also show that OMPC performance weakly scales for both Task Bench and a real-world seismic imaging application.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3547276.3548444",
+    "pages": "17:1-17:11",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3547276.3548444",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icppw/YviquelPFVLRCCD22",
+    "dblp_toc": "https://dblp.org/db/conf/icppw/icppw2022",
+    "booktitle": "ICPP Workshops",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "earth system"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 地球宇宙科学": [
+          "earth system"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

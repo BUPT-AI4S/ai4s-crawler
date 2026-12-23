@@ -1,0 +1,423 @@
+[
+  {
+    "id": "10.1145/3490422.3502358",
+    "venue": "fpga",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Accelerating SSSP for Power-Law Graphs.",
+    "authors": [
+      "Yuze Chi",
+      "Licheng Guo",
+      "Jason Cong"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/169/9784",
+      "https://dblp.org/pid/226/3843",
+      "https://dblp.org/pid/c/JasonCong"
+    ],
+    "abstract": "The single-source shortest path (SSSP) problem is one of the most important and well-studied graph problems widely used in many application domains, such as road navigation, neural image reconstruction, and social network analysis. Although we have known various SSSP algorithms for decades, implementing one for large-scale power-law graphs efficiently is still highly challenging today, because ① a work-efficient SSSP algorithm requires priority-order traversal of graph data, ② the priority queue needs to be scalable both in throughput and capacity, and ③ priority-order traversal requires extensive random memory accesses on graph data. In this paper, we present SPLAG to accelerate SSSP for power-law graphs on FPGAs. SPLAG uses a coarse-grained priority queue (CGPQ) to enable high-throughput priority-order graph traversal with a large frontier. To mitigate the high-volume random accesses, SPLAG employs a customized vertex cache (CVC) to reduce off-chip memory access and improve the throughput to read and update vertex data. Experimental results on various synthetic and real-world datasets show up to a 4.9× speedup over state-of-the-art SSSP accelerators, a 2.6× speedup over 32-thread CPU running at 4.4 GHz, and a 0.9× speedup over an A100 GPU that has 4.1× power budget and 3.4× HBM bandwidth. Such a high performance would place SPLAG in the 14th position of the Graph 500 benchmark for data intensive applications (the highest using a single FPGA) with only a 45 W power budget. SPLAG is written in high-level synthesis C++ and is fully parameterized, which means it can be easily ported to various different FPGAs with different configurations. SPLAG is open-source at https://github.com/UCLA-VAST/splag.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3490422.3502358",
+    "pages": "190-200",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3490422.3502358",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/ChiGC22",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2022",
+    "booktitle": "FPGA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "图像重建"
+    ],
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "social networks"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "social networks"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3490422.3502367",
+    "venue": "fpga",
+    "year": 2022,
+    "track": "unverified",
+    "title": "N3H-Core: Neuron-designed Neural Network Accelerator via FPGA-based Heterogeneous Computing Cores.",
+    "authors": [
+      "Yu Gong",
+      "Zhihan Xu",
+      "Zhezhi He",
+      "Weifeng Zhang 0003",
+      "Xiaobing Tu",
+      "Xiaoyao Liang",
+      "Li Jiang 0002"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/76/3005",
+      "https://dblp.org/pid/89/4436",
+      "https://dblp.org/pid/184/1264",
+      "https://dblp.org/pid/19/949-3",
+      "https://dblp.org/pid/309/5944",
+      "https://dblp.org/pid/88/6436",
+      "https://dblp.org/pid/45/4954-2"
+    ],
+    "abstract": "Accelerating the neural network inference by FPGA has emerged as a popular option, since the reconfigurability and high performance computing capability of FPGA intrinsically satisfies the computation demand of the fast-evolving neural algorithms. However, the popular neural accelerators on FPGA (e.g., Xilinx DPU) mainly utilize the DSP resources for constructing their processing units, while the rich LUT resources are not well exploited. Via the software-hardware co-design approach, in this work, we develop an FPGA-based heterogeneous computing system for neural network acceleration. From the hardware perspective, the proposed accelerator consists of DSP- and LUT-based GEneral Matrix-Multiplication (GEMM) computing cores, which forms the entire computing system in a heterogeneous fashion. The DSP- and LUT-based GEMM cores are computed w.r.t a unified Instruction Set Architecture (ISA) and unified buffers. Along the data flow of the neural network inference path, the computation of the convolution/fully-connected layer is split into two portions, handled by the DSP- and LUT-based GEMM cores asynchronously. From the software perspective, we mathematically and systematically model the latency and resource utilization of the proposed heterogeneous accelerator, regarding varying system design configurations. Through leveraging the reinforcement learning technique, we construct a framework to achieve end-to-end selection and optimization of the design specification of target heterogeneous accelerator, including workload split strategy, mixed-precision quantization scheme, and resource allocation of DSP- and LUT-core. In virtue of the proposed design framework and heterogeneous computing system, our design outperforms the state-of-the-art Mix&Match design with latency reduced by 1.12-1.32x with higher inference accuracy. The N3H-core is open-sourced at: https://github.com/elliothe/N3H_Core.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3490422.3502367",
+    "pages": "112-122",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3490422.3502367",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/GongXHZTLJ22",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2022",
+    "booktitle": "FPGA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "强化学习",
+      "神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience",
+      "reinforcement learning"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": [
+        "reinforcement learning"
+      ]
+    }
+  },
+  {
+    "id": "10.1145/3490422.3502366",
+    "venue": "fpga",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Co-Design for Energy Efficient and Fast Genomic Search: Interleaved Bloom Filter on FPGA.",
+    "authors": [
+      "Marius Knaust",
+      "Enrico Seiler",
+      "Knut Reinert",
+      "Thomas Steinke 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/128/9303",
+      "https://dblp.org/pid/226/4905",
+      "https://dblp.org/pid/10/884",
+      "https://dblp.org/pid/73/4025-1"
+    ],
+    "abstract": "Next-Generation Sequencing technologies generate a vast and exponentially increasing amount of sequence data. The Interleaved Bloom Filter (IBF) is a novel indexing data structure which is state-of-the-art for distributing approximate queries with an in-memory data structure. With it, a main task of sequence analysis pipelines, (approximately) searching large reference data sets for sequencing reads or short sequence patterns like genes, can be significantly accelerated. To meet performance and energy-efficiency requirements, we chose a co-design approach of the IBF data structure on the FPGA platform. Further, our OpenCL-based implementation allows a seamless integration into the widely used SeqAn C++ library for biological sequence analysis. Our algorithmic design and optimization strategy takes advantage of FPGA-specific features like shift register and the parallelization potential of many bitwise operations. We designed a well-chosen schema to partition data across the different memory domains on the FPGA platform using the Shared Virtual Memory concept. We can demonstrate significant improvements in energy efficiency of up to 19 times and in performance of up to 5.6 times, respectively, compared to a well-tuned, multithreaded CPU reference.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3490422.3502366",
+    "pages": "180-189",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3490422.3502366",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/KnaustSR022",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2022",
+    "booktitle": "FPGA",
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3490422.3502359",
+    "venue": "fpga",
+    "year": 2022,
+    "track": "unverified",
+    "title": "HP-GNN: Generating High Throughput GNN Training Implementation on CPU-FPGA Heterogeneous Platform.",
+    "authors": [
+      "Yi-Chien Lin",
+      "Bingyi Zhang",
+      "Viktor K. Prasanna"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/15/2124",
+      "https://dblp.org/pid/18/267",
+      "https://dblp.org/pid/p/ViktorKPrasanna"
+    ],
+    "abstract": "Graph Neural Networks (GNNs) have shown great success in many applications such as recommendation systems, molecular property prediction, traffic prediction, etc. Recently, CPU-FPGA heterogeneous platforms have been used to accelerate many applications by exploiting customizable data path and abundant user-controllable on-chip memory resources of FPGAs. Yet, accelerating and deploying GNN training on such platforms requires not only expertise in hardware design but also substantial development efforts. We propose HP-GNN, a novel framework that generates high throughput GNN training implementations on a given CPU-FPGA platform that can benefit both application developers and machine learning researchers. HP-GNN takes GNN training algorithms, GNN models as the inputs, and automatically performs hardware mapping onto the target CPU-FPGA platform. HP-GNN consists of: (1) data layout and internal representation that reduce the memory traffic and random memory accesses; (2) optimized hardware templates that support various GNN models; (3) a design space exploration engine for automatic hardware mapping; (4) high-level application programming interfaces (APIs) that allow users to specify GNN training with only a handful of lines of code. To evaluate HP-GNN, we experiment with two well-known sampling-based GNN training algorithms and two GNN models. For each training algorithm and model, HP-GNN generates implementation on a state-of-the-art CPU-FPGA platform. Compared with CPU-only and CPU-GPU platforms, experimental results show that the generated implementations achieve 55.67x and 2.17x speedup on the average, respectively. Compared with the state-of-the-art GNN training implementations, HP-GNN achieves up to 4.45x speedup.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3490422.3502359",
+    "pages": "123-133",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3490422.3502359",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/LinZP22",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2022",
+    "booktitle": "FPGA",
+    "ai4s_hits": [
+      "molecular property",
+      "\\bmolecular\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "图神经网络",
+      "分子性质预测",
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "科学知识模型",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "property prediction",
+      "molecule",
+      "graph neural network"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学知识模型": [
+          "property prediction"
+        ],
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": [
+        "graph neural network"
+      ]
+    }
+  },
+  {
+    "id": "10.1145/3490422.3502332",
+    "venue": "fpga",
+    "year": 2022,
+    "track": "unverified",
+    "title": "SPA-GCN: Efficient and Flexible GCN Accelerator with Application for Graph Similarity Computation.",
+    "authors": [
+      "Atefeh Sohrabizadeh",
+      "Yuze Chi",
+      "Jason Cong"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/259/3786",
+      "https://dblp.org/pid/169/9784",
+      "https://dblp.org/pid/c/JasonCong"
+    ],
+    "abstract": "While there have been many studies on hardware acceleration for deep learning on images, there has been a rather limited focus on accelerating deep learning applications involving graphs. The unique characteristics of graphs, such as the irregular memory access and dynamic parallelism, impose several challenges when the algorithm is mapped to a CPU or GPU. To address these challenges while exploiting all the available sparsity, we propose a flexible architecture called SPA-GCN for accelerating Graph Convolutional Networks (GCN), the core computation unit in deep learning algorithms on graphs [1]. The architecture is specialized for dealing with many small graphs since the graph size has a significant impact on design considerations. In this context, we use SimGNN, a neural-network-based graph matching algorithm, as a case study to demonstrate the effectiveness of our architecture. The experimental results demonstrate that SPA-GCN can deliver a high speedup of 18.2x compared to the multi-core CPU implementation of Pytorch Geometric (PyG) library and 26.9x with respect to its GPU implementation, showing the efficiency of our design.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3490422.3502332",
+    "pages": "156",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3490422.3502332",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/SohrabizadehCC22",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2022",
+    "booktitle": "FPGA",
+    "ai4s_hits": [],
+    "ai4s_reason": "review_vocabulary",
+    "ai4s_vocabulary_hits": [
+      "深度学习",
+      "图匹配"
+    ],
+    "ai4s_tags": [],
+    "ai4s_keywords": [],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "unclassified",
+      "evidence": {},
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3490422.3502360",
+    "venue": "fpga",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Logic Shrinkage: Learned FPGA Netlist Sparsity for Efficient Neural Network Inference.",
+    "authors": [
+      "Erwei Wang",
+      "James J. Davis 0001",
+      "Georgios-Ilias Stavrou",
+      "Peter Y. K. Cheung",
+      "George A. Constantinides",
+      "Mohamed S. Abdelfattah"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/225/6660",
+      "https://dblp.org/pid/140/2422-1",
+      "https://dblp.org/pid/308/1056",
+      "https://dblp.org/pid/54/1029",
+      "https://dblp.org/pid/38/1966",
+      "https://dblp.org/pid/124/7095"
+    ],
+    "abstract": "FPGA-specific DNN architectures using the native LUTs as independently trainable inference operators have been shown to achieve favorable area-accuracy and energy-accuracy tradeoffs. The first work in this area, LUTNet, exhibited state-of-the-art performance for standard DNN benchmarks. In this paper, we propose the learned optimization of such LUT-based topologies, resulting in higher-efficiency designs than via the direct use of off-the-shelf, hand-designed networks. Existing implementations of this class of architecture require the manual specification of the number of inputs per LUT, K. Choosing appropriate K a priori is challenging, and doing so at even high granularity, e.g. per layer, is a time-consuming and error-prone process that leaves FPGAs' spatial flexibility underexploited. Furthermore, prior works see LUT inputs connected randomly, which does not guarantee a good choice of network topology. To address these issues, we propose logic shrinkage, a fine-grained netlist pruning methodology enabling K to be automatically learned for every LUT in a neural network targeted for FPGA inference. By removing LUT inputs determined to be of low importance, our method increases the efficiency of the resultant accelerators. Our GPU-friendly solution to LUT input removal is capable of processing large topologies during their training with negligible slowdown. With logic shrinkage, we better the area and energy efficiency of the best-performing LUTNet implementation of the CNV network classifying CIFAR-10 by 1.54x and 1.31x, respectively, while matching its accuracy. This implementation also reaches 2.71x the area efficiency of an equally accurate, heavily pruned BNN. On ImageNet with the Bi-Real Net architecture, employment of logic shrinkage results in a post-synthesis area reduction of 2.67x vs LUTNet, allowing for implementation that was previously impossible on today's largest FPGAs.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3490422.3502360",
+    "pages": "101-111",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3490422.3502360",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/Wang0SCCA22",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2022",
+    "booktitle": "FPGA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "circuit placement"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "circuit placement"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

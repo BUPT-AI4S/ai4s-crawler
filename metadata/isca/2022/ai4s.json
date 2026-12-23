@@ -1,0 +1,985 @@
+[
+  {
+    "id": "10.1145/3470496.3527417",
+    "venue": "isca",
+    "year": 2022,
+    "track": "unverified",
+    "title": "XQsim: modeling cross-technology control processors for 10+K qubit quantum computers.",
+    "authors": [
+      "Ilkwon Byun",
+      "Junpyo Kim",
+      "Dongmoon Min",
+      "Ikki Nagaoka",
+      "Kosuke Fukumitsu",
+      "Iori Ishikawa",
+      "Teruo Tanimoto",
+      "Masamitsu Tanaka",
+      "Koji Inoue",
+      "Jangwoo Kim"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/242/9155",
+      "https://dblp.org/pid/314/7079",
+      "https://dblp.org/pid/242/9233",
+      "https://dblp.org/pid/237/1245",
+      "https://dblp.org/pid/278/7271",
+      "https://dblp.org/pid/321/4664",
+      "https://dblp.org/pid/118/8962",
+      "https://dblp.org/pid/20/726",
+      "https://dblp.org/pid/62/852",
+      "https://dblp.org/pid/04/2187"
+    ],
+    "abstract": "10+K qubit quantum computer is essential to achieve a true sense of quantum supremacy. With the recent effort towards the large-scale quantum computer, architects have revealed various scalability issues including the constraints in a quantum control processor, which should be holistically analyzed to design a future scalable control processor. However, it has been impossible to identify and resolve the processor's scalability bottleneck due to the absence of a reliable tool to explore an extensive design space including microarchitecture, device technology, and operating temperature. In this paper, we present XQsim , an open-source cross-technology quantum control processor simulator. XQsim can accurately analyze the target control processors' scalability bottlenecks for various device technology and operating temperature candidates. To achieve the goal, we first fully implement a convincing control processor microarchitecture for the Fault-tolerant Quantum Computer (FTQC) systems. Next, on top of the microarchitecture, we develop an architecture-level control processor simulator (XQsim) and thoroughly validate it with post-layout analysis, timing-accurate RTL simulation, and noisy quantum simulation. Lastly, driven by XQsim, we provide the future directions to design a 10+K qubit quantum control processor with several design guidelines and architecture optimizations. Our case study shows that the final control processor architecture can successfully support ~59K qubits with our operating temperature and technology choices.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3470496.3527417",
+    "pages": "366-382",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3470496.3527417",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/ByunKMNFITTIK22",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2022",
+    "booktitle": "ISCA",
+    "ai4s_hits": [
+      "quantum simulation"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "dynamical systems"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "dynamical systems"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3470496.3527436",
+    "venue": "isca",
+    "year": 2022,
+    "track": "unverified",
+    "title": "SeGraM: a universal hardware accelerator for genomic sequence-to-graph and sequence-to-sequence mapping.",
+    "authors": [
+      "Damla Senol Cali",
+      "Konstantinos Kanellopoulos",
+      "Joël Lindegger",
+      "Zülal Bingöl",
+      "Gurpreet S. Kalsi",
+      "Ziyi Zuo",
+      "Can Firtina",
+      "Meryem Banu Cavlak",
+      "Jeremie S. Kim",
+      "Nika Mansouri-Ghiasi",
+      "Gagandeep Singh 0002",
+      "Juan Gómez-Luna",
+      "Nour Almadhoun Alserr",
+      "Mohammed Alser",
+      "Sreenivas Subramoney",
+      "Can Alkan",
+      "Saugata Ghose",
+      "Onur Mutlu"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/236/4885",
+      "https://dblp.org/pid/250/8887",
+      "https://dblp.org/pid/317/5169",
+      "https://dblp.org/pid/271/8113",
+      "https://dblp.org/pid/241/0915",
+      "https://dblp.org/pid/320/4327",
+      "https://dblp.org/pid/183/8795",
+      "https://dblp.org/pid/286/4526",
+      "https://dblp.org/pid/148/9733",
+      "https://dblp.org/pid/205/1623",
+      "https://dblp.org/pid/64/3747-2",
+      "https://dblp.org/pid/28/7411",
+      "https://dblp.org/pid/178/2735",
+      "https://dblp.org/pid/178/2725",
+      "https://dblp.org/pid/36/1380",
+      "https://dblp.org/pid/a/CanAlkan",
+      "https://dblp.org/pid/94/7357",
+      "https://dblp.org/pid/m/OnurMutlu"
+    ],
+    "abstract": "A critical step of genome sequence analysis is the mapping of sequenced DNA fragments (i.e., reads) collected from an individual to a known linear reference genome sequence (i.e., sequence-to-sequence mapping). Recent works replace the linear reference sequence with a graph-based representation of the reference genome, which captures the genetic variations and diversity across many individuals in a population. Mapping reads to the graph-based reference genome (i.e., sequence-to-graph mapping) results in notable quality improvements in genome analysis. Unfortunately, while sequence-to-sequence mapping is well studied with many available tools and accelerators, sequence-to-graph mapping is a more difficult computational problem, with a much smaller number of practical software tools currently available. We analyze two state-of-the-art sequence-to-graph mapping tools and reveal four key issues. We find that there is a pressing need to have a specialized, high-performance, scalable, and low-cost algorithm/hardware co-design that alleviates bottlenecks in both the seeding and alignment steps of sequence-to-graph mapping. Since sequence-to-sequence mapping can be treated as a special case of sequence-to-graph mapping, we aim to design an accelerator that is efficient for both linear and graph-based read mapping. To this end, we propose SeGraM, a universal algorithm/hardware co-designed genomic mapping accelerator that can effectively and efficiently support both sequence-to-graph mapping and sequence-to-sequence mapping, for both short and long reads. To our knowledge, SeGraM is the first algorithm/hardware co-design for accelerating sequence-to-graph mapping. SeGraM consists of two main components: (1) MinSeed, the first minimizer-based seeding accelerator, which finds the candidate locations in a given genome graph; and (2) BitAlign, the first bitvector-based sequence-to-graph alignment accelerator, which performs alignment between a given read and the subgraph identified by MinSeed. We couple SeGraM with high-bandwidth memory to exploit low latency and highly-parallel memory access, which alleviates the memory bottleneck. We demonstrate that SeGraM provides significant improvements for multiple steps of the sequence-to-graph (i.e., S2G) and sequence-to-sequence (i.e., S2S) mapping pipelines. First, SeGraM outperforms state-of-the-art S2G mapping tools by 5.9×/3.9× and 106×/- 742× for long and short reads, respectively, while reducing power consumption by 4.1×/4.4× and 3.0×/3.2×. Second, BitAlign outperforms a state-of-the-art S2G alignment tool by 41×-539× and three S2S alignment accelerators by 1.2×-4.8×. We conclude that SeGraM is a high-performance and low-cost universal genomics mapping accelerator that efficiently supports both sequence-to-graph and sequence-to-sequence mapping pipelines.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3470496.3527436",
+    "pages": "638-655",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3470496.3527436",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/CaliKLBKZFCKM0G22",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2022",
+    "booktitle": "ISCA",
+    "ai4s_hits": [
+      "\\bgenomics?\\b",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "DNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "DNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3470496.3527424",
+    "venue": "isca",
+    "year": 2022,
+    "track": "unverified",
+    "title": "EDAM: edit distance tolerant approximate matching content addressable memory.",
+    "authors": [
+      "Robert Hanhan",
+      "Esteban Garzón",
+      "Zuher Jahshan",
+      "Adam Teman",
+      "Marco Lanuzza",
+      "Leonid Yavits"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/306/8371",
+      "https://dblp.org/pid/238/2274",
+      "https://dblp.org/pid/306/7439",
+      "https://dblp.org/pid/92/4765",
+      "https://dblp.org/pid/03/5549",
+      "https://dblp.org/pid/131/6615"
+    ],
+    "abstract": "We propose a novel edit distance-tolerant content addressable memory (EDAM) for energy-efficient approximate search applications. Unlike state-of-the-art approximate search solutions that tolerate certain Hamming distance between the query pattern and the stored data, EDAM tolerates edit distance, which makes it especially efficient in applications such as text processing and genome analysis. EDAM was designed using a commercial 65 nm 1.2 V CMOS technology and evaluated through extensive Monte Carlo simulations, while considering different process corners. Simulation results show that EDAM can achieve robust approximate search operation with a wide range of edit distance threshold levels. EDAM is functionally evaluated as a pathogen DNA detection and classification accelerator. EDAM achieves up to 1.7× higher F1 score for high-quality DNA reads and up to 19.55× higher F1 score for DNA reads with 15% error rate, compared to state-of-the-art DNA classification tool Kraken2. Simulated at 667 MHz, EDAM provides 1, 214× average speedup over Kraken2. This makes EDAM suitable for hardware acceleration of genomic surveillance of outbreaks, such as the ongoing Covid-19 pandemic.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3470496.3527424",
+    "pages": "495-507",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3470496.3527424",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/HanhanGJTLY22",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2022",
+    "booktitle": "ISCA",
+    "ai4s_hits": [
+      "\\bgenomics?\\b",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "DNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "DNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3470496.3527415",
+    "venue": "isca",
+    "year": 2022,
+    "track": "unverified",
+    "title": "BTS: an accelerator for bootstrappable fully homomorphic encryption.",
+    "authors": [
+      "Sangpyo Kim",
+      "Jongmin Kim 0007",
+      "Michael Jaemin Kim",
+      "Wonkyung Jung",
+      "John Kim 0001",
+      "Minsoo Rhu",
+      "Jung Ho Ahn"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/260/6686",
+      "https://dblp.org/pid/38/1733-7",
+      "https://dblp.org/pid/299/7756",
+      "https://dblp.org/pid/223/4403",
+      "https://dblp.org/pid/39/6945-1",
+      "https://dblp.org/pid/02/8105",
+      "https://dblp.org/pid/a/JungHoAhn"
+    ],
+    "abstract": "Homomorphic encryption (HE) enables the secure offloading of computations to the cloud by providing computation on encrypted data (ciphertexts). HE is based on noisy encryption schemes in which noise accumulates as more computations are applied to the data. The limited number of operations applicable to the data prevents practical applications from exploiting HE. Bootstrapping enables an unlimited number of operations or fully HE (FHE) by refreshing the ciphertext. Unfortunately, bootstrapping requires a significant amount of additional computation and memory bandwidth as well. Prior works have proposed hardware accelerators for computation primitives of FHE. However, to the best of our knowledge, this is the first to propose a hardware FHE accelerator that supports bootstrapping as a first-class citizen. In particular, we propose BTS --- Bootstrappable, Technology-driven, Secure accelerator architecture for FHE. We identify the challenges of supporting bootstrapping in the accelerator and analyze the off-chip memory bandwidth and computation required. In particular, given the limitations of modern memory technology, we identify the HE parameter sets that are efficient for FHE acceleration. Based on the insights gained from our analysis, we propose BTS, which effectively exploits the parallelism innate in HE operations by arranging a massive number of processing elements in a grid. We present the design and microarchitecture of BTS, including a network-on-chip design that exploits a deterministic communication pattern. BTS shows 5,556× and 1,306× improved execution time on ResNet-20 and logistic regression over a CPU, with a chip area of 373.6mm 2 and up to 163.2W of power.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3470496.3527415",
+    "pages": "711-725",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3470496.3527415",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/KimKKJKRA22",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2022",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "逻辑回归"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "circuit design"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "circuit design"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3470496.3527394",
+    "venue": "isca",
+    "year": 2022,
+    "track": "unverified",
+    "title": "2QAN: a quantum compiler for 2-local qubit hamiltonian simulation algorithms.",
+    "authors": [
+      "Lingling Lao",
+      "Dan E. Browne"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/180/8171",
+      "https://dblp.org/pid/88/8412"
+    ],
+    "abstract": "Simulating quantum systems is one of the most important potential applications of quantum computers. The high-level circuit defining the simulation needs to be compiled into one that complies with hardware limitations such as qubit architecture (connectivity) and instruction (gate) set. General-purpose quantum compilers work at the gate level and have little knowledge of the mathematical properties of quantum applications, missing further optimization opportunities. Existing application-specific compilers only apply advanced optimizations in the scheduling procedure and are restricted to the CNOT or CZ gate set. In this work, we develop a compiler, named 2QAN, to optimize quantum circuits for 2-local qubit Hamiltonian simulation problems, a framework which includes the important quantum approximate optimization algorithm (QAOA). In particular, we exploit the flexibility of permuting different operators in the Hamiltonian (no matter whether they commute) and propose permutation-aware techniques for qubit routing, gate optimization and scheduling to minimize compilation overhead. 2QAN can target different architectures and different instruction sets. Compilation results on four applications (up to 50 qubits) and three quantum computers (namely, Google Sycamore, IBMQ Montreal and Rigetti Aspen) show that 2QAN outperforms state-of-the-art general-purpose compilers and application-specific compilers. Specifically, 2QAN can reduce the number of inserted SWAP gates by 11.5X, reduce overhead in hardware gate count by 68.5X, and reduce overhead in circuit depth by 21X. Experimental results on the Montreal device demonstrate that benchmarks compiled by 2QAN achieve the highest fidelity.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3470496.3527394",
+    "pages": "351-365",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3470496.3527394",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/LaoB22",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2022",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 数理科学",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "dynamical systems",
+      "quantum circuit"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "dynamical systems"
+        ],
+        "AI for 信息科学": [
+          "quantum circuit"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3470496.3527441",
+    "venue": "isca",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Managing reliability skew in DNA storage.",
+    "authors": [
+      "Dehui Lin",
+      "Yasamin Tabatabaee",
+      "Yash Pote",
+      "Djordje Jevdjic"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/216/2198",
+      "https://dblp.org/pid/319/2344",
+      "https://dblp.org/pid/246/3083",
+      "https://dblp.org/pid/97/11028"
+    ],
+    "abstract": "DNA is emerging as an increasingly attractive medium for data storage due to a number of important and unique advantages it offers, most notably the unprecedented durability and density. While the technology is evolving rapidly, the prohibitive cost of reads and writes, the high frequency and the peculiar nature of errors occurring in DNA storage pose a significant challenge to its adoption. In this work we make a novel observation that the probability of successful recovery of a given bit from any type of a DNA-based storage system highly depends on its physical location within the DNA molecule. In other words, when used as a storage medium, some parts of DNA molecules appear significantly more reliable than others. We show that large differences in reliability between different parts of DNA molecules lead to highly inefficient use of error-correction resources, and that commonly used techniques such as unequal error-correction cannot be used to bridge the reliability gap between different locations in the context of DNA storage. We then propose two approaches to address the problem. The first approach is general and applies to any types of data; it stripes the data and ECC codewords across DNA molecules in a particular fashion such that the effects of errors are spread out evenly across different codewords and molecules, effectively de-biasing the underlying storage medium and improving the resilience against losses of entire molecules. The second approach is application-specific, and seeks to leverage the underlying reliability bias by using application-aware mapping of data onto DNA molecules such that data that requires higher reliability is stored in more reliable locations, whereas data that needs lower reliability is stored in less reliable parts of DNA molecules. We show that the proposed data mapping can be used to achieve graceful degradation in the presence of high error rates, or to implement the concept of approximate storage in DNA. All proposed mechanisms are seamlessly integrated into the state-of-the art DNA storage pipeline at zero storage overhead, validated through wetlab experiments, and evaluated on end-to-end encrypted and compressed data.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3470496.3527441",
+    "pages": "482-494",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3470496.3527441",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/LinTPJ22",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2022",
+    "booktitle": "ISCA",
+    "ai4s_hits": [
+      "\\bmolecules?\\b",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 物质科学",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "DNA",
+      "molecule",
+      "DNA storage"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "DNA"
+        ],
+        "AI for 物质科学": [
+          "molecule"
+        ],
+        "AI for 信息科学": [
+          "DNA storage"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3470496.3527428",
+    "venue": "isca",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Geyser: a compilation framework for quantum computing with neutral atoms.",
+    "authors": [
+      "Tirthak Patel",
+      "Daniel Silver",
+      "Devesh Tiwari"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/208/1839",
+      "https://dblp.org/pid/275/9575",
+      "https://dblp.org/pid/76/9083"
+    ],
+    "abstract": "Compared to widely-used superconducting qubits, neutral-atom quantum computing technology promises potentially better scalability and flexible arrangement of qubits to allow higher operation parallelism and more relaxed cooling requirements. The high performance computing (HPC) and architecture community is beginning to design new solutions to take advantage of neutral-atom quantum architectures and overcome its unique challenges. We propose Geyser, the first work to take advantage of the multi-qubit gates natively supported by neutral-atom quantum computers by appropriately mapping quantum circuits to three-qubit-friendly physical arrangement of qubits. Then, Geyser creates multiple logical blocks in the quantum circuit to exploit quantum parallelism and reduce the number of pulses needed to realize physical gates. These circuit blocks elegantly enable Geyser to compose equivalent circuits with three-qubit gates, even when the original program does not have any multi-qubit gates. Our evaluation results show Geyser reduces the number of operation pulses by 25%-90% and improves the algorithm's output fidelity by 25%-60% points across different algorithms.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3470496.3527428",
+    "pages": "383-395",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3470496.3527428",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/PatelST22",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2022",
+    "booktitle": "ISCA",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 物质科学",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "superconductors",
+      "quantum computing",
+      "quantum circuit"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "superconductors"
+        ],
+        "AI for 信息科学": [
+          "quantum computing",
+          "quantum circuit"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3470496.3527407",
+    "venue": "isca",
+    "year": 2022,
+    "track": "unverified",
+    "title": "HiveMind: a hardware-software system stack for serverless edge swarms.",
+    "authors": [
+      "Liam Patterson",
+      "David Pigorovsky",
+      "Brian Dempsey",
+      "Nikita Lazarev",
+      "Aditya Shah",
+      "Clara Steinhoff",
+      "Ariana Bruno",
+      "Justin Hu",
+      "Christina Delimitrou"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/309/9027",
+      "https://dblp.org/pid/309/8782",
+      "https://dblp.org/pid/147/9311",
+      "https://dblp.org/pid/270/9464",
+      "https://dblp.org/pid/228/9238",
+      "https://dblp.org/pid/309/8369",
+      "https://dblp.org/pid/220/3366",
+      "https://dblp.org/pid/220/3093",
+      "https://dblp.org/pid/69/9942"
+    ],
+    "abstract": "Swarms of autonomous devices are increasing in ubiquity and size, making the need for rethinking their hardware-software system stack critical. We present HiveMind, the first swarm coordination platform that enables programmable execution of complex task workflows between cloud and edge resources in a performant and scalable manner. HiveMind is a software-hardware platform that includes a domain-specific language to simplify programmability of cloud-edge applications, a program synthesis tool to automatically explore task placement strategies, a centralized controller that leverages serverless computing to elastically scale cloud resources, and a reconfigurable hardware acceleration fabric for network and remote memory accesses. We design and build the full end-to-end HiveMind system on two real edge swarms comprised of drones and robotic cars. We quantify the opportunities and challenges serverless introduces to edge applications, as well as the trade-offs between centralized and distributed coordination. We show that HiveMind achieves significantly better performance predictability and battery efficiency compared to existing centralized and decentralized platforms, while also incurring lower network traffic. Using both real systems and a validated simulator we show that HiveMind can scale to thousands of edge devices without sacrificing performance or efficiency, demonstrating that centralized platforms can be both scalable and performant.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3470496.3527407",
+    "pages": "800-816",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3470496.3527407",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/PattersonPDLSSB22",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2022",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "程序合成"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "battery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "battery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3470496.3527434",
+    "venue": "isca",
+    "year": 2022,
+    "track": "unverified",
+    "title": "EQC: ensembled quantum computing for variational quantum algorithms.",
+    "authors": [
+      "Samuel A. Stein",
+      "Nathan Wiebe",
+      "Yufei Ding 0001",
+      "Bo Peng 0024",
+      "Karol Kowalski",
+      "Nathan A. Baker",
+      "James Ang 0001",
+      "Ang Li 0006"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/274/7675",
+      "https://dblp.org/pid/20/6168",
+      "https://dblp.org/pid/127/9591",
+      "https://dblp.org/pid/03/5954-24",
+      "https://dblp.org/pid/66/9991",
+      "https://dblp.org/pid/27/3992",
+      "https://dblp.org/pid/169/7960",
+      "https://dblp.org/pid/33/2805-6"
+    ],
+    "abstract": "Variational quantum algorithm (VQA), which is comprised of a classical optimizer and a parameterized quantum circuit, emerges as one of the most promising approaches for harvesting the power of quantum computers in the noisy intermediate scale quantum (NISQ) era. However, the deployment of VQAs on contemporary NISQ devices often faces considerable system and time-dependant noise and prohibitively slow training speeds. On the other hand, the expensive supporting resources and infrastructure make quantum computers extremely keen on high utilization. In this paper, we propose a virtualized way of building up a quantum backend for variational quantum algorithms: rather than relying on a single physical device which tends to introduce ever-changing device-specific noise with less reliable performance as time-since-calibration grows, we propose to constitute a quantum ensemble, which dynamically distributes quantum tasks asynchronously across a set of physical devices, and adjusts the ensemble configuration with respect to machine status. In addition to reduced machine-dependant noise, the ensemble can provide significant speedups for VQA training. With this idea, we build a novel VQA training framework called EQC - a distributed gradient-based processor-performance-aware optimization system - that comprises: (i) a system architecture for asynchronous parallel VQA cooperative training; (ii) an analytical model for assessing the quality of a circuit output concerning its architecture, transpilation, and runtime conditions; (iii) a weighting mechanism to adjust the quantum ensemble's computational contribution according to the systems' current performance. Evaluations comprising 500K times' circuit evaluations across 10 IBMQ NISQ devices using a VQE and a QAOA applications demonstrate that EQC can attain error rates very close to the most performant device of the ensemble, while boosting the training speed by 10.5X on average (up to 86X and at least 5.2x). EQC is available at https://github.com/pnnl/eqc.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3470496.3527434",
+    "pages": "59-71",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3470496.3527434",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/SteinWDPKBAL22",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2022",
+    "booktitle": "ISCA",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "quantum computing",
+      "quantum circuit"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "quantum computing",
+          "quantum circuit"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3470496.3527401",
+    "venue": "isca",
+    "year": 2022,
+    "track": "unverified",
+    "title": "uBrain: a unary brain computer interface.",
+    "authors": [
+      "Di Wu 0016",
+      "Jingjie Li 0002",
+      "Zhewen Pan 0001",
+      "Younghyun Kim 0001",
+      "Joshua San Miguel"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/52/328-16",
+      "https://dblp.org/pid/127/3636-2",
+      "https://dblp.org/pid/321/4386-1",
+      "https://dblp.org/pid/76/2864-1",
+      "https://dblp.org/pid/157/2774"
+    ],
+    "abstract": "Brain computer interfaces (BCIs) have been widely adopted to enhance human perception via brain signals with abundant spatial-temporal dynamics, such as electroencephalogram (EEG). In recent years, BCI algorithms are moving from classical feature engineering to emerging deep neural networks (DNNs), allowing to identify the spatial-temporal dynamics with improved accuracy. However, existing BCI architectures are not leveraging such dynamics for hardware efficiency. In this work, we present uBrain, a unary computing BCI architecture for DNN models with cascaded convolutional and recurrent neural networks to achieve high task capability and hardware efficiency. uBrain co-designs the algorithm and hardware: the DNN architecture and the hardware architecture are optimized with customized unary operations and immediate signal processing after sensing, respectively. Experiments show that uBrain, with negligible accuracy loss, surpasses the CPU, systolic array and stochastic computing baselines in on-chip power efficiency by 9.0×, 6.2× and 2.0×.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3470496.3527401",
+    "pages": "468-481",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3470496.3527401",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/WuLP0M22",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2022",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "循环神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3470496.3527381",
+    "venue": "isca",
+    "year": 2022,
+    "track": "unverified",
+    "title": "A synthesis framework for stitching surface code with superconducting quantum devices.",
+    "authors": [
+      "Anbang Wu",
+      "Gushu Li",
+      "Hezi Zhang",
+      "Gian Giacomo Guerreschi",
+      "Yufei Ding 0001",
+      "Yuan Xie 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/301/9988",
+      "https://dblp.org/pid/163/3591",
+      "https://dblp.org/pid/307/6791",
+      "https://dblp.org/pid/173/4999",
+      "https://dblp.org/pid/127/9591",
+      "https://dblp.org/pid/x/YuanXie"
+    ],
+    "abstract": "Quantum error correction (QEC) is the central building block of fault-tolerant quantum computation but the design of QEC codes may not always match the underlying hardware. To tackle the discrepancy between the quantum hardware and QEC codes, we propose a synthesis framework that can implement and optimize the surface code onto superconducting quantum architectures. In particular, we divide the surface code synthesis into three key subroutines. The first two optimize the mapping of data qubits and ancillary qubits including syndrome qubits on the connectivity-constrained superconducting architecture, while the last subroutine optimizes the surface code execution by rescheduling syndrome measurements. Our experiments on mainstream superconducting architectures demonstrate the effectiveness of the proposed synthesis framework. Especially, the surface codes synthesized by the proposed automatic synthesis framework can achieve comparable or even better error correction capability than manually designed QEC codes.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3470496.3527381",
+    "pages": "337-350",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3470496.3527381",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/WuLZGDX22",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2022",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "量子纠错"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "superconductors",
+      "quantum computing",
+      "quantum error correction"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "superconductors"
+        ],
+        "AI for 信息科学": [
+          "quantum computing",
+          "quantum error correction"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3470496.3527444",
+    "venue": "isca",
+    "year": 2022,
+    "track": "unverified",
+    "title": "SNS's not a synthesizer: a deep-learning-based synthesis predictor.",
+    "authors": [
+      "Ceyu Xu",
+      "Chris Kjellqvist",
+      "Lisa Wu Wills"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/314/7085",
+      "https://dblp.org/pid/260/6347",
+      "https://dblp.org/pid/23/3943"
+    ],
+    "abstract": "The number of transistors that can fit on one monolithic chip has reached billions to tens of billions in this decade thanks to Moore's Law. With the advancement of every technology generation, the transistor counts per chip grow at a pace that brings about exponential increase in design time, including the synthesis process used to perform design space explorations. Such a long delay in obtaining synthesis results hinders an efficient chip development process, significantly impacting time-to-market. In addition, these large-scale integrated circuits tend to have larger and higher-dimension design spaces to explore, making it prohibitively expensive to obtain physical characteristics of all possible designs using traditional synthesis tools. In this work, we propose a deep-learning-based synthesis predictor called SNS (SNS's not a Synthesizer), that predicts the area, power, and timing physical characteristics of a broad range of designs at two to three orders of magnitude faster than the Synopsys Design Compiler while providing on average a 0.4998 RRSE (root relative square error). We further evaluate SNS via two representative case studies, a general-purpose out-of-order CPU case study using RISC-V Boom open-source design and an accelerator case study using an in-house Chisel implementation of DianNao, to demonstrate the capabilities and validity of SNS.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3470496.3527444",
+    "pages": "847-859",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3470496.3527444",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/XuKW22",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2022",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "circuit design"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "circuit design"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3470496.3527422",
+    "venue": "isca",
+    "year": 2022,
+    "track": "unverified",
+    "title": "BioHD: an efficient genome sequence search platform using HyperDimensional memorization.",
+    "authors": [
+      "Zhuowen Zou",
+      "Hanning Chen",
+      "Prathyush Poduval",
+      "Yeseong Kim",
+      "Mahdi Imani",
+      "Elaheh Sadredini",
+      "Rosario Cammarota",
+      "Mohsen Imani"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/290/8911",
+      "https://dblp.org/pid/96/989",
+      "https://dblp.org/pid/305/9453",
+      "https://dblp.org/pid/142/9828",
+      "https://dblp.org/pid/176/7532",
+      "https://dblp.org/pid/180/7917",
+      "https://dblp.org/pid/14/9927",
+      "https://dblp.org/pid/139/8964"
+    ],
+    "abstract": "In this paper, we propose BioHD, a novel genomic sequence searching platform based on Hyper-Dimensional Computing (HDC) for hardware-friendly computation. BioHD transforms inherent sequential processes of genome matching to highly-parallelizable computation tasks. We exploit HDC memorization to encode and represent the genome sequences using high-dimensional vectors. Then, it combines the genome sequences to generate an HDC reference library. During the sequence searching, BioHD performs exact or approximate similarity check of an encoded query with the HDC reference library. Our framework simplifies the required sequence matching operations while introducing a statistical model to control the alignment quality. To get actual advantage from BioHD inherent robustness and parallelism, we design a processing in-memory (PIM) architecture with massive parallelism and compatible with the existing crossbar memory. Our PIM architecture supports all essential BioHD operations natively in memory with minimal modification on the array. We evaluate BioHD accuracy and efficiency on a wide range of genomics data, including COVID-19 databases. Our results indicate that PIM provides 102.8× and 116.1× (9.3× and 13.2×) speedup and energy efficiency compared to the state-of-the-art pattern matching algorithm running on GeForce RTX 3060 Ti GPU (state-of-the-art PIM accelerator).",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3470496.3527422",
+    "pages": "656-669",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3470496.3527422",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/ZouCPKISCI22",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2022",
+    "booktitle": "ISCA",
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]
