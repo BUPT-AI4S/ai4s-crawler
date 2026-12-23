@@ -1,0 +1,297 @@
+[
+  {
+    "id": "10.1002/cac2.12253",
+    "venue": "j-552f37b41b",
+    "year": 2022,
+    "track": null,
+    "title": "Machine learning models for outcome prediction of Chinese uveal melanoma patients: A 15‐year follow‐up study",
+    "authors": [
+      "Yu‐Ning Chen",
+      "Yi‐Ning Wang",
+      "Meng‐Xi Chen",
+      "Kai Zhang",
+      "Rong‐Tian Chen",
+      "Rui Fang",
+      "Heng Wang",
+      "Hai‐Han Zhang",
+      "Yi‐Ning Huang",
+      "Yu Feng",
+      "Jing‐Ting Luo",
+      "Yin‐Jun Lan",
+      "Yue‐Ming Liu",
+      "Yang Li",
+      "Wen‐Bin Wei"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-6626-9403",
+      "https://orcid.org/0000-0001-9054-288X"
+    ],
+    "abstract": "Uveal melanoma (UM) is the most frequent primary malignant intraocular tumor in adults with an estimated incidence of 4-5 per million per year in western countries [1]. About 50% of UM patients eventually develop metastasis. In a previous study, the prognosis of Chinese UM was mainly correlated with visual clinical features and gene sequencing results. Models designed to predict UM prognosis have been previously described [2], but these studies were based on Caucasians, not Chinese. Further, our previous study [3] determined that the clinical characteristics were different between Chinese and Caucasian UM patients. Therefore, in this study, we analyzed the clinical characteristics and survival status of 1553 patients diagnosed with UM over a period of 15 years in China, and also included factors that were not included in our previous study, such as the largest basal diameter, thickness, tumor size after updating the criteria, pigmentation, whether complicated with intraocular hemorrhage, ciliary body involvement, extraocular extension and TNM stage. We also constructed comprehensive prognostic models to predict the risk of metastasis within 2 years and death of UM after 2 years following treatment according to clinical characteristics using machine learning. The methods of this study are described in the Supplementary File. The clinical data of the UM patients are shown in Supplementary Table S1. The mean age of subjects was 47.2 ± 12.5 years (median, 48.0 years; range, 5-85 years), indicating that the onset age is much younger than Caucasians [4] for whom it usually occurs in the fifth to sixth decades. This demonstrates one of the racial variations of the disease. Nearly 70% of patients' visual acuity was worse than the 0.30 logarithm of the minimum angle of resolution (LogMAR). Intraocular pressure was within the normal range of 10-21 mmHg in 1279 (85.6%) patients, while it was lower than 10 mmHg in 148 (9.9%) patients and higher than 21 mmHg in 67 (4.5%) patients. The mean largest basal diameter was 12.0 ± 3.6 mm (median, 11.7 mm; range, 1.1-23.0 mm), and the mean tumor thickness was 7.1 ± 3.3 mm (median, 6.9 mm; range, 0.4-23.0 mm). According to the criteria of the American Joint Committee on Cancer classification (7th edition), there were 198 (12.9%) patients at Stage I, 1089 (71.1%) at Stage II, and 243 (15.8%) at Stage III. It was reported that the mixed cell-type tumor is the most common UM [5], but in the present study, the spindle cell-type UM was the most common pathological type (44.6%). The mean follow-up time was 49.5 ± 32.5 months (median, 43 months; range, 0-197 months). We followed 78.4% of patients for more than 2 years, 32.5% for more than 5 years and 3.2% for more than 10 years. The estimated 5-, 10-, and 15-year overall survival rates after treatment initiation were 84.0%, 72.0%, and 66.7% (Figure 1A). Shields et al [4] published a cohort study of 8100 UM patients, demonstrating UM-related survival rates of 91.4%, 86.5% and 83.8% and metastasis rates of 15%, 25% and 31%. Our 5-, 10- and 15-year UM-related survival rates were 85.6%, 75.5% and 69.5%, and were thus lower than Shields et al results [4]. However, the metastasis rates in our study were higher at 18.9%, 27.2% and 31.4% (Figure 1B). Similarly, our UM-related survival rates were lower than those reported in Scotland (92.3%, 87.4% and 83.8%) [6]. A total of 183 patients in our study died of UM metastasis, and the median duration from metastasis to death was 7 months. 75.5% of these patients died within 1 year of metastasis. A previous study showed that 80% of UM patients died within 1 year of metastasis and 92% within 2 years [7]. The most common site of metastasis observed was the liver (Supplementary Table S2). Multiple-site metastasis occurred in 70 patients. Survival analysis and predicting models of 1553 UM patients. A. Kaplan-Meier curve of overall survival. B. Kaplan-Meier curve of metastasis. C. ROC curve of model for predicting death after 2 years of treatment (UMDeath model). D. ROC curve of model for predicting metastasis within 2 years of treatment (UMMetastasis model). Abbreviations: UM, Uveal Melanoma; AUC, Area Under Curve; ROC, Receiver Operating Characteristic We assessed the variables with significant differences in univariate analysis for Cox multivariate regression analysis (Supplementary Table S3). There were few patients with known pathological types (n = 386), including spindle cell-type (n = 172), mixed cell-type (n = 131), and epithelioid cell-type (n = 83). Thus, pathological information was not included in the multivariate analysis. Using the log-rank test, we found that the prognosis of patients with epithelioid cell-type UM was significantly worse than spindle cell-type UM (Bonferroni corrected P < 0.001); which was consistent with another study [8]. Cox multivariate regression analysis of some other possible prognostic factors showed that older age, larger basal diameter and presence of subretinal fluid were associated with high mortality and metastasis, while hemisphere tumor was associated with better prognosis (Supplementary Figures S1 and S2). In addition, tumor pigmentation and position were only related to death (Supplementary Figure S1). We used random forest [9, 10] to construct two models (UMDeath and UMMetastasis): whether a patient will survive for more than 2 years after treatment and whether the tumor will metastasize within 2 years of treatment using demographic attributes, general ocular features and tumor-specific features, which are listed in Supplementary Table S3. The imbalanced ratio (the ratio between the numbers of majority samples and minority samples) was different when we chose a different censored time, and the ratio was abnormal when the censored time was 3 years. Thus, we chose to predict the prognosis of patients within 2 years. Moreover, four-fold cross-validation was used to fairly assess the performance of random forest, where the training dataset and the testing dataset are subject-independent (each sample was collected from one patient and all samples were split into training and testing datasets in cross-validation, therefore, one sample were used only once in the training or testing dataset). Also, 0.5 was selected as the threshold for both classification problems, on which all statistical results were based. Finally, we applied genetic feature selection to investigate which features were more related to the two classification problems (whether a patient would die after 2 years or have metastasis within 2 years after treatment) (Supplementary Material). When the model for the prediction of death was established, we found that the largest basal diameter, thickness, size, intraocular pressure and initial treatment were related to death. The boxplots show the results of four-fold cross-validation before and after feature selection (Supplementary Figure S3A and S3B). The sensitivity, specificity, accuracy, area under the curve (AUC) and their 95% confidence intervals are shown in Supplementary Table S4. PRiMeUM [2], a model for predicting the risk of metastatic UM, used the clinical characteristics and chromosomal information to determine the risk of metastasis within 2 years after the primary treatment; and showed that the accuracy of risk prediction could reach 83% using only clinical characteristics. Moreover, we established a model for predicting metastasis within 2 years after treatment. It was found that the largest basal diameter, size, stage, age, intraocular pressure and gender were associated with metastasis. The boxplots show four-fold cross-validation results before and after feature selection (Supplementary Figure S4A and S4B). The sensitivity, specificity, accuracy, AUC and their 95% confidence intervals are shown in Supplementary Table S5. Figures 1C and 1D, Supplementary Figures S3C and S4C depict the receiver operating characteristic and precision-recall curves of one-fold out of four-fold cross-validation for predicting death and metastasis, respectively. Two predictive models each found that intraocular pressure was an influencing factor for UM metastasis and death, and intraocular pressure and prognosis were related to tumor volume. The larger the tumor, the greater the impact on the eyeball structure and physiological conditions, and thus is more likely to cause changes in intraocular pressure. This present study is currently the largest retrospective study on UM in China. The age of onset for Chinese UM patients was earlier and the prognosis was worse than Western patients. The largest basal diameter and age were found to be related to prognosis in both statistical results and predictive models. Our predictive models found that intraocular pressure was related to both death and metastasis. These models achieved a high sensitivity and specificity for predicting survival and can predict metastasis to a certain extent. The authors thank those who participated in the present study. Supported by The Capital Health Research and Development of Special (2020-1-2052), Science & Technology Project of Beijing Municipal Science & Technology Commission (Z201100005520045, Z181100001818003), The Beijing Municipal Administration of Hospitals' Ascent Plan (DFL20150201), The National Natural Science Foundation of China (82101180), Beijing Natural Science Foundation (7204245), Scientific Research Common Program of Beijing Municipal Commission of Education (KM202010025018), Beijing Municipal Administration of Hospitals' Youth Programme (QMS20190203), Beijing Dongcheng District Outstanding Talents Cultivating Plan(2018). No conflicting relationship exists for any author. This research adhered to the tenets of the Declaration of Helsinki and was approved by the Institutional Review Board of Beijing Tongren Hospital. We obtained informed consent from all of these patients. YML, YL, and WBW contributed to the study conception. YNC, YNW and MXC designed the current study. HHZ, YNH, YF,YJL and JTL collected the data and implemented the follow-up. KZ, YNC and YNW performed the analyses and verified the underlying data. RTC, RF and HW arranged and checked the consistency of results. YNC and YNW wrote the initial draft of the manuscript. WBW and KZ commented on the manuscript and gave final approval of the version to be published. Written informed consent was obtained from the patients for participation in the study and publication of this article. A copy of the written consent is available for review by the Editor-in-Chief of this journal. Correspondence and requests for materials and code should be addressed to WBW ([email protected]), YL ([email protected]) or YML ([email protected]). Please note: The publisher is not responsible for the content or functionality of any supporting information supplied by the authors. Any queries (other than missing content) should be directed to the corresponding author for the article.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1002/cac2.12253",
+    "pages": "273-276",
+    "bibtex": null,
+    "url": "https://doi.org/10.1002/cac2.12253",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022-01-09",
+    "source": "crossref.org+openalex.org",
+    "venue_type": "journal",
+    "journal_title": "Cancer Communications",
+    "issn": "2523-3548",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "publisher_url": "https://spj.science.org/doi/10.1002/cac2.12253",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "随机森林",
+      "机器学习",
+      "特征选择",
+      "综述"
+    ],
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "demography"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "demography"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1002/cac2.12310",
+    "venue": "j-552f37b41b",
+    "year": 2022,
+    "track": null,
+    "title": "Spatial metabolomics for evaluating response to neoadjuvant therapy in non‐small cell lung cancer patients",
+    "authors": [
+      "Jian Shen",
+      "Na Sun",
+      "Philipp Zens",
+      "Thomas Kunzke",
+      "Achim Buck",
+      "Verena M. Prade",
+      "Jun Wang",
+      "Qian Wang",
+      "Ronggui Hu",
+      "Annette Feuchtinger",
+      "Sabina Berezowska",
+      "Axel Walch"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0001-5578-4023"
+    ],
+    "abstract": "Abstract Background The response to neoadjuvant chemotherapy (NAC) differs substantially among individual patients with non‐small cell lung cancer (NSCLC). Major pathological response (MPR) is a histomorphological read‐out used to assess treatment response and prognosis in patients NSCLC after NAC. Although spatial metabolomics is a promising tool for evaluating metabolic phenotypes, it has not yet been utilized to assess therapy responses in patients with NSCLC. We evaluated the potential application of spatial metabolomics in cancer tissues to assess the response to NAC, using a metabolic classifier that utilizes mass spectrometry imaging combined with machine learning. Methods Resected NSCLC tissue specimens obtained after NAC ( n = 88) were subjected to high‐resolution mass spectrometry, and these data were used to develop an approach for assessing the response to NAC in patients with NSCLC. The specificities of the generated tumor cell and stroma classifiers were validated by applying this approach to a cohort of biologically matched chemotherapy‐naïve patients with NSCLC ( n = 85). Results The developed tumor cell metabolic classifier stratified patients into different prognostic groups with 81.6% accuracy, whereas the stroma metabolic classifier displayed 78.4% accuracy. By contrast, the accuracies of MPR and TNM staging for stratification were 62.5% and 54.1%, respectively. The combination of metabolic and MPR classifiers showed slightly lower accuracy than either individual metabolic classifier. In multivariate analysis, metabolic classifiers were the only independent prognostic factors identified (tumor: P = 0.001, hazards ratio [HR] = 3.823, 95% confidence interval [CI] = 1.716–8.514; stroma: P = 0.049, HR = 2.180, 95% CI = 1.004–4.737), whereas MPR ( P = 0.804; HR = 0.913; 95% CI = 0.445–1.874) and TNM staging ( P = 0.078; HR = 1.223; 95% CI = 0.977–1.550) were not independent prognostic factors. Using Kaplan‐Meier survival analyses, both tumor and stroma metabolic classifiers were able to further stratify patients as NAC responders ( P < 0.001) and non‐responders ( P < 0.001). Conclusions Our findings indicate that the metabolic constitutions of both tumor cells and the stroma are valuable additions to the classical histomorphology‐based assessment of tumor response.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1002/cac2.12310",
+    "pages": "517-535",
+    "bibtex": null,
+    "url": "https://doi.org/10.1002/cac2.12310",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022-05-20",
+    "source": "crossref.org",
+    "venue_type": "journal",
+    "journal_title": "Cancer Communications",
+    "issn": "2523-3548",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "metabolomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "metabolomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1002/cac2.12326",
+    "venue": "j-552f37b41b",
+    "year": 2022,
+    "track": null,
+    "title": "DNA methylation signature predicts cancer response to demethylation agents from profiling diverse cancer cell lines",
+    "authors": [
+      "Zhifu Sun",
+      "Xuewei Wang",
+      "Pete Vedell",
+      "Jean‐Pierre Kocher"
+    ],
+    "author_ids": [],
+    "abstract": "Abnormal DNA methylation, a process whereby tumor suppressors tend to be hypermethylated and silenced, is a hallmark of cancer cells [1]. Removing the methylation by demethylation agents such as azacitidine and decitabine is one of the strategies to treat cancers and has been successfully used to treat certain hematological and solid tumors [2]. However, there are no established DNA methylation markers or signatures that can accurately predict patients’ response to treatment [2]; thus, the identification of reliable predictive biomarkers for effective therapy remains a critical need in clinical practice. Using genome-wide DNA methylation and response data to four demethylation agents (azacitidine, decitabine, RG108 and zebularine) in nearly 600 cancer cell lines, we systematically profiled the response patterns of the demethylation agents, conducted genome-wide association analysis of DNA methylation with the response for each drug, and identified key responsible pathways that could be associated with treatment response. Further, we applied machine learning techniques to develop a model to predict cancer's response to decitabine (Supplementary Materials and Methods, Supplementary Figure S1). Our results showed that decitabine was the most potent drug among the 4 demethylation agents (smaller area under the curve [AUC] values represent greater drug potency), and hematopoietic/lymphatic cancer cells were the most responsive to all the drugs (decitabine and hematopoietic/lymphatic cancer cells had the smallest median or mean AUC; cancer cell line types were ordered by mean AUC ascendingly from left to right in Supplementary Figure S2A). These findings are consistent with clinical observations suggesting that cell lines could be representative of in vivo tumors. In the pair-wise comparisons between different drugs in all cell lines, decitabine demonstrated the smallest AUC response, zebularine was more effective than azacitidine, and no significant difference was observed between RG108 and zebularine or azacitidine (Supplementary Figure S2B). In the genome-wide association analysis, we found a very large number of CpG sites significantly associated with decitabine and RG108 (102,183 and 90,826 at false discovery rate (FDR) < 0.05, respectively); however, there was almost none for azacitidine (0 CpG) and zebularine (1 CpG) (Figure 1A, Supplementary Figure S3). For the significant CpGs, about half of them were common between decitabine (46.7%) and RG108 (53.6%) (Supplementary Figure S4A) with identical positive or negative association directions (Supplementary Figure S4B). The vast majority of these CpGs (over 95%) were negatively correlated with drug response (Supplementary Figure S4C), i.e., hypermethylation of these CpGs was associated with better treatment response (smaller AUC). In addition, 79.2% and 88.6% of the CpG associated genes from decitabine and RG108, respectively, were also shared (Supplementary Figure S4D), which were enriched in 9 Kyoto Encyclopedia of Genes and Genomes (KEGG) pathways (Supplementary Figure S4E), such as calcium signaling, focal adhesion, mitogen-activated protein kinase (MAPK) signaling and Notch 1, as previously reported [3, 4]. We suspected that the hematopoietic and lymphoid cancer cell lines might have driven the decitabine response. Indeed, separate analysis for these cell lines alone showed that 75.8% of significantly associated CpGs were shared with the significant CpGs from all cell line analyses and that 8 out of 9 enriched pathways were common between the two (Supplementary Figure S5A-B). Stratified analysis for all other non-hematopoietic and lymphoid cancer cell lines demonstrated that DNA methylation was also significantly associated with decitabine response (1,4981 CpGs at FDR < 0.05 with 3,663 common with those found in hematopoietic and lymphoid cancer cell analysis alone, Supplementary Figure S5C-D). Using a 2:1 split ratio of training and testing in hematopoietic and lymphoid cell lines, we selected a subset of CpGs and developed machine learning models through three algorithms (K Nearest Neighbors [KNN], Random Forest [RF], and Support Vector Machine [SVM]). KNN was found to be the best performer in response prediction accuracy in the training set (data not shown). When using this model in the independent testing dataset of hematopoietic and lymphoid cell lines and the correlation between predicted and expected response scores was 0.589 (P < 0.001, Figure 1B), with about 60% of predicted scores within 2% of expected scores. This model was also applied to non-hematopoietic and lymphoid cell lines. Although the correlation between predicted and expected AUC scores was lower, it was also significantly correlated (correlation R = 0.198 and P < 0.001), with 76.43% of predicted scores within 2% of expected scores (Figure 1C). The proportion of cancer cell lines from different cancers predicted to be responsive ranged from 10% to 70% (Figure 1D), with cancers from the central nervous system and upper aerodigestive tract having the highest proportion and were more likely to benefit from the treatment. To determine the mechanisms of DNA methylation that could be associated with decitabine response, we examined the genome-wide methylation summary data in each cell line and correlated the summary data with cells’ response to decitabine and mRNA expression of DNA methyltransferase (DNMT) and ten-eleven translocation (TET) methylcytosine dioxygenases. Although the hematopoietic and lymphoid cell lines had overall high DNA methylation (measured by mean or median, Supplementary Figure S6A), they were not the highest. They indeed had the highest variability (Supplementary Figure S6B), which may explain why only some patients responded to the treatment clinically. The mean DNA methylation was significantly correlated with decitabine response in both all cell lines (R = -0.193, Supplementary Figure S6C) and hematological/lymphoid cells alone (R = -0.297, Supplementary Figure S6D). Moreover, the mean DNA methylation was positively correlated with the expression of all three DNMTs (correlation coefficient R of 0.236, 0.227, and 0.244 for DNMT1, DNMT3A and DNMT3B, respectively, with P values all less than 0.001, Supplementary Figure S7A). Ironically, DNA methylation was also positively correlated with TET1 and TET3, although it was very weak (correlation coefficient R 0.109 and 0.172 with P values 0.002 and < 0.001, respectively, Supplementary Figure S7B). Our investigation revealed several interesting findings. While many CpG sites were significantly associated with or predictive for the response to either decitabine or RG108, there were few for azacitidine or zebularine. The lack of association or predictability for azacitidine or zebularine suggests that baseline CpG methylation of cancer cells may not be a significant contributor to determining whether cancer cells respond to these drugs. However, it is possible that these drugs could act through other cells, such as reactivating immune cells’ anti-tumor functions in the host [5-7]. The machine learning model for predicting decitabine response using DNA methylation data showed very good accuracy for hematopoietic and lymphoid cell lines. It also demonstrated high applicability to other cancer cells. The findings offer an expanded opportunity for many solid cancers (not used in current practice) with targeted demethylation therapy and suggest that decitabine acts on the common pathways between hematological and lymphoid cancers and solid cancers. Despite the promising findings, certain limitations in this work should be mentioned. The data used were from consortiums, and the experimental conditions that might affect cell response or DNA methylation were not considered in the analysis. The results obtained from cell lines might not be similar in humans, where complex drug metabolism and tumor microenvironment could play significant roles in a tumor's response to treatment. Future studies with these issues in consideration, such as integrating experimental and multiple genomic data together and using in vivo model systems or tumor specimen methylation data, are needed to validate our results and possibly translate to practical clinical applications. In summary, this large-scale study demonstrated that baseline DNA methylation of cancer cells predicts response to some (decitabine or RG108) but not all demethylation agents (azacitidine or zebularine). The findings showed that the machine learning approach could be a powerful tool to predict decitabine response by utilizing multiple CpGs. With further validation in tissue samples, machine learning may benefit patient selection with demethylation treatment. All cell line data used in this study were publicly available, and no IRB approval or patient consent is necessary. NA The authors would like to thank CTRP and GDSC for making the cell line genomic and response data available. The authors declare no competing interests. This work was partly supported by the Mayo Clinic Center for Individualized Medicine. ZFS and JPK conceived the research project. XWW and PV downloaded, prepared, and conducted part of the analysis. ZFS performed data analyses and drafted the manuscript. All of the authors read, edited, and approved the manuscript. All data used in this study are publicly available from CTRP (https://portals.broadinstitute.org/ctrp.v2.1/?page=#ctd2BodyHome) and GDSC (https://www.ncbi.nlm.nih.gov/geo/; accession GSE68379) as described in the supplemental data. All data used in this study are publicly available from CTRP (https://portals.broadinstitute.org/ctrp.v2.1/?page=#ctd2BodyHome) and GDSC (https://www.ncbi.nlm.nih.gov/geo/; accession GSE68379) as described in the supplemental data. Please note: The publisher is not responsible for the content or functionality of any supporting information supplied by the authors. Any queries (other than missing content) should be directed to the corresponding author for the article.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1002/cac2.12326",
+    "pages": "789-792",
+    "bibtex": null,
+    "url": "https://doi.org/10.1002/cac2.12326",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022-06-18",
+    "source": "crossref.org+openalex.org",
+    "venue_type": "journal",
+    "journal_title": "Cancer Communications",
+    "issn": "2523-3548",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "publisher_url": "https://spj.science.org/doi/10.1002/cac2.12326",
+    "ai4s_hits": [
+      "\\bproteins?\\b",
+      "\\bgenomics?\\b",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "随机森林",
+      "支持向量机",
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "protein",
+      "genomics",
+      "DNA",
+      "epigenomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "protein",
+          "genomics",
+          "DNA",
+          "epigenomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1002/cac2.12373",
+    "venue": "j-552f37b41b",
+    "year": 2022,
+    "track": null,
+    "title": "The diagnosis, classification, and treatment of sarcoma in this era of artificial intelligence and immunotherapy",
+    "authors": [
+      "Amandine Crombé",
+      "Mathtieu Roulleau‐Dugage",
+      "Antoine Italiano"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-8540-5351"
+    ],
+    "abstract": "Abstract Soft‐tissue sarcomas (STS) represent a group of rare and heterogeneous tumors associated with several challenges, including incorrect or late diagnosis, the lack of clinical expertise, and limited therapeutic options. Digital pathology and radiomics represent transformative technologies that appear promising for improving the accuracy of cancer diagnosis, characterization and monitoring. Herein, we review the potential role of the application of digital pathology and radiomics in managing patients with STS. We have particularly described the main results and the limits of the studies using radiomics to refine diagnosis or predict the outcome of patients with soft‐tissue sarcomas. We also discussed the current limitation of implementing radiomics in routine settings. Standard management approaches for STS have not improved since the early 1970s. Immunotherapy has revolutionized cancer treatment; nonetheless, immuno‐oncology agents have not yet been approved for patients with STS. However, several lines of evidence indicate that immunotherapy may represent an efficient therapeutic strategy for this group of diseases. Thus, we emphasized the remarkable potential of immunotherapy in sarcoma treatment by focusing on recent data regarding the immune landscape of these tumors. We have particularly emphasized the fact that the development of immunotherapy for sarcomas is not an aspect of histology (except for alveolar soft‐part sarcoma) but rather that of the tumor microenvironment. Future studies investigating immunotherapy strategies in sarcomas should incorporate at least the presence of tertiary lymphoid structures as a stratification factor in their design, besides including a strong translational program that will allow for a better understanding of the determinants involved in sensitivity and treatment resistance to immune‐oncology agents.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1002/cac2.12373",
+    "pages": "1288-1313",
+    "bibtex": null,
+    "url": "https://doi.org/10.1002/cac2.12373",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022-10-19",
+    "source": "crossref.org",
+    "venue_type": "journal",
+    "journal_title": "Cancer Communications",
+    "issn": "2523-3548",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "影像组学",
+      "综述"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "biomedical imaging"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "biomedical imaging"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

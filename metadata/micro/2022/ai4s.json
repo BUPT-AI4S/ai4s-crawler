@@ -1,0 +1,1138 @@
+[
+  {
+    "id": "10.1109/micro56248.2022.00069",
+    "venue": "micro",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Flash-Cosmos: In-Flash Bulk Bitwise Operations Using Inherent Computation Capability of NAND Flash Memory.",
+    "authors": [
+      "Jisung Park 0001",
+      "Roknoddin Azizi",
+      "Geraldo F. Oliveira",
+      "Mohammad Sadrosadati",
+      "Rakesh Nadig",
+      "David Novo",
+      "Juan Gómez-Luna",
+      "Myungsuk Kim",
+      "Onur Mutlu"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/123/2642-1",
+      "https://dblp.org/pid/250/8903",
+      "https://dblp.org/pid/197/9584",
+      "https://dblp.org/pid/161/0904",
+      "https://dblp.org/pid/320/3430",
+      "https://dblp.org/pid/87/4350",
+      "https://dblp.org/pid/28/7411",
+      "https://dblp.org/pid/04/7164",
+      "https://dblp.org/pid/m/OnurMutlu"
+    ],
+    "abstract": "Bulk bitwise operations, i. e., bitwise operations on large bit vectors, are prevalent in a wide range of important application domains, including databases, graph processing, genome analysis, cryptography, and hyper-dimensional computing. In conventional systems, the performance and energy efficiency of bulk bitwise operations are bottlenecked by data movement between the compute units (e.g., CPUs and GPUs) and the memory hierarchy. In-flash processing (i. e., processing data inside NAND flash chips) has a high potential to accelerate bulk bitwise operations by fundamentally reducing data movement through the entire memory hierarchy, especially when the processed data does not fit into main memory. We identify two key limitations of the state-of-the-art in-flash processing technique for bulk bitwise operations; (i) it falls short of maximally exploiting the bit-level parallelism of bulk bitwise operations that could be enabled by leveraging the unique cell-array architecture and operating principles of NAND flash memory; (ii) it is unreliable because it is not designed to take into account the highly error-prone nature of NAND flash memory. We propose Flash-Cosmos (Flash C omputation with-O ne-S hot M ulti-O perand S ensing), a new in-flash processing technique that significantly increases the performance and energy efficiency of bulk bitwise operations while providing high reliability. Flash-Cosmos introduces two key mechanisms that can be easily supported in modern NAND flash chips: (i) M ulti-W ordline S ensing (MWS), which enables bulk bitwise operations on a large number of operands (tens of operands) with a single sensing operation, and (ii) E nhanced S LC-mode P rogramming (ESP), which enables reliable computation inside NAND flash memory. We demonstrate the feasibility of performing bulk bitwise operations with high reliability in Flash-Cosmos by testing 160 real 3D NAND flash chips. Our evaluation shows that Flash-Cosmos improves average performance and energy efficiency by $3.5 \\times /32 \\times$ and $3.3 \\times /95 \\times$, respectively, over the state-of-the-art in-flash/outside-storage processing techniques across three real-world applications.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/micro56248.2022.00069",
+    "pages": "937-955",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/MICRO56248.2022.00069",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/0001AOSNNGKM22",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2022",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/micro56248.2022.00046",
+    "venue": "micro",
+    "year": 2022,
+    "track": "unverified",
+    "title": "A programmable, energy-minimal dataflow compiler and architecture.",
+    "authors": [
+      "Graham Gobieski",
+      "Souradip Ghosh",
+      "Marijn Heule",
+      "Todd C. Mowry",
+      "Tony Nowatzki",
+      "Nathan Beckmann",
+      "Brandon Lucia"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/189/0026",
+      "https://dblp.org/pid/284/4720",
+      "https://dblp.org/pid/h/MarijnHeule",
+      "https://dblp.org/pid/65/4120",
+      "https://dblp.org/pid/58/11098",
+      "https://dblp.org/pid/42/7272",
+      "https://dblp.org/pid/18/6801"
+    ],
+    "abstract": "Emerging sensing applications create an unprecedented need for energy efficiency in programmable processors. To achieve useful multi-year deployments on a small battery or energy harvester, these applications must avoid off-device communication and instead process most data locally. Recent work has proven coarse-grained reconfigurable arrays (CGRAs) as a promising architecture for this domain. Unfortunately, nearly all prior CGRAs support only computations with simple control flow and no memory aliasing (e.g., affine inner loops), causing an Amdahl efficiency bottleneck as non-trivial fractions of programs must run on an inefficient von Neumann core. RipTide is a co-designed compiler and CGRA architecture that achieves both high programmability and extreme energy efficiency, eliminating this bottleneck. RipTide provides a rich set of control-flow operators that support arbitrary control flow and memory access on the CGRA fabric. RipTide implements these primitives without tagged tokens to save energy; this requires careful ordering analysis in the compiler to guarantee correctness. RipTide further saves energy and area by offloading most control operations into its programmable on-chip network, where they can re-use existing network switches. RipTide’s compiler is implemented in LLVM, and its hardware is synthesized in Intel 22FFL. RipTide compiles applications written in C while saving 25% energy v. the state-of-the-art energy-minimal CGRA and 6.6 × energy v. a von Neumann core.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/micro56248.2022.00046",
+    "pages": "546-564",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/MICRO56248.2022.00046",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/GobieskiGHMNBL22",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2022",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "battery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "battery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/micro56248.2022.00087",
+    "venue": "micro",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Horus: Persistent Security for Extended Persistence-Domain Memory Systems.",
+    "authors": [
+      "Xijing Han",
+      "James Tuck 0001",
+      "Amro Awad"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/179/7917",
+      "https://dblp.org/pid/85/6323",
+      "https://dblp.org/pid/147/0999"
+    ],
+    "abstract": "Persistent memory presents a great opportunity for crash-consistent computing in large-scale computing systems. The ability to recover data upon power outage or crash events can significantly improve the availability of large-scale systems, while improving the performance of persistent data applications (e.g., database applications). However, persistent memory suffers from high write latency and requires specific programming model (e.g., Intel’s PMDK) to guarantee crash consistency, which results in long latency to persist data. To mitigate these problems, recent standards advocate for sufficient back-up power that can flush the whole cache hierarchy to the persistent memory upon detection of an outage, i.e., extending the persistence domain to include the cache hierarchy. In the secure NVM with extended persistent domain(EPD), in addition to flushing the cache hierarchy, extra actions need to be taken to protect the flushed cache data. These extra actions of secure operation could cause significant burden on energy costs and battery size. We demonstrate that naive implementations could lead to significantly expanding the required power holdup budget (e.g., 10.3x more operations than EPD system without secure memory support). The significant overhead is caused by memory accesses of secure metadata. In this paper, we present Horus, a novel EPD-aware secure memory implementation. Horus reduces the overhead during draining period of EPD system by reducing memory accesses of secure metadata. Experiment result shows that Horus reduces the draining time by 5x, compared with the naive baseline design.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/micro56248.2022.00087",
+    "pages": "1255-1269",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/MICRO56248.2022.00087",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/HanTA22",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2022",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "battery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "battery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/micro56248.2022.00057",
+    "venue": "micro",
+    "year": 2022,
+    "track": "unverified",
+    "title": "BEACON: Scalable Near-Data-Processing Accelerators for Genome Analysis near Memory Pool with the CXL Support.",
+    "authors": [
+      "Wenqin Huangfu",
+      "Krishna T. Malladi",
+      "Andrew Chang",
+      "Yuan Xie 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/173/9349",
+      "https://dblp.org/pid/92/9803",
+      "https://dblp.org/pid/36/6156",
+      "https://dblp.org/pid/x/YuanXie"
+    ],
+    "abstract": "Genome analysis benefits precise medical care, wildlife conservation, pandemic treatment (e.g., COVID-19), and so on. Unfortunately, in genome analysis, the speed of data processing lags far behind the speed of data generation. Thus, hardware acceleration turns out to be necessary. As many applications in genome analysis are memory-bound, Processing-In-Memory (PIM) and Near-Data-Processing (NDP) solutions have been explored to tackle this problem. In particular, the Dual-Inline-Memory-Module (DIMM) based designs are very promising due to their non-invasive feature to the cost-sensitive DRAM dies. However, they have two critical limitations, i.e., performance bottle-necked by communication and the limited potential for memory expansion. In this paper, we address these two limitations by designing novel DIMM based accelerators located near the dis-aggregated memory pool with the support from the Compute Express Link (CXL), aiming to leverage the abundant memory within the memory pool and the high communication bandwidth provided by CXL. We propose BEACON, Scalable Near-Data-Processing Accelerators for Genome Analysis near Memory Pool with the CXL Support. BEAC-ON ad-opts a software-hardware co-design approach to tackle the above two limitations. The BEACON architecture builds the foundation for efficient communication and memory expansion by reducing data movement and leveraging the high communication bandwidth provided by CXL. Based on the BEACON architecture, we propose a memory management framework to enable memory expansion with unmodified CXL-DIMMs and further optimize communication by improving data locality. We also propose algorithm-specific optimizations to further boost the performance of BEACON. In addition, BEACON provides two design choices, i.e., BEACON- D and BEACON-S. BEACON-D and BEACON-S perform the computation within the enhanced CXL-DIMMs and enhanced CXL-Switches, respectively. Experimental results show that compared with state-of-the-art DIMM based NDP accelerators, on average, BEACON-D and BEACON-S improve the performance by 4. 70x and 4. 13x, respectively.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/micro56248.2022.00057",
+    "pages": "727-743",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/MICRO56248.2022.00057",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/HuangfuMC022",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2022",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/micro56248.2022.00075",
+    "venue": "micro",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Let Each Quantum Bit Choose Its Basis Gates.",
+    "authors": [
+      "Sophia Fuhui Lin",
+      "Sara Sussman",
+      "Casey Duckering",
+      "Pranav S. Mundada",
+      "Jonathan M. Baker",
+      "Rohan S. Kumar",
+      "Andrew A. Houck",
+      "Frederic T. Chong"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/278/6100",
+      "https://dblp.org/pid/332/2169",
+      "https://dblp.org/pid/239/5906",
+      "https://dblp.org/pid/332/2351",
+      "https://dblp.org/pid/234/9143",
+      "https://dblp.org/pid/332/1716",
+      "https://dblp.org/pid/180/1669",
+      "https://dblp.org/pid/c/FTChong"
+    ],
+    "abstract": "Near-term quantum computers are primarily limited by errors in quantum operations (or gates) between two quantum bits (or qubits). A physical machine typically provides a set of basis gates that include primitive 2-qubit (2Q) and 1-qubit (1Q) gates that can be implemented in a given technology. 2Q entangling gates, coupled with some 1Q gates, allow for universal quantum computation. In superconducting technologies, the current state of the art is to implement the same 2Q gate between every pair of qubits (typically an XX-or XY-type gate). This strict hardware uniformity requirement for 2Q gates in a large quantum computer has made scaling up a time and resource-intensive endeavor in the lab. We propose a radical idea – allow the 2Q basis gate(s) to differ between every pair of qubits, selecting the best entangling gates that can be calibrated between given pairs of qubits. This work aims to give quantum scientists the ability to run meaningful algorithms with qubit systems that are not perfectly uniform. Scientists will also be able to use a much broader variety of novel 2Q gates for quantum computing. We develop a theoretical framework for identifying good 2Q basis gates on “nonstandard” Cartan trajectories that deviate from “standard” trajectories like XX. We then introduce practical methods for calibration and compilation with nonstandard 2Q gates, and discuss possible ways to improve the compilation. To demonstrate our methods in a case study, we simulated both standard XY-type trajectories and faster, nonstandard trajectories using an entangling gate architecture with far-detuned transmon qubits. We identify efficient 2Q basis gates on these nonstandard trajectories and use them to compile a number of standard benchmark circuits such as QFT and QAOA. Our results demonstrate an 8x improvement over the baseline 2Q gates with respect to speed and coherence-limited gate fidelity.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/micro56248.2022.00075",
+    "pages": "1042-1058",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/MICRO56248.2022.00075",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/LinSDMBKHC22",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2022",
+    "booktitle": "MICRO",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 物质科学",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "superconductors",
+      "quantum computing"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "superconductors"
+        ],
+        "AI for 信息科学": [
+          "quantum computing"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/micro56248.2022.00056",
+    "venue": "micro",
+    "year": 2022,
+    "track": "unverified",
+    "title": "GenPIP: In-Memory Acceleration of Genome Analysis via Tight Integration of Basecalling and Read Mapping.",
+    "authors": [
+      "Haiyu Mao",
+      "Mohammed Alser",
+      "Mohammad Sadrosadati",
+      "Can Firtina",
+      "Akanksha Baranwal",
+      "Damla Senol Cali",
+      "Aditya Manglik",
+      "Nour Almadhoun Alserr",
+      "Onur Mutlu"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/170/5428",
+      "https://dblp.org/pid/178/2725",
+      "https://dblp.org/pid/161/0904",
+      "https://dblp.org/pid/183/8795",
+      "https://dblp.org/pid/207/7435",
+      "https://dblp.org/pid/236/4885",
+      "https://dblp.org/pid/282/4822",
+      "https://dblp.org/pid/178/2735",
+      "https://dblp.org/pid/m/OnurMutlu"
+    ],
+    "abstract": "Nanopore sequencing is a widely-used high-throughput genome sequencing technology that can sequence long fragments of a genome into raw electrical signals at low cost. Nanopore sequencing requires two computationally-costly processing steps for accurate downstream genome analysis. The first step, basecalling, translates the raw electrical signals into nucleotide bases (i.e., A, C, G, T). The second step, read mapping, finds the correct location of a read in a reference genome. In existing genome analysis pipelines, basecalling and read mapping are executed separately. We observe in this work that such separate execution of the two most time-consuming steps inherently leads to ❨1❩ significant data movement and ❨2❩ redundant computations on the data, slowing down the genome analysis pipeline. This paper proposes GenPIP, an in-memory genome analysis accelerator that tightly integrates basecalling and read mapping. GenPIP improves the petformance of the genome analysis pipeline with two key mechanisms: ❨1❩ in-memory fine-grained collaborative execution of the major genome analysis steps in parallel}; ❨2❩ a new technique for early-rejection of low-quality and unmapped reads to timely stop the execution of genome analysis for such reads, reducing inefficient computation. Our experiments show that, for the execution of the genome analysis pipeline, GenPIP provides 41.6$\\times$ (8.4$\\times$) speedup and 32.8$\\times$ (20.8$\\times$) energy savings with negligible accuracy loss compared to the state-of-the-art software genome analysis tools executed on a state-of-the-art CPU (GPU). Compared to a design that combines state-of-the-art in-memory basecalling and read mapping accelerators, GenPIP provides 1.39$\\times$ speedup and 1.37$\\times$ energy savings.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/micro56248.2022.00056",
+    "pages": "710-726",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/MICRO56248.2022.00056",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/MaoASFBCMAM22",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2022",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/micro56248.2022.00076",
+    "venue": "micro",
+    "year": 2022,
+    "track": "unverified",
+    "title": "COMPAQT: Compressed Waveform Memory Architecture for Scalable Qubit Control.",
+    "authors": [
+      "Satvik Maurya",
+      "Swamit S. Tannu"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/252/1887",
+      "https://dblp.org/pid/207/1837"
+    ],
+    "abstract": "On superconducting architectures, the state of a qubit is manipulated by using microwave pulses. Typically, the pulses are stored in the waveform memory and then streamed to the Digital-to-Analog Converter (DAC) to synthesize the gate operations. The waveform memory requires tens of Gigabytes per second of bandwidth to manipulate the qubit. Unfortunately, the required memory bandwidth grows linearly with the number of qubits. As a result, the bandwidth demand limits the number of qubits we can control concurrently. For example, on current RFSoCs-based qubit control platforms, we can control less than 40 qubits. In addition, the high memory bandwidth for cryogenic ASIC controllers designed to operate within a tight power budget translates to significant power dissipation, thus limiting scalability. In this paper, we show that waveforms are highly compressible, and we leverage this property to enable a scalable and efficient microarchitecture COMPAQT - Compressed Waveform Memory Architecture for Qubit Control. Waveform memory is read-only and COMPAQT leverages this to compress waveforms at compile time and store the compressed waveform in the on-chip memory. To generate the pulse, COMPAQT decompresses the waveform at runtime and then streams the decompressed waveform to the DACs. Using the hardware-efficient discrete cosine transform, COMPAQT can achieve, on average, 5x increase in the waveform memory bandwidth, which can enable 5x increase in the total number of qubits controlled in an RFSoC setup. Moreover, COMPAQT microarchitecture for cryogenic CMOS ASIC controllers can result in a 2.5x power reduction over uncompressed baseline. We also propose an adaptive compression scheme to further reduce the power consumed by the decompression engine, enabling up to 4x power reduction. Qubits are sensitive, and even a slight change in the control waveform can increase the gate error rate. We evaluate the impact of COMPAQT on the gate and circuit fidelity using IBM quantum computers. We see less than 0.1% degradation in fidelity when using COMPAQT.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/micro56248.2022.00076",
+    "pages": "1059-1077",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/MICRO56248.2022.00076",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/MauryaT22",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2022",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "superconductors"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "superconductors"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/micro56248.2022.00077",
+    "venue": "micro",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Qubit Mapping and Routing via MaxSAT.",
+    "authors": [
+      "Abtin Molavi",
+      "Amanda Xu",
+      "Martin Diges",
+      "Lauren Pick",
+      "Swamit S. Tannu",
+      "Aws Albarghouthi"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/275/3876",
+      "https://dblp.org/pid/278/2819",
+      "https://dblp.org/pid/327/9156",
+      "https://dblp.org/pid/223/5412",
+      "https://dblp.org/pid/207/1837",
+      "https://dblp.org/pid/90/8295"
+    ],
+    "abstract": "Near-term quantum computers will operate in a noisy environment, without error correction. A critical problem for near-term quantum computing is laying out a logical circuit onto a physical device with limited connectivity between qubits. This is known as the qubit mapping and routing (QMR) problem, an intractable combinatorial problem. It is important to solve QMR as optimally as possible to reduce the amount of added noise, which may render a quantum computation useless. In this paper, we present a novel approach for optimally solving the QMR problem via a reduction to maximum satisfiability (MAXSAT). Additionally, we present two novel relaxation ideas that shrink the size of the MAXSAT constraints by exploiting the structure of a quantum circuit. Our thorough empirical evaluation demonstrates (1) the scalability of our approach compared to state-of-the-art optimal QMR techniques (solves more than 3x benchmarks with 40x speedup), (2) the significant cost reduction compared to state-of-the-art heuristic approaches (an average of ~5x swap reduction), and (3) the power of our proposed constraint relaxations.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/micro56248.2022.00077",
+    "pages": "1078-1091",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/MICRO56248.2022.00077",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/MolaviXDPTA22",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2022",
+    "booktitle": "MICRO",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "quantum computing",
+      "quantum circuit"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "quantum computing",
+          "quantum circuit"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/micro56248.2022.00034",
+    "venue": "micro",
+    "year": 2022,
+    "track": "unverified",
+    "title": "An Architectural Charge Management Interface for Energy-Harvesting Systems.",
+    "authors": [
+      "Emily Ruppel",
+      "Milijana Surbatovich",
+      "Harsh Desai",
+      "Kiwan Maeng",
+      "Brandon Lucia"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/187/8226",
+      "https://dblp.org/pid/198/3332",
+      "https://dblp.org/pid/256/4254",
+      "https://dblp.org/pid/200/5551",
+      "https://dblp.org/pid/18/6801"
+    ],
+    "abstract": "Energy-harvesting devices eliminate batteries, instead collecting their operating energy from environmental sources. A device stores energy into a capacitor, drawing energy to perform tasks and powering off to recharge when the energy is exhausted. State-of-the-art charge management systems for these devices aim to avoid power failure during task execution by reasoning about task energy cost. We identify that the innate equivalent series resistance (ESR) in energy storage capacitors breaks energy-based systems’ guarantees; running high current load on a high-ESR capacitor causes a substantial voltage drop that rebounds once the load is removed. This voltage drop is disregarded by systems that only reason about energy. If the drop lowers the voltage below the system’s operating threshold, however, the device powers off while stored energy remains. Though ESR is well understood in hardware design, this is the first work to argue that software for batteryless devices must also be aware of ESR.This work presents Culpeo, a hardware/software mechanism and architectural interface to relay the effect of ESR in the power system to software. We develop static and dynamic implementations of Culpeo and demonstrate on real batteryless devices that considering ESR restores correctness guarantees broken by energy-only charge management. We then demonstrate how to integrate Culpeo’s safe voltage into state-of-the-art schedulers, restoring task deadline guarantees for applications with predictable energy harvesting. Finally, we propose an on-chip Culpeo hardware implementation that allows for runtime monitoring of the effects of ESR to respond to changes in harvestable power.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/micro56248.2022.00034",
+    "pages": "318-335",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/MICRO56248.2022.00034",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/RuppelSDML22",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2022",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "battery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "battery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/micro56248.2022.00047",
+    "venue": "micro",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Skipper: Enabling efficient SNN training through activation-checkpointing and time-skipping.",
+    "authors": [
+      "Sonali Singh",
+      "Anup Sarma",
+      "Sen Lu",
+      "Abhronil Sengupta",
+      "Mahmut T. Kandemir",
+      "Emre Neftci",
+      "Vijaykrishnan Narayanan",
+      "Chita R. Das"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/213/5077",
+      "https://dblp.org/pid/139/7923",
+      "https://dblp.org/pid/224/0390",
+      "https://dblp.org/pid/12/10604",
+      "https://dblp.org/pid/k/MahmutTKandemir",
+      "https://dblp.org/pid/62/5283",
+      "https://dblp.org/pid/v/NarayananVijaykrishnan",
+      "https://dblp.org/pid/d/ChitaRDas"
+    ],
+    "abstract": "Spiking neural networks (SNNs) are a highly efficient signal processing mechanism in biological systems that have inspired a plethora of research efforts aimed at translating their energy efficiency to computational platforms. Efficient training approaches are critical for the successful deployment of SNNs. Compared to mainstream deep neural networks (ANNs), training SNNs is far more challenging due to complex neural dynamics that evolve with time and their discrete, binary computing paradigm. Back-propagation-through-time (BPTT) with surrogate gradients has recently emerged as an effective technique to train deep SNNs directly. SNN-BPTT, however, has a major drawback in that it has a high memory requirement that increases with the number of timesteps. SNNs generally result from the discretization of Ordinary Differential Equations, due to which the sequence length must be typically longer than RNNs, compounding the time dependence problem. It, therefore, becomes hard to train deep SNNs on a single or multi-GPU setup with sufficiently large batch sizes or timesteps, and extended periods of training are required to achieve reasonable network performance. In this work, we reduce the memory requirements of BPTT in SNNs to enable the training of deeper SNNs with more timesteps (T). For this, we leverage the notion of activation re-computation in the context of SNN training that enables the GPU memory to scale sub-linearly with increasing time-steps. We observe that naively deploying the re-computation based approach leads to a considerable computational overhead. To solve this, we propose a time-skipped BPTT approximation technique, called Skipper, for SNNs, that not only alleviates this computation overhead, but also lowers memory consumption further with little to no loss of accuracy. We show the efficacy of our proposed technique by comparing it against a popular method for memory footprint reduction during training. Our evaluations on 5 state-of-the-art networks and 4 datasets show that for a constant batch size and time-steps, skipper reduces memory usage by 3.3× to 8.4× (6.7× on average) over baseline SNN-BPTT. It also achieves a speedup of 29% to 70% over the checkpointed approach and of 4% to 40% over the baseline approach. For a constant memory budget, skipper can scale to an order of magnitude higher timesteps compared to baseline SNN-BPTT.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/micro56248.2022.00047",
+    "pages": "565-581",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/MICRO56248.2022.00047",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/SinghSLSKNND22",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2022",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "脉冲神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "ordinary differential equation"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "ordinary differential equation"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/micro56248.2022.00078",
+    "venue": "micro",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Scaling Superconducting Quantum Computers with Chiplet Architectures.",
+    "authors": [
+      "Kaitlin N. Smith",
+      "Gokul Subramanian Ravi",
+      "Jonathan M. Baker",
+      "Frederic T. Chong"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/201/5063",
+      "https://dblp.org/pid/173/9808",
+      "https://dblp.org/pid/234/9143",
+      "https://dblp.org/pid/c/FTChong"
+    ],
+    "abstract": "Fixed-frequency transmon quantum computers (QCs) have advanced in coherence times, addressability, and gate fidelities. Unfortunately, these devices are restricted by the number of on-chip qubits, capping processing power and slowing progress toward fault-tolerance. Although emerging transmon devices feature over 100 qubits, building QCs large enough for meaningful demonstrations of quantum advantage requires overcoming many design challenges. For example, today’s transmon qubits suffer from significant variation due to limited precision in fabrication. As a result, barring significant improvements in current fabrication techniques, scaling QCs by building ever larger individual chips with more qubits is hampered by device variation. Severe device variation that degrades QC performance is referred to as a defect. Here, we focus on a specific defect known as a frequency collision. When transmon frequencies collide, their difference falls within a range that limits two-qubit gate fidelity. Frequency collisions occur with greater probability on larger QCs, causing collision-free yields to decline as the number of on-chip qubits increases. As a solution, we propose exploiting the higher yields associated with smaller QCs by integrating quantum chiplets within quantum multi-chip modules (MCMs). Yield, gate performance, and application-based analysis show the feasibility of QC scaling through modularity. Our results demonstrate that chiplet architectures, relative to monolithic designs, benefit from average yield improvements ranging from 9.6 – 92.6 × for ≲5 qubit machines. In addition, our simulations explore the design space of chiplet systems and discover configurations that demonstrate average two-qubit gate infidelity reductions that are at best 0.815 × their monolithic counterpart. Finally, we observe that carefully-selected modular systems achieve fidelity improvements on a range of benchmark circuits.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/micro56248.2022.00078",
+    "pages": "1092-1109",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/MICRO56248.2022.00078",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/SmithRBC22",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2022",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "superconductors"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "superconductors"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/micro56248.2022.00079",
+    "venue": "micro",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Q3DE: A fault-tolerant quantum computer architecture for multi-bit burst errors by cosmic rays.",
+    "authors": [
+      "Yasunari Suzuki",
+      "Takanori Sugiyama",
+      "Tomochika Arai",
+      "Wang Liao",
+      "Koji Inoue",
+      "Teruo Tanimoto"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/147/4230",
+      "https://dblp.org/pid/332/1677",
+      "https://dblp.org/pid/332/1673",
+      "https://dblp.org/pid/159/5719",
+      "https://dblp.org/pid/62/852",
+      "https://dblp.org/pid/118/8962"
+    ],
+    "abstract": "Demonstrating small error rates by integrating quantum error correction (QEC) into an architecture of quantum computing is the next milestone towards scalable fault-tolerant quantum computing (FTQC). Encoding logical qubits with superconducting qubits and surface codes is considered a promising candidate for FTQC architectures. In this paper, we propose an FTQC architecture, which we call Q3DE, that enhances the tolerance to multi-bit burst errors (MBBEs) by cosmic rays with moderate changes and overhead. There are three core components in Q3DE: in-situ anomaly DEtection, dynamic code DEformation, and optimized error DEcoding. In this architecture, MBBEs are detected only from syndrome values for error correction. The effect of MBBEs is immediately mitigated by dynamically increasing the encoding level of logical qubits and re-estimating probable recovery operation with the rollback of the decoding process. We investigate the performance and overhead of the Q3DE architecture with quantum-error simulators and demonstrate that Q3DE effectively reduces the period of MBBEs by 1000 times and halves the size of their region. Therefore, Q3DE significantly relaxes the requirement of qubit density and qubit chip size to realize FTQC. Our scheme is versatile for mitigating MBBEs, i.e., temporal variations of error properties, on a wide range of physical devices and FTQC architectures since it relies only on the standard features of topological stabilizer codes.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/micro56248.2022.00079",
+    "pages": "1110-1125",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/MICRO56248.2022.00079",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/SuzukiSALIT22",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2022",
+    "booktitle": "MICRO",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "异常检测",
+      "量子纠错"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "superconductors",
+      "quantum computing",
+      "quantum error correction"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "superconductors"
+        ],
+        "AI for 信息科学": [
+          "quantum computing",
+          "quantum error correction"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/micro56248.2022.00089",
+    "venue": "micro",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Mint: An Accelerator For Mining Temporal Motifs.",
+    "authors": [
+      "Nishil Talati",
+      "Haojie Ye",
+      "Sanketh Vedula",
+      "Kuan-Yu Chen 0001",
+      "Yuhan Chen",
+      "Daniel Liu",
+      "Yichao Yuan",
+      "David T. Blaauw",
+      "Alex M. Bronstein",
+      "Trevor N. Mudge",
+      "Ronald G. Dreslinski"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/161/3279",
+      "https://dblp.org/pid/274/0611",
+      "https://dblp.org/pid/207/7990",
+      "https://dblp.org/pid/35/6313-1",
+      "https://dblp.org/pid/155/2863",
+      "https://dblp.org/pid/174/2261",
+      "https://dblp.org/pid/295/1217",
+      "https://dblp.org/pid/b/DBlaauw",
+      "https://dblp.org/pid/77/3198",
+      "https://dblp.org/pid/m/TrevorNMudge",
+      "https://dblp.org/pid/83/1613"
+    ],
+    "abstract": "A variety of complex systems, including social and communication networks, financial markets, biology, and neuroscience are modeled using temporal graphs that contain a set of nodes and directed timestamped edges. Temporal motifs in temporal graphs are generalized from subgraph patterns in static graphs in that they also account for edge ordering and time duration, in addition to the graph structure. Mining temporal motifs is a fundamental problem used in several application domains. However, existing software frameworks offer suboptimal performance due to high algorithmic complexity and irregular memory accesses of temporal motif mining. This paper presents $\\mathsf{Mint}$—a novel accelerator architecture and a programming model for mining temporal motifs efficiently. We first divide this workload into three fundamental tasks: search, book-keeping, and backtracking. Based on this, we propose a task-centric programming model that enables decoupled, asynchronous execution. This model unlocks massive opportunities for parallelism, and allows storing task context information on-chip. To best utilize the proposed programming model, we design a domain-specific hardware accelerator using its data path and memory subsystem design to cater to the unique workload characteristics of temporal motif mining. To further improve performance, we propose a novel optimization called search index memoization that significantly reduces memory traffic. We comprehensively compare the performance of $\\mathsf{Mint}$ with state-of-the-art temporal motif mining software frameworks (both approximate and exact) running on both CPU and GPU, and show $9\\times-2576\\times$ benefit in performance.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/micro56248.2022.00089",
+    "pages": "1270-1287",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/MICRO56248.2022.00089",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/TalatiYVCCLYBBM22",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2022",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/micro56248.2022.00074",
+    "venue": "micro",
+    "year": 2022,
+    "track": "unverified",
+    "title": "AutoComm: A Framework for Enabling Efficient Communication in Distributed Quantum Programs.",
+    "authors": [
+      "Anbang Wu",
+      "Hezi Zhang",
+      "Gushu Li",
+      "Alireza Shabani",
+      "Yuan Xie 0001",
+      "Yufei Ding 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/301/9988",
+      "https://dblp.org/pid/307/6791",
+      "https://dblp.org/pid/163/3591",
+      "https://dblp.org/pid/34/1082",
+      "https://dblp.org/pid/x/YuanXie",
+      "https://dblp.org/pid/127/9591"
+    ],
+    "abstract": "Distributed quantum computing (DQC) is a promising approach to extending the computational power of near-term quantum hardware. However, the non-local quantum communication between quantum nodes is much more expensive and error-prone than the local quantum operation within each quantum device. Previous DQC compilers focus on optimizing the implementation of each non-local gate and adopt similar compilation designs to single-node quantum compilers. The communication patterns in distributed quantum programs remain unexplored, leading to a far-from-optimal communication cost. In this paper, we identify burst communication, a specific qubit-node communication pattern that widely exists in various distributed quantum programs and can be leveraged to guide communication overhead optimization. We then propose AutoComm, an automatic compiler framework to extract burst communication patterns from input programs and then optimize the communication steps of burst communication discovered. Compared to state-of-the-art DQC compilers, experimental results show that our proposed AutoComm can reduce the communication resource consumption and the program latency by 72.9% and 69.2% on average, respectively.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/micro56248.2022.00074",
+    "pages": "1027-1041",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/MICRO56248.2022.00074",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/WuZLS0D22",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2022",
+    "booktitle": "MICRO",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "quantum computing",
+      "quantum circuit"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "quantum computing",
+          "quantum circuit"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/micro56248.2022.00080",
+    "venue": "micro",
+    "year": 2022,
+    "track": "unverified",
+    "title": "Towards Developing High Performance RISC-V Processors Using Agile Methodology.",
+    "authors": [
+      "Yinan Xu 0001",
+      "Zihao Yu",
+      "Dan Tang 0002",
+      "Guokai Chen",
+      "Lu Chen",
+      "Lingrui Gou",
+      "Yue Jin",
+      "Qianruo Li",
+      "Xin Li",
+      "Zuojun Li",
+      "Jiawei Lin",
+      "Tong Liu",
+      "Zhigang Liu",
+      "Jiazhan Tan",
+      "Huaqiang Wang",
+      "Huizhe Wang",
+      "Kaifan Wang",
+      "Chuanqi Zhang",
+      "Fawang Zhang",
+      "Linjuan Zhang",
+      "Zifei Zhang 0001",
+      "Yangyang Zhao",
+      "Yaoyang Zhou",
+      "Yike Zhou",
+      "Jiangrui Zou",
+      "Ye Cai 0001",
+      "Dandan Huan",
+      "Zusong Li",
+      "Jiye Zhao",
+      "Zihao Chen",
+      "Wei He",
+      "Qiyuan Quan",
+      "Xingwu Liu",
+      "Sa Wang",
+      "Kan Shi",
+      "Ninghui Sun",
+      "Yungang Bao"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/76/10563-1",
+      "https://dblp.org/pid/158/9996",
+      "https://dblp.org/pid/38/5641-2",
+      "https://dblp.org/pid/275/4001",
+      "https://dblp.org/pid/69/157",
+      "https://dblp.org/pid/332/1604",
+      "https://dblp.org/pid/57/2622",
+      "https://dblp.org/pid/332/1899",
+      "https://dblp.org/pid/09/1365",
+      "https://dblp.org/pid/332/2071",
+      "https://dblp.org/pid/183/4389",
+      "https://dblp.org/pid/36/5558",
+      "https://dblp.org/pid/04/2793",
+      "https://dblp.org/pid/332/1767",
+      "https://dblp.org/pid/322/7924",
+      "https://dblp.org/pid/197/6691",
+      "https://dblp.org/pid/332/2334",
+      "https://dblp.org/pid/265/8205",
+      "https://dblp.org/pid/301/9446",
+      "https://dblp.org/pid/133/0325",
+      "https://dblp.org/pid/85/10207-1",
+      "https://dblp.org/pid/122/0269",
+      "https://dblp.org/pid/243/1635",
+      "https://dblp.org/pid/330/2590",
+      "https://dblp.org/pid/332/1534",
+      "https://dblp.org/pid/27/10805",
+      "https://dblp.org/pid/13/3699",
+      "https://dblp.org/pid/34/4803",
+      "https://dblp.org/pid/332/1917",
+      "https://dblp.org/pid/130/7673",
+      "https://dblp.org/pid/20/6417",
+      "https://dblp.org/pid/332/1689",
+      "https://dblp.org/pid/68/6399",
+      "https://dblp.org/pid/42/8496",
+      "https://dblp.org/pid/80/7134",
+      "https://dblp.org/pid/23/6324",
+      "https://dblp.org/pid/08/6937"
+    ],
+    "abstract": "While research has shown that the agile chip design methodology is promising to sustain the scaling of computing performance in a more efficient way, it is still of limited usage in actual applications due to two major obstacles: 1) Lack of tool-chain and developing framework supporting agile chip design, especially for large-scale modern processors. 2) The conventional verification methods are less agile and become a major bottleneck of the entire process. To tackle both issues, we propose MINJIE, an open-source platform supporting agile processor development flow. MINJIE integrates a broad set of tools for logic design, functional verification, performance modelling, pre-silicon validation and debugging for better development efficiency of state-of-the-art processor designs. We demonstrate the usage and effectiveness of MINJIE by building two generations of an open-source superscalar out-of-order RISC-V processor code-named XIANGSHAN using agile methodologies. We quantify the performance of XIANGSHAN using SPEC CPU2006 benchmarks and demonstrate that XIANGSHAN achieves industry-competitive performance.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/micro56248.2022.00080",
+    "pages": "1178-1199",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/MICRO56248.2022.00080",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/XuYTCCGJLLLLLLT22",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2022",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "circuit design"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "circuit design"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

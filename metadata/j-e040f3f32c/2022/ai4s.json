@@ -1,0 +1,339 @@
+[
+  {
+    "id": "10.1186/s12943-021-01491-8",
+    "venue": "j-e040f3f32c",
+    "year": 2022,
+    "track": null,
+    "title": "Deep cfDNA fragment end profiling enables cancer detection",
+    "authors": [
+      "Yulia V. Zhitnyuk",
+      "Anastasia P. Koval",
+      "Aleksandr A. Alferov",
+      "Yanina A. Shtykova",
+      "Ilgar Z. Mamedov",
+      "Nikolay E. Kushlinskii",
+      "Dmitriy M. Chudakov",
+      "Dmitry S. Shcherbo"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-0266-7015"
+    ],
+    "abstract": "The number of cancer cases is expected to increase by 40% in 20 years and reach nearly 30 million new cases per year in 2040 [ 1 ]. Therefore, it is of utmost importance to get a grip on cancer prevention and early diagnosis. Colorectal cancer (CRC) is the third most commonly diagnosed and the second most deadly cancer worldwide [ 1 ]. Because it begins insidiously, 20% of CRC cases are not discovered until cancer has already outgrown the colon [ 2 ]. Detecting tumors at an early stage represents a major opportunity to reduce CRC morbidity and mortality and improve patient prognosis. Renal cell carcinoma is the ninth most common cancer worldwide, with an increasing incidence due to growing obesity rates, smoking and alcohol consumption. In most cases, renal cell carcinoma is diagnosed incidentally on imaging, and rarely presents with either classic symptoms such as hematuria and flank mass or paraneoplastic syndromes or varicocele in men [ 3 ]. 35% of renal cell carcinoma cases are detected at the metastatic stage, and no current screening test is available. Cell-free DNA (cfDNA) found in the bloodstream is primarily a byproduct of cell death in both normal and cancer cells [ 4 ]. Circulating DNA fragments are mainly short molecules with an average length of mononucleosome size that tend to be more fragmented in internucleosomal linkers and open chromatin regions. This leads to a biased, non-random fragmentation pattern [ 5 ]. Moreover, tumor-derived DNA fragments (ctDNA) tend to be shorter than the non-tumor cell-derived fraction, and constantly accumulating evidence suggests that cfDNA fragmentation may serve as a cancer biomarker at the whole-genome level [ 6 , 7 ]. Some studies argue the presence of specific genomic regions with preferential tissue-specific or tumor-specific cfDNA fragmentation [ 8 ]. Recently, several groups have thoughtfully characterized open chromatin landscapes in human cancer [ 9 , 10 ], allowing further extrapolations to the cfDNA fragmentation footprints [ 11 ]. Here, we focus on targeted high-resolution profiling of cancer-specific open-chromatin regions in cfDNA from the blood of healthy individuals and patients with colorectal and renal cancers. We demonstrate that the proposed approach can facilitate cancer detection. To design an assay capable of capturing cfDNA fragment end profile shifts in cancer, we examined the available ATAC-seq datasets of 410 tumor samples from The Cancer Genome Atlas (TCGA). These data characterize chromatin accessibility in 23 cancer types, including colon adenocarcinoma (COAD) and renal cell carcinoma (RCC) with a peak resolution of 500 bp [ 10 ]. Of these, we selected 48 COAD-specific and 48 RCC-specific peaks based on their normalized scores and specificity for the corresponding cancer type (Supplementary Fig. 1 ). To accurately analyze cfDNA fragment end profiles (cfDNA-FEP) in genomic regions of interest, we used a modified anchored multiplex PCR approach followed by NGS [ 12 ]. Briefly, ligation of the universal adapter to cfDNA is followed by primer extension from the target primer pool such that the resulting products contain universal adapter sequences at the 3′-ends. The ligated adapters contain unique molecular identifiers (UMIs) to effectively remove PCR duplicates during downstream analysis and converge read counts to the number of original cfDNA molecules. Subsequent amplification is performed with universal primers to reduce PCR biases. This scheme allows for targeted amplification while preserving information about the original end coordinates of the cfDNA fragments (Fig. 1 A). The distributions of relative end positions reflect cfDNA fragmentation profiles specific to each target region. We hypothesized that the cfDNA end profile pattern in open-chromatin regions might differ between healthy individuals and cancer patients. cfDNA-FEP overview and study design. A Schematic representation of cfDNA-FEP. Targeted amplification is done with a single specific primer for each target region and preserves the original fragment ends. Subsequent high-coverage NGS reveals the distribution of cfDNA fragment ends and sequence motifs. B Experiment design. The study cohort ( n = 175) was split into two batches. Exploratory data analysis and feature preparation were done on the full dataset after quality control. Model tuning was done on the training subset, followed by a performance evaluation on the separate testing subset. C Fragment end profiles for stage IV cancer samples and healthy controls in 3 COAD-specific regions are visualized as empirical cumulative distribution functions (standard deviation range, top panel) and densities (bottom panel). D. Frequencies of cfDNA dinucleotide end motifs in healthy ( n = 59), RCC ( n = 56) and COAD ( n = 56) samples. Significance determined with Wilcoxon test is indicated by asterisks (**** - p < 0.0001; *** - p < 0.001; ** - p < 0.01, * - p < 0.05, ns - not significant) A cohort of 175 individuals with histologically confirmed CRC ( n = 58) and RCC ( n = 57), as well as age-matched healthy individuals ( n = 60), was divided into two batches ( n = 116 and n = 59) that were processed individually to account for potential batch effects (Fig. 1 B). After library preparation and paired-end next-generation sequencing, we performed UMI-clustering to remove PCR duplicates and then aligned clustered reads to the reference genome. To generate end profiles, we retrieved only proper pairs where the second reads overlapped the target primer binding sites. The relative start positions of the corresponding first reads represent the end profile of cfDNA molecules for each region (Fig. 1 C, top). We examined the densities of the distributions in each target region and found that, in at least some regions, the average density at the peaks differed between cancer and control groups (Fig. 1 C, bottom). These peaks in density denote sites where cfDNA is predominantly cleaved and may vary due to nucleosome repositioning, change in chromatin state, or aberrant nuclease activity associated with pathology [ 13 ]. To build a classifier, we selected the most prominent peaks in the range of 0–99 bp (Peak1) and 100–300 bp (Peak2) within each target region (Supplementary Fig. 2 ). The normalized log2 ratio of the densities in Peak1 and Peak2 served as a single-value metric of the fragmentation profile for each target region, or the fragmentation score (FS). We further noted that dinucleotides at the ends of the cfDNA fragments were not evenly distributed, with CC being the most frequent motif (Fig. 1 D). This is consistent with the previous reports on hepatocellular carcinoma and may be a consequence of aberrant nuclease activity in cancer [ 14 ]. Therefore, we used the frequencies of sequence motifs along with FS values as predictors for the cfDNA-FEP model. We trained support vector machine classifiers on a dedicated training dataset to select the best-performing model based on the area under the ROC curve. The final classifier was able to distinguish cancer and healthy samples on the training dataset (10 times 10-fold cross-validation) with a mean AUC = 0.91 (sd = 0.09, n = 100) (Fig. 2 A) and on the unseen test dataset with an AUC = 0.94 and an accuracy of 0.9 (Fig. 2 C). The cfDNA-FEP classifier generates a cancer score for each cfDNA sample. This metric reflects the probability that the cfDNA sample is from a patient with cancer (Fig. 2 B). For samples from the test dataset, we observed only a slight decrease in classifier performance for early-stage (I, II) cancer (AUC = 0.91, accuracy 0.87) compared with late-stage (III, IV) disease (AUC = 0.96, accuracy 0.89). The median cancer score for healthy and stage I cancer samples was 0.275 (sd = 0.294, n = 15), and 0.831 (sd = 0.162, n = 12), respectively, making a classification of even early-stage cancers feasible with the decision cutoff of 0.5 (Fig. 2 B). Stage IV cancer samples ( n = 12) were labeled with a median cancer score of 0.955, sd = 0.205. The cfDNA-FEP was able to detect both cancer types in the test set with similar performance: AUC for RCC and COAD test set samples was 0.94. cfDNA-FEP performance. A ROC curve for the training set generated with 10-times 10-fold cross-validation (AUC = 0.91). Mean (solid line) and range (shaded area) are plotted. The dashed line denotes the theoretical performance of a random classifier. B Cancer scores predicted by the cfDNA-FEP classifier on the test set for COAD, RCC, and healthy samples stratified by clinical stage. A decision cutoff of 0.5 is denoted as a dashed line. C ROC curve for the testing set (AUC = 0.94). The dashed line denotes the theoretical performance of a random classifier. D The heatmap of fragmentomic features and characteristics of the test set samples ( n = 52). cfDNA-FEP classification results are shown as cancer score and predicted class (cancer or health)",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1186/s12943-021-01491-8",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://doi.org/10.1186/s12943-021-01491-8",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022-01-21",
+    "source": "crossref.org+openalex.org",
+    "venue_type": "journal",
+    "journal_title": "Molecular Cancer",
+    "issn": "1476-4598",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "publisher_url": "https://molecular-cancer.biomedcentral.com/articles/10.1186/s12943-021-01491-8",
+    "ai4s_hits": [
+      "\\bmolecules?\\b",
+      "\\bmolecular\\b",
+      "\\bgenomics?\\b",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "支持向量机",
+      "聚类"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "DNA",
+      "biomedical imaging",
+      "epigenomics",
+      "molecule"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "DNA",
+          "biomedical imaging",
+          "epigenomics"
+        ],
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1186/s12943-022-01510-2",
+    "venue": "j-e040f3f32c",
+    "year": 2022,
+    "track": null,
+    "title": "m6A modification: recent advances, anticancer targeted drug discovery and beyond",
+    "authors": [
+      "Li-Juan Deng",
+      "Wei-Qing Deng",
+      "Shu-Ran Fan",
+      "Min-Feng Chen",
+      "Ming Qi",
+      "Wen-Yu Lyu",
+      "Qi Qi",
+      "Amit K. Tiwari",
+      "Jia-Xu Chen",
+      "Dong-Mei Zhang",
+      "Zhe-Sheng Chen"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-8289-097X"
+    ],
+    "abstract": "Abstract Abnormal N6-methyladenosine (m6A) modification is closely associated with the occurrence, development, progression and prognosis of cancer, and aberrant m6A regulators have been identified as novel anticancer drug targets. Both traditional medicine-related approaches and modern drug discovery platforms have been used in an attempt to develop m6A-targeted drugs. Here, we provide an update of the latest findings on m6A modification and the critical roles of m6A modification in cancer progression, and we summarize rational sources for the discovery of m6A-targeted anticancer agents from traditional medicines and computer-based chemosynthetic compounds. This review highlights the potential agents targeting m6A modification for cancer treatment and proposes the advantage of artificial intelligence (AI) in the discovery of m6A-targeting anticancer drugs. Graphical abstract Three stages of m6A-targeting anticancer drug discovery: traditional medicine-based natural products, modern chemical modification or synthesis, and artificial intelligence (AI)-assisted approaches for the future.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1186/s12943-022-01510-2",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://doi.org/10.1186/s12943-022-01510-2",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022-02-14",
+    "source": "crossref.org",
+    "venue_type": "journal",
+    "journal_title": "Molecular Cancer",
+    "issn": "1476-4598",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "drug discovery"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "综述",
+      "药物发现"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "drug discovery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "drug discovery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1186/s12943-022-01594-w",
+    "venue": "j-e040f3f32c",
+    "year": 2022,
+    "track": null,
+    "title": "Letter to the Editor: An ultra-sensitive assay using cell-free DNA fragmentomics for multi-cancer early detection",
+    "authors": [
+      "Hua Bao",
+      "Zheng Wang",
+      "Xiaoji Ma",
+      "Wei Guo",
+      "Xiangyu Zhang",
+      "Wanxiangfu Tang",
+      "Xin Chen",
+      "Xinyu Wang",
+      "Yikuan Chen",
+      "Shaobo Mo",
+      "Naixin Liang",
+      "Qianli Ma",
+      "Shuyu Wu",
+      "Xiuxiu Xu",
+      "Shuang Chang",
+      "Yulin Wei",
+      "Xian Zhang",
+      "Hairong Bao",
+      "Rui Liu",
+      "Shanshan Yang",
+      "Ya Jiang",
+      "Xue Wu",
+      "Yaqi Li",
+      "Long Zhang",
+      "Fengwei Tan",
+      "Qi Xue",
+      "Fangqi Liu",
+      "Sanjun Cai",
+      "Shugeng Gao",
+      "Junjie Peng",
+      "Jian Zhou",
+      "Yang Shao"
+    ],
+    "author_ids": [],
+    "abstract": "Abstract Early detection can benefit cancer patients with more effective treatments and better prognosis, but existing early screening tests are limited, especially for multi-cancer detection. This study investigated the most prevalent and lethal cancer types, including primary liver cancer (PLC), colorectal adenocarcinoma (CRC), and lung adenocarcinoma (LUAD). Leveraging the emerging cell-free DNA (cfDNA) fragmentomics, we developed a robust machine learning model for multi-cancer early detection. 1,214 participants, including 381 PLC, 298 CRC, 292 LUAD patients, and 243 healthy volunteers, were enrolled. The majority of patients ( N = 971) were at early stages (stage 0, N = 34; stage I, N = 799). The participants were randomly divided into a training cohort and a test cohort in a 1:1 ratio while maintaining the ratio for the major histology subtypes. An ensemble stacked machine learning approach was developed using multiple plasma cfDNA fragmentomic features. The model was trained solely in the training cohort and then evaluated in the test cohort. Our model showed an Area Under the Curve (AUC) of 0.983 for differentiating cancer patients from healthy individuals. At 95.0% specificity, the sensitivity of detecting all cancer reached 95.5%, while 100%, 94.6%, and 90.4% for PLC, CRC, and LUAD, individually. The cancer origin model demonstrated an overall 93.1% accuracy for predicting cancer origin in the test cohort (97.4%, 94.3%, and 85.6% for PLC, CRC, and LUAD, respectively). Our model sensitivity is consistently high for early-stage and small-size tumors. Furthermore, its detection and origin classification power remained superior when reducing sequencing depth to 1× (cancer detection: ≥ 91.5% sensitivity at 95.0% specificity; cancer origin: ≥ 91.6% accuracy). In conclusion, we have incorporated plasma cfDNA fragmentomics into the ensemble stacked model and established an ultrasensitive assay for multi-cancer early detection, shedding light on developing cancer early screening in clinical practice.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1186/s12943-022-01594-w",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://doi.org/10.1186/s12943-022-01594-w",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022-06-11",
+    "source": "crossref.org",
+    "venue_type": "journal",
+    "journal_title": "Molecular Cancer",
+    "issn": "1476-4598",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "DNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "DNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1186/s12943-022-01622-9",
+    "venue": "j-e040f3f32c",
+    "year": 2022,
+    "track": null,
+    "title": "E3 ubiquitin ligase MAGI3 degrades c-Myc and acts as a predictor for chemotherapy response in colorectal cancer",
+    "authors": [
+      "Haibo Wang",
+      "Wenjing Yang",
+      "Qiong Qin",
+      "Xiaomei Yang",
+      "Ying Yang",
+      "Hua Liu",
+      "Wenxiu Lu",
+      "Siyu Gu",
+      "Xuedi Cao",
+      "Duiping Feng",
+      "Zhongtao Zhang",
+      "Junqi He"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-5921-1297"
+    ],
+    "abstract": "Abstract Background Recurrence and chemoresistance constitute the leading cause of death in colorectal cancer (CRC). Thus, it is of great significance to clarify the underlying mechanisms and identify predictors for tailoring adjuvant chemotherapy to improve the outcome of CRC. Methods By screening differentially expressed genes (DEGs), constructing random forest classification and ranking the importance of DEGs, we identified membrane associated guanylate kinase, WW and PDZ domain containing 3 ( MAGI3 ) as an important gene in CRC recurrence. Immunohistochemical and western blot assays were employed to further detect MAGI3 expression in CRC tissues and cell lines. Cell counting kit-8, plate colony formation, flow cytometry, sub-cutaneous injection and azoxymethane plus dextran sulfate sodium induced mice CRC assays were employed to explore the effects of MAGI3 on proliferation, growth, cell cycle, apoptosis, xenograft formation and chemotherapy resistance of CRC. The underlying molecular mechanisms were further investigated through gene set enrichment analysis, quantitative real-time PCR, western blot, co-immunoprecipitation, ubiquitination, GST fusion protein pull-down and immunohistochemical staining assays. Results Our results showed that dysregulated low level of MAGI3 was correlated with recurrence and poor prognosis of CRC. MAGI3 was identified as a novel substrate-binding subunit of SKP1-Cullin E3 ligase to recognize c-Myc, and process c-Myc ubiquitination and degradation. Expression of MAGI3 in CRC cells inhibited cell growth, promoted apoptosis and chemosensitivity to fluoropyrimidine-based chemotherapy by suppressing activation of c-Myc in vitro and in vivo. In clinic, the stage II/III CRC patients with MAGI3-high had a significantly good recurrence-free survival (~ 80%, 5-year), and were not necessary for further adjuvant chemotherapy. The patients with MAGI3-medium had a robustly good response rate or recurrence-free survival with fluoropyrimidine-based chemotherapy, and were recommended to undergo fluoropyrimidine-based adjuvant chemotherapy. Conclusions MAGI3 is a novel E3 ubiquitin ligase by degradation of c-Myc to regulate CRC development and may act as a potential predictor of adjuvant chemotherapy for CRC patients. Graphical Abstract",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1186/s12943-022-01622-9",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://doi.org/10.1186/s12943-022-01622-9",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2022-07-22",
+    "source": "crossref.org",
+    "venue_type": "journal",
+    "journal_title": "Molecular Cancer",
+    "issn": "1476-4598",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "\\bmolecular\\b",
+      "\\bproteins?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "随机森林",
+      "细胞计数"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "protein",
+      "molecule"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "protein"
+        ],
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]
