@@ -340,7 +340,7 @@ def write_merged(root: Path, year: int, venues=None) -> None:
 
 
 # Conferences without an edition in a year, beyond the biennial rule in main().
-NOT_HELD = {('coling', 2023), ('naacl', 2023)}
+NOT_HELD = {('coling', 2021), ('ecai', 2021), ('coling', 2023), ('naacl', 2023)}
 
 
 def write_run_status(root: Path, year: int, states: dict) -> None:
