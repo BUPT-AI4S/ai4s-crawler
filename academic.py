@@ -218,7 +218,9 @@ def _crawl_one_metadata(venue: str, year: int, limit: int | None, existing: dict
                 return found
             # e.g. ICML 2022: decisions were never public on OpenReview, the papers are in PMLR.
             logger.warning(f"{folder} {year} 的 OpenReview 没有录用论文，改用 DBLP")
-            return crawl_conference(key, year, limit, existing, on_new)
+            rows = crawl_conference(key, year, limit, existing, on_new)
+            # DBLP also files workshops under the conference; OpenReview editions hold the main track only.
+            return [row for row in rows if (row.get('booktitle') or '').lower() == key]
         except OpenReviewBlocked:
             logger.warning(f"{folder} {year} 的 OpenReview 不可用，改用公开会议页面")
             return crawl_virtual(folder, year, limit, existing, on_new)

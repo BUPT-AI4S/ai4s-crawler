@@ -30,9 +30,11 @@ class Sources2022Tests(unittest.TestCase):
         self.assertEqual(rows[0]['abstract'], 'An abstract.')
 
     def test_empty_openreview_edition_falls_back_to_dblp(self):
+        main = {'id': 'x', 'booktitle': 'ICML'}
         with patch.object(academic, 'fetch_openreview_records', return_value=[]), \
-                patch.object(academic, 'crawl_conference', return_value=[{'id': 'x'}]) as dblp:
-            self.assertEqual(academic._crawl_one_metadata('icml', 2022, None, {}, lambda row: None), [{'id': 'x'}])
+                patch.object(academic, 'crawl_conference',
+                             return_value=[main, {'id': 'w', 'booktitle': 'COVID-19 Workshop'}]) as dblp:
+            self.assertEqual(academic._crawl_one_metadata('icml', 2022, None, {}, lambda row: None), [main])
         dblp.assert_called_once()
 
 
