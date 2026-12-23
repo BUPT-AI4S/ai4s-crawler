@@ -1,0 +1,1519 @@
+[
+  {
+    "id": "10.1145/3613424.3614271",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Space Microdatacenters.",
+    "authors": [
+      "Nathaniel Bleier",
+      "Muhammad Husnain Mubarik",
+      "Gary R. Swenson",
+      "Rakesh Kumar 0002"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/270/3843",
+      "https://dblp.org/pid/270/3851",
+      "https://dblp.org/pid/59/9932",
+      "https://dblp.org/pid/98/4371-2"
+    ],
+    "abstract": "Earth observation (EO) has been a key task for satellites since the first time a satellite was put into space. The temporal and spatial resolution at which EO satellites take pictures has been increasing to support space-based applications, but this increases the amount of data each satellite generates. We observe that future EO satellites will generate so much data that this data cannot be transmitted to Earth due to the limited capacity of communication that exists between space and Earth. We show that conventional data reduction techniques such as compression [126] and early discard [41] do not solve this problem, nor does a direct enhancement of today’s RF-based infrastructure [133, 153] for space-Earth communication. We explore an unorthodox solution instead - moving to space the computation that would have happened on the ground. This alleviates the need for data transfer to Earth. We analyze ten non-longitudinal RGB and hyperspectral image processing Earth observation applications for their computation and power requirements and discover that these requirements cannot be met by the small satellites that dominate today’s EO missions. We make a case for space microdatacenters - large computational satellites whose primary task is to support in-space computation of EO data. We show that one 4KW space microdatacenter can support the computation need of a majority of applications, especially when used in conjunction with early discard. We do find, however, that communication between EO satellites and space microdatacenters becomes a bottleneck. We propose three space microdatacenter-communication co-design strategies – k − list-based network topology, microdatacenter splitting, and moving space microdatacenters to geostationary orbit – that alleviate the bottlenecks and enable effective usage of space microdatacenters.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3614271",
+    "pages": "900-915",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3614271",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/BleierMS023",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "随机森林"
+    ],
+    "ai4s_tags": [
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "earth observation"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 地球宇宙科学": [
+          "earth observation"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3614306",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "GMX: Instruction Set Extensions for Fast, Scalable, and Efficient Genome Sequence Alignment.",
+    "authors": [
+      "Max Doblas",
+      "Oscar Lostes-Cazorla",
+      "Quim Aguado-Puig",
+      "Nick Cebry",
+      "Pau Fontova-Musté",
+      "Christopher Frances Batten",
+      "Santiago Marco-Sola",
+      "Miquel Moretó"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/280/2410",
+      "https://dblp.org/pid/362/8875",
+      "https://dblp.org/pid/303/8886",
+      "https://dblp.org/pid/169/3278",
+      "https://dblp.org/pid/336/5667",
+      "https://dblp.org/pid/20/4601",
+      "https://dblp.org/pid/146/3439",
+      "https://dblp.org/pid/80/1904"
+    ],
+    "abstract": "Sequence alignment remains a fundamental problem in computer science with practical applications ranging from pattern matching to computational biology. The ever-increasing volumes of genomic data produced by modern DNA sequencers motivate improved software and hardware sequence alignment accelerators that scale with longer sequence lengths and high error rates without losing accuracy. Furthermore, the wide variety of use cases requiring sequence alignment demands flexible and efficient solutions that can match or even outperform expensive application-specific accelerators. To address these challenges, we propose GMX, a set of ISA extensions that enable efficient sequence alignment computations based on dynamic programming (DP). GMX extensions provide the basic building-block operations to perform fast tile-wise computations of the DP matrix, reducing the memory footprint and allowing easy integration into widely-used algorithms and tools. Furthermore, we provide an efficient hardware implementation that integrates GMX extensions in a RISC-V-based edge system-on-chip (SoC). Compared to widely-used software implementations, our hardware-software co-design leveraging GMX extensions obtains speed-ups from 25–265 ×, scaling to megabyte-long sequences. Compared to domain-specific accelerators (DSA), we demonstrate that GMX-accelerated implementations demand significantly less memory bandwidth, requiring less area per processing element (PE). As a result, a single GMX-enabled core achieves a throughput per area between 0.35-0.52 × that of state-of-the-art DSAs while being more flexible and reusing the core’s resources. Post-place-and-route results for a GMX-enhanced SoC in 22nm technology shows that GMX extensions only account for 1.7% of the overall area while consuming just 8.47mW. We conclude that GMX extensions represent versatile and scalable ISA additions to improve the performance of genome analysis tools and other use cases that require fast and efficient sequence alignment.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3614306",
+    "pages": "1466-1480",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3614306",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/DoblasLACFBMM23",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [
+      "\\bgenomics?\\b",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "DNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "DNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3614257",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Accelerating RTL Simulation with Hardware-Software Co-Design.",
+    "authors": [
+      "Fares Elsabbagh",
+      "Shabnam Sheikhha",
+      "Victor A. Ying",
+      "Quan M. Nguyen",
+      "Joel S. Emer",
+      "Daniel Sánchez 0003"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/259/2349",
+      "https://dblp.org/pid/259/3624",
+      "https://dblp.org/pid/201/4856",
+      "https://dblp.org/pid/70/11347",
+      "https://dblp.org/pid/73/2231",
+      "https://dblp.org/pid/67/2030-3"
+    ],
+    "abstract": "Fast simulation of digital circuits is crucial to build modern chips. But RTL (Register-Transfer-Level) simulators are slow, as they cannot exploit multicores well. Slow simulation lengthens chip design time and makes bugs more frequent. We present ASH, a parallel architecture tailored to simulation workloads. ASH consists of a tightly codesigned hardware architecture and compiler for RTL simulation. ASH exploits two key opportunities. First, it performs dataflow execution of small tasks to leverage the fine-grained parallelism in simulation workloads. Second, it performs selective event-driven execution to run only the fraction of the design exercised each cycle, skipping ineffectual tasks. ASH hardware provides a novel combination of dataflow and speculative execution, and ASH’s compiler features several novel techniques to automatically leverage this hardware. We evaluate ASH in simulation using large Verilog designs. An ASH chip with 256 simple cores is gmean 1,485 × faster than 1-core Verilator, and it is 32 × faster than parallel Verilator on a server CPU with 32 complex cores, while using 3 × less area.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3614257",
+    "pages": "153-166",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3614257",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/ElsabbaghSYNE023",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "circuit design"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "circuit design"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3614260",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "MEGA Evolving Graph Accelerator.",
+    "authors": [
+      "Chao Gao",
+      "Mahbod Afarin",
+      "Shafiur Rahman",
+      "Nael B. Abu-Ghazaleh",
+      "Rajiv Gupta 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/86/5355",
+      "https://dblp.org/pid/304/0271",
+      "https://dblp.org/pid/200/3137",
+      "https://dblp.org/pid/86/2654",
+      "https://dblp.org/pid/g/RajivGupta"
+    ],
+    "abstract": "Graph Processing is an emerging workload for applications working with unstructured data, such as social network analysis, transportation networks, bioinformatics and operations research. We examine the problem of graph analytics over evolving graphs, which are graphs that change over time. The problem is challenging because it requires evaluation of a graph query on a sequence of graph snapshots over a time window, typically to track the progression of a property over time. In this paper, we introduce MEGA, a hardware accelerator designed for efficiently evaluating queries over evolving graphs. MEGA leverages CommonGraph, a recently proposed software approach for incrementally processing evolving graphs that gains efficiency by avoiding the need to process expensive deletions by converting them into additions. MEGA supports incremental event-based streaming of edge additions as well as execution of multiple snapshots concurrently to support evolving graphs. We propose Batch-Oriented-Execution (BOE), a novel batch-update scheduling technique that activates snapshots that share batches simultaneously to achieve both computation and data reuse. We introduce optimizations that pack compatible batches together, and pipeline batch processing. To the best of our knowledge, MEGA is the first graph accelerator for evolving graphs that evaluates graph queries over multiple snapshots simultaneously. MEGA achieves 24 × -120 × speedup over CommonGraph. It also achieves speedups ranging from 4.08 × to 5.98 × over JetStream, a state-of-the-art streaming graph accelerator.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3614260",
+    "pages": "310-323",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3614260",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/GaoARA023",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "social networks"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "social networks"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3614313",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "CASA: An Energy-Efficient and High-Speed CAM-based SMEM Seeding Accelerator for Genome Alignment.",
+    "authors": [
+      "Yi Huang 0036",
+      "Lingkun Kong",
+      "Dibei Chen",
+      "Zhiyu Chen 0003",
+      "Xiangyu Kong",
+      "Jianfeng Zhu 0001",
+      "Konstantinos Mamouras",
+      "Shaojun Wei",
+      "Kaiyuan Yang 0001",
+      "Leibo Liu"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/15/6040-36",
+      "https://dblp.org/pid/66/3214",
+      "https://dblp.org/pid/278/6842",
+      "https://dblp.org/pid/71/1661-3",
+      "https://dblp.org/pid/12/8442",
+      "https://dblp.org/pid/69/6211-1",
+      "https://dblp.org/pid/48/6846",
+      "https://dblp.org/pid/39/6160",
+      "https://dblp.org/pid/81/11242",
+      "https://dblp.org/pid/55/17"
+    ],
+    "abstract": "Genome analysis is a critical tool in medical and bioscience research, clinical diagnostics and treatment, and disease control and prevention. Seed and extension-based alignment is the main approach in the genome analysis pipeline, and BWA-MEM2, a widely acknowledged tool for genome alignment, performs seeding by searching for super maximal exact match (SMEM). The computation of SMEM searching requires high memory bandwidth and energy consumption, which becomes the main performance bottleneck in BWA-MEM2. State-of-the-Art designs like ERT and GenAx have achieved impressive speed-ups of SMEM-based genome alignment. However, they are constrained by frequent DRAM fetches or computationally intensive intersection calculations for all possible k-mers at every read position. We present a CAM-based SMEM seeding accelerator for genome alignment (CASA), which circumvents the major throughput and power bottlenecks brought by data fetches and frequent position intersections through the co-design of a novel CAM-based computing architecture and a new SMEM search algorithm. CASA mainly consists of a pre-seeding filter table and a SMEM computing unit. The former expands the k-mer size to 19 using limited on-chip memory, which enables the efficient filtration of non-SMEM pivots. The latter applies a new algorithm to filter out disposable SMEMs that are already contained in other SMEMs. We evaluated a 28nm CASA implementation using the human and mouse genome references. CASA achieves 1.2 × and 5.47 × throughput improvement over ERT and GenAx while only requiring less than 30GB/s DRAM bandwidth and keeping the same alignment results as BWA-MEM2. Moreover, CASA provides 2.57 × and 6.69 × higher energy efficiency than ERT and GenAx.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3614313",
+    "pages": "1423-1436",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3614313",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/HuangKCCK0MW0L23",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3614262",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "DASH-CAM: Dynamic Approximate SearcH Content Addressable Memory for genome classification.",
+    "authors": [
+      "Zuher Jahshan",
+      "Itay Merlin",
+      "Esteban Garzón",
+      "Leonid Yavits"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/306/7439",
+      "https://dblp.org/pid/362/8915",
+      "https://dblp.org/pid/238/2274",
+      "https://dblp.org/pid/131/6615"
+    ],
+    "abstract": "We propose a novel dynamic storage-based approximate search content addressable memory (DASH-CAM) for computational genomics applications, particularly for identification and classification of viral pathogens of epidemic significance. DASH-CAM provides 5.5 × better density compared to state-of-the-art SRAM-based approximate search CAM. This allows using DASH-CAM as a portable classifier that can be applied to pathogen surveillance in low-quality field settings during pandemics, as well as to pathogen diagnostics at points of care. DASH-CAM approximate search capabilities allow a high level of flexibility when dealing with a variety of industrial sequencers with different error profiles. DASH-CAM achieves up to 30% and 20% higher F1 score when classifying DNA reads with 10% error rate, compared to state-of-the-art DNA classification tools MetaCache-GPU and Kraken2 respectively. Simulated at 1GHz, DASH-CAM provides 1, 178 × and 1, 040 × average speedup over MetaCache-GPU and Kraken2 respectively.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3614262",
+    "pages": "1453-1465",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3614262",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/JahshanMGY23",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [
+      "\\bgenomics?\\b",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "DNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "DNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3623777",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "How to Kill the Second Bird with One ECC: The Pursuit of Row Hammer Resilient DRAM.",
+    "authors": [
+      "Michael Jaemin Kim",
+      "Minbok Wi",
+      "Jaehyun Park 0006",
+      "Seoyoung Ko",
+      "Jaeyoung Choi",
+      "Hwayong Nam",
+      "Nam Sung Kim",
+      "Jung Ho Ahn",
+      "Eojin Lee 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/299/7756",
+      "https://dblp.org/pid/268/5736",
+      "https://dblp.org/pid/92/6473-6",
+      "https://dblp.org/pid/287/6519",
+      "https://dblp.org/pid/17/1900",
+      "https://dblp.org/pid/331/8145",
+      "https://dblp.org/pid/18/1402",
+      "https://dblp.org/pid/a/JungHoAhn",
+      "https://dblp.org/pid/199/7202-1"
+    ],
+    "abstract": "Error-correcting code (ECC) has been widely used in DRAM-based memory systems to address the exacerbating random errors following the fabrication process scaling. However, ECCs including the strong form of Chipkill have not been so effective against Row Hammer (RH), which incurs bursts of errors discretely corrupting the whole row beyond the ECC correction capability. We propose Cube, a novel chip-wise physical to DRAM address randomization scheme that leverages the abundant detection capability of on-die-ECC (OECC) and correction capability of Chipkill against RH. Cube allows for synergistic cooperation between ECC, probabilistic RH-protection schemes, and the system with minimal to no modification for each. First, Cube scrambles the rows of each chip using a boot-time key in a way that distributes RH victims to multiple Chipkill codewords. Second, Cube utilizes the newly observed distinct RH error characteristics from real DRAM chips, to swiftly diagnose the RH victim rows using the error profile from OECC scrubbing, and even correct it leveraging Chipkill. When combined, Cube decreases the failure probability of PARA and a state-of-the-art RH protection scheme SRS by up to 10− 25. At a target failure probability of 10− 10 per year on a DDR5 rank under the RH threshold of 2K, Cube reduces the performance and table size overhead of SRS by up to 24.3% and 39.9%, respectively.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3623777",
+    "pages": "986-1001",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3623777",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/KimW0KCNKAL23",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "error-correcting codes"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "error-correcting codes"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3614287",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Exploiting Inherent Properties of Complex Numbers for Accelerating Complex Valued Neural Networks.",
+    "authors": [
+      "Hyunwuk Lee",
+      "Hyungjun Jang",
+      "Sungbin Kim",
+      "Sungwoo Kim 0003",
+      "Wonho Cho",
+      "Won Woo Ro"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/290/4149",
+      "https://dblp.org/pid/02/9668",
+      "https://dblp.org/pid/182/4300",
+      "https://dblp.org/pid/145/6643-3",
+      "https://dblp.org/pid/362/9007",
+      "https://dblp.org/pid/r/WonWooRo"
+    ],
+    "abstract": "Since conventional Deep Neural Networks (DNNs) use real numbers as their data, they are unable to capture the imaginary values and the correlations between real and imaginary values in applications that use complex numbers. To address this limitation, Complex Valued Neural Networks (CVNNs) have been introduced, enabling to capture the context of complex numbers for various applications such as Magnetic Resonance Imaging (MRI), radar, and sensing. CVNNs handle their data with complex numbers and adopt complex number arithmetic to their layer operations, so they exhibit distinct design challenges with real-valued DNNs. The first challenge is the data representation of the complex number, which requires two values for a single data, doubling the total data size of the networks. Moreover, due to the unique operations of the complex-valued layers, CVNNs require a specialized scheduling policy to fully utilize the hardware resources and achieve optimal performance. To mitigate the design challenges, we propose software and hardware co-design techniques that effectively resolves the memory and compute overhead of CVNNs. First, we propose Polar Form Aware Quantization (PAQ) that utilizes the characteristics of the complex number and their unique value distribution on CVNNs. Then, we propose our hardware accelerator that supports PAQ and CVNN operations. Lastly, we design a CVNN-aware scheduling scheme that optimizes the performance and resource utilization of an accelerator by aiming at the special layer operations of CVNN. PAQ achieves 62.5% data compression over CVNNs using FP16 while retaining a similar error with INT8 quantization, and our hardware support PAQ with only 2% area overhead over conventional systolic array architecture. In our evaluation, PAQ hardware with the scheduling scheme achieves a 32% lower latency and 30% lower energy consumption than other accelerators.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3614287",
+    "pages": "1121-1134",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3614287",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/LeeJKKCR23",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "biomedical imaging"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "biomedical imaging"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3623787",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "SUSHI: Ultra-High-Speed and Ultra-Low-Power Neuromorphic Chip Using Superconducting Single-Flux-Quantum Circuits.",
+    "authors": [
+      "Zeshi Liu",
+      "Shuo Chen",
+      "Peiyao Qu",
+      "Huanli Liu",
+      "Minghui Niu",
+      "Liliang Ying",
+      "Jie Ren 0029",
+      "Guangming Tang",
+      "Haihang You"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/351/6183",
+      "https://dblp.org/pid/00/6472",
+      "https://dblp.org/pid/329/1853",
+      "https://dblp.org/pid/288/4931",
+      "https://dblp.org/pid/362/8998",
+      "https://dblp.org/pid/329/1274",
+      "https://dblp.org/pid/181/2887-29",
+      "https://dblp.org/pid/01/7832",
+      "https://dblp.org/pid/89/4494"
+    ],
+    "abstract": "The rapid single-flux-quantum (RSFQ) superconducting technology is highly promising due to its ultra-high-speed computation with ultra-low-power consumption, making it an ideal solution for the post-Moore era. In superconducting technology, information is encoded and processed based on pulses that resemble the neuronal pulses present in biological neural systems. This has led to a growing research focus on implementing neuromorphic processing using superconducting technology. However, current research on superconducting neuromorphic processing does not fully leverage the advantages of superconducting circuits due to incomplete neuromorphic design and approach. Although they have demonstrated the benefits of using superconducting technology for neuromorphic hardware, their designs are mostly incomplete, with only a few components validated, or based solely on simulation. This paper presents SUSHI (Superconducting neUromorphic proceSsing cHIp) to fully leverage the potential of superconducting neuromorphic processing. Based on three guiding principles and our architectural and methodological designs, we address existing challenges and enables the design of verifiable and fabricable superconducting neuromorphic chips. We fabricate and verify a chip of SUSHI using superconducting circuit technology. Successfully obtaining the correct inference results of a complete neural network on the chip, this is the first instance of neural networks being completely executed on a superconducting chip to the best of our knowledge. Our evaluation shows that using approximately 105 Josephson junctions, SUSHI achieves a peak neuromorphic processing performance of 1,355 giga-synaptic operations per second (GSOPS) and a power efficiency of 32,366 GSOPS per Watt (GSOPS/W). This power efficiency outperforms the state-of-the-art neuromorphic chips TrueNorth and Tianjic by 81 and 50 times, respectively.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3623787",
+    "pages": "614-627",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3623787",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/LiuCQLNYRTY23",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "superconductors",
+      "quantum circuit"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "superconductors"
+        ],
+        "AI for 信息科学": [
+          "quantum circuit"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3623798",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "ReFOCUS: Reusing Light for Efficient Fourier Optics-Based Photonic Neural Network Accelerator.",
+    "authors": [
+      "Shurui Li 0002",
+      "Hangbo Yang",
+      "Chee Wei Wong",
+      "Volker J. Sorger",
+      "Puneet Gupta 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/251/5485-2",
+      "https://dblp.org/pid/313/8743",
+      "https://dblp.org/pid/12/734",
+      "https://dblp.org/pid/173/7585",
+      "https://dblp.org/pid/06/1383-1"
+    ],
+    "abstract": "In recent years, there has been a significant focus on achieving low-latency and high-throughput convolutional neural network (CNN) inference. Integrated photonics offers the potential to substantially expedite neural networks due to its inherent low-latency properties. Recently, on-chip Fourier optics-based neural network accelerators have been demonstrated and achieved superior energy efficiency for CNN acceleration. By incorporating Fourier optics, computationally intensive convolution operations can be performed instantaneously through on-chip lenses at a significantly lower cost compared to other on-chip photonic neural network accelerators. This is thanks to the complexity reduction offered by the convolution theorem and the passive Fourier transforms computed by on-chip lenses. However, conversion overhead between optical and digital domains and memory access energy still hinder overall efficiency. We introduce ReFOCUS, a Joint Transform Correlator (JTC) based on-chip neural network accelerator that efficiently reuses light through optical buffers. By incorporating optical delay lines, wavelength-division multiplexing, dataflow, and memory hierarchy optimization, ReFOCUS minimizes both conversion overhead and memory access energy. As a result, ReFOCUS achieves 2 × throughput, 2.2 × energy efficiency, and 1.36 × area efficiency compared to state-of-the-art photonic neural network accelerators.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3623798",
+    "pages": "569-583",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3623798",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/LiYWS023",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "卷积神经网络",
+      "神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "circuit design"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "circuit design"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3623771",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "SupeRBNN: Randomized Binary Neural Network Using Adiabatic Superconductor Josephson Devices.",
+    "authors": [
+      "Zhengang Li 0001",
+      "Geng Yuan",
+      "Tomoharu Yamauchi",
+      "Masoud Zabihi",
+      "Yanyue Xie",
+      "Peiyan Dong",
+      "Xulong Tang",
+      "Nobuyuki Yoshikawa",
+      "Devesh Tiwari",
+      "Yanzhi Wang 0001",
+      "Olivia Chen"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/238/0343-1",
+      "https://dblp.org/pid/205/3007",
+      "https://dblp.org/pid/338/7946",
+      "https://dblp.org/pid/153/5961",
+      "https://dblp.org/pid/276/1758",
+      "https://dblp.org/pid/254/1329",
+      "https://dblp.org/pid/66/10956",
+      "https://dblp.org/pid/90/6854",
+      "https://dblp.org/pid/76/9083",
+      "https://dblp.org/pid/45/7737-1",
+      "https://dblp.org/pid/240/9045"
+    ],
+    "abstract": "Adiabatic Quantum-Flux-Parametron (AQFP) is a superconducting logic with extremely high energy efficiency. By employing the distinct polarity of current to denote logic ‘0’ and ‘1’, AQFP devices serve as excellent carriers for binary neural network (BNN) computations. Although recent research has made initial strides toward developing an AQFP-based BNN accelerator, several critical challenges remain, preventing the design from being a comprehensive solution. In this paper, we propose SupeRBNN, an AQFP-based randomized BNN acceleration framework that leverages software-hardware co-optimization to eventually make the AQFP devices a feasible solution for BNN acceleration. Specifically, we investigate the randomized behavior of the AQFP devices and analyze the impact of crossbar size on current attenuation, subsequently formulating the current amplitude into the values suitable for use in BNN computation. To tackle the accumulation problem and improve overall hardware performance, we propose a stochastic computing-based accumulation module and a clocking scheme adjustment-based circuit optimization method. To effectively train the BNN models that are compatible with the distinctive characteristics of AQFP devices, we further propose a novel randomized BNN training solution that utilizes algorithm-hardware co-optimization, enabling simultaneous optimization of hardware configurations. In addition, we propose implementing batch normalization matching and the weight rectified clamp method to further improve the overall performance. We validate our SupeRBNN framework across various datasets and network architectures, comparing it with implementations based on different technologies, including CMOS, ReRAM, and superconducting RSFQ/ERSFQ. Experimental results demonstrate that our design achieves an energy efficiency of approximately 7.8 × 104 times higher than that of the ReRAM-based BNN framework while maintaining a similar level of model accuracy. Furthermore, when compared with superconductor-based counterparts, our framework demonstrates at least two orders of magnitude higher energy efficiency.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3623771",
+    "pages": "584-598",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3623771",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/LiYYZXDTYTWC23",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "神经网络",
+      "二值神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "superconductors"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "superconductors"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3614252",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Swordfish: A Framework for Evaluating Deep Neural Network-based Basecalling using Computation-In-Memory with Non-Ideal Memristors.",
+    "authors": [
+      "Taha Shahroodi",
+      "Gagandeep Singh 0002",
+      "Mahdi Zahedi",
+      "Haiyu Mao",
+      "Joël Lindegger",
+      "Can Firtina",
+      "Stephan Wong",
+      "Onur Mutlu",
+      "Said Hamdioui"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/237/7886",
+      "https://dblp.org/pid/64/3747-2",
+      "https://dblp.org/pid/245/5247",
+      "https://dblp.org/pid/170/5428",
+      "https://dblp.org/pid/317/5169",
+      "https://dblp.org/pid/183/8795",
+      "https://dblp.org/pid/12/4142",
+      "https://dblp.org/pid/m/OnurMutlu",
+      "https://dblp.org/pid/75/4940"
+    ],
+    "abstract": "Basecalling, an essential step in many genome analysis studies, relies on large Deep Neural Network s (DNN s) to achieve high accuracy. Unfortunately, these DNN s are computationally slow and inefficient, leading to considerable delays and resource constraints in the sequence analysis process. A Computation-In-Memory (CIM) architecture using memristors can significantly accelerate the performance of DNN s. However, inherent device non-idealities and architectural limitations of such designs can greatly degrade the basecalling accuracy, which is critical for accurate genome analysis. To facilitate the adoption of memristor-based CIM designs for basecalling, it is important to (1) conduct a comprehensive analysis of potential CIM architectures and (2) develop effective strategies for mitigating the possible adverse effects of inherent device non-idealities and architectural limitations. This paper proposes Swordfish, a novel hardware/software co-design framework that can effectively address the two aforementioned issues. Swordfish incorporates seven circuit and device restrictions or non-idealities from characterized real memristor-based chips. Swordfish leverages various hardware/software co-design solutions to mitigate the basecalling accuracy loss due to such non-idealities. To demonstrate the effectiveness of Swordfish, we take Bonito, the state-of-the-art (i.e., accurate and fast), open-source basecaller as a case study. Our experimental results using Swordfish show that a CIM architecture can realistically accelerate Bonito for a wide range of real datasets by an average of 25.7 ×, with an accuracy loss of 6.01%.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3614252",
+    "pages": "1437-1452",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3614252",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/Shahroodi0ZMLFW23",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "神经网络",
+      "深度神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3614308",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Efficiently Enabling Block Semantics and Data Updates in DNA Storage.",
+    "authors": [
+      "Puru Sharma",
+      "Cheng-Kai Lim",
+      "Dehui Lin",
+      "Yash Pote",
+      "Djordje Jevdjic"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/323/5839",
+      "https://dblp.org/pid/336/6760",
+      "https://dblp.org/pid/216/2198",
+      "https://dblp.org/pid/246/3083",
+      "https://dblp.org/pid/97/11028"
+    ],
+    "abstract": "We propose a novel and flexible DNA-storage architecture, which divides the storage space into fixed-size units (blocks) that can be independently and efficiently accessed at random for both read and write operations, and further allows efficient sequential access to consecutive data blocks. In contrast to prior work, in our architecture a pair of random-access PCR primers of length 20 does not define a single object, but an independent storage partition, which is internally blocked and managed independently of other partitions. We expose the flexibility and constraints with which the internal address space of each partition can be managed, and incorporate them into our design to provide rich and functional storage semantics, such as block-storage organization, efficient implementation of data updates, and sequential access. To leverage the full power of the prefix-based nature of PCR addressing, we define a methodology for transforming the internal addressing scheme of a partition into an equivalent that is PCR-compatible. This allows us to run PCR with primers that can be variably elongated to include a desired part of the internal address, and thus narrow down the scope of the reaction to retrieve a specific block or a range of blocks within the partition with sufficiently high accuracy. Our wetlab evaluation demonstrates the practicality of the proposed ideas and a 140x reduction in sequencing cost and latency for retrieval of individual blocks within the partition.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3614308",
+    "pages": "555-568",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3614308",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/SharmaLLPJ23",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "DNA",
+      "DNA storage"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "DNA"
+        ],
+        "AI for 信息科学": [
+          "DNA storage"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3614300",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "HetArch: Heterogeneous Microarchitectures for Superconducting Quantum Systems.",
+    "authors": [
+      "Samuel A. Stein",
+      "Sara Sussman",
+      "Teague Tomesh",
+      "Charles Guinn",
+      "Esin Tureci",
+      "Sophia Fuhui Lin",
+      "Wei Tang",
+      "James Ang 0001",
+      "Srivatsan Chakram",
+      "Ang Li 0006",
+      "Margaret Martonosi",
+      "Fred Chong",
+      "Andrew A. Houck",
+      "Isaac L. Chuang",
+      "Michael Austin DeMarco"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/274/7675",
+      "https://dblp.org/pid/332/2169",
+      "https://dblp.org/pid/264/0010",
+      "https://dblp.org/pid/272/4339",
+      "https://dblp.org/pid/263/2634",
+      "https://dblp.org/pid/278/6100",
+      "https://dblp.org/pid/58/1874",
+      "https://dblp.org/pid/169/7960",
+      "https://dblp.org/pid/346/5024",
+      "https://dblp.org/pid/33/2805-6",
+      "https://dblp.org/pid/m/MargaretMartonosi",
+      "https://dblp.org/pid/c/FTChong",
+      "https://dblp.org/pid/180/1669",
+      "https://dblp.org/pid/54/4237",
+      "https://dblp.org/pid/346/4927"
+    ],
+    "abstract": "Noisy Intermediate-Scale Quantum Computing (NISQ) has dominated headlines in recent years, with the longer-term vision of Fault-Tolerant Quantum Computation (FTQC) offering significant potential albeit at currently intractable resource costs and quantum error correction (QEC) overheads. For problems of interest, FTQC will require millions of physical qubits with long coherence times, high-fidelity gates, and compact sizes to surpass classical systems. Just as heterogeneous specialization has offered scaling benefits in classical computing, it is likewise gaining interest in FTQC. However, systematic use of heterogeneity in either hardware or software elements of FTQC systems remains a serious challenge due to the vast design space and variable physical constraints. This paper meets the challenge of making heterogeneous FTQC design practical by introducing HetArch, a toolbox for designing heterogeneous quantum systems, and using it to explore heterogeneous design scenarios. Using a hierarchical approach, we successively break quantum algorithms into smaller operations (akin to classical application kernels), thus greatly simplifying the design space and resulting tradeoffs. Specializing to superconducting systems, we then design optimized heterogeneous hardware composed of varied superconducting devices, abstracting physical constraints into design rules that enable devices to be assembled into standard cells optimized for specific operations. Finally, we provide a heterogeneous design space exploration framework which reduces the simulation burden by a factor of 104 or more and allows us to characterize optimal design points. We use these techniques to design superconducting quantum modules for entanglement distillation, error correction, and code teleportation, reducing error rates by 2.6 ×, 10.7 ×, and 3.0 × compared to homogeneous systems.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3614300",
+    "pages": "539-554",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3614300",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/SteinSTGTLTACLM23",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "量子纠错"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "superconductors",
+      "quantum computing",
+      "quantum circuit",
+      "quantum error correction"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "superconductors"
+        ],
+        "AI for 信息科学": [
+          "quantum computing",
+          "quantum circuit",
+          "quantum error correction"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3614274",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "QuCT: A Framework for Analyzing Quantum Circuit by Extracting Contextual and Topological Features.",
+    "authors": [
+      "Siwei Tan",
+      "Congliang Lang",
+      "Liang Xiang",
+      "Shudi Wang",
+      "Xinghui Jia",
+      "Ziqi Tan",
+      "Tingting Li 0004",
+      "Jieming Yin",
+      "Yongheng Shang",
+      "Andre Python",
+      "Liqiang Lu",
+      "Jianwei Yin"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/116/6838",
+      "https://dblp.org/pid/362/8833",
+      "https://dblp.org/pid/09/5014",
+      "https://dblp.org/pid/338/9664",
+      "https://dblp.org/pid/362/8897",
+      "https://dblp.org/pid/259/9972",
+      "https://dblp.org/pid/05/2053-4",
+      "https://dblp.org/pid/82/9927",
+      "https://dblp.org/pid/240/3885",
+      "https://dblp.org/pid/289/4986",
+      "https://dblp.org/pid/202/5928",
+      "https://dblp.org/pid/74/3786"
+    ],
+    "abstract": "In the current Noisy Intermediate-Scale Quantum era, quantum circuit analysis is an essential technique for designing high-performance quantum programs. Current analysis methods exhibit either accuracy limitations or high computational complexity for obtaining precise results. To reduce this tradeoff, we propose QuCT, a unified framework for extracting, analyzing, and optimizing quantum circuits. The main innovation of QuCT is to vectorize each gate with each element, quantitatively describing the degree of the interaction with neighboring gates. Extending from the vectorization model, we propose two representative downstream models for fidelity prediction and unitary decomposition. The fidelity prediction model performs a linear transformation on all gate vectors and aggregates the results to estimate the overall circuit fidelity. By identifying critical weights in the transformation matrix, we propose two optimizations to improve the circuit fidelity. In the unitary decomposition model, we significantly reduce the search space by bridging the gap between unitary and circuit via gate vectors. Experiments show that QuCT improves the accuracy of fidelity prediction by 4.2 × on 5-qubit and 18-qubit quantum devices and achieves 2.5 × fidelity improvement compared to existing quantum compilers [19, 55]. In unitary decomposition, QuCT achieves 46.3 × speedup for 5-qubit unitary and more than hundreds of speedup for 8-qubit unitary, compared to the state-of-the-art method [87].",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3614274",
+    "pages": "494-508",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3614274",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/TanLXWJTLYSPLY23",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "quantum circuit"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "quantum circuit"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3614251",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "ERASER: Towards Adaptive Leakage Suppression for Fault-Tolerant Quantum Computing.",
+    "authors": [
+      "Suhas Vittal",
+      "Poulami Das 0005",
+      "Moinuddin K. Qureshi"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/225/5849",
+      "https://dblp.org/pid/236/5061",
+      "https://dblp.org/pid/60/6934"
+    ],
+    "abstract": "Quantum error correction (QEC) codes can tolerate hardware errors by encoding fault-tolerant logical qubits using redundant physical qubits and detecting errors using parity checks. Leakage errors occur in quantum systems when a qubit leaves its computational basis and enters higher energy states. These errors severely limit the performance of QEC due to two reasons. First, they lead to erroneous parity checks that obfuscate the accurate detection of errors. Second, the leakage spreads to other qubits and creates a pathway for more errors over time. Prior works tolerate leakage errors by using leakage reduction circuits (LRCs) that modify the parity check circuitry of QEC codes. Unfortunately, naively using LRCs always throughout a program is sub-optimal because LRCs incur additional two-qubit operations that (1) facilitate leakage transport, and (2) serve as new sources of errors. Ideally, LRCs should only be used if leakage occurs, so that errors from both leakage as well as additional LRC operations are simultaneously minimized. However, identifying leakage errors in real-time is challenging. To enable the robust and efficient usage of LRCs, we propose ERASER that speculates the subset of qubits that may have leaked and only uses LRCs for those qubits. Our studies show that the majority of leakage errors typically impact the parity checks. We leverage this insight to identify the leaked qubits by analyzing the patterns in the failed parity checks. We propose ERASER+M that enhances ERASER by detecting leakage more accurately using qubit measurement protocols that can classify qubits into |0⟩, |1⟩ and |L⟩ states. ERASER and ERASER+M improve the logical error rate by up to 4.3 × and 23 × respectively compared to always using LRC.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3614251",
+    "pages": "509-525",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3614251",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/Vittal0Q23",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "量子纠错"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "quantum computing",
+      "quantum error correction"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "quantum computing",
+          "quantum error correction"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3614253",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "QuComm: Optimizing Collective Communication for Distributed Quantum Computing.",
+    "authors": [
+      "Anbang Wu",
+      "Yufei Ding 0001",
+      "Ang Li 0006"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/301/9988",
+      "https://dblp.org/pid/127/9591",
+      "https://dblp.org/pid/33/2805-6"
+    ],
+    "abstract": "Distributed quantum computing (DQC) is a scalable way to build a large-scale quantum computing system. Previous compilers for DQC focus on either qubit-to-qubit inter-node gates or qubit-to-node nonlocal circuit blocks, missing opportunities of optimizing collective communication which consists of nonlocal gates over multiple nodes. In this paper, we observe that by utilizing patterns of collective communication, we can greatly reduce the amount of inter-node communication required to implement a group of nonlocal gates. We propose QuComm, the first compiler framework which unveils and analyzes collective communication patterns hidden in distributed quantum programs and efficiently routes inter-node gates on any DQC architecture based on discovered patterns, cutting down the overall communication cost of the target program. We also provide the first formalization of the communication buffer concept in DQC compiling. The communication buffer utilizes data qubits to store remote entanglement so that we can ensure enough communication resources on any DQC architecture to support the proposed optimizations for collective communication. Experimental results show that, compared to the state-of-the-art baseline, QuComm reduces the amount of inter-node communication by 54.9% on average, over various distributed quantum programs and DQC hardware configurations.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3614253",
+    "pages": "479-493",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3614253",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/WuDL23",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "quantum computing"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "quantum computing"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3614270",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Systems Architecture for Quantum Random Access Memory.",
+    "authors": [
+      "Shifan Xu",
+      "Connor T. Hann",
+      "Ben Foxman",
+      "Steven M. Girvin",
+      "Yongshan Ding 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/349/0495",
+      "https://dblp.org/pid/325/5280",
+      "https://dblp.org/pid/349/0592",
+      "https://dblp.org/pid/180/1658",
+      "https://dblp.org/pid/64/3901-1"
+    ],
+    "abstract": "Operating on the principles of quantum mechanics, quantum algorithms hold the promise for solving problems that are beyond the reach of the best-available classical algorithms. An integral part of realizing such speedup is the implementation of quantum queries, which read data into forms that quantum computers can process. Quantum random access memory (QRAM) is a promising architecture for realizing quantum queries. However, implementing QRAM in practice poses significant challenges, including query latency, memory capacity and fault-tolerance. In this paper, we propose the first end-to-end system architecture for QRAM. First, we introduce a novel QRAM that hybridizes two existing implementations and achieves asymptotically superior scaling in space (qubit number) and time (circuit depth). Like in classical virtual memory, our construction enables queries to a virtual address space larger than what is actually available in hardware. Second, we present a compilation framework to synthesize, map, and schedule QRAM circuits on realistic hardware. For the first time, we demonstrate how to embed large-scale QRAM on a 2D Euclidean space, such as a 2D square grid layout, with minimal routing overhead. Third, we show how to leverage the intrinsic biased-noise resilience of the proposed QRAM for implementation on either Noisy Intermediate-Scale Quantum (NISQ) or Fault-Tolerant Quantum Computing (FTQC) hardware. Finally, we validate these results numerically via both classical simulation and quantum hardware experimentation. Our novel Feynman-path-based simulator allows for efficient simulation of noisy QRAM circuits at a larger scale than previously possible. Collectively, our results outline the set of software and hardware controls needed to implement practical QRAM.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3614270",
+    "pages": "526-538",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3614270",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/XuHFG023",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 数理科学",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "quantum physics",
+      "quantum computing",
+      "quantum circuit"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "quantum physics"
+        ],
+        "AI for 信息科学": [
+          "quantum computing",
+          "quantum circuit"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3613424.3623794",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Fast, Robust and Transferable Prediction for Hardware Logic Synthesis.",
+    "authors": [
+      "Ceyu Xu",
+      "Pragya Sharma",
+      "Tianshu Wang",
+      "Lisa Wu Wills"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/314/7085",
+      "https://dblp.org/pid/161/3394",
+      "https://dblp.org/pid/08/577",
+      "https://dblp.org/pid/23/3943"
+    ],
+    "abstract": "The increasing complexity of computer chips and the slow logic synthesis process have become major bottlenecks in the hardware design process, also hindering the ability of hardware generators to make informed design decisions while considering hardware costs. While various models have been proposed to predict physical characteristics of hardware designs, they often suffer from limited domain adaptability and open-source hardware design data scarcity. In this paper, we present SNS v2, a fast, robust, and transferable hardware synthesis predictor based on deep learning models. Inspired by modern natural language processing models, SNS v2 adopts a three-phase training approach encompassing pre-training, fine-tuning, and domain adaptation, enabling it to leverage more abundant unlabeled and off-domain training data. Additionally, we propose a novel contrastive learning approach based on circuit equivalence to enhance model robustness. Our experiments demonstrate that SNS v2 achieves two to three orders of magnitude faster speed compared to conventional EDA tools, while maintaining state-of-the-art prediction accuracy. We also show that SNS v2 can be seamlessly integrated into hardware generator frameworks for real-time cost estimation, resulting in higher quality design recommendations in a significantly reduced time frame.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3623794",
+    "pages": "167-179",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3623794",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/XuSWW23",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "预训练",
+      "对比学习",
+      "领域适应",
+      "深度学习",
+      "自然语言处理",
+      "微调"
+    ],
+    "ai4s_tags": [
+      "科学基础模型",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "pretrained model",
+      "circuit placement",
+      "contrastive learning",
+      "pretraining"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学基础模型": [
+          "pretrained model"
+        ],
+        "AI for 信息科学": [
+          "circuit placement"
+        ]
+      },
+      "method_evidence": [
+        "contrastive learning",
+        "pretraining"
+      ]
+    }
+  },
+  {
+    "id": "10.1145/3613424.3614267",
+    "venue": "micro",
+    "year": 2023,
+    "track": "unverified",
+    "title": "SuperBP: Design Space Exploration of Perceptron-Based Branch Predictors for Superconducting CPUs.",
+    "authors": [
+      "Haipeng Zha 0001",
+      "Swamit Tannu",
+      "Murali Annavaram"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/208/7016-1",
+      "https://dblp.org/pid/207/1837",
+      "https://dblp.org/pid/02/5812"
+    ],
+    "abstract": "Single Flux Quantum (SFQ) superconducting technology has a considerable advantage over CMOS in power and performance. SFQ CPUs can also help scale quantum computing technologies, as SFQ circuits can be integrated with qubits due to their amenability to a cryogenic environment. Recently, there have been significant developments in VLSI design automation tools, making it feasible to design pipelined SFQ CPUs. SFQ technology, however, is constrained by the number of Josephson Junctions (JJs) integrated into a single chip. Prior works focused on JJ-efficient SFQ datapath designs. Pipelined SFQ CPUs also require branch predictors that provide the best prediction accuracy for a given JJ budget. In this paper, we design and evaluate the original Perceptron branch predictor and a later variant named the Hashed Perceptron predictor in terms of their accuracy and JJ usage. Since branch predictors, to date, have not been designed for SFQ CPUs, we first design a baseline predictor built using non-destructive readout (NDRO) cells for storing the perceptron weights. Given that NDRO cells are JJ intensive, we propose an enhanced JJ-efficient design, called SuperBP, that uses high-capacity destructive readout (HC-DRO) cells to store perceptron weights. HC-DRO is a recently introduced multi-bit fluxon storage cell that stores 2 bits per cell. HC-DRO cells double the weight storage density over basic DRO cells to improve prediction accuracy for a given JJ count. However, naive integration of HC-DRO with SFQ logic is inefficient as HC-DRO cells store multiple fluxons in a single cell, which needs a decoding step on a read and an encoding step on a write. SuperBP presents novel inference and prediction update circuits for the Perceptron predictor that can directly operate on the native 2-bit HC-DRO weights without decoding and encoding, thereby reducing the JJ use. SuperBP reduces the JJ count by 39% compared to the NDRO-based design. We evaluate the performance of Perceptron and its hashed variants with the HC-DRO cell design using a range of benchmarks, including several SPEC CPU 2017, mobile, and server traces from the 5th Championship Branch Predictor competition. Our evaluation shows that for a given JJ count, the basic Perceptron variant of SuperBP provides better accuracy than the hashed variant. The hashed variant uses multiple weight tables, each of which needs its own access decoder, and decoder designs in SFQ consume a significant number of JJs. Thus, the hashed variant of SuperBP wastes the JJ budget for accessing multiple tables, leaving a smaller weight storage capacity, which compromises prediction accuracy. The basic Perceptron variant of SuperBP improves prediction accuracy by 13.6% over the hashed perceptron variant for an exemplar 30K JJ budget.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3613424.3614267",
+    "pages": "599-613",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3613424.3614267",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/ZhaTA23",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2023",
+    "booktitle": "MICRO",
+    "ai4s_hits": [
+      "single cell",
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 物质科学",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "single-cell",
+      "superconductors",
+      "quantum computing",
+      "electronic design automation"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "single-cell"
+        ],
+        "AI for 物质科学": [
+          "superconductors"
+        ],
+        "AI for 信息科学": [
+          "quantum computing",
+          "electronic design automation"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

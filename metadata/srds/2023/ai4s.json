@@ -1,0 +1,223 @@
+[
+  {
+    "id": "10.1109/srds60354.2023.00019",
+    "venue": "srds",
+    "year": 2023,
+    "track": "unverified",
+    "title": "PRISPARK: Differential Privacy Enforcement for Big Data Computing in Apache Spark.",
+    "authors": [
+      "Shuailou Li",
+      "Yu Wen 0001",
+      "Tao Xue 0003",
+      "Zhaoyang Wang",
+      "Yanna Wu",
+      "Dan Meng 0002"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/296/3988",
+      "https://dblp.org/pid/58/3305-1",
+      "https://dblp.org/pid/23/1877-3",
+      "https://dblp.org/pid/41/8315",
+      "https://dblp.org/pid/02/4149",
+      "https://dblp.org/pid/01/2538-2"
+    ],
+    "abstract": "Differential privacy has emerged as a gold standard privacy definition due to its persuasive mathematical guarantee. While various data protection mechanisms provide differential privacy for SQL queries of RDBMSs, enforcing differential privacy for big data platforms needs to be further researched. This work presents Prispark, which enforces differential privacy for Spark - the advanced distributed engine for large-scale data computing in big data ecosystems where sensitive data is often processed. Prispark targets to support various data processing (i.e., relational and unstructured queries) on Spark. In particular, to calculate a tighter sensitivity bound and improve the utility of results, we design the overall statistics estimation algorithm for estimating the upper bound of statistics with the filter condition, and propose a novel fine-grained operation-oriented rules set for calculating sensitivity of various relational and unstructured queries. Moreover, we propose a general differential privacy mechanism, Prispark, a suite including Prisparksql and Prisparkdag. We enforce Prisparksql at the Catalyst optimization layer for relational queries in Spark SQL and Prisparkdag at the RDD execution layer for unstructured queries in Spark core. Finally, we experimentally evaluate Prispark on TPC-H, TPC-DS, PigMix benchmarks, and real-world dataset LANL. The experimental results suggest that Prispark supports various applications/queries while improving the utility of all query results by orders of magnitude with negligible performance overhead.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/srds60354.2023.00019",
+    "pages": "93-106",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/SRDS60354.2023.00019",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Symposium on Reliable Distributed Systems",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/srds/LiWXWWM23",
+    "dblp_toc": "https://dblp.org/db/conf/srds/srds2023",
+    "booktitle": "SRDS",
+    "ai4s_hits": [
+      "\\bcatalysts?\\b(?!\\s+for\\s+(?:(?:the|a|an|swift|rapid|continued|further)\\s+)*(?:progress|growth|development|advancement|change)\\b)"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "差分隐私"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "catalysis"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "catalysis"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/srds60354.2023.00018",
+    "venue": "srds",
+    "year": 2023,
+    "track": "unverified",
+    "title": "TransCAB: Transferable Clean-Annotation Backdoor to Object Detection with Natural Trigger in Real-World.",
+    "authors": [
+      "Hua Ma",
+      "Yinshan Li",
+      "Yansong Gao 0001",
+      "Zhi Zhang 0001",
+      "Alsharif Abuadbba",
+      "Anmin Fu",
+      "Said F. Al-Sarawi",
+      "Surya Nepal",
+      "Derek Abbott"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/60/887",
+      "https://dblp.org/pid/307/2756",
+      "https://dblp.org/pid/139/1152-1",
+      "https://dblp.org/pid/36/5594-1",
+      "https://dblp.org/pid/165/0106",
+      "https://dblp.org/pid/88/9558",
+      "https://dblp.org/pid/86/2566",
+      "https://dblp.org/pid/22/3939",
+      "https://dblp.org/pid/a/DerekAbbott"
+    ],
+    "abstract": "Object detection is the foundation of various critical computer-vision tasks such as segmentation, object tracking, and event detection, which can be deployed on pervasive Internet of Things (IoT) and edge devices. A large amount of data is often required to train an object detector with satisfactory accuracy. However, due to the intensive workforce involved with collecting and annotating large datasets, data curation task is often outsourced to a third party (e.g., Amazon Mechanical Turk) or volunteers. This work reveals severe vulnerabilities in this data curation pipeline. We propose TransCAB, the first work to craft clean-annotated images to stealthily implant the backdoor into the object detectors later trained on them by the data curator/user even when the data curator can manually audit the images and fully controls the training process. Existing clean-label poisoned images are only shown in classification tasks but not non-classification tasks, in particular, object detection due to unique challenges faced, generally owing to the complexity of having multiple objects within each frame (image), including the victim and non-victim objects. Furthermore, we demonstrate that the backdoor effect of both cloaking and misclassification are robustly achieved in the wild when the backdoor is activated with inconspicuously natural physical object as trigger (i.e., T-shirt). The efficacy of our TransCAB is ensured by constructively i) applying the image-camouflage attack that abuses the image-scaling function widely used by the deep learning framework (i.e., PyTorch), ii) incorporating the devised clean image replica technique, and iii) combining identified poison data selection criteria given constrained attacking budget. Extensive experi-ments on YOLOv3, YOLOv4, CenterNet, and Faster R-CNN affirm that TransCAB exhibits more than 90% attack success rate under various real-world scenes even when a very small (i.e., 0.14%) dataset fraction is poisoned. In addition, the small set of poisoned images crafted on one detector (i.e., YOLOv3) can be effectively transferred to insert a backdoor on another detector (i.e., CenterNet). A comprehensive video demo is at https://youtu.be/MA7L_LpXkp4, where a poison rate of merely 0.14% is set for YOLOv4 cloaking backdoor and Faster R-CNN misclassification backdoor. Our collected dataset with T-shirt as a natural trigger (about 11,350 frames in total) is open to the public at https://github.com/inconstance/T-shirt-natural-backdoor-dataset, which is the first relatively large-scale natural trigger backdoor dataset.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/srds60354.2023.00018",
+    "pages": "82-92",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/SRDS60354.2023.00018",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Symposium on Reliable Distributed Systems",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/srds/MaLGZAFANA23",
+    "dblp_toc": "https://dblp.org/db/conf/srds/srds2023",
+    "booktitle": "SRDS",
+    "ai4s_hits": [],
+    "ai4s_reason": "review_vocabulary",
+    "ai4s_vocabulary_hits": [
+      "卷积神经网络",
+      "深度学习",
+      "目标检测"
+    ],
+    "ai4s_tags": [],
+    "ai4s_keywords": [],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "unclassified",
+      "evidence": {},
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/srds60354.2023.00032",
+    "venue": "srds",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Detective-Dee: A Non-Intrusive In Situ Anomaly Detection and Fault Localization Framework.",
+    "authors": [
+      "Yang Man",
+      "Shiyi Li",
+      "Wen Xia",
+      "Yikai Li",
+      "Bochun Yu",
+      "Yingchi Long",
+      "Yanqi Pan"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/368/7742",
+      "https://dblp.org/pid/43/7746",
+      "https://dblp.org/pid/119/2655",
+      "https://dblp.org/pid/172/4452",
+      "https://dblp.org/pid/368/7667",
+      "https://dblp.org/pid/328/1548",
+      "https://dblp.org/pid/330/1367"
+    ],
+    "abstract": "Maintaining the high availability of online systems requires reliable and fast online anomaly detection and fault localization. However, existing anomaly detection methods either suffer high training costs and low generalization capabilities or are designed and evaluated using offline data with limited efficacy in online usage. Furthermore, these methods' fault localization capabilities are often inadequate due to external observability constraints. Therefore, designing a new approach to address these limitations effectively is essential. To address the aforementioned limitations, this paper proposes a novel non-intrusive in situ anomaly detection and fault lo-calization framework, Detective-Dee. The proposed framework leverages a compressed sensing method for anomaly detection, which exhibits strong generalization capabilities and eliminates extensive training. Detective-Dee further improves its performance by incorporating three optimization techniques: concurrent sub-stitution sampling, Look-Up-Table-based similarity calculation, and substitution window-based threshold selection to improve parallelism and reduce computational and comparison overheads. Additionally, the framework adopts an innovative non-intrusive fault localization strategy based on anomaly detection triggering. This approach utilizes the dynamic instrumentation capabilities of eBPF, combined with extracting vulnerable function and function call chains through source code analysis, to improve the online anomaly detection capability and achieve robust fault localization with low overhead. To validate the effectiveness of Detective-Dee, we developed a prototype system and conducted a comprehensive evaluation. The results demonstrate that, compared to the state-of-the-art anomaly detection method, Detective-Dee exhibits a 4x improve-ment in anomaly detection speed while maintaining higher online and comparable offline detection ability. Furthermore, under 33 real-world fault cases across eight popular distributed systems, Detective-Dee successfully detects 31 cases and accurately locates 26 cases with less than 1% overhead, outperforming the state-of-the-art method.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/srds60354.2023.00032",
+    "pages": "243-253",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/SRDS60354.2023.00032",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Symposium on Reliable Distributed Systems",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/srds/ManLXLYLP23",
+    "dblp_toc": "https://dblp.org/db/conf/srds/srds2023",
+    "booktitle": "SRDS",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "压缩感知",
+      "异常检测"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "compressive sensing"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "compressive sensing"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

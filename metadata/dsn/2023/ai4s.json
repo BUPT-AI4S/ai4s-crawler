@@ -1,0 +1,834 @@
+[
+  {
+    "id": "10.1109/dsn58367.2023.00054",
+    "venue": "dsn",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Time Machine: Generative Real-Time Model for Failure (and Lead Time) Prediction in HPC Systems.",
+    "authors": [
+      "Khalid Ayedh Alharthi",
+      "Arshad Jhumka",
+      "Sheng Di",
+      "Lin Gui 0003",
+      "Franck Cappello",
+      "Simon McIntosh-Smith"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/298/9792",
+      "https://dblp.org/pid/45/4421",
+      "https://dblp.org/pid/76/6449",
+      "https://dblp.org/pid/34/8605-3",
+      "https://dblp.org/pid/c/FranckCappello",
+      "https://dblp.org/pid/15/8560"
+    ],
+    "abstract": "High Performance Computing (HPC) systems generate a large amount of unstructured/alphanumeric log messages that capture the health state of their components. Due to their design complexity, HPC systems often undergo failures that halt applications (e.g., weather prediction, aerodynamics simulation) execution. However, existing failure prediction methods, which typically seek to extract some information theoretic features, fail to scale both in terms of accuracy and prediction speed, limiting their adoption in real-time production systems. In this paper, differently from existing work and inspired by current transformer-based neural networks which have revolutionized the sequential learning in the natural language processing (NLP) tasks, we propose a novel scalable log-based, self-supervised model (i.e., no need for manual labels), called Time Machine11A Time Machine allows us to travel into the future to observe the health state of HPC system and report back. Here, we travel into the log extension to report an upcoming failure., that predicts (i) forthcoming log events (ii) the upcoming failure and its location and (iii) the expected lead time to failure. Time Machine is designed by combining two stacks of transformer-decoders, each employing the self-attention mechanism. The first stack addresses the failure location by predicting the sequence of log events and then identifying if a failure event is part of that sequence. The lead time to predicted failure is addressed by the second stack. We evaluate Time Machine on four real-world HPC log datasets and compare it against three state-of-the-art failure prediction approaches. Results show that Time Machine significantly outperforms the related works on Bleu, Rouge, MCC, and F1-score in predicting forthcoming events, failure location, failure lead-time, with higher prediction speed.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dsn58367.2023.00054",
+    "pages": "508-521",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DSN58367.2023.00054",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Dependable Systems and Networks",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dsn/AlharthiJDGCM23",
+    "dblp_toc": "https://dblp.org/db/conf/dsn/dsn2023",
+    "booktitle": "DSN",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "Transformer 架构",
+      "注意力机制",
+      "自然语言处理"
+    ],
+    "ai4s_tags": [
+      "AI for 数理科学",
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "computational fluid dynamics",
+      "weather forecasting",
+      "transformer",
+      "self-supervised learning"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "computational fluid dynamics"
+        ],
+        "AI for 地球宇宙科学": [
+          "weather forecasting"
+        ]
+      },
+      "method_evidence": [
+        "transformer",
+        "self-supervised learning"
+      ]
+    }
+  },
+  {
+    "id": "10.1109/dsn-w58399.2023.00063",
+    "venue": "dsn",
+    "year": 2023,
+    "track": "unverified",
+    "title": "SMT-Based Stability Verification of an Industrial Switched PI Control Systems.",
+    "authors": [
+      "Stylianos Basagiannis",
+      "Ludovico Battista",
+      "Anna Becchi",
+      "Alessandro Cimatti",
+      "Georgios Giantamidis",
+      "Sergio Mover",
+      "Alberto Tacchella",
+      "Stefano Tonetta",
+      "Vassilios A. Tsachouridis"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/18/2391",
+      "https://dblp.org/pid/354/4650",
+      "https://dblp.org/pid/210/2636",
+      "https://dblp.org/pid/13/5961",
+      "https://dblp.org/pid/180/5822",
+      "https://dblp.org/pid/59/7880",
+      "https://dblp.org/pid/265/6666",
+      "https://dblp.org/pid/t/StefanoTonetta",
+      "https://dblp.org/pid/35/4471"
+    ],
+    "abstract": "The control of complex systems is typically designed describing the physical system with differential equations. The standard approach to their verification employs numerical analysis, which is suitable to prove stability properties, but is susceptible to numerical errors. On the other side, symbolic techniques give precise analysis results but typically do not scale to industrial size problems. In this paper, we consider the control design of an aircraft engine. The engine model is represented by a linear state space model of 18 internal state variables, 4 outputs, and 3 inputs. The control switches between two PI controllers, one for thrust control and another for low-pressure compressor spool speed control, based on the engine state and pilot commands. After reformulating the PI controllers in terms of differential equations, we obtain a hybrid system with 21 state variables and two modes, for which we want to prove with symbolic techniques the robustness of the stable states to perturbation. We achieved the verification with standard methods to synthesize quadratic Lyapunov functions and SMT techniques to synthesize neighborhoods of the stable states for which we have symbolic proof of stability.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dsn-w58399.2023.00063",
+    "pages": "243-250",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DSN-W58399.2023.00063",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Dependable Systems and Networks",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dsn/BasagiannisBBCGMTTT23",
+    "dblp_toc": "https://dblp.org/db/conf/dsn/dsn2023w",
+    "booktitle": "DSN-W",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "numerical analysis"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "numerical analysis"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dsn-w58399.2023.00040",
+    "venue": "dsn",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Adversarial Patch Detection and Mitigation by Detecting High Entropy Regions.",
+    "authors": [
+      "Niklas Bunzel",
+      "Ashim Siwakoti",
+      "Gerrit Klause"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/271/4888",
+      "https://dblp.org/pid/354/3905",
+      "https://dblp.org/pid/354/4814"
+    ],
+    "abstract": "Neural networks have achieved remarkable performance in many applications, such as image classification and object detection, but security and robustness concerns have also been raised. Even the most advanced object detectors are vulnerable to localised patch attacks, where an adversary introduces a small adversarial patch into an image to either cause the detectors to miss real objects or to cause the detectors to detect objects that do not exist. Adversarial patches are able to force state-of-the-art object detectors to make false predictions with a high degree of confidence. These attacks can be carried out in the physical world, and defending against them is an open problem. In this paper, we propose a novel detection approach for real-world adversarial patches based on edge detection. The approach takes advantage of the fact that patches are high entropy regions featuring many edges and details. We evaluated our approach on a subset of the APRICOT and MS COCO datasets. In total, we achieve over 88% IoU on samples featuring adversarial patches.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dsn-w58399.2023.00040",
+    "pages": "124-128",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DSN-W58399.2023.00040",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Dependable Systems and Networks",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dsn/BunzelSK23",
+    "dblp_toc": "https://dblp.org/db/conf/dsn/dsn2023w",
+    "booktitle": "DSN-W",
+    "ai4s_hits": [],
+    "ai4s_reason": "review_vocabulary",
+    "ai4s_vocabulary_hits": [
+      "目标检测"
+    ],
+    "ai4s_tags": [],
+    "ai4s_keywords": [],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "unclassified",
+      "evidence": {},
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dsn-s58398.2023.00018",
+    "venue": "dsn",
+    "year": 2023,
+    "track": "unverified",
+    "title": "HIRN: A Hierarchical Intent Refinement Approach for Dependable Network Slicing with Multi-path Resource Allocation.",
+    "authors": [
+      "Zhixian Chu",
+      "Lingqi Guo",
+      "Jingyu Wang 0001",
+      "Qi Qi 0001",
+      "Zirui Zhuang",
+      "Haifeng Sun 0001",
+      "Cheng Zhou"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/354/4750",
+      "https://dblp.org/pid/302/8664",
+      "https://dblp.org/pid/37/2749-1",
+      "https://dblp.org/pid/80/6406-1",
+      "https://dblp.org/pid/235/7014",
+      "https://dblp.org/pid/00/11044-1",
+      "https://dblp.org/pid/61/3491"
+    ],
+    "abstract": "The critical task for the sixth-generation wireless communication network is to provide on-demand services in all scenarios. However, the complexity and diversity of network scenarios have widened the underlying strategy differences of abstract intentions under different network states, making it challenging to simultaneously ensure the level of intelligence and automation in network autonomy. To tackle this challenge, we propose a hierarchical intent refinement framework that decomposes natural language user intent through multi-level, ultimately generating fine-grained network slicing templates and designing a multi-path resource allocation algorithm based on mixed integer linear programming to adapt to the underlying template. The algorithm fully utilizes network resources according to user intent and network application scenario characteristics, maximizing the global network revenue. Experiments demonstrate that in resource-scarce scenarios, our approach improves network revenue by over 40% compared to typical single-path approaches and generates policy with an average speed of under 500 ms in medium-sized network scenarios, providing dependable support for on-demand services.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dsn-s58398.2023.00018",
+    "pages": "7-13",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DSN-S58398.2023.00018",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Dependable Systems and Networks",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dsn/ChuGWQZSZ23",
+    "dblp_toc": "https://dblp.org/db/conf/dsn/dsn2023s",
+    "booktitle": "DSN-S",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "wireless communications"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "wireless communications"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dsn-s58398.2023.00015",
+    "venue": "dsn",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Quantum Computing Reliability: Problems, Tools, and Potential Solutions.",
+    "authors": [
+      "Edoardo Giusto",
+      "Emanuele Dri",
+      "Bartolomeo Montrucchio",
+      "Betis Baheri",
+      "Qiang Guan",
+      "Devesh Tiwari",
+      "Paolo Rech"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/228/6220",
+      "https://dblp.org/pid/315/9321",
+      "https://dblp.org/pid/45/4978",
+      "https://dblp.org/pid/264/5218",
+      "https://dblp.org/pid/20/1255",
+      "https://dblp.org/pid/76/9083",
+      "https://dblp.org/pid/64/5340"
+    ],
+    "abstract": "Quantum computing is a new computational paradigm, expected to revolutionize the computing field in the next few years. Qubits, the atomic units of a quantum circuit, exploit the quantum physics properties to increase the parallelism and speed of computation. Unfortunately, qubits are both intrinsically noisy and highly susceptible to external sources of faults, such as ionizing radiation. The latest discoveries highlight a much higher radiation sensitivity of qubits than traditional transistors and identify a much more complex fault model than bit-flip. The observed error rate is so high that researchers are questioning the large-scale adoption of quantum computers. The reliability and dependability community is asked to act to find innovative solutions to improve the reliability of quantum applications. This tutorial aims at providing the DSN community with the tools to do so and to train the attendees on quantum fault injection.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dsn-s58398.2023.00015",
+    "pages": "2-3",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DSN-S58398.2023.00015",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Dependable Systems and Networks",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dsn/GiustoDMBGTR23",
+    "dblp_toc": "https://dblp.org/db/conf/dsn/dsn2023s",
+    "booktitle": "DSN-S",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "quantum computing",
+      "quantum circuit"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "quantum computing",
+          "quantum circuit"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dsn-s58398.2023.00025",
+    "venue": "dsn",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Large-Scale Application of Fault Injection into PyTorch Models -an Extension to PyTorchFI for Validation Efficiency.",
+    "authors": [
+      "Ralf Gräfe",
+      "Syed Sha Qutub",
+      "Florian Geissler",
+      "Michael Paulitsch"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/250/9222",
+      "https://dblp.org/pid/280/1566",
+      "https://dblp.org/pid/228/7874",
+      "https://dblp.org/pid/79/3385"
+    ],
+    "abstract": "Transient or permanent faults in hardware can render the output of Neural Networks (NN) incorrect without user-specific traces of the error, i.e. silent data errors (SDE). On the other hand, modern NNs also possess an inherent redundancy that can tolerate specific faults. To establish a safety case, it is necessary to distinguish and quantify both types of corruptions. To study the effects of hardware (HW) faults on software (SW) in general and NN models in particular, several fault injection (FI) methods have been established in recent years. Current FI methods focus on the methodology of injecting faults but often fall short of accounting for large-scale FI tests, where many fault locations based on a particular fault model need to be analyzed in a short time. Results need to be concise, repeatable, and comparable. To address these requirements and enable fault injection as the default component in a machine learning development cycle, we introduce a novel fault injection framework called PyTorchALFI (Application Level Fault Injection for PyTorch) based on PyTorchFI. PyTorchALFI provides an efficient way to define randomly generated and reusable sets of faults to inject into PyTorch models, defines complex test scenarios, enhances data sets, and generates test KPIs while tightly coupling fault-free, faulty, and modified NN. In this paper, we provide details about the definition of test scenarios, software architecture, and several examples of how to use the new framework to apply iterative changes in fault location and number, compare different model modifications, and analyze test results.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dsn-s58398.2023.00025",
+    "pages": "56-62",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DSN-S58398.2023.00025",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Dependable Systems and Networks",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dsn/GrafeSGP23",
+    "dblp_toc": "https://dblp.org/db/conf/dsn/dsn2023s",
+    "booktitle": "DSN-S",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "stochastic differential equation"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "stochastic differential equation"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dsn58367.2023.00015",
+    "venue": "dsn",
+    "year": 2023,
+    "track": "unverified",
+    "title": "SHATTER: Control and Defense-Aware Attack Analytics for Activity-Driven Smart Home Systems.",
+    "authors": [
+      "Nur Imtiazul Haque",
+      "Maurice Ngouen",
+      "Mohammad Ashiqur Rahman",
+      "A. Selcuk Uluagac",
+      "Laurent Njilla"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/238/8547",
+      "https://dblp.org/pid/332/2928",
+      "https://dblp.org/pid/18/6200",
+      "https://dblp.org/pid/46/1500",
+      "https://dblp.org/pid/194/3916"
+    ],
+    "abstract": "Modern smart home control systems utilize realtime occupancy and activity monitoring to ensure control efficiency, occupants' comfort, and optimal energy consumption. Moreover, adopting machine learning-based anomaly detection models (ADMs) enhances security and reliability. However, sufficient system knowledge allows adversaries/attackers to alter sensor measurements through stealthy false data injection (FDI) attacks. Although ADMs limit attack scopes, the availability of information like occupants' location, conducted activities, and alteration capability of smart appliances increase the attack surface. Therefore, performing an attack space analysis of modern home control systems is crucial to design robust defense solutions. However, state-of-the-art analyzers do not consider contemporary control and defense solutions and generate trivial attack vectors. To address this, we propose a control and defense-aware novel attack analysis framework for a modern smart home control system, efficiently extracting ADM rules. We verify and validate our framework using a state-of-the-art dataset and a prototype testbed.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dsn58367.2023.00015",
+    "pages": "1-13",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DSN58367.2023.00015",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Dependable Systems and Networks",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dsn/HaqueNRUN23",
+    "dblp_toc": "https://dblp.org/db/conf/dsn/dsn2023",
+    "booktitle": "DSN",
+    "ai4s_hits": [],
+    "ai4s_reason": "review_vocabulary",
+    "ai4s_vocabulary_hits": [
+      "机器学习",
+      "异常检测"
+    ],
+    "ai4s_tags": [],
+    "ai4s_keywords": [],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "unclassified",
+      "evidence": {},
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dsn-s58398.2023.00021",
+    "venue": "dsn",
+    "year": 2023,
+    "track": "unverified",
+    "title": "ACE: An Analog Cell Emulator for Dependability Study of NAND Flash Memory.",
+    "authors": [
+      "Jeoungwon Lee",
+      "Heekwon Park",
+      "Gunhee Choi",
+      "Bryan S. Kim",
+      "Seehwan Yoo",
+      "Jaedong Lee",
+      "Jongmoo Choi"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/354/4373",
+      "https://dblp.org/pid/82/8791",
+      "https://dblp.org/pid/230/8409",
+      "https://dblp.org/pid/28/9655",
+      "https://dblp.org/pid/18/2013",
+      "https://dblp.org/pid/73/7475",
+      "https://dblp.org/pid/61/4476"
+    ],
+    "abstract": "Reliability is one of the primary concerns in modern SSD designs. Despite the benefits of high performance, low power consumption, and increased density, the vendors struggle with the reliability of user data due to various sources of analog noise. There were consorted efforts and studies to improve the reliability issues in SSDs, but we still need experimenting tools that present analog states of errors. To address this issue, we propose a novel NAND flash memory emulator, called ACE (Analog Cell Emulator), that uses threshold voltages for dependability studies. The proposed emulator maintains data as analog values through threshold voltage modeling, enabling emulation of endurance, retention, and disturbance errors of flash memory. To reduce the emulation overhead, metadata in a cell, page, and block are managed separately, and emulation is performed while reading rather than periodic error emulation. We evaluate the accuracy of ACE by comparing its signal with that of actual devices, with the results indicating that the signal differences are up to 4.3%. Additionally, we analyze two reliability enhancement techniques, ECC (Error Correction Code) and read-retry, using ACE with adjusted reference voltages. This analysis, which could not be feasible with existing emulators, demonstrates the advantages of the proposed analog emulator.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dsn-s58398.2023.00021",
+    "pages": "28-34",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DSN-S58398.2023.00021",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Dependable Systems and Networks",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dsn/LeePCKYLC23",
+    "dblp_toc": "https://dblp.org/db/conf/dsn/dsn2023s",
+    "booktitle": "DSN-S",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "科学知识模型",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "surrogate model",
+      "error-correcting codes"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学知识模型": [
+          "surrogate model"
+        ],
+        "AI for 信息科学": [
+          "error-correcting codes"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dsn-w58399.2023.00065",
+    "venue": "dsn",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Translating Natural Language Requirements to Formal Specifications: A Study on GPT and Symbolic NLP.",
+    "authors": [
+      "Iat Tou Leong",
+      "Raul Barbosa"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/315/3171",
+      "https://dblp.org/pid/19/5720"
+    ],
+    "abstract": "Software verification is essential to ensure dependability and that a system or component fulfils its specified requirements. Natural language is the most common way of specifying requirements, although many verification techniques such as theorem proving depend upon requirements being written in formal specification languages. Automatically translating requirements into a formal specification language is a relevant and challenging research question, because developers often lack the necessary expertise. In our work we consider the application of natural language processing (NLP) to address that research question. This paper considers two distinct approaches to formalise natural language requirements: a symbolic method and a GPT-based method. The two methods are evaluated with respect to their ability to generate accurate Java Modeling Language (JML) from textual requirements, and the results show good promise for automatic formalisation of requirements.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dsn-w58399.2023.00065",
+    "pages": "259-262",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DSN-W58399.2023.00065",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Dependable Systems and Networks",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dsn/LeongB23",
+    "dblp_toc": "https://dblp.org/db/conf/dsn/dsn2023w",
+    "booktitle": "DSN-W",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "自然语言处理"
+    ],
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "theorem proving"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "theorem proving"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dsn-w58399.2023.00049",
+    "venue": "dsn",
+    "year": 2023,
+    "track": "unverified",
+    "title": "A Parametrizable Template for Approximate Logic Synthesis.",
+    "authors": [
+      "Morteza Rezaalipour",
+      "Marco Biasion",
+      "Ilaria Scarabottolo",
+      "George A. Constantinides",
+      "Laura Pozzi 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/223/9410",
+      "https://dblp.org/pid/354/4624",
+      "https://dblp.org/pid/218/1168",
+      "https://dblp.org/pid/38/1966",
+      "https://dblp.org/pid/p/LauraPozzi"
+    ],
+    "abstract": "This paper presents XPAT, a novel algorithm for the generation of approximate circuits which employs an SMT solver to shape the final resulting circuit on a given parametrizable template. The solver outlines which products of which input literals must be included in the final circuit in order to undergo a given error constraint. A miter is created containing the exact circuit description, the template, and a measure of the tolerated error, and by carefully tuning some template key parameters, such as limiting the number of literals per product, this algorithm is able to derive circuits that outperform the state of the art in terms of area. XPAT retrieved circuits with area smaller than those found by state of the art methods in 75% of the cases, and on average obtained 9.85% (up to 60.4% in some cases) improvement in area savings.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dsn-w58399.2023.00049",
+    "pages": "175-178",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DSN-W58399.2023.00049",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Dependable Systems and Networks",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dsn/RezaalipourBSCP23",
+    "dblp_toc": "https://dblp.org/db/conf/dsn/dsn2023w",
+    "booktitle": "DSN-W",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "circuit placement"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "circuit placement"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dsn-s58398.2023.00055",
+    "venue": "dsn",
+    "year": 2023,
+    "track": "unverified",
+    "title": "AutoLock: Automatic Design of Logic Locking with Evolutionary Computation.",
+    "authors": [
+      "Zeng Wang 0001",
+      "Lilas Alrahis",
+      "Dominik Sisejkovic",
+      "Ozgur Sinanoglu"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/49/7776-1",
+      "https://dblp.org/pid/214/6929",
+      "https://dblp.org/pid/152/5269",
+      "https://dblp.org/pid/13/3403"
+    ],
+    "abstract": "Logic locking protects the integrity of hardware designs throughout the integrated circuit supply chain. However, recent machine learning (ML)-based attacks have challenged its fundamental security, initiating the requirement for the design of learning-resilient locking policies. A promising ML-resilient locking mechanism hides within multiplexer-based locking. Nevertheless, recent attacks have successfully breached these state-of-the-art locking schemes, making it ever more complex to manually design policies that are resilient to all existing attacks. In this project, for the first time, we propose the automatic design exploration of logic locking with evolutionary computation (EC)—a set of versatile black-box optimization heuristics inspired by evolutionary mechanisms. The project will evaluate the performance of EC-designed logic locking against various types of attacks, starting with the latest ML-based link prediction. Additionally, the project will provide guidelines and best practices for using EC-based logic locking in practical applications.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dsn-s58398.2023.00055",
+    "pages": "200-202",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DSN-S58398.2023.00055",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Dependable Systems and Networks",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dsn/WangASS23",
+    "dblp_toc": "https://dblp.org/db/conf/dsn/dsn2023s",
+    "booktitle": "DSN-S",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "演化优化",
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "circuit design"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "circuit design"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dsn58367.2023.00056",
+    "venue": "dsn",
+    "year": 2023,
+    "track": "unverified",
+    "title": "On Adversarial Robustness of Point Cloud Semantic Segmentation.",
+    "authors": [
+      "Jiacen Xu 0001",
+      "Zhe Zhou 0001",
+      "Boyuan Feng",
+      "Yufei Ding 0001",
+      "Zhou Li 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/224/4836-1",
+      "https://dblp.org/pid/34/6503-1",
+      "https://dblp.org/pid/227/2946",
+      "https://dblp.org/pid/127/9591",
+      "https://dblp.org/pid/62/4119-1"
+    ],
+    "abstract": "Recent research efforts on 3D point cloud semantic segmentation (PCSS) have achieved outstanding performance by adopting neural networks. However, the robustness of these complex models have not been systematically analyzed. Given that PCSS has been applied in many safety-critical applications like autonomous driving, it is important to fill this knowledge gap, especially, how these models are affected under adversarial samples. As such, we present a comparative study of PCSS robustness. First, we formally define the attacker's objective under performance degradation and object hiding. Then, we develop new attack by whether to bound the norm. We evaluate different attack options on two datasets and three PCSS models. We found all the models are vulnerable and attacking point color is more effective. With this study, we call the attention of the research community to develop new approaches to harden PCSS models.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dsn58367.2023.00056",
+    "pages": "531-544",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DSN58367.2023.00056",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Dependable Systems and Networks",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dsn/XuZFDL23",
+    "dblp_toc": "https://dblp.org/db/conf/dsn/dsn2023",
+    "booktitle": "DSN",
+    "ai4s_hits": [],
+    "ai4s_reason": "review_vocabulary",
+    "ai4s_vocabulary_hits": [
+      "语义分割"
+    ],
+    "ai4s_tags": [],
+    "ai4s_keywords": [],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "unclassified",
+      "evidence": {},
+      "method_evidence": []
+    }
+  }
+]

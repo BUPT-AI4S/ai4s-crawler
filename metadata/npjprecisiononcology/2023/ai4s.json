@@ -1,0 +1,2067 @@
+[
+  {
+    "id": "10.1038/s41698-022-00340-1",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Fast, accurate, and racially unbiased pan-cancer tumor-only variant calling with tabular machine learning",
+    "authors": [
+      "R. Tyler McLaughlin",
+      "Maansi Asthana",
+      "Marc Di Meo",
+      "Michele Ceccarelli",
+      "Howard J. Jacob",
+      "David L. Masica"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-1650-3847",
+      "https://orcid.org/0000-0002-4702-6617"
+    ],
+    "abstract": "Accurately identifying somatic mutations is essential for precision oncology and crucial for calculating tumor-mutational burden (TMB), an important predictor of response to immunotherapy. For tumor-only variant calling (i.e., when the cancer biopsy but not the patient’s normal tissue sample is sequenced), accurately distinguishing somatic mutations from germline variants is a challenging problem that, when unaddressed, results in unreliable, biased, and inflated TMB estimates. Here, we apply machine learning to the task of somatic vs germline classification in tumor-only solid tumor samples using TabNet, XGBoost, and LightGBM, three machine-learning models for tabular data. We constructed a training set for supervised classification using features derived exclusively from tumor-only variant calling and drawing somatic and germline truth labels from an independent pipeline using the patient-matched normal samples. All three trained models achieved state-of-the-art performance on two holdout test datasets: a TCGA dataset including sarcoma, breast adenocarcinoma, and endometrial carcinoma samples (AUC > 94%), and a metastatic melanoma dataset (AUC > 85%). Concordance between matched-normal and tumor-only TMB improves from R 2 = 0.006 to 0.71–0.76 with the addition of a machine-learning classifier, with LightGBM performing best. Notably, these machine-learning models generalize across cancer subtypes and capture kits with a call rate of 100%. We reproduce the recent finding that tumor-only TMB estimates for Black patients are extremely inflated relative to that of white patients due to the racial biases of germline databases. We show that our approach with XGBoost and LightGBM eliminates this significant racial bias in tumor-only variant calling.",
+    "keywords": [
+      "Cancer genomics",
+      "Computational biology and bioinformatics"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-022-00340-1",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-022-00340-1",
+    "pdf_url": "https://www.nature.com/articles/s41698-022-00340-1.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-01-07",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-022-00345-w",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Urine cell-free DNA multi-omics to detect MRD and predict survival in bladder cancer patients",
+    "authors": [
+      "Pradeep S. Chauhan",
+      "Alexander Shiang",
+      "Irfan Alahi",
+      "R. Taylor Sundby",
+      "Wenjia Feng",
+      "Bilge Gungoren",
+      "Cayce Nawaf",
+      "Kevin Chen",
+      "Ramandeep K. Babbra",
+      "Peter K. Harris",
+      "Faridi Qaium",
+      "Casey Hatscher",
+      "Anna Antiporda",
+      "Lindsey Brunt",
+      "Lindsey R. Mayer",
+      "Jack F. Shern",
+      "Brian C. Baumann",
+      "Eric H. Kim",
+      "Melissa A. Reimers",
+      "Zachary L. Smith",
+      "Aadel A. Chaudhuri"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0001-8485-0026",
+      "https://orcid.org/0000-0002-6320-3927",
+      "https://orcid.org/0000-0001-8988-5594",
+      "https://orcid.org/0000-0002-6244-5107",
+      "https://orcid.org/0000-0003-3115-3061"
+    ],
+    "abstract": "Circulating tumor DNA (ctDNA) sensitivity remains subpar for molecular residual disease (MRD) detection in bladder cancer patients. To remedy this problem, we focused on the biofluid most proximal to the disease, urine, and analyzed urine tumor DNA in 74 localized bladder cancer patients. We integrated ultra-low-pass whole genome sequencing (ULP-WGS) with urine cancer personalized profiling by deep sequencing (uCAPP-Seq) to achieve sensitive MRD detection and predict overall survival. Variant allele frequency, inferred tumor mutational burden, and copy number-derived tumor fraction levels in urine cell-free DNA (cfDNA) significantly predicted pathologic complete response status, far better than plasma ctDNA was able to. A random forest model incorporating these urine cfDNA-derived factors with leave-one-out cross-validation was 87% sensitive for predicting residual disease in reference to gold-standard surgical pathology. Both progression-free survival (HR = 3.00, p = 0.01) and overall survival (HR = 4.81, p = 0.009) were dramatically worse by Kaplan–Meier analysis for patients predicted by the model to have MRD, which was corroborated by Cox regression analysis. Additional survival analyses performed on muscle-invasive, neoadjuvant chemotherapy, and held-out validation subgroups corroborated these findings. In summary, we profiled urine samples from 74 patients with localized bladder cancer and used urine cfDNA multi-omics to detect MRD sensitively and predict survival accurately.",
+    "keywords": [
+      "Bladder cancer",
+      "Tumour biomarkers",
+      "Next-generation sequencing",
+      "Cancer genomics"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-022-00345-w",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-022-00345-w",
+    "pdf_url": "https://www.nature.com/articles/s41698-022-00345-w.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-01-19",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Brief Communication",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "\\bmolecular\\b",
+      "\\bgenomics?\\b",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "随机森林"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "DNA",
+      "biomedical imaging",
+      "molecule"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "DNA",
+          "biomedical imaging"
+        ],
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00352-5",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Artificial intelligence reveals features associated with breast cancer neoadjuvant chemotherapy responses from multi-stain histopathologic images",
+    "authors": [
+      "Zhi Huang",
+      "Wei Shao",
+      "Zhi Han",
+      "Ahmad Mahmoud Alkashash",
+      "Carlo De la Sancha",
+      "Anil V. Parwani",
+      "Hiroaki Nitta",
+      "Yanjun Hou",
+      "Tongxin Wang",
+      "Paul Salama",
+      "Maher Rizkalla",
+      "Jie Zhang",
+      "Kun Huang",
+      "Zaibo Li"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0001-6982-8285",
+      "https://orcid.org/0000-0002-4134-5377",
+      "https://orcid.org/0000-0003-1325-1696"
+    ],
+    "abstract": "Advances in computational algorithms and tools have made the prediction of cancer patient outcomes using computational pathology feasible. However, predicting clinical outcomes from pre-treatment histopathologic images remains a challenging task, limited by the poor understanding of tumor immune micro-environments. In this study, an automatic, accurate, comprehensive, interpretable, and reproducible whole slide image (WSI) feature extraction pipeline known as, IMage-based Pathological REgistration and Segmentation Statistics (IMPRESS), is described. We used both H&E and multiplex IHC (PD-L1, CD8+, and CD163+) images, investigated whether artificial intelligence (AI)-based algorithms using automatic feature extraction methods can predict neoadjuvant chemotherapy (NAC) outcomes in HER2-positive (HER2+) and triple-negative breast cancer (TNBC) patients. Features are derived from tumor immune micro-environment and clinical data and used to train machine learning models to accurately predict the response to NAC in breast cancer patients (HER2+ AUC = 0.8975; TNBC AUC = 0.7674). The results demonstrate that this method outperforms the results trained from features that were manually generated by pathologists. The developed image features and algorithms were further externally validated by independent cohorts, yielding encouraging results, especially for the HER2+ subtype.",
+    "keywords": [
+      "Breast cancer",
+      "Outcomes research",
+      "Predictive markers"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00352-5",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00352-5",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00352-5.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-01-27",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "biomedical imaging"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "biomedical imaging"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00366-z",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "A generalizable machine learning framework for classifying DNA repair defects using ctDNA exomes",
+    "authors": [
+      "Elie J. Ritch",
+      "Cameron Herberts",
+      "Evan W. Warner",
+      "Sarah W. S. Ng",
+      "Edmond M. Kwan",
+      "Jack V. W. Bacon",
+      "Cecily Q. Bernales",
+      "Elena Schönlau",
+      "Nicolette M. Fonseca",
+      "Veda N. Giri",
+      "Corinne Maurice-Dror",
+      "Gillian Vandekerkhove",
+      "Steven J. M. Jones",
+      "Kim N. Chi",
+      "Alexander W. Wyatt"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0003-3394-2208",
+      "https://orcid.org/0000-0003-2399-0329"
+    ],
+    "abstract": "Specific classes of DNA damage repair (DDR) defect can drive sensitivity to emerging therapies for metastatic prostate cancer. However, biomarker approaches based on DDR gene sequencing do not accurately predict DDR deficiency or treatment benefit. Somatic alteration signatures may identify DDR deficiency but historically require whole-genome sequencing of tumour tissue. We assembled whole-exome sequencing data for 155 high ctDNA fraction plasma cell-free DNA and matched leukocyte DNA samples from patients with metastatic prostate or bladder cancer. Labels for DDR gene alterations were established using deep targeted sequencing. Per sample mutation and copy number features were used to train XGBoost ensemble models. Naive somatic features and trinucleotide signatures were associated with specific DDR gene alterations but insufficient to resolve each class. Conversely, XGBoost-derived models showed strong performance including an area under the curve of 0.99, 0.99 and 1.00 for identifying BRCA2, CDK12, and mismatch repair deficiency in metastatic prostate cancer. Our machine learning approach re-classified several samples exhibiting genomic features inconsistent with original labels, identified a metastatic bladder cancer sample with a homozygous BRCA2 copy loss, and outperformed an existing exome-based classifier for BRCA2 deficiency. We present DARC Sign (DnA Repair Classification SIGNatures); a public machine learning tool leveraging clinically-practical liquid biopsy specimens for simultaneously identifying multiple types of metastatic prostate cancer DDR deficiencies. We posit that it will be useful for understanding differential responses to DDR-directed therapies in ongoing clinical trials and may ultimately enable prospective identification of prostate cancers with phenotypic evidence of DDR deficiency.",
+    "keywords": [
+      "Prostate cancer",
+      "Computational biology and bioinformatics",
+      "Tumour biomarkers",
+      "Cancer genomics"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00366-z",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00366-z",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00366-z.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-03-13",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "\\bgenomics?\\b",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "DNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "DNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00365-0",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Self-supervised attention-based deep learning for pan-cancer mutation prediction from histopathology",
+    "authors": [
+      "Oliver Lester Saldanha",
+      "Chiara M. L. Loeffler",
+      "Jan Moritz Niehues",
+      "Marko van Treeck",
+      "Tobias P. Seraphin",
+      "Katherine Jane Hewitt",
+      "Didem Cifci",
+      "Gregory Patrick Veldhuizen",
+      "Siddhi Ramesh",
+      "Alexander T. Pearson",
+      "Jakob Nikolas Kather"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0001-9884-8752",
+      "https://orcid.org/0000-0001-7364-8498",
+      "https://orcid.org/0000-0003-2801-7456",
+      "https://orcid.org/0000-0002-3730-5348"
+    ],
+    "abstract": "The histopathological phenotype of tumors reflects the underlying genetic makeup. Deep learning can predict genetic alterations from pathology slides, but it is unclear how well these predictions generalize to external datasets. We performed a systematic study on Deep-Learning-based prediction of genetic alterations from histology, using two large datasets of multiple tumor types. We show that an analysis pipeline that integrates self-supervised feature extraction and attention-based multiple instance learning achieves a robust predictability and generalizability.",
+    "keywords": [
+      "Computational biology and bioinformatics",
+      "Diagnostic markers",
+      "Mathematics and computing"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00365-0",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00365-0",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00365-0.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-03-28",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Brief Communication",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "深度学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "biomedical imaging",
+      "self-supervised learning"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "biomedical imaging"
+        ]
+      },
+      "method_evidence": [
+        "self-supervised learning"
+      ]
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00385-w",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "ML-based sequential analysis to assist selection between VMP and RD for newly diagnosed multiple myeloma",
+    "authors": [
+      "Sung-Soo Park",
+      "Jong Cheol Lee",
+      "Ja Min Byun",
+      "Gyucheol Choi",
+      "Kwan Hyun Kim",
+      "Sungwon Lim",
+      "David Dingli",
+      "Young-Woo Jeon",
+      "Seung-Ah Yahng",
+      "Seung-Hwan Shin",
+      "Chang-Ki Min",
+      "Jamin Koo"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-8826-4136",
+      "https://orcid.org/0000-0002-2809-5254",
+      "https://orcid.org/0000-0003-4975-2839",
+      "https://orcid.org/0000-0001-7477-3004",
+      "https://orcid.org/0000-0003-3362-8200",
+      "https://orcid.org/0000-0003-4299-1546"
+    ],
+    "abstract": "Optimal first-line treatment that enables deeper and longer remission is crucially important for newly diagnosed multiple myeloma (NDMM). In this study, we developed the machine learning (ML) models predicting overall survival (OS) or response of the transplant-ineligible NDMM patients when treated by one of the two regimens—bortezomib plus melphalan plus prednisone (VMP) or lenalidomide plus dexamethasone (RD). Demographic and clinical characteristics obtained during diagnosis were used to train the ML models, which enabled treatment-specific risk stratification. Survival was superior when the patients were treated with the regimen to which they were low risk. The largest difference in OS was observed in the VMP-low risk & RD-high risk group, who recorded a hazard ratio of 0.15 (95% CI: 0.04–0.55) when treated with VMP vs. RD regimen. Retrospective analysis showed that the use of the ML models might have helped to improve the survival and/or response of up to 202 (39%) patients among the entire cohort ( N = 514). In this manner, we believe that the ML models trained on clinical data available at diagnosis can assist the individualized selection of optimal first-line treatment for transplant-ineligible NDMM patients.",
+    "keywords": [
+      "Myeloma",
+      "Translational research",
+      "Chemotherapy",
+      "Mathematics and computing"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00385-w",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00385-w",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00385-w.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-05-20",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "demography"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "demography"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00399-4",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Deep learning generates synthetic cancer histology for explainability and education",
+    "authors": [
+      "James M. Dolezal",
+      "Rachelle Wolk",
+      "Hanna M. Hieromnimon",
+      "Frederick M. Howard",
+      "Andrew Srisuwananukorn",
+      "Dmitry Karpeyev",
+      "Siddhi Ramesh",
+      "Sara Kochanny",
+      "Jung Woo Kwon",
+      "Meghana Agni",
+      "Richard C. Simon",
+      "Chandni Desai",
+      "Raghad Kherallah",
+      "Tung D. Nguyen",
+      "Jefree J. Schulte",
+      "Kimberly Cole",
+      "Galina Khramtsova",
+      "Marina Chiara Garassino",
+      "Aliya N. Husain",
+      "Huihua Li",
+      "Robert Grossman",
+      "Nicole A. Cipriani",
+      "Alexander T. Pearson"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-8736-8726",
+      "https://orcid.org/0000-0003-3920-0301",
+      "https://orcid.org/0000-0001-9625-1549",
+      "https://orcid.org/0000-0003-3741-5739",
+      "https://orcid.org/0000-0003-2801-7456"
+    ],
+    "abstract": "Artificial intelligence methods including deep neural networks (DNN) can provide rapid molecular classification of tumors from routine histology with accuracy that matches or exceeds human pathologists. Discerning how neural networks make their predictions remains a significant challenge, but explainability tools help provide insights into what models have learned when corresponding histologic features are poorly defined. Here, we present a method for improving explainability of DNN models using synthetic histology generated by a conditional generative adversarial network (cGAN). We show that cGANs generate high-quality synthetic histology images that can be leveraged for explaining DNN models trained to classify molecularly-subtyped tumors, exposing histologic features associated with molecular state. Fine-tuning synthetic histology through class and layer blending illustrates nuanced morphologic differences between tumor subtypes. Finally, we demonstrate the use of synthetic histology for augmenting pathologist-in-training education, showing that these intuitive visualizations can reinforce and improve understanding of histologic manifestations of tumor biology.",
+    "keywords": [
+      "Cancer",
+      "Mathematics and computing"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00399-4",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00399-4",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00399-4.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-05-29",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "\\bmolecular\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "生成对抗网络",
+      "深度学习",
+      "微调"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "molecule",
+      "generative adversarial network"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": [
+        "generative adversarial network"
+      ]
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00400-0",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "High-throughput proteomics profiling-derived signature associated with chemotherapy response and survival for stage II/III colorectal cancer",
+    "authors": [
+      "Shu-Biao Ye",
+      "Yi-Kan Cheng",
+      "Pei-Si Li",
+      "Lin Zhang",
+      "Lian-Hai Zhang",
+      "Yan Huang",
+      "Ping Chen",
+      "Yi Wang",
+      "Chao Wang",
+      "Jian-Hong Peng",
+      "Li-Shuo Shi",
+      "Li Ling",
+      "Xiao-Jian Wu",
+      "Jun Qin",
+      "Zi-Huan Yang",
+      "Ping Lan"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-4203-4546",
+      "https://orcid.org/0000-0003-3769-3720",
+      "https://orcid.org/0000-0002-0244-3214",
+      "https://orcid.org/0000-0002-8901-8498"
+    ],
+    "abstract": "Adjuvant chemotherapy (ACT) is usually used to reduce the risk of disease relapse and improve survival for stage II/III colorectal cancer (CRC). However, only a subset of patients could benefit from ACT. Thus, there is an urgent need to identify improved biomarkers to predict survival and stratify patients to refine the selection of ACT. We used high-throughput proteomics to analyze tumor and adjacent normal tissues of stage II/III CRC patients with /without relapse to identify potential markers for predicting prognosis and benefit from ACT. The machine learning approach was applied to identify relapse-specific markers. Then the artificial intelligence (AI)-assisted multiplex IHC was performed to validate the prognostic value of the relapse-specific markers and construct a proteomic-derived classifier for stage II/III CRC using 3 markers, including FHL3, GGA1, TGFBI. The proteomics profiling-derived signature for stage II/III CRC (PS) not only shows good accuracy to classify patients into high and low risk of relapse and mortality in all three cohorts, but also works independently of clinicopathologic features. ACT was associated with improved disease-free survival (DFS) and overall survival (OS) in stage II (pN0) patients with high PS and pN2 patients with high PS. This study demonstrated the clinical significance of proteomic features, which serve as a valuable source for potential biomarkers. The PS classifier provides prognostic value for identifying patients at high risk of relapse and mortality and optimizes individualized treatment strategy by detecting patients who may benefit from ACT for survival.",
+    "keywords": [
+      "Predictive markers",
+      "Prognostic markers",
+      "Colorectal cancer"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00400-0",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00400-0",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00400-0.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-05-31",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "proteomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "proteomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00403-x",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Deep computational image analysis of immune cell niches reveals treatment-specific outcome associations in lung cancer",
+    "authors": [
+      "Cristian Barrera",
+      "Germán Corredor",
+      "Vidya Sankar Viswanathan",
+      "Ruiwen Ding",
+      "Paula Toro",
+      "Pingfu Fu",
+      "Christina Buzzy",
+      "Cheng Lu",
+      "Priya Velu",
+      "Philipp Zens",
+      "Sabina Berezowska",
+      "Merzu Belete",
+      "David Balli",
+      "Han Chang",
+      "Vipul Baxi",
+      "Konstantinos Syrigos",
+      "David L. Rimm",
+      "Vamsidhar Velcheti",
+      "Kurt Schalper",
+      "Eduardo Romero",
+      "Anant Madabhushi"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0003-3002-0937",
+      "https://orcid.org/0000-0002-2334-5218",
+      "https://orcid.org/0000-0001-5442-9791",
+      "https://orcid.org/0000-0001-5820-4397",
+      "https://orcid.org/0000-0002-5741-0399"
+    ],
+    "abstract": "The tumor immune composition influences prognosis and treatment sensitivity in lung cancer. The presence of effective adaptive immune responses is associated with increased clinical benefit after immune checkpoint blockers. Conversely, immunotherapy resistance can occur as a consequence of local T-cell exhaustion/dysfunction and upregulation of immunosuppressive signals and regulatory cells. Consequently, merely measuring the amount of tumor-infiltrating lymphocytes (TILs) may not accurately reflect the complexity of tumor-immune interactions and T-cell functional states and may not be valuable as a treatment-specific biomarker. In this work, we investigate an immune-related biomarker (PhenoTIL) and its value in associating with treatment-specific outcomes in non-small cell lung cancer (NSCLC). PhenoTIL is a novel computational pathology approach that uses machine learning to capture spatial interplay and infer functional features of immune cell niches associated with tumor rejection and patient outcomes. PhenoTIL’s advantage is the computational characterization of the tumor immune microenvironment extracted from H&E-stained preparations. Association with clinical outcome and major non-small cell lung cancer (NSCLC) histology variants was studied in baseline tumor specimens from 1,774 lung cancer patients treated with immunotherapy and/or chemotherapy, including the clinical trial Checkmate 057 (NCT01673867).",
+    "keywords": [
+      "Prognostic markers",
+      "Mathematics and computing",
+      "Cancer microenvironment",
+      "Cancer imaging"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00403-x",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00403-x",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00403-x.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-06-01",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "biomedical imaging"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "biomedical imaging"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00413-9",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Radiomics for characterization of the glioma immune microenvironment",
+    "authors": [
+      "Nastaran Khalili",
+      "Anahita Fathi Kazerooni",
+      "Ariana Familiar",
+      "Debanjan Haldar",
+      "Adam Kraya",
+      "Jessica Foster",
+      "Mateusz Koptyra",
+      "Phillip B. Storm",
+      "Adam C. Resnick",
+      "Ali Nabavizadeh"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-0380-4552"
+    ],
+    "abstract": "Increasing evidence suggests that besides mutational and molecular alterations, the immune component of the tumor microenvironment also substantially impacts tumor behavior and complicates treatment response, particularly to immunotherapies. Although the standard method for characterizing tumor immune profile is through performing integrated genomic analysis on tissue biopsies, the dynamic change in the immune composition of the tumor microenvironment makes this approach not feasible, especially for brain tumors. Radiomics is a rapidly growing field that uses advanced imaging techniques and computational algorithms to extract numerous quantitative features from medical images. Recent advances in machine learning methods are facilitating biological validation of radiomic signatures and allowing them to “mine” for a variety of significant correlates, including genetic, immunologic, and histologic data. Radiomics has the potential to be used as a non-invasive approach to predict the presence and density of immune cells within the microenvironment, as well as to assess the expression of immune-related genes and pathways. This information can be essential for patient stratification, informing treatment decisions and predicting patients’ response to immunotherapies. This is particularly important for tumors with difficult surgical access such as gliomas. In this review, we provide an overview of the glioma microenvironment, describe novel approaches for clustering patients based on their tumor immune profile, and discuss the latest progress on utilization of radiomics for immune profiling of glioma based on current literature.",
+    "keywords": [
+      "Oncology",
+      "Biomarkers"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00413-9",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00413-9",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00413-9.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-06-19",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Review Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "\\bmolecular\\b",
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "影像组学",
+      "机器学习",
+      "聚类",
+      "综述"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "neuroscience",
+      "molecule"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "neuroscience"
+        ],
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00419-3",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Grading of lung adenocarcinomas with simultaneous segmentation by artificial intelligence (GLASS-AI)",
+    "authors": [
+      "John H. Lockhart",
+      "Hayley D. Ackerman",
+      "Kyubum Lee",
+      "Mahmoud Abdalah",
+      "Andrew John Davis",
+      "Nicole Hackel",
+      "Theresa A. Boyle",
+      "James Saller",
+      "Aysenur Keske",
+      "Kay Hänggi",
+      "Brian Ruffell",
+      "Olya Stringfield",
+      "W. Douglas Cress",
+      "Aik Choon Tan",
+      "Elsa R. Flores"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-2727-6969",
+      "https://orcid.org/0000-0002-1094-7949",
+      "https://orcid.org/0000-0003-2015-3939",
+      "https://orcid.org/0000-0002-3846-6872",
+      "https://orcid.org/0000-0002-9119-3658",
+      "https://orcid.org/0000-0002-6173-2403"
+    ],
+    "abstract": "Preclinical genetically engineered mouse models (GEMMs) of lung adenocarcinoma are invaluable for investigating molecular drivers of tumor formation, progression, and therapeutic resistance. However, histological analysis of these GEMMs requires significant time and training to ensure accuracy and consistency. To achieve a more objective and standardized analysis, we used machine learning to create GLASS-AI, a histological image analysis tool that the broader cancer research community can utilize to grade, segment, and analyze tumors in preclinical models of lung adenocarcinoma. GLASS-AI demonstrates strong agreement with expert human raters while uncovering a significant degree of unreported intratumor heterogeneity. Integrating immunohistochemical staining with high-resolution grade analysis by GLASS-AI identified dysregulation of Mapk/Erk signaling in high-grade lung adenocarcinomas and locally advanced tumor regions. Our work demonstrates the benefit of employing GLASS-AI in preclinical lung adenocarcinoma models and the power of integrating machine learning and molecular biology techniques for studying the molecular pathways that underlie cancer progression.",
+    "keywords": [
+      "Non-small-cell lung cancer",
+      "Cancer models",
+      "Tumour heterogeneity"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00419-3",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00419-3",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00419-3.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-07-18",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "\\bmolecular\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "molecule"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00421-9",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Deep learning predicts patients outcome and mutations from digitized histology slides in gastrointestinal stromal tumor",
+    "authors": [
+      "Yu Fu",
+      "Marie Karanian",
+      "Raul Perret",
+      "Axel Camara",
+      "François Le Loarer",
+      "Myriam Jean-Denis",
+      "Isabelle Hostein",
+      "Audrey Michot",
+      "Françoise Ducimetiere",
+      "Antoine Giraud",
+      "Jean-Baptiste Courreges",
+      "Kevin Courtet",
+      "Yech’an Laizet",
+      "Etienne Bendjebbar",
+      "Jean Ogier Du Terrail",
+      "Benoit Schmauch",
+      "Charles Maussion",
+      "Jean-Yves Blay",
+      "Antoine Italiano",
+      "Jean-Michel Coindre"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0003-0577-6273",
+      "https://orcid.org/0000-0003-2698-0249",
+      "https://orcid.org/0009-0007-1565-2238",
+      "https://orcid.org/0000-0003-2889-685X",
+      "https://orcid.org/0000-0003-4257-1402",
+      "https://orcid.org/0000-0001-6320-819X",
+      "https://orcid.org/0000-0002-9478-6395",
+      "https://orcid.org/0000-0003-2266-5276",
+      "https://orcid.org/0000-0001-7190-120X"
+    ],
+    "abstract": "Risk assessment of gastrointestinal stromal tumor (GIST) according to the AFIP/Miettinen classification and mutational profiling are major tools for patient management. However, the AFIP/Miettinen classification depends heavily on mitotic counts, which is laborious and sometimes inconsistent between pathologists. It has also been shown to be imperfect in stratifying patients. Molecular testing is costly and time-consuming, therefore, not systematically performed in all countries. New methods to improve risk and molecular predictions are hence crucial to improve the tailoring of adjuvant therapy. We have built deep learning (DL) models on digitized HES-stained whole slide images (WSI) to predict patients’ outcome and mutations. Models were trained with a cohort of 1233 GIST and validated on an independent cohort of 286 GIST. DL models yielded comparable results to the Miettinen classification for relapse-free-survival prediction in localized GIST without adjuvant Imatinib (C-index=0.83 in cross-validation and 0.72 for independent testing). DL splitted Miettinen intermediate risk GIST into high/low-risk groups ( p value = 0.002 in the training set and p value = 0.29 in the testing set). DL models achieved an area under the receiver operating characteristic curve (AUC) of 0.81, 0.91, and 0.71 for predicting mutations in KIT , PDGFRA and wild type, respectively, in cross-validation and 0.76, 0.90, and 0.55 in independent testing. Notably, PDGFRA exon18 D842V mutation, which is resistant to Imatinib, was predicted with an AUC of 0.87 and 0.90 in cross-validation and independent testing, respectively. Additionally, novel histological criteria predictive of patients’ outcome and mutations were identified by reviewing the tiles selected by the models. As a proof of concept, our study showed the possibility of implementing DL with digitized WSI and may represent a reproducible way to improve tailoring therapy and precision medicine for patients with GIST.",
+    "keywords": [
+      "Sarcoma",
+      "Translational research"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00421-9",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00421-9",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00421-9.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-07-24",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "\\bmolecular\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "生存结局预测",
+      "深度学习"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "molecule"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00424-6",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "An international multi-institutional validation study of the algorithm for prostate cancer detection and Gleason grading",
+    "authors": [
+      "Yuri Tolkach",
+      "Vlado Ovtcharov",
+      "Alexey Pryalukhin",
+      "Marie-Lisa Eich",
+      "Nadine Therese Gaisa",
+      "Martin Braun",
+      "Abdukhamid Radzhabov",
+      "Alexander Quaas",
+      "Peter Hammerer",
+      "Ansgar Dellmann",
+      "Wolfgang Hulla",
+      "Michael C. Haffner",
+      "Henning Reis",
+      "Ibrahim Fahoum",
+      "Iryna Samarska",
+      "Artem Borbat",
+      "Hoa Pham",
+      "Axel Heidenreich",
+      "Sebastian Klein",
+      "George Netto",
+      "Peter Caie",
+      "Reinhard Buettner"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0001-5239-2841",
+      "https://orcid.org/0000-0003-1948-5792",
+      "https://orcid.org/0000-0003-4092-0672",
+      "https://orcid.org/0000-0002-9699-8375",
+      "https://orcid.org/0000-0002-2188-9377",
+      "https://orcid.org/0000-0001-8806-4786"
+    ],
+    "abstract": "Pathologic examination of prostate biopsies is time consuming due to the large number of slides per case. In this retrospective study, we validate a deep learning-based classifier for prostate cancer (PCA) detection and Gleason grading (AI tool) in biopsy samples. Five external cohorts of patients with multifocal prostate biopsy were analyzed from high-volume pathology institutes. A total of 5922 H&E sections representing 7473 biopsy cores from 423 patient cases (digitized using three scanners) were assessed concerning tumor detection. Two tumor-bearing datasets (core n = 227 and 159) were graded by an international group of pathologists including expert urologic pathologists ( n = 11) to validate the Gleason grading classifier. The sensitivity, specificity, and NPV for the detection of tumor-bearing biopsies was in a range of 0.971–1.000, 0.875–0.976, and 0.988–1.000, respectively, across the different test cohorts. In several biopsy slides tumor tissue was correctly detected by the AI tool that was initially missed by pathologists. Most false positive misclassifications represented lesions suspicious for carcinoma or cancer mimickers. The quadratically weighted kappa levels for Gleason grading agreement for single pathologists was 0.62–0.80 (0.77 for AI tool) and 0.64–0.76 (0.72 for AI tool) for the two grading datasets, respectively. In cases where consensus for grading was reached among pathologists, kappa levels for AI tool were 0.903 and 0.855. The PCA detection classifier showed high accuracy for PCA detection in biopsy cases during external validation, independent of the institute and scanner used. High levels of agreement for Gleason grading were indistinguishable between experienced genitourinary pathologists and the AI tool.",
+    "keywords": [
+      "Pathology",
+      "Prostate cancer"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00424-6",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00424-6",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00424-6.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-08-15",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "肿瘤检测",
+      "深度学习",
+      "主成分分析"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "biomedical imaging"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "biomedical imaging"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00432-6",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Artificial intelligence in ovarian cancer histopathology: a systematic review",
+    "authors": [
+      "Jack Breen",
+      "Katie Allen",
+      "Kieran Zucker",
+      "Pratik Adusumilli",
+      "Andrew Scarsbrook",
+      "Geoff Hall",
+      "Nicolas M. Orsi",
+      "Nishant Ravikumar"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-9020-3383",
+      "https://orcid.org/0000-0003-4385-3153",
+      "https://orcid.org/0000-0002-1567-9795",
+      "https://orcid.org/0000-0002-4243-032X"
+    ],
+    "abstract": "This study evaluates the quality of published research using artificial intelligence (AI) for ovarian cancer diagnosis or prognosis using histopathology data. A systematic search of PubMed, Scopus, Web of Science, Cochrane CENTRAL, and WHO-ICTRP was conducted up to May 19, 2023. Inclusion criteria required that AI was used for prognostic or diagnostic inferences in human ovarian cancer histopathology images. Risk of bias was assessed using PROBAST. Information about each model was tabulated and summary statistics were reported. The study was registered on PROSPERO (CRD42022334730) and PRISMA 2020 reporting guidelines were followed. Searches identified 1573 records, of which 45 were eligible for inclusion. These studies contained 80 models of interest, including 37 diagnostic models, 22 prognostic models, and 21 other diagnostically relevant models. Common tasks included treatment response prediction (11/80), malignancy status classification (10/80), stain quantification (9/80), and histological subtyping (7/80). Models were developed using 1–1375 histopathology slides from 1–776 ovarian cancer patients. A high or unclear risk of bias was found in all studies, most frequently due to limited analysis and incomplete reporting regarding participant recruitment. Limited research has been conducted on the application of AI to histopathology images for diagnostic or prognostic purposes in ovarian cancer, and none of the models have been demonstrated to be ready for real-world implementation. Key aspects to accelerate clinical translation include transparent and comprehensive reporting of data provenance and modelling approaches, and improved quantitative evaluation using cross-validation and external validations. This work was funded by the Engineering and Physical Sciences Research Council.",
+    "keywords": [
+      "Translational research",
+      "Ovarian cancer",
+      "Cancer imaging"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00432-6",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00432-6",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00432-6.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-08-31",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Review Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "治疗反应预测",
+      "综述"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "biomedical imaging"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "biomedical imaging"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00438-0",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Determinants of response to CDK4/6 inhibitors in the real-world setting",
+    "authors": [
+      "Agnieszka K. Witkiewicz",
+      "Emily Schultz",
+      "Jianxin Wang",
+      "Deanna Hamilton",
+      "Ellis Levine",
+      "Tracey O’Connor",
+      "Erik S. Knudsen"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0001-8591-0609",
+      "https://orcid.org/0000-0002-5130-5969"
+    ],
+    "abstract": "Despite widespread use and a known mechanism of action for CDK4/6 inhibitors in combination with endocrine therapy, features of disease evolution and determinants of therapeutic response in the real-world setting remain unclear. Here, a cohort of patients treated with standard-of-care combination regimens was utilized to explore features of disease and determinants of progression-free survival (PFS) and overall survival (OS). In this cohort of 280 patients, >90% of patients were treated with palbociclib in combination with either an aromatase inhibitor (AI) or fulvestrant (FUL). Most of these patients had modified Scarff–Bloom–Richardson (SBR) scores, and ER, HER2, and PR immunohistochemistry. Both the SBR score and lack of PR expression were associated with shorter PFS in patients treated with AI combinations and remained significant in multivariate analyses (HR = 3.86, p = 0.008). Gene expression analyses indicated substantial changes in cell cycle and estrogen receptor signaling during the course of treatment. Furthermore, gene expression-based subtyping indicated that predominant subtypes changed with treatment and progression. The luminal B, HER2, and basal subtypes exhibited shorter PFS in CDK4/6 inhibitor combinations when assessed in the pretreatment biopsies; however, they were not associated with OS. Using unbiased approaches, cell cycle-associated gene sets were strongly associated with shorter PFS in pretreatment biopsies irrespective of endocrine therapy. Estrogen receptor signaling gene sets were associated with longer PFS particularly in the AI-treated cohort. Together, these data suggest that there are distinct pathological and biological features of HR+/HER2− breast cancer associated with response to CDK4/6 inhibitors. Clinical trial registration number: NCT04526587.",
+    "keywords": [
+      "Predictive markers",
+      "Breast cancer"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00438-0",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00438-0",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00438-0.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-09-13",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "gene expression"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "gene expression"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "gene expression"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00450-4",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Efficient diagnosis of IDH-mutant gliomas: 1p/19qNET assesses 1p/19q codeletion status using weakly-supervised learning",
+    "authors": [
+      "Gi Jeong Kim",
+      "Tonghyun Lee",
+      "Sangjeong Ahn",
+      "Youngjung Uh",
+      "Se Hoon Kim"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-8843-588X"
+    ],
+    "abstract": "Accurate identification of molecular alterations in gliomas is crucial for their diagnosis and treatment. Although, fluorescence in situ hybridization (FISH) allows for the observation of diverse and heterogeneous alterations, it is inherently time-consuming and challenging due to the limitations of the molecular method. Here, we report the development of 1p/19qNET, an advanced deep-learning network designed to predict fold change values of 1p and 19q chromosomes and classify isocitrate dehydrogenase (IDH)-mutant gliomas from whole-slide images. We trained 1p/19qNET on next-generation sequencing data from a discovery set (DS) of 288 patients and utilized a weakly-supervised approach with slide-level labels to reduce bias and workload. We then performed validation on an independent validation set (IVS) comprising 385 samples from The Cancer Genome Atlas, a comprehensive cancer genomics resource. 1p/19qNET outperformed traditional FISH, achieving R 2 values of 0.589 and 0.547 for the 1p and 19q arms, respectively. As an IDH-mutant glioma classifier, 1p/19qNET attained AUCs of 0.930 and 0.837 in the DS and IVS, respectively. The weakly-supervised nature of 1p/19qNET provides explainable heatmaps for the results. This study demonstrates the successful use of deep learning for precise determination of 1p/19q codeletion status and classification of IDH-mutant gliomas as astrocytoma or oligodendroglioma. 1p/19qNET offers comparable results to FISH and provides informative spatial information. This approach has broader applications in tumor classification.",
+    "keywords": [
+      "CNS cancer",
+      "Pathology",
+      "Mathematics and computing"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00450-4",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00450-4",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00450-4.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-09-16",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "\\bmolecular\\b",
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "肿瘤分型",
+      "深度学习",
+      "监督学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "biomedical imaging",
+      "molecule"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "biomedical imaging"
+        ],
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00468-8",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Biology-aware mutation-based deep learning for outcome prediction of cancer immunotherapy with immune checkpoint inhibitors",
+    "authors": [
+      "Junyan Liu",
+      "Md Tauhidul Islam",
+      "Shengtian Sang",
+      "Liang Qiu",
+      "Lei Xing"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0001-6259-632X"
+    ],
+    "abstract": "The response rate of cancer immune checkpoint inhibitors (ICI) varies among patients, making it challenging to pre-determine whether a particular patient will respond to immunotherapy. While gene mutation is critical to the treatment outcome, a framework capable of explicitly incorporating biology knowledge has yet to be established. Here we aim to propose and validate a mutation-based deep learning model for survival analysis on 1571 patients treated with ICI. Our model achieves an average concordance index of 0.59 ± 0.13 across nine types of cancer, compared to the gold standard Cox-PH model (0.52 ± 0.10). The “black box” nature of deep learning is a major concern in healthcare field. This model’s interpretability, which results from incorporating the gene pathways and protein interaction (i.e., biology-aware) rather than relying on a ‘black box’ approach, helps patient stratification and provides insight into novel gene biomarkers, advancing our understanding of ICI treatment.",
+    "keywords": [
+      "Computational biology and bioinformatics",
+      "Cancer"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00468-8",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00468-8",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00468-8.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-11-06",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "\\bproteins?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "深度学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "protein"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "protein"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00475-9",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Hyperspectral imaging benchmark based on machine learning for intraoperative brain tumour detection",
+    "authors": [
+      "Raquel Leon",
+      "Himar Fabelo",
+      "Samuel Ortega",
+      "Ines A. Cruz-Guerrero",
+      "Daniel Ulises Campos-Delgado",
+      "Adam Szolna",
+      "Juan F. Piñeiro",
+      "Carlos Espino",
+      "Aruma J. O’Shanahan",
+      "Maria Hernandez",
+      "David Carrera",
+      "Sara Bisshopp",
+      "Coralia Sosa",
+      "Francisco J. Balea-Fernandez",
+      "Jesus Morera",
+      "Bernardino Clavo",
+      "Gustavo M. Callico"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-4287-3200",
+      "https://orcid.org/0000-0002-9794-490X",
+      "https://orcid.org/0000-0001-8034-8530",
+      "https://orcid.org/0000-0002-1555-0131",
+      "https://orcid.org/0000-0003-2522-1064",
+      "https://orcid.org/0000-0002-3784-5504"
+    ],
+    "abstract": "Brain surgery is one of the most common and effective treatments for brain tumour. However, neurosurgeons face the challenge of determining the boundaries of the tumour to achieve maximum resection, while avoiding damage to normal tissue that may cause neurological sequelae to patients. Hyperspectral (HS) imaging (HSI) has shown remarkable results as a diagnostic tool for tumour detection in different medical applications. In this work, we demonstrate, with a robust k-fold cross-validation approach, that HSI combined with the proposed processing framework is a promising intraoperative tool for in-vivo identification and delineation of brain tumours, including both primary (high-grade and low-grade) and secondary tumours. Analysis of the in-vivo brain database, consisting of 61 HS images from 34 different patients, achieve a highest median macro F1-Score result of 70.2 ± 7.9% on the test set using both spectral and spatial information. Here, we provide a benchmark based on machine learning for further developments in the field of in-vivo brain tumour detection and delineation using hyperspectral imaging to be used as a real-time decision support tool during neurosurgical workflows.",
+    "keywords": [
+      "CNS cancer",
+      "Surgical oncology",
+      "Brain imaging",
+      "Cancer imaging"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00475-9",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00475-9",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00475-9.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-11-14",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "科学评测",
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "benchmark",
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学评测": [
+          "benchmark"
+        ],
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00473-x",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Radiological artificial intelligence - predicting personalized immunotherapy outcomes in lung cancer",
+    "authors": [
+      "Laila C. Roisman",
+      "Waleed Kian",
+      "Alaa Anoze",
+      "Vered Fuchs",
+      "Maria Spector",
+      "Roee Steiner",
+      "Levi Kassel",
+      "Gilad Rechnitzer",
+      "Iris Fried",
+      "Nir Peled",
+      "Naama R. Bogot"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0001-8455-9327",
+      "https://orcid.org/0000-0001-8607-0218"
+    ],
+    "abstract": "Personalized medicine has revolutionized approaches to treatment in the field of lung cancer by enabling therapies to be specific to each patient. However, physicians encounter an immense number of challenges in providing the optimal treatment regimen for the individual given the sheer complexity of clinical aspects such as tumor molecular profile, tumor microenvironment, expected adverse events, acquired or inherent resistance mechanisms, the development of brain metastases, the limited availability of biomarkers and the choice of combination therapy. The integration of innovative next-generation technologies such as deep learning—a subset of machine learning—and radiomics has the potential to transform the field by supporting clinical decision making in cancer treatment and the delivery of precision therapies while integrating numerous clinical considerations. In this review, we present a brief explanation of the available technologies, the benefits of using these technologies in predicting immunotherapy response in lung cancer, and the expected future challenges in the context of precision medicine.",
+    "keywords": [
+      "Predictive markers",
+      "Lung cancer"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00473-x",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00473-x",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00473-x.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-11-21",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Review Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "\\bmolecular\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "影像组学",
+      "机器学习",
+      "深度学习",
+      "综述"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience",
+      "molecule"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ],
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00480-y",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Single-organoid analysis reveals clinically relevant treatment-resistant and invasive subclones in pancreatic cancer",
+    "authors": [
+      "Maxim Le Compte",
+      "Edgar Cardenas De La Hoz",
+      "Sofía Peeters",
+      "Felicia Rodrigues Fortes",
+      "Christophe Hermans",
+      "Andreas Domen",
+      "Evelien Smits",
+      "Filip Lardon",
+      "Timon Vandamme",
+      "Abraham Lin",
+      "Steve Vanlanduit",
+      "Geert Roeyen",
+      "Steven Van Laere",
+      "Hans Prenen",
+      "Marc Peeters",
+      "Christophe Deben"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0003-1398-3061",
+      "https://orcid.org/0000-0001-7174-4144",
+      "https://orcid.org/0000-0003-0097-3323",
+      "https://orcid.org/0000-0002-7975-1338",
+      "https://orcid.org/0000-0001-8085-2040"
+    ],
+    "abstract": "Pancreatic ductal adenocarcinoma (PDAC) is one of the most lethal diseases, characterized by a treatment-resistant and invasive nature. In line with these inherent aggressive characteristics, only a subset of patients shows a clinical response to the standard of care therapies, thereby highlighting the need for a more personalized treatment approach. In this study, we comprehensively unraveled the intra-patient response heterogeneity and intrinsic aggressive nature of PDAC on bulk and single-organoid resolution. We leveraged a fully characterized PDAC organoid panel ( N = 8) and matched our artificial intelligence-driven, live-cell organoid image analysis with retrospective clinical patient response. In line with the clinical outcomes, we identified patient-specific sensitivities to the standard of care therapies (gemcitabine-paclitaxel and FOLFIRINOX) using a growth rate-based and normalized drug response metric. Moreover, the single-organoid analysis was able to detect resistant as well as invasive PDAC organoid clones, which was orchestrates on a patient, therapy, drug, concentration and time-specific level. Furthermore, our in vitro organoid analysis indicated a correlation with the matched patient progression-free survival (PFS) compared to the current, conventional drug response readouts. This work not only provides valuable insights on the response complexity in PDAC, but it also highlights the potential applications (extendable to other tumor types) and clinical translatability of our approach in drug discovery and the emerging era of personalized medicine.",
+    "keywords": [
+      "Tumour heterogeneity",
+      "Pancreatic cancer",
+      "Translational research",
+      "High-throughput screening"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00480-y",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00480-y",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00480-y.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-12-08",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "drug discovery"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "药物发现"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "drug discovery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "drug discovery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00479-5",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Multimodal classification of molecular subtypes in pediatric acute lymphoblastic leukemia",
+    "authors": [
+      "Olga Krali",
+      "Yanara Marincevic-Zuniga",
+      "Gustav Arvidsson",
+      "Anna Pia Enblad",
+      "Anders Lundmark",
+      "Shumaila Sayyab",
+      "Vasilios Zachariadis",
+      "Merja Heinäniemi",
+      "Janne Suhonen",
+      "Laura Oksa",
+      "Kaisa Vepsäläinen",
+      "Ingegerd Öfverholm",
+      "Gisela Barbany",
+      "Ann Nordgren",
+      "Henrik Lilljebjörn",
+      "Thoas Fioretos",
+      "Hans O. Madsen",
+      "Hanne Vibeke Marquart",
+      "Trond Flaegstad",
+      "Erik Forestier",
+      "Ólafur G. Jónsson",
+      "Jukka Kanerva",
+      "Olli Lohi",
+      "Ulrika Norén-Nyström",
+      "Kjeld Schmiegelow",
+      "Arja Harila",
+      "Mats Heyman",
+      "Gudmar Lönnerholm",
+      "Ann-Christine Syvänen",
+      "Jessica Nordlund"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-6436-9531",
+      "https://orcid.org/0000-0003-4468-9877",
+      "https://orcid.org/0000-0003-3185-2962",
+      "https://orcid.org/0000-0002-9681-9146",
+      "https://orcid.org/0000-0001-8699-9959"
+    ],
+    "abstract": "Genomic analyses have redefined the molecular subgrouping of pediatric acute lymphoblastic leukemia (ALL). Molecular subgroups guide risk-stratification and targeted therapies, but outcomes of recently identified subtypes are often unclear, owing to limited cases with comprehensive profiling and cross-protocol studies. We developed a machine learning tool (ALLIUM) for the molecular subclassification of ALL in retrospective cohorts as well as for up-front diagnostics. ALLIUM uses DNA methylation and gene expression data from 1131 Nordic ALL patients to predict 17 ALL subtypes with high accuracy. ALLIUM was used to revise and verify the molecular subtype of 281 B-cell precursor ALL (BCP-ALL) cases with previously undefined molecular phenotype, resulting in a single revised subtype for 81.5% of these cases. Our study shows the power of combining DNA methylation and gene expression data for resolving ALL subtypes and provides a comprehensive population-based retrospective cohort study of molecular subtype frequencies in the Nordic countries.",
+    "keywords": [
+      "Molecular medicine",
+      "Acute lymphocytic leukaemia"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00479-5",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00479-5",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00479-5.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-12-08",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "\\bmolecular\\b",
+      "gene expression",
+      "\\bgenomics?\\b",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "DNA",
+      "gene expression",
+      "epigenomics",
+      "molecule"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "DNA",
+          "gene expression",
+          "epigenomics"
+        ],
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00482-w",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "A breast cancer classification and immune landscape analysis based on cancer stem-cell-related risk panel",
+    "authors": [
+      "Haihong Hu",
+      "Mingxiang Zou",
+      "Hongjuan Hu",
+      "Zecheng Hu",
+      "Lingxiang Jiang",
+      "David Escobar",
+      "Hongxia Zhu",
+      "Wendi Zhan",
+      "Ting Yan",
+      "Taolan Zhang"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-4516-3917",
+      "https://orcid.org/0000-0002-0049-128X"
+    ],
+    "abstract": "This study sought to identify molecular subtypes of breast cancer (BC) and develop a breast cancer stem cells (BCSCs)-related gene risk score for predicting prognosis and assessing the potential for immunotherapy. Unsupervised clustering based on prognostic BCSC genes was used to determine BC molecular subtypes. Core genes of BC subtypes identified by non-negative matrix factorization algorithm (NMF) were screened using weighted gene co-expression network analysis (WGCNA). A risk model based on prognostic BCSC genes was constructed using machine learning as well as LASSO regression and multivariate Cox regression. The tumor microenvironment and immune infiltration were analyzed using ESTIMATE and CIBERSORT, respectively. A CD79A + CD24 - PANCK + -BCSC subpopulation was identified and its spatial relationship with microenvironmental immune response state was evaluated by multiplexed quantitative immunofluorescence (QIF) and TissueFAXS Cytometry. We identified two distinct molecular subtypes, with Cluster 1 displaying better prognosis and enhanced immune response. The constructed risk model involving ten BCSC genes could effectively stratify patients into subgroups with different survival, immune cell abundance, and response to immunotherapy. In subsequent QIF validation involving 267 patients, we demonstrated the existence of CD79A + CD24 - PANCK + -BCSC in BC tissues and revealed that this BCSC subtype located close to exhausted CD8 + FOXP3 + T cells. Furthermore, both the densities of CD79A + CD24 - PANCK + -BCSCs and CD8 + FOXP3 + T cells were positively correlated with poor survival. These findings highlight the importance of BCSCs in prognosis and reshaping the immune microenvironment, which may provide an option to improve outcomes for patients.",
+    "keywords": [
+      "Prognostic markers",
+      "Cancer genomics"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00482-w",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00482-w",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00482-w.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-12-08",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "\\bmolecular\\b",
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "机器学习",
+      "聚类",
+      "非负矩阵分解",
+      "无监督聚类"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "molecule"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ],
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00481-x",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "A deep learning model, NAFNet, predicts adverse pathology and recurrence in prostate cancer using MRIs",
+    "authors": [
+      "Wei-jie Gu",
+      "Zheng Liu",
+      "Yun-jie Yang",
+      "Xuan-zhi Zhang",
+      "Liang-yu Chen",
+      "Fang-ning Wan",
+      "Xiao-hang Liu",
+      "Zhang-zhe Chen",
+      "Yun-yi Kong",
+      "Bo Dai"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0003-1383-3864"
+    ],
+    "abstract": "We aimed to apply a potent deep learning network, NAFNet, to predict adverse pathology events and biochemical recurrence-free survival (bRFS) based on pre-treatment MRI imaging. 514 prostate cancer patients from six tertiary hospitals throughout China from 2017 and 2021 were included. A total of 367 patients from Fudan University Shanghai Cancer Center with whole-mount histopathology of radical prostatectomy specimens were assigned to the internal set, and cancer lesions were delineated with whole-mount pathology as the reference. The external test set included 147 patients with BCR data from five other institutes. The prediction model (NAFNet-classifier) and integrated nomogram (DL-nomogram) were constructed based on NAFNet. We then compared DL-nomogram with radiology score (PI-RADS), and clinical score (Cancer of the Prostate Risk Assessment score (CAPRA)). After training and validation in the internal set, ROC curves in the external test set showed that NAFNet-classifier alone outperformed ResNet50 in predicting adverse pathology. The DL-nomogram, including the NAFNet-classifier, clinical T stage and biopsy results, showed the highest AUC (0.915, 95% CI: 0.871–0.959) and accuracy (0.850) compared with the PI-RADS and CAPRA scores. Additionally, the DL-nomogram outperformed the CAPRA score with a higher C-index (0.732, P < 0.001) in predicting bRFS. Based on this newly-developed deep learning network, NAFNet, our DL-nomogram could accurately predict adverse pathology and poor prognosis, providing a potential AI tools in medical imaging risk stratification.",
+    "keywords": [
+      "Prostate cancer",
+      "Cancer imaging"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00481-x",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00481-x",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00481-x.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-12-11",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "深度学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "biomedical imaging"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "biomedical imaging"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1038/s41698-023-00484-8",
+    "venue": "npjprecisiononcology",
+    "year": 2023,
+    "track": null,
+    "title": "Imaging and AI based chromatin biomarkers for diagnosis and therapy evaluation from liquid biopsies",
+    "authors": [
+      "Kiran Challa",
+      "Daniel Paysan",
+      "Dominic Leiser",
+      "Nadia Sauder",
+      "Damien C. Weber",
+      "G. V. Shivashankar"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0003-4995-7527"
+    ],
+    "abstract": "Multiple genomic and proteomic studies have suggested that peripheral blood mononuclear cells (PBMCs) respond to tumor secretomes and thus could provide possible avenues for tumor prognosis and treatment evaluation. We hypothesized that the chromatin organization of PBMCs obtained from liquid biopsies, which integrates secretome signals with gene expression programs, provides efficient biomarkers to characterize tumor signals and the efficacy of proton therapy in tumor patients. Here, we show that chromatin imaging of PBMCs combined with machine learning methods provides such robust and predictive chromatin biomarkers. We show that such chromatin biomarkers enable the classification of 10 healthy and 10 pan-tumor patients. Furthermore, we extended our pipeline to assess the tumor types and states of 30 tumor patients undergoing (proton) radiation therapy. We show that our pipeline can thereby accurately distinguish between three tumor groups with up to 77% accuracy and enables the monitoring of the treatment effects. Collectively, we show the potential of chromatin biomarkers for cancer diagnostics and therapy evaluation.",
+    "keywords": [
+      "Diagnostic markers",
+      "Prognostic markers",
+      "Cancer"
+    ],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1038/s41698-023-00484-8",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://www.nature.com/articles/s41698-023-00484-8",
+    "pdf_url": "https://www.nature.com/articles/s41698-023-00484-8.pdf",
+    "code_url": null,
+    "project_url": null,
+    "published": "2023-12-14",
+    "source": "crossref.org+nature.com",
+    "venue_type": "journal",
+    "journal_title": "npj Precision Oncology",
+    "issn": "2397-768X",
+    "article_type": "Article",
+    "screening_status": "ready",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "gene expression",
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "gene expression",
+      "proteomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "gene expression",
+          "proteomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

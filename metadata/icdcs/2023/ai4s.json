@@ -1,0 +1,1026 @@
+[
+  {
+    "id": "10.1109/icdcs57875.2023.00081",
+    "venue": "icdcs",
+    "year": 2023,
+    "track": "unverified",
+    "title": "SplitBeam: Effective and Efficient Beamforming in Wi-Fi Networks Through Split Computing.",
+    "authors": [
+      "Niloofar Bahadori",
+      "Yoshitomo Matsubara",
+      "Marco Levorato",
+      "Francesco Restuccia 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/173/5160",
+      "https://dblp.org/pid/194/5593",
+      "https://dblp.org/pid/47/2386",
+      "https://dblp.org/pid/119/9062-1"
+    ],
+    "abstract": "Modern IEEE 802.11 (Wi-Fi) networks extensively rely on multiple-input multiple-output (MIMO) to significantly improve throughput. To correctly beamform MIMO transmissions, the access point needs to frequently acquire a beamforming matrix (BM) from each connected station. However, the size of the matrix grows with the number of antennas and subcarriers, resulting in an increasing amount of airtime overhead and computational load at the station. Conventional approaches come with either excessive computational load or loss of beamforming precision. For this reason, we propose SplitBeam, a new framework where we train a split deep neural network (DNN) to directly output the BM given the channel state information (CSI) matrix as input. The DNN is designed with an additional “bottleneck” layer to “split” the original DNN into a head model and a tail model, respectively executed by the station and the access point. The head model generates a compressed representation of the BM, which is then used by the AP to produce the BM using the tail model. We formulate and solve a bottleneck optimization problem (BOP) to keep computation, airtime overhead, and bit error rate (BER) below application requirements. We perform extensive experimental CSI collection with off-the-shelf Wi-Fi devices in two distinct environments and compare the performance of SplitBeam with the standard IEEE 802.11 algorithm for BM feedback and the state-of-the-art DNN-based approach LB-SciFi. Our experimental results show that SplitBeam reduces the beamforming feedback size and computational complexity by respectively up to 81 % and 84 % while maintaining BER within about 10−3of existing approaches. We also implement the SplitBeam DNNs on FPGA hardware to estimate the end-to-end BM reporting delay, and show that the latter is less than 10 milliseconds in the most complex scenario, which is the target channel sounding frequency in realistic multi-user MIMO scenarios. To allow full reproducibility, we will release our code and datasets to the community.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/icdcs57875.2023.00081",
+    "pages": "864-874",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ICDCS57875.2023.00081",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Conference on Distributed Computing Systems",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icdcs/BahadoriMLR23",
+    "dblp_toc": "https://dblp.org/db/conf/icdcs/icdcs2023",
+    "booktitle": "ICDCS",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "神经网络",
+      "深度神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "wireless communications"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "wireless communications"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/icdcs57875.2023.00062",
+    "venue": "icdcs",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Edge-Cloud Collaborated Object Detection via Difficult-Case Discriminator.",
+    "authors": [
+      "Zhiqiang Cao 0001",
+      "Zhijun Li 0002",
+      "Yongrui Chen 0001",
+      "Heng Pan",
+      "Youbing Hu",
+      "Jie Liu 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/34/1412-1",
+      "https://dblp.org/pid/89/6527-2",
+      "https://dblp.org/pid/143/0948-1",
+      "https://dblp.org/pid/78/4696",
+      "https://dblp.org/pid/193/3081",
+      "https://dblp.org/pid/03/2134-1"
+    ],
+    "abstract": "As one of the basic tasks of computer vision, object detection has been widely used in many intelligent applications. However, object detection algorithms are usually heavyweight in computation, hindering their implementations on resource-constrained edge devices. Current edge-cloud collaboration methods, such as CNN partition over edge-cloud devices, are not suitable for object detection since the large data size of the intermediate results will introduce extravagant communication costs. To address this challenge, we propose a difficult-case based small-big model (DCSB) framework that deploys a difficult-case discriminator on the edge device to control the data transfer between the small model (edge) and the big model (cloud). Upon receiving data, the edge device operates a difficult-case discriminator to classify images into easy cases and difficult cases according to the specific semantics of the images. The difficult cases will be uploaded to the cloud. To reduce bandwidth consumption, we propose a regional sampling method that adaptively down-samples some regions of the difficult case to reduce the amount of transferred data based on the primary results of the lightweight model. Experimental results on VOC, COCO, and HELMET datasets using two object detection algorithms demonstrate that DCSB can detect 93.77%-97.05% objects but save 77.19% -80.55% of network bandwidth compared with the cloud-only method, while the edge-only method can only detect 54.90%-68.28% objects in the same condition. In addition, compared with the state-of-the-art model partition method - CAS, DCSB saves 95.19%-95.80% of the inference time when the transmission bandwidth is 8Mbps.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/icdcs57875.2023.00062",
+    "pages": "259-270",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ICDCS57875.2023.00062",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Conference on Distributed Computing Systems",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icdcs/CaoLCPHL23",
+    "dblp_toc": "https://dblp.org/db/conf/icdcs/icdcs2023",
+    "booktitle": "ICDCS",
+    "ai4s_hits": [],
+    "ai4s_reason": "review_vocabulary",
+    "ai4s_vocabulary_hits": [
+      "卷积神经网络",
+      "目标检测"
+    ],
+    "ai4s_tags": [],
+    "ai4s_keywords": [],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "unclassified",
+      "evidence": {},
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/icdcsw60045.2023.00007",
+    "venue": "icdcs",
+    "year": 2023,
+    "track": "unverified",
+    "title": "OrcoDCS: An IoT-Edge Orchestrated Online Deep Compressed Sensing Framework.",
+    "authors": [
+      "Cheng-Wei Ching",
+      "Chirag Gupta",
+      "Zi Huang",
+      "Liting Hu"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/284/2434",
+      "https://dblp.org/pid/64/4756",
+      "https://dblp.org/pid/70/6862",
+      "https://dblp.org/pid/10/6462"
+    ],
+    "abstract": "Compressed data aggregation (CDA) over wireless sensor networks (WSNs) is task-specific and subject to environmental changes. However, the existing compressed data aggregation (CDA) frameworks (e.g., compressed sensing-based data aggregation, deep learning(DL)-based data aggregation) do not possess the flexibility and adaptivity required to handle distinct sensing tasks and environmental changes. Additionally, they do not consider the performance of follow-up IoT data-driven deep learning (DL)-based applications. To address these shortcomings, we propose OrcoDCS, an IoT-Edge orchestrated online deep compressed sensing framework that offers high flexibility and adaptability to distinct IoT device groups and their sensing tasks, as well as high performance for follow-up applications. The novelty of our work is the design and deployment of IoT-Edge orchestrated online training framework over WSNs by leveraging an specially-designed asymmetric autoencoder, which can largely reduce the encoding overhead and improve the reconstruction performance and robustness. We show analytically and empirically that OrcoDCS outperforms the state-of-the-art DCDA on training time, significantly improves flexibility and adaptability when distinct reconstruction tasks are given, and achieves higher performance for follow-up applications.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/icdcsw60045.2023.00007",
+    "pages": "7-12",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ICDCSW60045.2023.00007",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Conference on Distributed Computing Systems",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icdcs/ChingGHH23",
+    "dblp_toc": "https://dblp.org/db/conf/icdcs/icdcs2023w",
+    "booktitle": "ICDCS Workshops",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "压缩感知",
+      "深度学习",
+      "自编码器"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "compressive sensing"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "compressive sensing"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/icdcsw60045.2023.00010",
+    "venue": "icdcs",
+    "year": 2023,
+    "track": "unverified",
+    "title": "The More You Know: Energy Labelling Enables More Sustainable Cryptocurrency Investments.",
+    "authors": [
+      "Andreea-Elena Dragnoiu",
+      "Moritz Platt",
+      "Zixin Wang",
+      "Kyrie Zhixuan Zhou"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/307/7985",
+      "https://dblp.org/pid/277/0197",
+      "https://dblp.org/pid/129/1981",
+      "https://dblp.org/pid/357/1506"
+    ],
+    "abstract": "The energy consumption of popular cryptocurrencies varies greatly: cryptocurrencies based on proof-of-work (e.g. Bitcoin) consume much more electricity than their counterparts that use alternative consensus mechanisms, such as proof-of-stake (e.g. Ethereum). Nevertheless, proof-of-work cryptocurrencies dominate the market. We investigate whether energy labelling, i.e., displaying electricity consumption information on centralized exchanges, influences consumers’ product preferences. We conduct a control/treatment study: during this study, participants with an interest in cryptocurrencies (N = 200) are presented with a fictitious cryptocurrency exchange user interface. The treatment group is shown a user interface that displays energy labels, while the control group receives no information related to electricity consumption. Participants then declare how likely they are to acquire particular cryptocurrencies. We measure the treatment effect and find a significant negative correlation (p = 0.002) between being exposed to energy labels and expressing a strong preference for energy-ineﬃcient cryptocurrencies. Based on this finding, we reflect on the sustainability issues of cryptocurrencies and discuss how energy labelling on centralized exchanges can be applied to nudge investors away from energy-ineﬃcient cryptocurrencies. This indicates that regulators would be well advised to consider energy labelling to address the adverse climate impacts of cryptoassets.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/icdcsw60045.2023.00010",
+    "pages": "73-78",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ICDCSW60045.2023.00010",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Conference on Distributed Computing Systems",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icdcs/DragnoiuPWZ23",
+    "dblp_toc": "https://dblp.org/db/conf/icdcs/icdcs2023w",
+    "booktitle": "ICDCS Workshops",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "climate"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 地球宇宙科学": [
+          "climate"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/icdcs57875.2023.00083",
+    "venue": "icdcs",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Hierarchical, Distributed and Brain-Inspired Learning for Internet of Things Systems.",
+    "authors": [
+      "Mohsen Imani",
+      "Yeseong Kim",
+      "Behnam Khaleghi",
+      "Justin Morris",
+      "Haleh Alimohamadi",
+      "Farhad Imani",
+      "Hugo Latapie"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/139/8964",
+      "https://dblp.org/pid/142/9828",
+      "https://dblp.org/pid/144/4477",
+      "https://dblp.org/pid/241/4329",
+      "https://dblp.org/pid/269/0982",
+      "https://dblp.org/pid/24/10169",
+      "https://dblp.org/pid/182/1935"
+    ],
+    "abstract": "In this paper, we propose EdgeHD, a hierarchy-aware learning solution that performs online training and inference in a highly distributed, cost-effective way. We use brain-inspired hyperdimensional (HD) computing as the key enabler. HD computing performs the computation tasks on a high-dimensional space to emulate functionalities of the human memory, such as inter-data relationship reasoning and information aggregation. EdgeHD exploits HD computing to effectively learn the classification models on individual devices and combine the models through the hierarchical IoT nodes without high communication costs. We also propose a hardware design that accelerates EdgeHD on low-power FPGA platforms. We evaluated EdgeHD for a wide range of real-world classification applications. The evaluation shows that EdgeHD provides highly efficient computation with reduced communication. For example, EdgeHD achieves on average$3.4\\times$and$11.7\\times (1.9\\times$and$7.8\\times$) speedup and energy efficiency improvement during the training (inference) as compared to the centralized learning approach. It reduces the communication costs by 85% for the training and 78% for the inference.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/icdcs57875.2023.00083",
+    "pages": "511-522",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ICDCS57875.2023.00083",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Conference on Distributed Computing Systems",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icdcs/ImaniKKMAIL23",
+    "dblp_toc": "https://dblp.org/db/conf/icdcs/icdcs2023",
+    "booktitle": "ICDCS",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/icdcs57875.2023.00064",
+    "venue": "icdcs",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Optimizing Scientific Data Transfer on Globus with Error-Bounded Lossy Compression.",
+    "authors": [
+      "Yuanjian Liu",
+      "Sheng Di",
+      "Kyle Chard",
+      "Ian T. Foster",
+      "Franck Cappello"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/210/6168",
+      "https://dblp.org/pid/76/6449",
+      "https://dblp.org/pid/10/6661",
+      "https://dblp.org/pid/f/IanTFoster",
+      "https://dblp.org/pid/c/FranckCappello"
+    ],
+    "abstract": "The increasing volume and velocity of science data necessitate the frequent movement of enormous data volumes as part of routine research activities. As a result, limited wide-area bandwidth often leads to bottlenecks in research progress. However, in many cases, consuming applications (e.g., for analysis, visualization, and machine learning) can achieve acceptable performance on reduced-precision data, and thus researchers may wish to compromise on data precision to reduce transfer and storage costs. Error-bounded lossy compression presents a promising approach as it can significantly reduce data volumes while preserving data integrity based on user-specified error bounds. In this paper, we propose a novel data transfer framework called Ocelot that integrates error-bounded lossy compression into the Globus data transfer infrastructure. We note four key contributions: (1) Ocelot is the first integration of lossy compression in Globus to significantly improve scientific data transfer performance over wide area network (WAN). (2) We propose an effective machine-learning based lossy compression quality estimation model that can predict the quality of error-bounded lossy compressors, which is fundamental to ensure that transferred data are acceptable to users. (3) We develop optimized strategies to reduce the compression time overhead, counter the compute-node waiting time, and improve transfer speed for compressed files. (4) We perform evaluations using many real-world scientific applications across different domains and distributed Globus endpoints. Our experiments show that Ocelot can improve dataset transfer performance substantially, and the quality of lossy compression (time, ratio and data distortion) can be predicted accurately for the purpose of quality assurance.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/icdcs57875.2023.00064",
+    "pages": "703-713",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ICDCS57875.2023.00064",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Conference on Distributed Computing Systems",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icdcs/LiuDCFC23",
+    "dblp_toc": "https://dblp.org/db/conf/icdcs/icdcs2023",
+    "booktitle": "ICDCS",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "科学数据",
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "科学数据"
+    ],
+    "ai4s_keywords": [
+      "scientific data"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学数据": [
+          "scientific data"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/icdcs57875.2023.00011",
+    "venue": "icdcs",
+    "year": 2023,
+    "track": "unverified",
+    "title": "ScanFed: Scalable Behavior-Based Backdoor Detection in Federated Learning.",
+    "authors": [
+      "Rui Ning",
+      "Jiang Li 0001",
+      "Chunsheng Xin",
+      "Chonggang Wang",
+      "Xu Li 0027",
+      "Robert Gazda",
+      "Jin-Hee Cho",
+      "Hongyi Wu"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/211/2892",
+      "https://dblp.org/pid/41/3068-1",
+      "https://dblp.org/pid/06/6463",
+      "https://dblp.org/pid/84/2428",
+      "https://dblp.org/pid/25/3528-27",
+      "https://dblp.org/pid/220/9737",
+      "https://dblp.org/pid/71/2230",
+      "https://dblp.org/pid/78/1033"
+    ],
+    "abstract": "Federated Learning (FL) has been adopted in practical network applications and plays a critical role. As FL allows participants to contribute to the global model by training locally with private data, it is known particularly vulnerable to neural backdoor attacks. This paper proposes a new defense, ScanFed, against neural backdoor attacks to FL systems. It leverages the synchronous nature of FL to effectively single out malicious neuron candidates and further validate if they indeed hijack the model's behaviors. Compared to existing neural backdoor defenses, ScanFed has the following distinct properties. First, it is extremely computation-friendly that is six orders of magnitude faster than state-of-the-art behavior-based backdoor defenses, rendering it highly suitable for large-scale FL systems. Second, it inherits the precise nature of behavior-based backdoor detection, making it significantly more effective than similarity-based defenses against advanced attacks. Third, it is robust to biased models uploaded by clients with non-IID (Independent and Identically Distributed) data, which is very common in practical FL systems. In addition, it is a plug-n-play scheme that can be seamlessly integrated into existing FL systems. To the best of our knowledge, this is the first behavior-based defense that enables scalable, efficient and accurate neural backdoor detection of FL systems in non-IID scenarios. This work delivers a ScanFed prototype and fully tests it in various settings of datasets, neural architectures, and backdoor attacks. The experiments demonstrate ScanFed achieves competitive accuracy and minimal detection time.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/icdcs57875.2023.00011",
+    "pages": "782-793",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ICDCS57875.2023.00011",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Conference on Distributed Computing Systems",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icdcs/NingLXWLGCW23",
+    "dblp_toc": "https://dblp.org/db/conf/icdcs/icdcs2023",
+    "booktitle": "ICDCS",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "联邦学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience",
+      "federated learning"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": [
+        "federated learning"
+      ]
+    }
+  },
+  {
+    "id": "10.1109/icdcs57875.2023.00129",
+    "venue": "icdcs",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Poster: Exploring Synthetic Data Generation for Anomaly Detection in the 5G NWDAF Architecture.",
+    "authors": [
+      "Jiwon Ock",
+      "Hyeon No",
+      "Seongmin Kim"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/358/9236",
+      "https://dblp.org/pid/358/9476",
+      "https://dblp.org/pid/26/5029"
+    ],
+    "abstract": "The transition of paradigm from non-standalone to standalone mode in 5G network creates an opportunity to utilize innovative machine learning and AI-based technology for network traffic analysis. In particular, NWDAF plays a key role in leveraging AI-based models to optimize and enhance the 5G core network functions, including anomaly detection and load balancing. However, it is challenging to ensure the sufficient performance of prediction algorithms under dynamic conditions in NWDAF without guaranteeing the quality and quantity of training data, but only a select group has access to the 5G dataset. To overcome this issue, this paper proposes an approach to generate high-quality synthetic 5G NWDAF data using CTGAN, a specialized generative model that creates synthetic output based on tabular input data. We provide preliminary results of leveraging CTGAN to generate 5G synthetic data and evaluate the synthesizing quality for anomaly detection.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/icdcs57875.2023.00129",
+    "pages": "1055-1056",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ICDCS57875.2023.00129",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Conference on Distributed Computing Systems",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icdcs/OckNK23",
+    "dblp_toc": "https://dblp.org/db/conf/icdcs/icdcs2023",
+    "booktitle": "ICDCS",
+    "ai4s_hits": [],
+    "ai4s_reason": "review_vocabulary",
+    "ai4s_vocabulary_hits": [
+      "机器学习",
+      "异常检测"
+    ],
+    "ai4s_tags": [],
+    "ai4s_keywords": [],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "unclassified",
+      "evidence": {},
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/icdcs57875.2023.00024",
+    "venue": "icdcs",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Distributed Threshold-Based Offloading for Heterogeneous Mobile Edge Computing.",
+    "authors": [
+      "Xudong Qin",
+      "Qiaomin Xie",
+      "Bin Li 0014"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/236/5234",
+      "https://dblp.org/pid/37/10269",
+      "https://dblp.org/pid/89/6764-14"
+    ],
+    "abstract": "In this paper, we consider a large-scale heterogeneous mobile edge computing system, where each device's mean computing task arrival rate, mean service rate, mean energy consumption, and mean offloading latency are drawn from different bounded continuous probability distributions to reflect the diverse compute-intensive applications, mobile devices with different computing capabilities and battery efficiencies, and different types of wireless access networks (e.g., 4G/SG cellular networks, WiFi). We consider a class of distributed threshold-based randomized offloading policies and develop a threshold update algorithm based on its computational load, average offloading latency, average energy consumption, and edge server processing time, depending on the server utilization. We show that there always exists a unique Mean-Field Nash Equilibrium (MFNE) in the large-system limit when the task processing times of mobile devices follow an exponential distribution. This is achieved by carefully partitioning the space of mean arrival rates to account for the discrete structure of each device's optimal threshold. Moreover, we show that our proposed threshold update algorithm converges to the MFNE. Finally, we perform simulations to corroborate our theoretical results and demonstrate that our proposed algorithm still performs well in more general setups based on the collected real-world data and outperforms the well-known probabilistic offloading policy.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/icdcs57875.2023.00024",
+    "pages": "202-213",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ICDCS57875.2023.00024",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Conference on Distributed Computing Systems",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icdcs/QinXL23",
+    "dblp_toc": "https://dblp.org/db/conf/icdcs/icdcs2023",
+    "booktitle": "ICDCS",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "battery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "battery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/icdcs57875.2023.00057",
+    "venue": "icdcs",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Towards Decentralized Adaptive Control of Cryptocurrency Liquidity via Auction.",
+    "authors": [
+      "Shuyang Tang",
+      "Sherman S. M. Chow"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/197/1328",
+      "https://dblp.org/pid/c/ShermanSMChow"
+    ],
+    "abstract": "Sustainable cryptocurrency systems need to address the challenge of continuous inflation. Systematically maintaining stability during market turbulence can be challenging when token minting rates are predetermined and do not account for actual liquidity demand. Mindful of the critical role played by monetary policy, we propose a decentralized, truthful auction approach for tuning the currency system toward self-stabilization in volatile markets. Concretely, when severe inflation or market overheating occurs, the system enforces a contractionary monetary policy to restrain the market liquidity and avoid potential economic disasters. Should severe deflation and market stagnancy occur, more tokens will be minted than burnt to stimulate the market. Through this approach, our studies aim to provide a tool to help sustain the long-term existence of decentralized commodities.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/icdcs57875.2023.00057",
+    "pages": "910-919",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ICDCS57875.2023.00057",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Conference on Distributed Computing Systems",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icdcs/TangC23",
+    "dblp_toc": "https://dblp.org/db/conf/icdcs/icdcs2023",
+    "booktitle": "ICDCS",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "economics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "economics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/icdcs57875.2023.00070",
+    "venue": "icdcs",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Reliable Data Delivery in Underwater Optical Wireless Sensor Networks.",
+    "authors": [
+      "Yu Tian 0014",
+      "Lei Wang 0005",
+      "Chi Lin 0001",
+      "Haipeng Dai 0001",
+      "Yu Su",
+      "Bingxian Lu",
+      "Zhenquan Qin",
+      "Peizheng Guo"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/15/4658-14",
+      "https://dblp.org/pid/w/LeiWang5",
+      "https://dblp.org/pid/24/8037-1",
+      "https://dblp.org/pid/124/6911",
+      "https://dblp.org/pid/38/1070",
+      "https://dblp.org/pid/129/7104",
+      "https://dblp.org/pid/66/8772",
+      "https://dblp.org/pid/358/9308"
+    ],
+    "abstract": "Underwater Optical Wireless Sensor Networks (UOWSNs) are gaining an increasing demand in industrial and commercial applications as they can achieve high-speed communication. However, prior arts concentrate on promoting the performance of UOWSNs, while the reliability issue has not been fully addressed. In this paper, we propose a novel reliable data delivery scheme based on a cluster structure. First, we determine the orientation of each sensor for directional optical communication, which aims to establish reliable next-hop links among sensors. We formalize such an orientation problem into a submodular function maximization problem and propose a greedy method with an approximation ratio guarantee to solve it. Then, a cluster head designation scheme is developed to improve the data delivery success rate while minimizing the number of cluster heads. Finally, extensive simulations are conducted to demonstrate the effectiveness of the proposed scheme. The results reveal that compared with other algorithms, the proposed scheme can ensure a data delivery success rate of over 98.5 % while only keeping 45.3% fewer cluster heads. Furthermore, test-bed experiments are carried out to verify the applicability of the proposed scheme in practical applications.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/icdcs57875.2023.00070",
+    "pages": "760-770",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ICDCS57875.2023.00070",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Conference on Distributed Computing Systems",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icdcs/TianWLDSLQG23",
+    "dblp_toc": "https://dblp.org/db/conf/icdcs/icdcs2023",
+    "booktitle": "ICDCS",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "optical communication"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "optical communication"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/icdcs57875.2023.00078",
+    "venue": "icdcs",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Detecting Flash Loan Based Attacks in Ethereum.",
+    "authors": [
+      "Qing Xia 0007",
+      "Zhirong Huang",
+      "Wensheng Dou",
+      "Yafeng Zhang",
+      "Fengjun Zhang",
+      "Geng Liang",
+      "Chun Zuo"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/62/2726-7",
+      "https://dblp.org/pid/287/0305",
+      "https://dblp.org/pid/167/8963",
+      "https://dblp.org/pid/181/6440",
+      "https://dblp.org/pid/78/3242",
+      "https://dblp.org/pid/83/58",
+      "https://dblp.org/pid/73/2500"
+    ],
+    "abstract": "Decentralized Finance (DeFi) ecosystem has grown rapidly in the past few years. In the DeFi ecosystem, flash loan is a novel type of uncollateralized loan with nearly negligible lending costs. Malicious attackers can easily borrow a large number of crypto assets, and utilize them to disrupt the price of crypto assets to make a profit. Many flash loan based price manipulation attacks have been reported recently, and caused immense economic losses, e.g., 30 million USD in a single attack. In this paper, we conduct an empirical study on real-world flash loan based attacks in the past two years and present three attack patterns for price manipulation attacks. Then, we propose an approach, LeiShen, to automatically detect price manipulation attacks with asset transfers. We evaluate LeiShen on the first 14,500,000 blocks in Ethereum, and detect 180 attacks with a precision of 78.9%. Among our newly-found attacks, the severest attack has caused a total loss of more than 6.1 million USD.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/icdcs57875.2023.00078",
+    "pages": "154-165",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ICDCS57875.2023.00078",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Conference on Distributed Computing Systems",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icdcs/XiaHDZZLZ23",
+    "dblp_toc": "https://dblp.org/db/conf/icdcs/icdcs2023",
+    "booktitle": "ICDCS",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "economics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "economics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/icdcs57875.2023.00012",
+    "venue": "icdcs",
+    "year": 2023,
+    "track": "unverified",
+    "title": "Secure Collaborative Learning in Mining Pool via Robust and Efficient Verification.",
+    "authors": [
+      "Xiaoli Zhang 0003",
+      "Zhicheng Xu",
+      "Hongbing Cheng",
+      "Tong Che",
+      "Ke Xu 0002",
+      "Weiqiang Wang 0002",
+      "Wenbiao Zhao",
+      "Chunping Wang",
+      "Qi Li 0002"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/67/6767-3",
+      "https://dblp.org/pid/39/1625",
+      "https://dblp.org/pid/68/2334",
+      "https://dblp.org/pid/125/0738",
+      "https://dblp.org/pid/181/2626-2",
+      "https://dblp.org/pid/14/6202-2",
+      "https://dblp.org/pid/59/6189",
+      "https://dblp.org/pid/54/2715",
+      "https://dblp.org/pid/181/2688-2"
+    ],
+    "abstract": "Recently, collaborative learning is proposed to amortize massive computation costs of highly sophisticated artificial intelligence (AI) tasks. To attract lots of participants, researchers investigate blockchains ‘ economic incentives with proof of useful work (PoUW) consensus protocols to motivate substantial numbers of miners in a mining pool to complete AI tasks. However, participants might be untrusted and defraud rewards with as less as possible efforts. In the paper, we propose a robust and efficient proof of learning scheme called RPoL that enables pool managers to verify the training integrity of pool workers for secure pooled mining. Specifically, we devise an address-encoded model and employ a commitment-based secure sampling method to prevent malicious participants from abusing well-trained models or evading the sampling-based verification. Besides, we optimize RPoL via locality-sensitive hashing (LSH) to achieve communication-efficient verification while tolerating inherent reproduction errors of AI tasks. Furthermore, we conduct theoretical analysis and extensive evaluations. The results demonstrate that RPoL preserves high model performance against adversaries with acceptable costs and thus helps the pool win the mining competition among consensus nodes.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/icdcs57875.2023.00012",
+    "pages": "794-805",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ICDCS57875.2023.00012",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Conference on Distributed Computing Systems",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icdcs/ZhangXCCXWZWL23",
+    "dblp_toc": "https://dblp.org/db/conf/icdcs/icdcs2023",
+    "booktitle": "ICDCS",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "economics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "economics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/icdcs57875.2023.00111",
+    "venue": "icdcs",
+    "year": 2023,
+    "track": "unverified",
+    "title": "CrowdWeb: A Visualization Tool for Mobility Patterns in Smart Cities.",
+    "authors": [
+      "Yisheng Alison Zheng",
+      "Abdallah Lakhdari",
+      "Amani Abusafia",
+      "Shing Tai Tony Lui",
+      "Athman Bouguettaya"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/329/4427",
+      "https://dblp.org/pid/189/1450",
+      "https://dblp.org/pid/270/8342",
+      "https://dblp.org/pid/329/4214",
+      "https://dblp.org/pid/01/458"
+    ],
+    "abstract": "Human mobility patterns refer to the regularities and trends in the way people move, travel, or navigate through different geographical locations over time. Detecting human mobility patterns is essential for a variety of applications, including smart cities, transportation management, and disaster response. The accuracy of current mobility prediction models is less than 25%. The low accuracy is mainly due to the fluid nature of human movement. Typically, humans do not adhere to rigid patterns in their daily activities, making it difficult to identify hidden regularities in their data. To address this issue, we proposed a web platform to visualize human mobility patterns by abstracting the locations into a set of places to detect more realistic patterns. However, the platform was initially designed to detect individual mobility patterns, making it unsuitable for representing the crowd in a smart city scale. Therefore, we extend the platform to visualize the mobility of multiple users from a city-scale perspective. Our platform allows users to visualize a graph of visited places based on their historical records using a modified PrefixSpan approach. Additionally, the platform synchronizes, aggregates, and displays crowd mobility patterns across various time intervals within a smart city. We showcase our platform using a real dataset.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/icdcs57875.2023.00111",
+    "pages": "993-996",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ICDCS57875.2023.00111",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Conference on Distributed Computing Systems",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icdcs/ZhengLALB23",
+    "dblp_toc": "https://dblp.org/db/conf/icdcs/icdcs2023",
+    "booktitle": "ICDCS",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "human mobility"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "human mobility"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/icdcs57875.2023.00013",
+    "venue": "icdcs",
+    "year": 2023,
+    "track": "unverified",
+    "title": "RoADTrain: Route-Assisted Decentralized Peer Model Training Among Connected Vehicles.",
+    "authors": [
+      "Han Zheng",
+      "Mengjing Liu",
+      "Fan Ye 0003",
+      "Yuanyuan Yang 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/75/1424",
+      "https://dblp.org/pid/254/5352",
+      "https://dblp.org/pid/41/4923-3",
+      "https://dblp.org/pid/10/2031-1"
+    ],
+    "abstract": "Fully decentralized model training for on-road vehicles can leverage crowdsourced data while not depending on central servers, infrastructure or Internet coverage. However, under unreliable wireless communication and short contact duration, model sharing among peer vehicles may suffer severe losses thus fail frequently. To address these challenges, we propose “RoADTrain”, a route-assisted decentralized peer model training approach that carefully chooses vehicles with high chances of successful model sharing. It bounds the per round communication time yet retains model performance under vehicle mobility and unreliable communication. Based on shared route information, a connected cluster of vehicles can estimate and embed the link reliability and contact duration information into the communication topology. We decompose the topology into subgraphs supporting parallel communication, and identify a subset of them with the highest algebraic connectivity that can maximize the speed of the information flow in the cluster with high model sharing successes, thus accelerating model training in the cluster. We conduct extensive evaluation on driving decision making models using the popular CARLA simulator. RoADTrain achieves comparable driving success rates and 1.2–4.5× faster convergence than representative decentralized learning methods that always succeed in model sharing (e.g., SGP), and significantly outperforms other benchmarks that consider losses by 17–27% in the hardest driving conditions. These demonstrate that route sharing enables shrewd selection of vehicles for model sharing, thus better model performance and faster convergence against wireless losses and mobility.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/icdcs57875.2023.00013",
+    "pages": "771-781",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ICDCS57875.2023.00013",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2023",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Conference on Distributed Computing Systems",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icdcs/ZhengLYY23",
+    "dblp_toc": "https://dblp.org/db/conf/icdcs/icdcs2023",
+    "booktitle": "ICDCS",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "wireless communications"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "wireless communications"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]
