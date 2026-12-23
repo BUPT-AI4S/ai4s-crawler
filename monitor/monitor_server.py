@@ -475,7 +475,7 @@ if __name__ == '__main__':
     data = Path(os.environ.get('ACADEMIC_DATA', '/mnt/figure/academic'))
     collector = Collector(data / 'metadata', data / 'run-manifest-2024.json', data / 'logs/crawl.log')
     others = {}
-    for year in (2022, 2023, 2025):
+    for year in (2021, 2022, 2023, 2025):
         others[year] = Collector(data / 'metadata', data / f'run-manifest-{year}.json',
                                  data / f'logs/crawl-{year}.log',
                                  lambda unit=f'academic-crawler-{year}.service': service_properties(unit))

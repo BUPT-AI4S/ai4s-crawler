@@ -252,6 +252,9 @@ def _crawl_one_metadata(venue: str, year: int, limit: int | None, existing: dict
     if key == "rss" and year == 2026:
         from rss_meta import crawl_rss
         return crawl_rss(limit, existing, on_new, year=year)
+    if key == "recomb" and year == 2021:
+        from recomb_meta import crawl_recomb
+        return crawl_recomb(year, limit, existing, on_new)
     if key in CONFERENCES:
         from crossref_proceedings import crawl_crossref_proceedings, spec_for
         # DBLP 尚未收录的届次，按 crossref_proceedings.json 登记的正式论文集从 Crossref 采集。
@@ -340,7 +343,7 @@ def write_merged(root: Path, year: int, venues=None) -> None:
 
 
 # Conferences without an edition in a year, beyond the biennial rule in main().
-NOT_HELD = {('coling', 2023), ('naacl', 2023)}
+NOT_HELD = {('coling', 2021), ('ecai', 2021), ('coling', 2023), ('naacl', 2023)}
 
 
 def write_run_status(root: Path, year: int, states: dict) -> None:
