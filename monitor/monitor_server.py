@@ -105,7 +105,7 @@ def _local_epoch(stamp):
 
 
 def service_properties(unit="academic-crawler.service"):
-    names = ['ActiveState', 'SubState', 'Result', 'ExecMainStatus', 'MemoryCurrent',
+    names = ['LoadState', 'ActiveState', 'SubState', 'Result', 'ExecMainStatus', 'MemoryCurrent',
              'MemoryMax', 'CPUQuotaPerSecUSec',
              'ExecMainStartTimestampMonotonic', 'ExecMainExitTimestampMonotonic']
     result = subprocess.run(['systemctl', 'show', unit,
@@ -152,7 +152,8 @@ class Collector:
             pass
         service = self.service_reader()
         active = service.get('ActiveState', 'unknown')
-        state = ('running' if active == 'active' else
+        state = ('inactive' if service.get('LoadState') == 'not-found' else
+                 'running' if active == 'active' else
                  'finished' if active == 'inactive' and service.get('Result') == 'success'
                  and service.get('ExecMainStatus') == '0' else
                  'failed' if active == 'failed' or service.get('Result') not in (None, 'success') else active)
@@ -312,7 +313,9 @@ class Collector:
                  'updated_at': datetime.fromtimestamp(stat.st_mtime, timezone.utc).isoformat()}
         try:
             import sqlite3
-            conn = sqlite3.connect('file:' + path.as_posix() + '?mode=ro', uri=True, timeout=1.0)
+            # immutable: take no lock. Under this service's IO limit the scan runs for a
+            # minute, and a read lock that long makes the crawler's cache writes fail.
+            conn = sqlite3.connect('file:' + path.as_posix() + '?mode=ro&immutable=1', uri=True, timeout=1.0)
             try:
                 value['rows'] = conn.execute('SELECT COUNT(*) FROM abstracts').fetchone()[0]
                 value['by_source'] = dict(conn.execute('SELECT source, COUNT(*) FROM abstracts'
@@ -384,8 +387,14 @@ class Collector:
             time.sleep(15)
 
 
-def make_handler(secret, collector, collector_2026=None):
+def make_handler(secret, collector, collector_2026=None, *, others=None):
+    """collector serves 2024 at the root; collector_2026 and others ({year: collector}) under /<year>/."""
     asset_root = Path(__file__).resolve().parent
+    collectors = dict(others or {})
+    collectors[2024] = collector
+    if collector_2026 is not None:
+        collectors[2026] = collector_2026
+    collectors = dict(sorted(collectors.items()))
     assets = {'': ('index.html', 'text/html; charset=utf-8'),
               'app.js': ('app.js', 'text/javascript; charset=utf-8'),
               'style.css': ('style.css', 'text/css; charset=utf-8')}
@@ -422,8 +431,8 @@ def make_handler(secret, collector, collector_2026=None):
                 return None
             if len(parts) == 4:
                 return 2024, parts[3]
-            if len(parts) == 5 and parts[3] == '2026' and collector_2026 is not None:
-                return 2026, parts[4]
+            if len(parts) == 5 and parts[3].isdigit() and int(parts[3]) != 2024 and int(parts[3]) in collectors:
+                return int(parts[3]), parts[4]
             return None
 
         def do_GET(self):
@@ -433,14 +442,20 @@ def make_handler(secret, collector, collector_2026=None):
                 return
             year, route = authorized
             if route == 'status':
-                selected = collector_2026 if year == 2026 else collector
-                self.respond(200, json.dumps(selected.snapshot, ensure_ascii=False).encode(), 'application/json; charset=utf-8')
+                self.respond(200, json.dumps(collectors[year].snapshot, ensure_ascii=False).encode(), 'application/json; charset=utf-8')
             elif route in assets:
                 name, content_type = assets[route]
                 body = (asset_root / name).read_bytes()
-                if name == 'index.html' and year == 2026:
-                    body = body.replace(b'2024', b'2026').replace(
-                        b'<a href="2026/">2026</a>', b'<a href="../">2024</a>')
+                if name == 'index.html':
+                    root = '' if year == 2024 else '../'
+                    links = []
+                    for target in collectors:
+                        if target == year:
+                            continue
+                        href = root if target == 2024 else f'{root}{target}/'
+                        links.append(f'<a href="{href}">{target}</a>')
+                    body = body.replace(b'2024', str(year).encode()).replace(
+                        b'<!-- year-links -->', ''.join(links).encode())
                 self.respond(200, body, content_type)
             else:
                 self.respond(404, b'Not found')
@@ -459,12 +474,17 @@ if __name__ == '__main__':
         raise SystemExit('MONITOR_SECRET must contain at least 32 URL-safe characters')
     data = Path(os.environ.get('ACADEMIC_DATA', '/mnt/figure/academic'))
     collector = Collector(data / 'metadata', data / 'run-manifest-2024.json', data / 'logs/crawl.log')
+    others = {}
+    for year in (2022, 2023, 2025):
+        others[year] = Collector(data / 'metadata', data / f'run-manifest-{year}.json',
+                                 data / f'logs/crawl-{year}.log',
+                                 lambda unit=f'academic-crawler-{year}.service': service_properties(unit))
     collector_2026 = Collector(data / 'metadata', data / 'run-manifest-2026.json',
                                data / 'logs/crawl-2026.log',
                                lambda: service_properties('academic-crawler-2026.service'))
-    for dashboard in (collector, collector_2026):
+    for dashboard in (collector, collector_2026, *others.values()):
         threading.Thread(target=dashboard.refresh_forever, daemon=True).start()
     server = ThreadingHTTPServer(('127.0.0.1', int(os.environ.get('MONITOR_PORT', '18765'))),
-                                 make_handler(secret, collector, collector_2026))
+                                 make_handler(secret, collector, collector_2026, others=others))
     server.daemon_threads = True
     server.serve_forever()

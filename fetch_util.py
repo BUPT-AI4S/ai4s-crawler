@@ -248,7 +248,7 @@ def _request(send, url, **kwargs):
 
 
 def is_transient(exc: Exception) -> bool:
-    if isinstance(exc, (requests.Timeout, requests.ConnectionError)):
+    if isinstance(exc, (requests.Timeout, requests.ConnectionError, requests.exceptions.ChunkedEncodingError)):
         return True
     if isinstance(exc, requests.HTTPError) and exc.response is not None:
         return exc.response.status_code in (429, 500, 502, 503, 504)

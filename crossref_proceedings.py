@@ -50,15 +50,22 @@ def _abstract(text: str | None) -> str | None:
 
 
 def _pages(params: dict):
-    cursor = '*'
+    cursor, fetched = '*', 0
     while True:
         message = get_json(API, params={**params, 'cursor': cursor, 'rows': ROWS, 'select': SELECT},
                            timeout=60, retries=3)['message']
         items = message.get('items') or []
         yield items
         cursor = message.get('next-cursor')
-        if not items or not cursor or len(items) < ROWS:
+        fetched += len(items)
+        total = message.get('total-results')
+        if not isinstance(total, int):
+            if not items or not cursor or len(items) < ROWS:
+                return
+        elif fetched >= total:
             return
+        elif not items or not cursor:
+            raise RuntimeError(f'Crossref 只返回 {fetched}/{total} 条，保留断点后重试')
 
 
 def _container_items(title: str, year: int) -> list[dict]:

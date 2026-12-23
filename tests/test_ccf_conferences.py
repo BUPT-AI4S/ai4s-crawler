@@ -1,3 +1,4 @@
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -179,7 +180,10 @@ class CCFTests(unittest.TestCase):
         self.assertIn('ccf-ab', academic.known_venues())
 
     def test_cli_expands_all_ccf_and_nature_groups_without_pdf_calls(self):
-        argv = ['academic.py', '-v', 'ccf-ab,nature-core', '-y', '2025', '--metadata-only']
+        tmp = tempfile.TemporaryDirectory()  # keep the run's abstract step off real data
+        self.addCleanup(tmp.cleanup)
+        argv = ['academic.py', '-v', 'ccf-ab,nature-core', '-y', '2025', '--metadata-only',
+                '--metadata-dir', tmp.name]
         with patch('sys.argv', argv), patch('academic.crawl_metadata_venue', return_value=[]) as crawl, \
                 patch('academic.write_merged'), patch('academic.write_run_status'), patch('academic.crawl_venue') as pdf:
             academic.main()

@@ -6,11 +6,12 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 from loguru import logger
 
-from fetch_util import get_json, get_text
+from fetch_util import get_json, get_text, map_details
 from paper_record import bibtex_field, make_record, norm_space, norm_title
 
 ACCEPTED_URL = "https://eccv.ecva.net/Conferences/{year}/AcceptedPapers"
 CROSSREF = "https://api.crossref.org/works"
+ECVA_URL = "https://www.ecva.net/papers.php"
 
 
 def _presentation(schedule: str | None) -> str | None:
@@ -170,7 +171,62 @@ def _crossref_for_titles(year: int, titles: list[str]) -> dict[str, dict]:
     return mapped
 
 
+def parse_ecva_list(html: str, year: int) -> list[dict]:
+    """ECVA lists every edition on one page; keep the papers of one year."""
+    rows = []
+    for dt in BeautifulSoup(html, "lxml").select("dt.ptitle"):
+        link = dt.find("a", href=re.compile(rf"eccv_{year}/papers_ECCV/html/"))
+        if link is None:
+            continue
+        row = {"title": norm_space(link.get_text(" ", strip=True)), "authors": [], "doi": None, "pdf_url": None,
+               "url": urljoin(ECVA_URL, link["href"].strip())}
+        for dd in dt.find_next_siblings(["dt", "dd"]):
+            if dd.name == "dt":
+                break
+            links = dd.find_all("a", href=True)
+            if not links and not row["authors"]:
+                names = norm_space(dd.get_text(" ", strip=True)) or ""
+                row["authors"] = [name.strip(" *") for name in names.split(",") if name.strip(" *")]
+            for item in links:
+                label, href = item.get_text(strip=True).lower(), item["href"].strip()
+                if label == "pdf":
+                    row["pdf_url"] = urljoin(ECVA_URL, href)
+                elif label == "doi":
+                    row["doi"] = (re.search(r"10\.\d{4,9}/\S+", href) or [None])[0]
+        rows.append(row)
+    return rows
+
+
+def crawl_ecva(year: int, limit: int | None, existing: dict, on_new) -> list[dict]:
+    listed = parse_ecva_list(get_text(ECVA_URL, timeout=120, sleep_s=0.3), year)[:limit]
+    if not listed:
+        raise RuntimeError(f"ECCV {year}: ECVA 论文列表中没有这一届，不能认定采集完整")
+    logger.info(f"ECCV {year} ECVA 列表 {len(listed)} 篇")
+
+    def build(paper: dict) -> dict:
+        cached = existing.get(_paper_id(paper["title"]))
+        if cached and cached.get("abstract"):
+            return cached
+        abstract = None
+        try:
+            node = BeautifulSoup(get_text(paper["url"], timeout=60), "lxml").select_one("#abstract")
+            abstract = (norm_space(node.get_text(" ", strip=True)) or "").strip('" ') or None if node else None
+        except Exception as exc:  # noqa: BLE001 - keep the record, flag the gap
+            logger.warning(f"ECVA 摘要不可用 {paper['url']}: {exc}")
+        return make_record(id=_paper_id(paper["title"]), venue="eccv", year=year, track="main",
+                           abstract=abstract, source="ecva.net", **paper)
+
+    records = []
+    for row in map_details(build, listed):
+        records.append(row)
+        on_new(row)
+    logger.info(f"ECCV 摘要覆盖 {sum(bool(row.get('abstract')) for row in records)}/{len(records)}")
+    return records
+
+
 def crawl_eccv(year: int, limit: int | None, existing: dict, on_new) -> list[dict]:
+    if year <= 2022:  # the eccv.ecva.net accepted-paper table starts in 2024
+        return crawl_ecva(year, limit, existing, on_new)
     page_url = ACCEPTED_URL.format(year=year)
     html = get_text(page_url, timeout=120, sleep_s=0.3)
     listed = parse_accepted_html(html, page_url)

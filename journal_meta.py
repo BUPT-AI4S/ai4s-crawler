@@ -119,6 +119,7 @@ def crawl_journal(venue, year, limit, existing, on_new, config, *, flush=None, d
         endpoint = works
         params['filter'] += ',' + ','.join(f'issn:{issn}' for issn in issns)
     cursors = set()
+    fetched = 0
     preview = None
     preview_rows = []
 
@@ -173,9 +174,15 @@ def crawl_journal(venue, year, limit, existing, on_new, config, *, flush=None, d
                     raise
         apply_preview()
         items = message.get('items', [])
+        fetched += len(items)
+        total = message.get('total-results')
+        # Crossref can return a short page mid-list; only the total says where the list ends.
+        unfinished = fetched < total if isinstance(total, int) else len(items) >= params['rows']
+        next_cursor = message.get('next-cursor') if unfinished else None
+        if isinstance(total, int) and unfinished and not limit and not (items and next_cursor):
+            raise RuntimeError(f'{venue} {year}: Crossref 只返回 {fetched}/{total} 条，保留断点后重试')
         if not items:
             break
-        next_cursor = message.get('next-cursor') if len(items) >= params['rows'] else None
         if cursor == '*' and next_cursor and 'select' not in params:
             if not any(item.get('subtype') for item in items):
                 params['select'] = CROSSREF_NATURE_FIELDS + ',ISSN,issue,volume'
