@@ -1,0 +1,821 @@
+[
+  {
+    "id": "10.1109/dcc50243.2021.00072",
+    "venue": "dcc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Approximate Hashing for Bioinformatics.",
+    "authors": [
+      "Guy Arbitman",
+      "Shmuel T. Klein",
+      "Pierre Peterlongo",
+      "Dana Shapira"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/292/6337",
+      "https://dblp.org/pid/k/ShmuelTomiKlein",
+      "https://dblp.org/pid/99/1614",
+      "https://dblp.org/pid/02/222"
+    ],
+    "abstract": "A particular form of lossless data compression is known as deduplication, which is often applied in a scenario in which a large data repository is given and we wish to store a new, updated, version of it, in which the changes account only for a tiny fraction of the accumulated information. The idea is then to find duplicated parts and store only one copy P of them; the second and subsequent occurrences of these parts can then be replaced by pointers to P. One of the approaches to solve the problem is based on classical hashing with the property that when changing even a single bit of the file, the resulting hash value should be completely different, which may not be appropriate in our case. This lead to the design of what could be called an Approximate Hash function. The current work is an extension, which applies similar techniques to string processing problems arising in Bioinformatics. We concentrate on the following two problems. The first problem is that of clustering a large collection of DNA strings into sub-collections forming clusters, in the sense that strings assigned to the same cluster may be considered as similar for practical biological purposes, whereas strings of different clusters are different enough to be judged not originating from the same source. The second problem is that of locating a single string within a large collection on the basis of one of its fragments, or rather, one of its fragments that has undergone some limited number of mutations. We show how our notion of an approximate hash may be adapted to these and similar problems. The idea is to produce a signature encapsulating the main features of the strings in a small number of bits by devising an occurrence map of the various substrings of length k, called k-mers, for k ≥ 1. The ith bit of the signature, corresponding to the i-th ordered k-mer, will be set to 1 if and only if the number of occurrences of this i-th k-mer within the given string is larger than some predetermined threshold t_k, depending on their average number of occurrences. This definition tries to catch underlying similarities, but to remain flexible enough to allow some fluctuations. The new techniques have been applied on artificial and real-life DNA strings, and compared to state of the art clustering methods. The outcome of the new procedure is very similar to the clustering and search results obtained by accurate tools, but in much less time and with less required memory.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dcc50243.2021.00072",
+    "pages": "337",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DCC50243.2021.00072",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Data Compression Conference",
+    "ccf_rank": "B",
+    "ccf_field": "计算机图形学与多媒体",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dcc/ArbitmanKPS21",
+    "dblp_toc": "https://dblp.org/db/conf/dcc/dcc2021",
+    "booktitle": "DCC",
+    "ai4s_hits": [
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "聚类"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "DNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "DNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dcc50243.2021.00027",
+    "venue": "dcc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "PHONI: Streamed Matching Statistics with Multi-Genome References.",
+    "authors": [
+      "Christina Boucher 0001",
+      "Travis Gagie",
+      "Tomohiro I",
+      "Dominik Köppl",
+      "Ben Langmead",
+      "Giovanni Manzini",
+      "Gonzalo Navarro 0001",
+      "Alejandro Pacheco",
+      "Massimiliano Rossi 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/04/4610",
+      "https://dblp.org/pid/00/3487",
+      "https://dblp.org/pid/95/2224",
+      "https://dblp.org/pid/129/9119",
+      "https://dblp.org/pid/42/10531",
+      "https://dblp.org/pid/63/1086",
+      "https://dblp.org/pid/n/GonzaloNavarro",
+      "https://dblp.org/pid/262/3308",
+      "https://dblp.org/pid/173/8030-1"
+    ],
+    "abstract": "Computing the matching statistics of patterns with respect to a text is a fundamental task in bioinformatics, but a formidable one when the text is a highly compressed genomic database. Bannai et al. gave an efficient solution for this case, which Rossi et al. recently implemented, but it uses two passes over the patterns and buffers a pointer for each character during the first pass. In this paper, we simplify their solution and make it streaming, at the cost of slowing it down slightly. This means that, first, we can compute the matching statistics of several long patterns (such as whole human chromosomes) in parallel while still using a reasonable amount of RAM; second, we can compute matching statistics online with low latency and thus quickly recognize when a pattern becomes incompressible relative to the database. Our code is available at https://github.com/koeppl/phoni.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dcc50243.2021.00027",
+    "pages": "193-202",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DCC50243.2021.00027",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Data Compression Conference",
+    "ccf_rank": "B",
+    "ccf_field": "计算机图形学与多媒体",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dcc/BoucherGIKLMNP021",
+    "dblp_toc": "https://dblp.org/db/conf/dcc/dcc2021",
+    "booktitle": "DCC",
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dcc50243.2021.00016",
+    "venue": "dcc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "A grammar compressor for collections of reads with applications to the construction of the BWT.",
+    "authors": [
+      "Diego Díaz-Domínguez",
+      "Gonzalo Navarro 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/220/4069",
+      "https://dblp.org/pid/n/GonzaloNavarro"
+    ],
+    "abstract": "We describe a grammar for DNA sequencing reads from which we can compute the BWT directly. Our motivation is to perform in succinct space genomic analyses that require complex string queries not yet supported by repetition-based self-indexes. Our approach is to store the set of reads as a grammar, but when required, compute its BWT to carry out the analysis by using self-indexes. Our experiments in real data showed that the space reduction we achieve with our compressor is competitive with LZ-based methods and better than entropy-based approaches. Compared to other popular grammars, in this kind of data, we achieve, on average, 12% extra compression and require less working space and time.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dcc50243.2021.00016",
+    "pages": "83-92",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DCC50243.2021.00016",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Data Compression Conference",
+    "ccf_rank": "B",
+    "ccf_field": "计算机图形学与多媒体",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dcc/Diaz-DominguezN21",
+    "dblp_toc": "https://dblp.org/db/conf/dcc/dcc2021",
+    "booktitle": "DCC",
+    "ai4s_hits": [
+      "\\bgenomics?\\b",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "DNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "DNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dcc50243.2021.00018",
+    "venue": "dcc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "ndzip: A High-Throughput Parallel Lossless Compressor for Scientific Data.",
+    "authors": [
+      "Fabian Knorr",
+      "Peter Thoman",
+      "Thomas Fahringer"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/277/9750",
+      "https://dblp.org/pid/44/7010",
+      "https://dblp.org/pid/31/5444"
+    ],
+    "abstract": "Exchanging large amounts of floating-point data is common in distributed scientific computing applications. Data compression, when fast enough, can speed up such workloads by reducing the time spent waiting for data transfers. We propose ndzip, a high-throughput, lossless compression algorithm for multi-dimensional univariate regular grids of single- and double-precision floating point data. Tailored towards efficient implementation on modern SIMD-capable multicore processors, it compresses and decompresses data at speeds close to main memory bandwidth, significantly outperforming existing schemes. We evaluate this novel method using a representative set of scientific data, demonstrating a competitive trade-off between compression effectiveness and throughput.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dcc50243.2021.00018",
+    "pages": "103-112",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DCC50243.2021.00018",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Data Compression Conference",
+    "ccf_rank": "B",
+    "ccf_field": "计算机图形学与多媒体",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dcc/KnorrTF21",
+    "dblp_toc": "https://dblp.org/db/conf/dcc/dcc2021",
+    "booktitle": "DCC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "科学数据"
+    ],
+    "ai4s_tags": [
+      "科学数据"
+    ],
+    "ai4s_keywords": [
+      "scientific data"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学数据": [
+          "scientific data"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dcc50243.2021.00028",
+    "venue": "dcc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Efficiently Merging r-indexes.",
+    "authors": [
+      "Marco Oliva",
+      "Massimiliano Rossi 0001",
+      "Jouni Sirén",
+      "Giovanni Manzini",
+      "Tamer Kahveci",
+      "Travis Gagie",
+      "Christina Boucher 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/225/2102",
+      "https://dblp.org/pid/173/8030-1",
+      "https://dblp.org/pid/46/6977",
+      "https://dblp.org/pid/63/1086",
+      "https://dblp.org/pid/k/TamerKahveci",
+      "https://dblp.org/pid/00/3487",
+      "https://dblp.org/pid/04/4610"
+    ],
+    "abstract": "Large sequencing projects, such as GenomeTrakr and MetaSub, are updated frequently (sometimes daily, in the case of GenomeTrakr) with new data. Therefore, it is imperative that any data structure indexing such data supports efficient updates. Toward this goal, Bannai et al. (TCS, 2020) proposed a data structure named dynamic r-index which is suitable for large genome collections and supports incremental construction; however, it is still not powerful enough to support substantial updates. Here, we develop a novel algorithm for updating the r-index, which we refer to as RIMERGE. Fundamental to our algorithm is the combination of the basics of the dynamic r-index with a known algorithm for merging Burrows-Wheeler Transforms (BWTs). As a result, RIMERGE is capable of performing batch updates in a manner that exploits parallelism while keeping the memory overhead small. We compare our method to the dynamic r-index of Bannai et al. using two different datasets, and show that RIMERGE is between 1.88 to 5.34 times faster on reasonably large inputs.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dcc50243.2021.00028",
+    "pages": "203-212",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DCC50243.2021.00028",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Data Compression Conference",
+    "ccf_rank": "B",
+    "ccf_field": "计算机图形学与多媒体",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dcc/Oliva0SMKGB21",
+    "dblp_toc": "https://dblp.org/db/conf/dcc/dcc2021",
+    "booktitle": "DCC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dcc50243.2021.00048",
+    "venue": "dcc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Convolutional Neural Network for Image Compression with Application to JPEG Standard.",
+    "authors": [
+      "Dariusz Puchala",
+      "Kamil Stokfiszewski"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/09/3911",
+      "https://dblp.org/pid/99/6492"
+    ],
+    "abstract": "In this paper the authors propose a novel structure of convolutional neural network for lossy compression of images intended to be used as an extension of JPEG image compression standard. The convolutional network is trained on the set of images randomly selected from the database of high-quality images representing human faces and its effectiveness is verified experimentally using both human faces images as well as standard test images. The performance of the proposed network expressed in terms of its compression capabilities and image reconstruction quality is compared to other approaches utilizing the standard Discrete Cosine Transform, Lapped Orthogonal Transform, Modulated Lapped Transform and Karhunen-Loeve Transform, also incorporated into JPEG image compression standard. The obtained experimental results indicate that the proposed approach not only performs significantly better than the remaining approaches in terms of objective image quality measures, but also enables significant reduction of the blocking defects, which was verified by visual examination, when compared to the remaining tested transforms.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dcc50243.2021.00048",
+    "pages": "361",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DCC50243.2021.00048",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Data Compression Conference",
+    "ccf_rank": "B",
+    "ccf_field": "计算机图形学与多媒体",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dcc/PuchalaS21",
+    "dblp_toc": "https://dblp.org/db/conf/dcc/dcc2021",
+    "booktitle": "DCC",
+    "ai4s_hits": [],
+    "ai4s_reason": "review_vocabulary",
+    "ai4s_vocabulary_hits": [
+      "卷积神经网络",
+      "神经网络",
+      "图像重建"
+    ],
+    "ai4s_tags": [],
+    "ai4s_keywords": [],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "unclassified",
+      "evidence": {},
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dcc50243.2021.00076",
+    "venue": "dcc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "A Comparison of Classical and Deep Learning-based Techniques for Compressing Signals in a Union of Subspaces.",
+    "authors": [
+      "Sriram Ravula",
+      "Swayambhoo Jain"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/239/5902",
+      "https://dblp.org/pid/137/7861"
+    ],
+    "abstract": "Many natural signals lie in a union of subspaces, which we can exploit when compressing these signals to maintain a high level of fidelity while significantly reducing the storage size. Standard compression techniques for natural signals such as images follow a general pipeline which uses predetermined transformations to encode and decode data. Recent advances in deep learning-based techniques for compressing image data have shown results which compete with existing compression standards. Inspired by the success of these deep learning methods, we evaluate various classical and deep learning-based methods for encoding and decoding signals which follow a union-of-subspaces structure. On the classical side, we evaluate compressed sensing with a learned dictionary, whereas for deep learning-based techniques, we consider an autoencoder and a deep generative model-based variant of compressed sensing. Our results suggest that while classical compressed sensing-based methods work well, deep learning-based techniques perform better as the union-of-subspaces signal structure becomes more complex.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dcc50243.2021.00076",
+    "pages": "363",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DCC50243.2021.00076",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Data Compression Conference",
+    "ccf_rank": "B",
+    "ccf_field": "计算机图形学与多媒体",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dcc/RavulaJ21",
+    "dblp_toc": "https://dblp.org/db/conf/dcc/dcc2021",
+    "booktitle": "DCC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "压缩感知",
+      "深度学习",
+      "自编码器",
+      "深度生成模型"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "compressive sensing"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "compressive sensing"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dcc50243.2021.00038",
+    "venue": "dcc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Tree-Structured Quantization on Grassmann and Stiefel Manifolds.",
+    "authors": [
+      "Stefan Schwarz",
+      "Markus Rupp"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/66/3337",
+      "https://dblp.org/pid/66/6059"
+    ],
+    "abstract": "We propose novel tree-structured quantization approaches for points on Grassmann and Stiefel manifolds. Such manifold quantizers find application, e.g., for channel state information quantization in limited feedback multiple-input multiple-output wireless communications. The proposed quantizers allow to trade-off quantization distortion for complexity by pruning the width of the quantization tree. We compare the rate-distortion performance and quantization complexity of the proposed quantizers to existing single stage and recursive multi stage quantizers, showing that the proposed methods lie in-between these two extremes.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dcc50243.2021.00038",
+    "pages": "303-312",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DCC50243.2021.00038",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Data Compression Conference",
+    "ccf_rank": "B",
+    "ccf_field": "计算机图形学与多媒体",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dcc/SchwarzR21",
+    "dblp_toc": "https://dblp.org/db/conf/dcc/dcc2021",
+    "booktitle": "DCC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "wireless communications"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "wireless communications"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dcc50243.2021.00071",
+    "venue": "dcc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "On the Choice of Sampling Rates in Multi-Rate Sampling.",
+    "authors": [
+      "Esteban Selva",
+      "Apostolos A. Kountouris",
+      "Yves Louët"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/292/5455",
+      "https://dblp.org/pid/35/4979",
+      "https://dblp.org/pid/20/6466"
+    ],
+    "abstract": "We focus on the Multi-Rate Sampling (MRS) Compressed Sensing (CS) scheme, in which several Analog-to-Digital Converters (ADC) sample in parallel at different sub-Nyquist rates. In this paper, we postulate that a good signal recovery requires the measurement matrix rank (MMR) to be as high as possible. We also present an upper-bound for the MMR. Choosing pairwise coprime sampling rates allows to reach this upper-bound.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dcc50243.2021.00071",
+    "pages": "370",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DCC50243.2021.00071",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Data Compression Conference",
+    "ccf_rank": "B",
+    "ccf_field": "计算机图形学与多媒体",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dcc/SelvaKL21",
+    "dblp_toc": "https://dblp.org/db/conf/dcc/dcc2021",
+    "booktitle": "DCC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "压缩感知"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "compressive sensing"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "compressive sensing"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dcc50243.2021.00026",
+    "venue": "dcc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Compressive Sensing via Unfolded 𝓁1-constrained Convolutional Sparse Coding.",
+    "authors": [
+      "Jiaqi Sun",
+      "Wenrui Dai",
+      "Chenglin Li 0008",
+      "Junni Zou",
+      "Hongkai Xiong"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/131/4754",
+      "https://dblp.org/pid/16/5135",
+      "https://dblp.org/pid/07/7910-8",
+      "https://dblp.org/pid/91/4613",
+      "https://dblp.org/pid/21/3569"
+    ],
+    "abstract": "Deep learning has been widely adopted in compression sensing (CS) to achieve superior reconstruction quality, but is restricted by the black-box architecture in network design and lack of interpretability. In this paper, we propose a novel deep network-based CS framework via unfolding the $\\ell_{0}$-constrained convolutional sparse coding (CSC). The proposed method incorporates deep neural networks (DNNs) into the state-of-the-art optimization paradigm of alternating direction method of multipliers (ADMM). CS reconstruction can be improved with the compact and shift-invariant sparse representation under the merits of CSC and DNNs with learnable parameters. Convergence analysis demonstrates that the proposed method is guaranteed to converge, when the network parameters are reused for all the building blocks. Experimental results demonstrate that the proposed method is competitive or outperform the state-of-the-art DNN-based methods in CS of natural images and magnetic resonance imaging (MRI).",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dcc50243.2021.00026",
+    "pages": "183-192",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DCC50243.2021.00026",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Data Compression Conference",
+    "ccf_rank": "B",
+    "ccf_field": "计算机图形学与多媒体",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dcc/SunDLZX21",
+    "dblp_toc": "https://dblp.org/db/conf/dcc/dcc2021",
+    "booktitle": "DCC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "深度学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "biomedical imaging",
+      "compressive sensing"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "biomedical imaging"
+        ],
+        "AI for 信息科学": [
+          "compressive sensing"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dcc50243.2021.00008",
+    "venue": "dcc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Fast Partitioning for VVC Intra-Picture Encoding with a CNN Minimizing the Rate-Distortion-Time Cost.",
+    "authors": [
+      "Gerhard Tech",
+      "Jonathan Pfaff",
+      "Heiko Schwarz",
+      "Philipp Helle",
+      "Adam Wieckowski",
+      "Detlev Marpe",
+      "Thomas Wiegand 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/10/8844",
+      "https://dblp.org/pid/226/1006",
+      "https://dblp.org/pid/91/3474",
+      "https://dblp.org/pid/17/8933",
+      "https://dblp.org/pid/152/9173",
+      "https://dblp.org/pid/34/499",
+      "https://dblp.org/pid/w/ThomasWiegand"
+    ],
+    "abstract": "This paper presents a CNN to reduce the encoding time of a VVC-based intra-picture encoder. For encoding a 32 × 32 block, the CNN estimates two partitioning parameters that restrict the allowed coding block width and height. To estimate them such that the encoder skips testing inefficient partitioning modes, we train the CNN as follows: First, we generate training data by encoding sequences without the CNN. While encoding, we test all combinations of the two parameters for each 32 × 32 block and store the resulting Lagrangian rate-distortion-time (RDT) cost. We use the recorded cost to derive the loss function when training the CNN. Consequently, the CNN is trained such that it minimizes the Lagrangian RDT cost. Our CNN reduces the encoding time by 50% with a bit rate increase of 0.9%, which outperforms existing CNN-based approaches. Our generic training approach could also be applied for other encoder parameters.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dcc50243.2021.00008",
+    "pages": "3-12",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DCC50243.2021.00008",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Data Compression Conference",
+    "ccf_rank": "B",
+    "ccf_field": "计算机图形学与多媒体",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dcc/TechPSHWMW21",
+    "dblp_toc": "https://dblp.org/db/conf/dcc/dcc2021",
+    "booktitle": "DCC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "卷积神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "dynamical systems"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "dynamical systems"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/dcc50243.2021.00036",
+    "venue": "dcc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Privacy-Preserving Compressed Sensing for Image Simultaneous Compression-Encryption Applications.",
+    "authors": [
+      "Bo Zhang 0030",
+      "Di Xiao 0001",
+      "Mengdi Wang 0005",
+      "Jia Liang"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/36/2259-30",
+      "https://dblp.org/pid/43/5467-1",
+      "https://dblp.org/pid/64/10471-5",
+      "https://dblp.org/pid/32/4953"
+    ],
+    "abstract": "In recent years, using compressed sensing (CS) as a cryptosystem has drawn more and more attention since this cryptosystem can perform compression and encryption simultaneously. However, this cryptosystem is vulnerable to known-plaintext attack (KPA) under multi-time-sampling (MTS) scenario due to the linearity of its encoding process. In this paper, a privacy-preserving CS scheme for image compression-encryption applications is proposed, which embeds a non-linear operation called noise injected negative-positive transformation (NINPT) in the CS encoding process with the purpose of withstanding KPA. The encoding procedures of the proposed scheme include three steps. First, the original image is encrypted by using NINPT operation. Second, the intermediate ciphertext is re-encrypted and compressed by using CS simultaneously. Third, the final compressed ciphertext is quantized into bits via scalar quantization (SQ). Since the introduction of NINPT operation in the CS encoding process breaks the linearity of the CS sampling process, the proposed scheme can withstand KPA under MTS scenario. For image signal reconstruction, a projected Landweber with embedding decryption (PL-ED) algorithm is proposed. Simulation results demonstrate that the proposed scheme can withstand KPA under MTS scenario at the cost of slightly sacrificing the compression performance.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/dcc50243.2021.00036",
+    "pages": "283-292",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DCC50243.2021.00036",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Data Compression Conference",
+    "ccf_rank": "B",
+    "ccf_field": "计算机图形学与多媒体",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/dcc/ZhangXWL21",
+    "dblp_toc": "https://dblp.org/db/conf/dcc/dcc2021",
+    "booktitle": "DCC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "压缩感知"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "compressive sensing"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "compressive sensing"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

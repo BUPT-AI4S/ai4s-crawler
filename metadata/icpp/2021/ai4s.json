@@ -1,0 +1,1320 @@
+[
+  {
+    "id": "10.1145/3472456.3472470",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "GVT-Guided Demand-Driven Scheduling in Parallel Discrete Event Simulation.",
+    "authors": [
+      "Ali Eker",
+      "David Timmerman",
+      "Barry Williams",
+      "Kenneth Chiu",
+      "Dmitry Ponomarev 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/233/0586",
+      "https://dblp.org/pid/303/3855",
+      "https://dblp.org/pid/200/3103",
+      "https://dblp.org/pid/65/4238",
+      "https://dblp.org/pid/p/DmitryVPonomarev"
+    ],
+    "abstract": "The performance and scalability of Parallel Discrete Event Simulation (PDES) can be significantly impacted by temporarily inactive threads that occupy CPU resources but do no useful processing. A recent design called Demand-Driven PDES (DD-PDES) identifies such threads and de-schedules them from CPU cores to eliminate the unnecessary overhead. In this paper, we propose significant further improvements to DD-PDES. First, we introduce a new GVT (Global Virtual Time)-guided algorithm named GG-PDES to perform de-scheduling operations in a lock-free fashion and without relying on a centralized controller thread as was used previously. Second, we introduce the Dynamic CPU Affinity algorithm built on top of GG-PDES that adaptively pins simulation threads to CPU cores to achieve a balanced execution. We demonstrate that these optimizations can yield performance improvements in the range of 13% to 50% over the original DD-PDES system.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3472456.3472470",
+    "pages": "22:1-22:10",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3472456.3472470",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icpp/EkerTWCP21",
+    "dblp_toc": "https://dblp.org/db/conf/icpp/icpp2021",
+    "booktitle": "ICPP",
+    "ai4s_hits": [
+      "\\bpdes?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "partial differential equation"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "partial differential equation"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3472456.3472517",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Scaling Generalized N-Body Problems, A Case Study from Genomics.",
+    "authors": [
+      "Marquita Ellis",
+      "Aydin Buluç",
+      "Katherine A. Yelick"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/204/5576",
+      "https://dblp.org/pid/80/1552",
+      "https://dblp.org/pid/y/KAYelick"
+    ],
+    "abstract": "This work examines a data-intensive irregular application from genomics that represents a type of Generalized N-Body problems, one of the “seven giants” of the NRC Big Data motifs. In this problem, computations (genome alignments) are performed on sparse data-dependent pairs of inputs, with variable cost computation and variable datum sizes. Unlike simulation-based N-Body problems, there is no inherent locality in the pairwise interactions, and the interaction sparsity depends on particular parameters of the input, which can also affect the quality of the output. We build-on a pre-existing bulk-synchronous implementation, using collective communication in MPI, and implement a new asynchronous one, using cross-node RPCs in UPC++. We establish the intranode comparability and efficiency of both, scaling from one to all core(s) on node. Then we evaluate the multinode scalability from 1 node to 512 nodes (32,768 cores) of NERSC’s Cray XC40 with Intel Xeon Phi “Knight’s Landing” nodes. With real workloads, we examine the load balance of the irregular computation and communication, and the costs of many small asynchronous messages versus few large-aggregated messages, in both latency and overall application memory footprint. While both implementations demonstrate good scaling, the study reveals some of the programming and architectural challenges for scaling this type of data-intensive irregular application, and contributes code that can be used in genomics pipelines or in benchmarking for data analytics more broadly.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3472456.3472517",
+    "pages": "64:1-64:9",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3472456.3472517",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icpp/EllisBY21",
+    "dblp_toc": "https://dblp.org/db/conf/icpp/icpp2021",
+    "booktitle": "ICPP",
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3472456.3472525",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "CNN+LSTM Accelerated Turbulent Flow Simulation with Link-Wise Artificial Compressibility Method.",
+    "authors": [
+      "Sijiang Fan",
+      "Jiawei Fei",
+      "Xiaowei Guo",
+      "Canqun Yang",
+      "Alistair Revell"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/221/4679",
+      "https://dblp.org/pid/203/3131",
+      "https://dblp.org/pid/59/6422",
+      "https://dblp.org/pid/92/2942",
+      "https://dblp.org/pid/303/3488"
+    ],
+    "abstract": "The simulation of turbulent flow, the most common form of fluid, is indispensable in computational fluid dynamics (CFD). The synthetic eddy method (SEM) generates the turbulent inflow and is adopted as the inlet boundary condition of simulation. However, SEM is time-consuming and can significantly slow down the simulation process which occupies 58% of the whole computational time. This is highly inefficient especially since SEM is only used as the inlet. In this paper we propose an efficient alternative. In particular, we leverage CNN+LSTM to replace SEM to obtain the turbulence statistics and combine it with link-wise artificial compressibility method (LW-ACM), which is a fast numerical method of CFD. We validate the predicted results by CNN+LSTM and prove that our model can provide the correct turbulence statistics even after a long time. Experiment results show that our CNN+LSTM module achieves over 15 × speedup compared with SEM, which greatly reduces the time consumption of turbulent inflow generation (from 58% to 7%). As a result, the whole time of turbulent flow simulation is more than halved. Compared with a newly released GPU-accelerated standard lattice Boltzmann method solver, our combination of CNN+LSTM and LW-ACM is about 8.6 × faster. Among all studies reported to date, our work is the fastest implementation for simulating turbulent channel flow, an important step for the field of fast CFD analysis.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3472456.3472525",
+    "pages": "38:1-38:10",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3472456.3472525",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icpp/FanFGYR21",
+    "dblp_toc": "https://dblp.org/db/conf/icpp/icpp2021",
+    "booktitle": "ICPP",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "卷积神经网络",
+      "长短期记忆网络"
+    ],
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "dynamical systems",
+      "turbulence modelling",
+      "computational fluid dynamics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "dynamical systems",
+          "turbulence modelling",
+          "computational fluid dynamics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3472456.3472505",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Accelerating Sequence-to-Graph Alignment on Heterogeneous Processors.",
+    "authors": [
+      "Zonghao Feng",
+      "Qiong Luo 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/239/4481",
+      "https://dblp.org/pid/l/QiongLuo"
+    ],
+    "abstract": "Sequence alignment is traditionally done between individual reads and a reference sequence. Recently, several sequence-to-graph aligners have been developed, because graph genomes provide more information than sequences. For example, variation graphs, which are created by augmenting linear genomes with known genetic variations, can significantly improve the quality of genotyping. However, existing sequence-to-graph aligners run on the CPU only, and the processing time is long. To speed up the processing, we propose a parallel sequence-to-graph alignment algorithm named HGA (Heterogeneous Graph Aligner) that runs on both the CPU and GPUs. Our algorithm achieves efficient CPU-GPU co-processing through dynamically distributing tasks to each processor. We design optimizations for frequent structures in genome graphs to reduce computational cost. Moreover, we propose the GCSR (Genome CSR) data structure for efficient genome graph processing on GPUs. We also apply architecture-aware optimizations to improve memory locality and increase throughput. Our experiments on a Xeon E5-2683 CPU and eight RTX 2080 Ti GPUs show that our algorithms outperform state-of-the-art aligners by up to 15.8 times and scale well on both the CPU and GPUs. The code of our HGA is available athttps://github.com/RapidsAtHKUST/hga.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3472456.3472505",
+    "pages": "26:1-26:10",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3472456.3472505",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icpp/Feng021",
+    "dblp_toc": "https://dblp.org/db/conf/icpp/icpp2021",
+    "booktitle": "ICPP",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3472456.3472512",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Wave-PIM: Accelerating Wave Simulation Using Processing-in-Memory.",
+    "authors": [
+      "Bagus Hanindhito",
+      "Ruihao Li 0002",
+      "Dimitrios Gourounas",
+      "Arash Fathi",
+      "Karan Govil",
+      "Dimitar Trenev",
+      "Andreas Gerstlauer",
+      "Lizy Kurian John"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/177/5432",
+      "https://dblp.org/pid/177/1562-2",
+      "https://dblp.org/pid/238/5525",
+      "https://dblp.org/pid/303/3223",
+      "https://dblp.org/pid/303/3202",
+      "https://dblp.org/pid/57/9286",
+      "https://dblp.org/pid/96/2951",
+      "https://dblp.org/pid/j/LizyKurianJohn"
+    ],
+    "abstract": "Wave simulations are used in many applications: medical imaging, oil and gas exploration, earthquake hazard mitigation, and defense systems, among others. Most of these applications require repeated solutions of the wave equation on supercomputers. Minimizing time to solution and energy consumption are very beneficial in this domain. Data movement overhead is one of the key bottlenecks that affect energy consumption. Processing-in-Memory (PIM) has been a popular choice for deploying data-intensive applications, as a result of its high parallelism, low off-chip data movement and low energy consumption. In this paper, we propose an ISA-based, digital PIM system, to accelerate wave simulations. We fully explore the parallelism inside the algorithm, based on the size of the model and the availability of the PIM resources. We also examine the interconnections to optimize the inter-block data transfer. Our Wave-PIM can achieve an average of 41.98 × speedup, as well as 12.66 × energy savings, compared to the three state-of-the-art GPU platforms.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3472456.3472512",
+    "pages": "8:1-8:11",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3472456.3472512",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icpp/HanindhitoLGFGT21",
+    "dblp_toc": "https://dblp.org/db/conf/icpp/icpp2021",
+    "booktitle": "ICPP",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "biomedical imaging"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "biomedical imaging"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3472456.3472460",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "MetaCache-GPU: Ultra-Fast Metagenomic Classification.",
+    "authors": [
+      "Robin Kobus",
+      "André Müller",
+      "Daniel Jünger",
+      "Christian Hundt 0002",
+      "Bertil Schmidt"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/194/3487",
+      "https://dblp.org/pid/64/4566",
+      "https://dblp.org/pid/200/5301",
+      "https://dblp.org/pid/17/6756-2",
+      "https://dblp.org/pid/80/1737"
+    ],
+    "abstract": "The cost of DNA sequencing has dropped exponentially over the past decade, making genomic data accessible to a growing number of scientists. In bioinformatics, localization of short DNA sequences (reads) within large genomic sequences is commonly facilitated by constructing index data structures which allow for efficient querying of substrings. Recent metagenomic classification pipelines annotate reads with taxonomic labels by analyzing their k-mer histograms with respect to a reference genome database. CPU-based index construction is often performed in a preprocessing phase due to the relatively high cost of building irregular data structures such as hash maps. However, the rapidly growing amount of available reference genomes establishes the need for index construction and querying at interactive speeds. In this paper, we introduce MetaCache-GPU – an ultra-fast metagenomic short read classifier specifically tailored to fit the characteristics of CUDA-enabled accelerators. Our approach employs a novel hash table variant featuring efficient minhash fingerprinting of reads for locality-sensitive hashing and their rapid insertion using warp-aggregated operations. Our performance evaluation shows that MetaCache-GPU is able to build large reference databases in a matter of seconds, enabling instantaneous operability, while popular CPU-based tools such as Kraken2 require over an hour for index construction on the same data. In the context of an ever-growing number of reference genomes, MetaCache-GPU is the first metagenomic classifier that makes analysis pipelines with on-demand composition of large-scale reference genome sets practical. The source code is publicly available at https://github.com/muellan/metacache.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3472456.3472460",
+    "pages": "25:1-25:11",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3472456.3472460",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icpp/KobusMJ0S21",
+    "dblp_toc": "https://dblp.org/db/conf/icpp/icpp2021",
+    "booktitle": "ICPP",
+    "ai4s_hits": [
+      "\\bgenomics?\\b",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "DNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "DNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3472456.3472521",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Tool-Supported Mini-App Extraction to Facilitate Program Analysis and Parallelization.",
+    "authors": [
+      "Jan-Patrick Lehr",
+      "Christian H. Bischof",
+      "Florian Dewald",
+      "Heiko Mantel",
+      "Mohammad Norouzi 0003",
+      "Felix Wolf 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/162/4997",
+      "https://dblp.org/pid/b/ChristianHBischof",
+      "https://dblp.org/pid/205/2197",
+      "https://dblp.org/pid/m/HeikoMantel",
+      "https://dblp.org/pid/277/1984",
+      "https://dblp.org/pid/w/FelixWolf"
+    ],
+    "abstract": "The size and complexity of high-performance computing applications present a serious challenge to manual reasoning about program behavior. The vastness and diversity of code bases often break automatic analysis tools, which could otherwise be used. As a consequence, developers resort to mini-apps, i.e., trimmed-down proxies of the original programs that retain key performance characteristics. Unfortunately, their construction is difficult and time consuming and prevents their mass production. In this paper, we propose a systematic and tool-supported approach to extract mini-apps from large-scale applications that reduces the manual effort needed to create them. Our approach covers the stages kernel identification, data capture, code extraction and representativeness validation. We demonstrate it using an astrophysics simulation with ≈ 8.5 million lines of code and extract a mini-app with only ≈ 1, 100 lines of code. For the mini-app, we evaluate the reduction of code complexity and execution similarity, and show how it enables the tool-supported discovery of unexploited parallelization opportunities, reducing the simulation’s runtime significantly.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3472456.3472521",
+    "pages": "35:1-35:10",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3472456.3472521",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icpp/LehrBDM0021",
+    "dblp_toc": "https://dblp.org/db/conf/icpp/icpp2021",
+    "booktitle": "ICPP",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "astronomy"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 地球宇宙科学": [
+          "astronomy"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3472456.3473517",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Automatic Code Generation and Optimization of Large-scale Stencil Computation on Many-core Processors.",
+    "authors": [
+      "Mingzhen Li 0001",
+      "Yi Liu 0013",
+      "Hailong Yang 0002",
+      "Yongmin Hu",
+      "Qingxiao Sun",
+      "Bangduo Chen",
+      "Xin You 0001",
+      "Xiaoyan Liu",
+      "Zhongzhi Luan",
+      "Depei Qian 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/230/3070-1",
+      "https://dblp.org/pid/97/4626-13",
+      "https://dblp.org/pid/94/8072-2",
+      "https://dblp.org/pid/245/8929",
+      "https://dblp.org/pid/233/8532",
+      "https://dblp.org/pid/286/9701",
+      "https://dblp.org/pid/159/9844-1",
+      "https://dblp.org/pid/55/2775",
+      "https://dblp.org/pid/26/2404",
+      "https://dblp.org/pid/08/4002"
+    ],
+    "abstract": "Stencil computation is an indispensable building block of many scientific applications and is widely used by the numerical solvers of partial differential equations (PDEs). Due to the complex computation patterns of different stencils and the various hardware targets (e.g., many-core processors), many domain-specific languages (DSLs) have been proposed to optimize stencil computation. However, existing stencil DSLs mostly focus on the performance optimizations on homogeneous many-core processors such as CPUs and GPUs, and fail to embrace emerging heterogeneous many-core processors such as Sunway. In addition, few of them can support expressing stencil with multiple time dependencies and optimizations from both spatial and temporal dimensions. Moreover, most stencil DSLs are unable to generate codes that can run efficiently in large scale, which limits their practical applicability. In this paper, we propose MSC, a new stencil DSL designed to express stencil computation in both spatial and temporal dimensions. It can generate high-performance stencil codes for large-scale execution on emerging many-core processors. Specially, we design several optimization primitives for improving parallelism and data locality, and a communication library for efficient halo exchange in large scale execution. The experiment results show that our MSC achieves better performance compared to the state-of-the-art stencil DSLs.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3472456.3473517",
+    "pages": "34:1-34:12",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3472456.3473517",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icpp/LiLYHSCYLLQ21",
+    "dblp_toc": "https://dblp.org/db/conf/icpp/icpp2021",
+    "booktitle": "ICPP",
+    "ai4s_hits": [
+      "partial differential",
+      "\\bpdes?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "partial differential equation"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "partial differential equation"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3472456.3473524",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "IMPECCABLE: Integrated Modeling PipelinE for COVID Cure by Assessing Better LEads.",
+    "authors": [
+      "Aymen Al Saadi",
+      "Dario Alfè",
+      "Yadu N. Babuji",
+      "Agastya Bhati",
+      "Ben Blaiszik",
+      "Alexander Brace",
+      "Thomas S. Brettin",
+      "Kyle Chard",
+      "Ryan Chard",
+      "Austin Clyde",
+      "Peter V. Coveney",
+      "Ian T. Foster",
+      "Tom Gibbs",
+      "Shantenu Jha",
+      "Kristopher Keipert",
+      "Dieter Kranzlmüller",
+      "Thorsten Kurth",
+      "Hyungro Lee",
+      "Zhuozhao Li",
+      "Heng Ma",
+      "Gerald Mathias",
+      "André Merzky",
+      "Alexander Partin",
+      "Arvind Ramanathan",
+      "Ashka Shah",
+      "Abraham C. Stern",
+      "Rick Stevens",
+      "Li Tan",
+      "Mikhail Titov",
+      "Anda Trifan",
+      "Aristeidis Tsaris",
+      "Matteo Turilli",
+      "Huub J. J. Van Dam",
+      "Shunzhou Wan",
+      "David Wifling",
+      "Junqi Yin"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/276/5775",
+      "https://dblp.org/pid/05/8066",
+      "https://dblp.org/pid/188/5920",
+      "https://dblp.org/pid/173/5459",
+      "https://dblp.org/pid/170/0318",
+      "https://dblp.org/pid/276/6183",
+      "https://dblp.org/pid/81/5091",
+      "https://dblp.org/pid/10/6661",
+      "https://dblp.org/pid/124/2122",
+      "https://dblp.org/pid/264/5043",
+      "https://dblp.org/pid/35/3081",
+      "https://dblp.org/pid/f/IanTFoster",
+      "https://dblp.org/pid/236/5876",
+      "https://dblp.org/pid/52/4407",
+      "https://dblp.org/pid/174/4169",
+      "https://dblp.org/pid/k/DieterKranzlmuller",
+      "https://dblp.org/pid/186/2843",
+      "https://dblp.org/pid/72/10786",
+      "https://dblp.org/pid/148/1926",
+      "https://dblp.org/pid/89/6664",
+      "https://dblp.org/pid/179/7974",
+      "https://dblp.org/pid/58/3981",
+      "https://dblp.org/pid/264/5042",
+      "https://dblp.org/pid/51/5675",
+      "https://dblp.org/pid/276/5363",
+      "https://dblp.org/pid/276/6184",
+      "https://dblp.org/pid/s/RickLStevens",
+      "https://dblp.org/pid/93/6375",
+      "https://dblp.org/pid/43/5083",
+      "https://dblp.org/pid/276/5283",
+      "https://dblp.org/pid/268/7796",
+      "https://dblp.org/pid/71/5627",
+      "https://dblp.org/pid/89/1323",
+      "https://dblp.org/pid/17/2563",
+      "https://dblp.org/pid/276/5282",
+      "https://dblp.org/pid/57/11273"
+    ],
+    "abstract": "The drug discovery process currently employed in the pharmaceutical industry typically requires about 10 years and $2–3 billion to deliver one new drug. This is both too expensive and too slow, especially in emergencies like the COVID-19 pandemic. In silico methodologies need to be improved both to select better lead compounds, so as to improve the efficiency of later stages in the drug discovery protocol, and to identify those lead compounds more quickly. No known methodological approach can deliver this combination of higher quality and speed. Here, we describe an Integrated Modeling PipEline for COVID Cure by Assessing Better LEads (IMPECCABLE) that employs multiple methodological innovations to overcome this fundamental limitation. We also describe the computational framework that we have developed to support these innovations at scale, and characterize the performance of this framework in terms of throughput, peak performance, and scientific results. We show that individual workflow components deliver 100 × to 1000 × improvement over traditional methods, and that the integration of methods, supported by scalable infrastructure, speeds up drug discovery by orders of magnitudes. IMPECCABLE has screened ∼ 1011 ligands and has been used to discover a promising drug candidate. These capabilities have been used by the US DOE National Virtual Biotechnology Laboratory and the EU Centre of Excellence in Computational Biomedicine.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3472456.3473524",
+    "pages": "40:1-40:12",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3472456.3473524",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icpp/SaadiABBBBBCCCC21",
+    "dblp_toc": "https://dblp.org/db/conf/icpp/icpp2021",
+    "booktitle": "ICPP",
+    "ai4s_hits": [
+      "drug discovery"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "药物发现"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "drug discovery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "drug discovery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3472456.3473509",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "ADA: An Application-Conscious Data Acquirer for Visual Molecular Dynamics.",
+    "authors": [
+      "Hanpei Wu",
+      "Tongliang Deng",
+      "Yanliang Zou",
+      "Shu Yin 0001",
+      "Si Chen 0009",
+      "Tao Xie 0004"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/303/3538",
+      "https://dblp.org/pid/250/0587",
+      "https://dblp.org/pid/250/0573",
+      "https://dblp.org/pid/88/7556-1",
+      "https://dblp.org/pid/93/5439-9",
+      "https://dblp.org/pid/x/TaoXie4"
+    ],
+    "abstract": "Visual molecular dynamics (VMD) has been widely used by numerous molecular dynamics (MD) applications to animate and analyze the trajectory of an MD simulation. One challenge faced by domain scientists, however, is how to filter out inactive data (i.e., data irrelevant to the subject) from the enormous output of an MD simulation. To solve it, we propose ADA (application-conscious data acquirer), a light-weight file system middleware that can perform an application-conscious data pre-processing. It provides host CPUs with only the data needed instead of an entire raw dataset. Next, we implement an ADA prototype, which is then integrated into three computing platforms: an SSD server, a nine-node OrangeFS storage cluster, and a fat-node server with 1 TB memory. Further, we evaluate ADA by running a computational biology application on the three platforms. Our experimental results show that compared to a traditional file system an ADA-assisted file system improves data processing turnaround time by up to 13.4x and reduces memory usage for data rendering by up to 2.5x. Besides, ADA allows the 1TB memory server to render more than 2x the VMD graphs while cutting energy consumption by 3x.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3472456.3473509",
+    "pages": "61:1-61:9",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3472456.3473509",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icpp/WuDZYCX21",
+    "dblp_toc": "https://dblp.org/db/conf/icpp/icpp2021",
+    "booktitle": "ICPP",
+    "ai4s_hits": [
+      "molecular dynamics",
+      "\\bmolecular\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "molecule",
+      "molecular dynamics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "molecule",
+          "molecular dynamics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458744.3474047",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "TurboBC: A Memory Efficient and Scalable GPU Based Betweenness Centrality Algorithm in the Language of Linear Algebra.",
+    "authors": [
+      "Oswaldo Artiles",
+      "Fahad Saeed"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/259/6652",
+      "https://dblp.org/pid/51/3307"
+    ],
+    "abstract": "Betweenness centrality (BC) is a shortest path centrality metric used to measure the influence of individual vertices or edges on huge graphs that are used for modeling and analysis of human brain, omics data, or social networks. The application of the BC algorithm to modern graphs must deal with the size of the graphs, as well with highly irregular data-access patterns. These challenges are particularly important when the BC algorithm is implemented on Graphics Processing Units (GPU), due to the limited global memory of these processors, as well as the decrease in performance due to the load unbalance resulting from processing irregular data structures. In this paper, we present the first GPU based linear-algebraic formulation and implementation of BC, called TurboBC, a set of memory efficient BC algorithms that exhibits good performance and high scalability on unweighted, undirected or directed sparse graphs of arbitrary structure. Our experiments demonstrate that our TurboBC algorithms obtain more than 18 GTEPs and an average speedup of 31.9x over the sequential version of the BC algorithm, and are on average 1.7x and 2.2x faster than the state-of-the-art algorithms implemented on the high performance, GPU-based, gunrock, and CPU-based, ligra libraries, respectively. These experiments also show that by minimizing their memory footprint, the TurboBC algorithms are able to compute the BC of relatively big graphs, for which the gunrock algorithms ran out of memory.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458744.3474047",
+    "pages": "10:1-10:10",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458744.3474047",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icppw/ArtilesS21",
+    "dblp_toc": "https://dblp.org/db/conf/icppw/icppw2021",
+    "booktitle": "ICPP Workshops",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458744.3474048",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "GPU Accelerated SL0 for Multidimensional Signals.",
+    "authors": [
+      "Gabriel George Baravdish",
+      "Jonas Unger",
+      "Ehsan Miandji"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/242/1061",
+      "https://dblp.org/pid/44/3986",
+      "https://dblp.org/pid/121/8813"
+    ],
+    "abstract": "In this paper, we propose a novel GPU-based method for highly parallel compressed sensing of n-dimensional (nD) signals based on the smoothed (SL0) algorithm. We demonstrate the efficiency of our approach by showing several examples of nD tensor reconstructions. Moreover, we also consider the traditional 1D compressed sensing, and compare the results. We show that the multidimensional SL0 algorithm is computationally superior compared to the 1D variant due to the small dictionary sizes per dimension. This allows us to fully utilize the GPU and perform massive batch-wise computations, which is not possible for the 1D compressed sensing using SL0. For our evaluations, we use light field and light field video data sets. We show that we gain more than an order of magnitude speedup for both one-dimensional as well as multidimensional data points compared to a parallel CPU implementation. Finally, we present a theoretical analysis of the SL0 algorithm for nD signals, which generalizes previous work for 1D signals.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458744.3474048",
+    "pages": "28:1-28:8",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458744.3474048",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icppw/BaravdishUM21",
+    "dblp_toc": "https://dblp.org/db/conf/icppw/icppw2021",
+    "booktitle": "ICPP Workshops",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "压缩感知"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "compressive sensing"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "compressive sensing"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458744.3474044",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Tangled: A Conventional Processor Integrating A Quantum-Inspired Coprocessor.",
+    "authors": [
+      "Henry G. Dietz"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/d/HenryGDietz"
+    ],
+    "abstract": "Quantum computers use quantum physics phenomena to create specialized hardware that can efficiently execute algorithms operating on entangled superposed data. That hardware must be attached to and controlled by a conventional host computer. However, it can be argued that the main benefit thus far has been from reformulating problems to make use of entangled superpositions rather than from use of exotic physics mechanisms to perform the computation – such reformulations often have produced more efficient algorithms for conventional computers. Parallel bit pattern computing does not simulate quantum computing, but provides a way to use non-quantum, bit-level, massively-parallel, SIMD hardware to efficiently execute a broad class of algorithms leveraging superposition and entanglement. Just as quantum hardware needs a conventional host, so to does parallel bit pattern hardware. Thus, the current work presents Tangled: a simple proof-of-concept conventional processor design incorporating a tightly-coupled interface to an integrated parallel bit pattern co-processor (Qat). The feasibility of this type of interface between conventional and quantum-inspired computation was investigated by construction of an instruction set, building complete Verilog designs for pipelined implementations, and by observing the effectiveness of the interface in executing simple quantum-inspired algorithms involving operations on entangled, superposed, values.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458744.3474044",
+    "pages": "8:1-8:10",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458744.3474044",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icppw/Dietz21",
+    "dblp_toc": "https://dblp.org/db/conf/icppw/icppw2021",
+    "booktitle": "ICPP Workshops",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "quantum computing"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "quantum computing"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458744.3474051",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Assessing Resource Provisioning and Allocation of Ensembles of In Situ Workflows.",
+    "authors": [
+      "Tu Mai Anh Do",
+      "Loïc Pottier",
+      "Rafael Ferreira da Silva",
+      "Silvina Caíno-Lores",
+      "Michela Taufer",
+      "Ewa Deelman"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/254/7741",
+      "https://dblp.org/pid/27/6364",
+      "https://dblp.org/pid/08/10040",
+      "https://dblp.org/pid/155/4941",
+      "https://dblp.org/pid/52/4034",
+      "https://dblp.org/pid/d/EwaDeelman"
+    ],
+    "abstract": "Scientific breakthroughs in biomolecular methods and improvements in hardware technology have shifted from a single long-running simulation to a large set of shorter simulations running simultaneously, called an ensemble. In an ensemble, each independent simulation is usually coupled with several analyses that apply identical or distinct algorithms on data produced by the corresponding simulation. Today, In situ methods are used to analyze large volumes of data generated by scientific simulations at runtime. This work studies the execution of ensemble-based simulations paired with In situ analyses using in-memory staging methods. Because simulations and analyses forming an ensemble typically run concurrently, deploying an ensemble requires efficient co-location-aware strategies, making sure the data flow between simulations and analyses that form an In situ workflow is efficient. Using an ensemble of molecular dynamics In situ workflows with multiple simulations and analyses, we first show that collecting traditional metrics such as makespan, instructions per cycle, memory usage, or cache miss ratio is not sufficient to characterize the complex behaviors of ensembles. Thus, we propose a method to evaluate the performance of ensembles of workflows that captures resource usage (efficiency), resource allocation, and component placement. Experimental results demonstrate that our proposed method can effectively capture the performance of different component placements in an ensemble. By evaluating different co-location scenarios, our performance indicator demonstrates improvements of up to four orders of magnitude when co-locating simulation and coupled analyses within a single computational host.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458744.3474051",
+    "pages": "38:1-38:10",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458744.3474051",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icppw/DoPSCTD21",
+    "dblp_toc": "https://dblp.org/db/conf/icppw/icppw2021",
+    "booktitle": "ICPP Workshops",
+    "ai4s_hits": [
+      "molecular dynamics",
+      "\\bmolecular\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "molecule",
+      "molecular dynamics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "molecule",
+          "molecular dynamics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458744.3473365",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Towards Faster Execution of Ensemble ML Bootstrap Based Techniques.",
+    "authors": [
+      "Vinay B. Gavirangaswamy",
+      "Ajay Gupta 0001",
+      "Vasilije Perovic",
+      "Hisham Saleh"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/23/10126",
+      "https://dblp.org/pid/g/AjayKGupta",
+      "https://dblp.org/pid/302/5084",
+      "https://dblp.org/pid/302/4772"
+    ],
+    "abstract": "Algorithms for ensemble methods (EM) based on bootstrap aggregation often perform copious amount of redundant computations (RC) thus limiting their practicality. Given this constraint, we propose a framework that views these algorithms as a collection of computational units (cu), a tightly coupled set of both mathematical operations and data. This view facilitates a reduction in RC (RRC), thereby allowing for faster execution plans. Inspired by the floor tiling approach in VLSI, we look to engineer solutions for RRC while possibly reconfiguring the underlying computing system's compiler technology stack. We start by showing that under the assumption that the computational system has unbounded but finite memory (i.e., the memory is large enough to hold all intermediate values) and that each cu has a uniform cost, our approach reduces to a well-studied directed bandwidth problem for the directed acyclic graphs (DAGs). Next, we consider a more realistic scenario where the computing system has limited memory and concurrent execution while still assuming a uniform cost. Using a new notion of (r,s) set cover of a DAG (nodes representing computational units and edges representing their interdependencies) we formulate the problem of reducing redundant computational steps in EM as a variation of a directed bandwidth problem. We show that the graph's minimum bandwidth is closely related to memory requirements for studying RRC. Finally, our preliminary experimental results are supportive of the proposed approach for RRC and promising that it can be applied to a broader set of algorithms in decision sciences.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458744.3473365",
+    "pages": "26:1-26:8",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458744.3473365",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icppw/GavirangaswamyG21",
+    "dblp_toc": "https://dblp.org/db/conf/icppw/icppw2021",
+    "booktitle": "ICPP Workshops",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "electronic design automation"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "electronic design automation"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458744.3473352",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Support Convolution of CNN with Compression Sparse Matrix Multiplication Flow in TVM.",
+    "authors": [
+      "Hui-Hsin Liao",
+      "Chao-Lin Lee",
+      "Jenq-Kuen Lee",
+      "Wei-Chih Lai",
+      "Ming-Yu Hung",
+      "Chung-Wen Huang"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/275/2384",
+      "https://dblp.org/pid/202/9983",
+      "https://dblp.org/pid/42/3701",
+      "https://dblp.org/pid/20/9256",
+      "https://dblp.org/pid/99/4781",
+      "https://dblp.org/pid/34/2546"
+    ],
+    "abstract": "Recently, machine learning has been widely adopted in various scenarios, especially in edge devices. These edge devices, such as smartphones or IoT devices, are usually powered by limited batteries. Therefore, how to increase performance and achieve power savings become one of the critical issues during the development of deep learning frameworks. In the research efforts, there are numerous optimizations or methodologies developed to aim at improving CNN performance. In this paper, we focus on the convolution layer in CNN, which is one of the most computationally demanding operators in neural networks. Therefore, improving the convolution will contribute significantly to the entire model. We find the opportunities of sparse convolution, in which the certain matrices are with high sparsity. We proposed a flow in TVM, which provides a sparse convolution flow with weight pruning. In our flow, we maximize the sparsity by pruning certain weight and pertaining the model. With our proposed flow, TVM model runtime could achieve 11.42x speedup on average with ImageNet based models compared to the original flow.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458744.3473352",
+    "pages": "17:1-17:7",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458744.3473352",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icppw/LiaoLLLHH21",
+    "dblp_toc": "https://dblp.org/db/conf/icppw/icppw2021",
+    "booktitle": "ICPP Workshops",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "卷积神经网络",
+      "机器学习",
+      "深度学习"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "battery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "battery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458744.3473346",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Analysis on Nursing Care Activity Related Stress Level for Reduction of Caregiving Workload.",
+    "authors": [
+      "Atsushi Miyaji",
+      "Tomokazu Matsui",
+      "Zhihua Zhang 0002",
+      "Hyuckjin Choi",
+      "Manato Fujimoto",
+      "Keiichi Yasumoto"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/302/5059",
+      "https://dblp.org/pid/272/2152",
+      "https://dblp.org/pid/52/5331-2",
+      "https://dblp.org/pid/215/3004",
+      "https://dblp.org/pid/28/8967",
+      "https://dblp.org/pid/66/2255"
+    ],
+    "abstract": "In Japan, the demand for nursing homes is increasing due to the rapid aging of the population, while the shortage of caregivers has become a serious problem. This problem has been recognized as a social issue because it leads to an increase in the workload per caregiver. In response, we have been developing a platform that can easily collect nursing care activities in an effort to reduce the workload. In the process, we thought that the mental state (i.e., stress) of caregivers, which changes due to their care activities, might dramatically affect their work efficiency. The objective of this study is to obtain new knowledge for reducing the workload of caregivers by visualizing and analyzing his/her stress. In this paper, we ask caregivers to wear a heart-rate sensor, and measure objective stress indicators such as R-R interval (RRI) and low frequency (LF) /high frequency (HF) ratio obtained from each sensor, as well as subjective stress indicators obtained from questionnaires administered “before work,” “during lunch breaks,” and “after work.” To be specific, we analyzed and visualized the changes in stress associated with care activities based on psychological indicators of caregivers collected in an actual nursing home. As a result, we found that tended to increase during certain care activities and there were some relationships between those activities and stress indicators.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458744.3473346",
+    "pages": "4:1-4:8",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458744.3473346",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icppw/MiyajiMZCFY21",
+    "dblp_toc": "https://dblp.org/db/conf/icppw/icppw2021",
+    "booktitle": "ICPP Workshops",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "psychology"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "psychology"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458744.3474039",
+    "venue": "icpp",
+    "year": 2021,
+    "track": "unverified",
+    "title": "An Intelligent Parallel Distributed Streaming Framework for near Real-time Science Sensors and High-Resolution Medical Images.",
+    "authors": [
+      "Samit Shivadekar",
+      "Jayalakshmi Mangalagiri",
+      "Phuong Nguyen",
+      "David Chapman 0001",
+      "Milton Halem",
+      "Rahul Gite"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/285/8766",
+      "https://dblp.org/pid/275/2892",
+      "https://dblp.org/pid/79/986",
+      "https://dblp.org/pid/00/641-1",
+      "https://dblp.org/pid/53/1498",
+      "https://dblp.org/pid/302/5085"
+    ],
+    "abstract": "Our goals are to address challenges such as latency, scalability, throughput and heterogeneous data sources of streaming analytics and deep learning pipelines in science sensors and medical imaging applications. We present a prototype Intelligent Parallel Distributed Streaming Framework (IPDSF) that is capable of distributed streaming processing as well as performing distributed deep training in batch mode. IPDSF is designed to run streaming Artificial Intelligent (AI) analytic tasks using data parallelism including partitions of multiple streams of short time sensing data and high-resolution 3D medical images, and fine grain tasks distribution. We will show the implementation of IPDSF for two real world applications, (i) an Air Quality Index based on near real time streaming of aerosol Lidar backscatter and (ii) data generation of Covid-19 Computing Tomography (CT) scans using deep learning. We evaluate the latency, throughput, scalability, and quantitative evaluation of training and prediction compared against a baseline single instance. As the results, IPDSF scales to process thousands of streaming science sensors in parallel for Air Quality Index application. IPDSF uses novel 3D conditional Generative Adversarial Network (cGAN) training using parallel distributed Graphic Processing Units (GPU) nodes to generate realistic 3D high resolution Computed Tomography scans of Covid-19 patient lungs. We will show that IPDSF can reduce cGAN training time linearly with the number of GPUs.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458744.3474039",
+    "pages": "7:1-7:9",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458744.3474039",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Parallel Processing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/icppw/ShivadekarMNCHG21",
+    "dblp_toc": "https://dblp.org/db/conf/icppw/icppw2021",
+    "booktitle": "ICPP Workshops",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "生成对抗网络",
+      "深度学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "biomedical imaging",
+      "generative adversarial network"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "biomedical imaging"
+        ]
+      },
+      "method_evidence": [
+        "generative adversarial network"
+      ]
+    }
+  }
+]

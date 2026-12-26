@@ -1,0 +1,1066 @@
+[
+  {
+    "id": "10.1109/isca52012.2021.00038",
+    "venue": "isca",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Accelerated Seeding for Genome Sequence Alignment with Enumerated Radix Trees.",
+    "authors": [
+      "Arun Subramaniyan 0001",
+      "Jack Wadden",
+      "Kush Goliya",
+      "Nathan Ozog",
+      "Xiao Wu 0002",
+      "Satish Narayanasamy",
+      "David T. Blaauw",
+      "Reetuparna Das"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/168/1018",
+      "https://dblp.org/pid/148/9820",
+      "https://dblp.org/pid/278/6046",
+      "https://dblp.org/pid/129/6745",
+      "https://dblp.org/pid/73/6038-2",
+      "https://dblp.org/pid/27/3820",
+      "https://dblp.org/pid/b/DBlaauw",
+      "https://dblp.org/pid/41/1231"
+    ],
+    "abstract": "Read alignment is a time-consuming step in genome sequencing analysis. The most widely used software for read alignment, BWA-MEM, and the recently published faster version BWA-MEM2 are based on the seed-and-extend paradigm for read alignment. The seeding step of read alignment is a major bottleneck contributing ~40% to the overall execution time of BWA-MEM2 when aligning whole human genome reads from the Platinum Genomes dataset. This is because both BWA-MEM and BWA-MEM2 use a compressed index structure called the FMD-Index, which results in high bandwidth requirements, primarily due to its character-by-character processing of reads. For instance, to seed each read (101 DNA base-pairs stored in 37.8 bytes), the FMD-Index solution in BWA-MEM2 requires ~68.5 KB of index data. We propose a novel indexing data structure named Enumerated Radix Tree (ERT) and design a custom seeding accelerator based on it. ERT improves bandwidth efficiency of BWA-MEM2 by 4.5× while guaranteeing 100% identical output to the original software, and still fitting in 64 GB DRAM. Overall, the proposed seeding accelerator implemented on AWS F1 FPGA (f1.4xlarge) improves seeding throughput of BWA-MEM2 by 3.3×. When combined with seed-extension accelerators, we observe a 2.1× improvement in overall read alignment throughput over BWA-MEM2. The software implementation of ERT is integrated into BWA-MEM2 (ert branch: https://github.com/bwa-mem2/bwa-mem2/tree/ert) and is open sourced for the benefit of the research community.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca52012.2021.00038",
+    "pages": "388-401",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA52012.2021.00038",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/0001WGO0NBD21",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2021",
+    "booktitle": "ISCA",
+    "ai4s_hits": [
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "DNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "DNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca52012.2021.00085",
+    "venue": "isca",
+    "year": 2021,
+    "track": "unverified",
+    "title": "SARA: Scaling a Reconfigurable Dataflow Accelerator.",
+    "authors": [
+      "Yaqi Zhang 0001",
+      "Nathan Zhang",
+      "Tian Zhao 0001",
+      "Matt Vilim",
+      "Muhammad Shahbaz 0001",
+      "Kunle Olukotun"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/76/10181-1",
+      "https://dblp.org/pid/202/6677",
+      "https://dblp.org/pid/56/3690-1",
+      "https://dblp.org/pid/180/3700",
+      "https://dblp.org/pid/73/6941-1",
+      "https://dblp.org/pid/o/KunleOlukotun"
+    ],
+    "abstract": "The need for speed in modern data-intensive work-loads and the rise of \"dark silicon\" in the semiconductor industry are pushing for larger, faster, and more energy and area-efficient architectures, such as Reconfigurable Dataflow Accelerators (RDAs). Nevertheless, challenges remain in developing mechanisms to effectively utilize the compute power of these large-scale RDAs. To address these challenges, we present SARA, a compiler that employs a novel mapping strategy to efficiently utilize large-scale RDAs. Starting from a single-threaded imperative abstraction, SARA spatially maps a program onto RDA's distributed resources, exploiting dataflow parallelism within and across hyperblocks to saturate the compute throughput of an RDA. SARA introduces (a) compiler-managed memory consistency (CMMC), a control paradigm that hierarchically pipelines a nested and data-dependent control-flow graph onto a dataflow architecture, and (b) a compilation flow that decomposes the program graph across distributed heterogeneous resources to hide low-level RDA constraints from programmers. Our evaluation shows that SARA achieves close to perfect performance scaling on a recently proposed RDA—Plasticine. Over a mix of deep-learning, graph-processing, and streaming applications, SARA achieves a 1.9× geo-mean speedup over a Tesla V100 GPU using only 12% of the silicon area.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca52012.2021.00085",
+    "pages": "1041-1054",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA52012.2021.00085",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/0001Z0V0O21",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2021",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "circuit design"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "circuit design"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca52012.2021.00041",
+    "venue": "isca",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Taming the Zoo: The Unified GraphIt Compiler Framework for Novel Architectures.",
+    "authors": [
+      "Ajay Brahmakshatriya",
+      "Emily Furst",
+      "Victor A. Ying",
+      "Claire Hsu",
+      "Changwan Hong",
+      "Max Ruttenberg",
+      "Yunming Zhang",
+      "Dai Cheol Jung",
+      "Dustin Richmond",
+      "Michael B. Taylor",
+      "Julian Shun",
+      "Mark Oskin",
+      "Daniel Sánchez 0003",
+      "Saman P. Amarasinghe"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/194/7051",
+      "https://dblp.org/pid/178/8919",
+      "https://dblp.org/pid/201/4856",
+      "https://dblp.org/pid/298/8881",
+      "https://dblp.org/pid/176/9177",
+      "https://dblp.org/pid/194/3678",
+      "https://dblp.org/pid/136/1072",
+      "https://dblp.org/pid/271/3238",
+      "https://dblp.org/pid/136/3850",
+      "https://dblp.org/pid/09/3568",
+      "https://dblp.org/pid/82/9876",
+      "https://dblp.org/pid/o/MarkOskin",
+      "https://dblp.org/pid/67/2030-3",
+      "https://dblp.org/pid/a/SPAmarasinghe"
+    ],
+    "abstract": "We live in a new Cambrian Explosion of hardware devices. The end of conventional processor scaling has driven research and industry practice to explore a new generation of approaches. The old DNA of architecture design, including vectors, threads, shared or private memories, coherence or message passing, dataflow or von Neumann execution, are hybridized together in new and exciting ways. Each new architecture exposes a unique hardware-level API. Performance and energy efficiency are critically dependent on how well programs can use these APIs. One approach is to implement custom libraries for each new hardware architecture and application domain. A more scalable approach is to utilize a portable compiler infrastructure tailored to the application domain that makes it easy to generate efficient code for a diverse set of architectures with minimal porting effort. We propose the Unified GraphIt Compiler framework (UGC), which does exactly this for graph applications. UGC achieves portability with reasonable effort by decoupling the architecture-independent algorithm from the architecture-specific schedules and backends. We introduce a new domain-specific intermediate representation, GraphIR, that is key to this decoupling. GraphIR encodes high-level algorithm and optimization information needed for hardware-specific code generation, making it easy to develop different backends (GraphVMs) for diverse architectures, including CPUs, GPUs, and next-generation hardware such as Swarm and the HammerBlade manycore. We also build scheduling language extensions that make it easy to expose optimization decisions like load balancing strategies, blocking for locality, and other data structure choices. We evaluate UGC on five algorithms and 10 input graphs on these 4 distinct architectures and show that UGC enables implementing optimizations that can provide up to 53× speedup over programmer-generated straightforward implementations.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca52012.2021.00041",
+    "pages": "429-442",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA52012.2021.00041",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/Brahmakshatriya21",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2021",
+    "booktitle": "ISCA",
+    "ai4s_hits": [
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "DNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "DNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca52012.2021.00052",
+    "venue": "isca",
+    "year": 2021,
+    "track": "unverified",
+    "title": "FlexMiner: A Pattern-Aware Accelerator for Graph Pattern Mining.",
+    "authors": [
+      "Xuhao Chen 0001",
+      "Tianhao Huang",
+      "Shuotao Xu",
+      "Thomas Bourgeat",
+      "Chanwoo Chung",
+      "Arvind 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/16/11211-1",
+      "https://dblp.org/pid/194/3908",
+      "https://dblp.org/pid/162/9967",
+      "https://dblp.org/pid/145/1652",
+      "https://dblp.org/pid/175/4685",
+      "https://dblp.org/pid/a/Arvind"
+    ],
+    "abstract": "Graph pattern mining (GPM) is a class of algorithms widely used in many real-world applications in bio-medicine, e-commerce, security, social sciences, etc. GPM is a computationally intensive problem with an enormous amount of coarse-grain parallelism and therefore, attractive for hardware acceleration. Unfortunately, existing GPM accelerators have not used the best known algorithms and optimizations, and thus offer questionable benefits over software implementations. We present FlexMiner, a software/hardware co-designed GPM accelerator that improves the efficiency without compromising the generality or productivity of state-of-the-art software GPM frameworks. FlexMiner exploits massive amount of coarse-grain parallelism in GPM by deploying a large number of specialized processing elements. For efficient searches, the FlexMiner hardware accepts pattern-specific execution plans, which are generated automatically by the FlexMiner compiler from the given pattern(s). To avoid repetitive computation on neighborhood connectivity, we provide dedicated on-chip storage to memoize reusable connectivity information in a connectivity map (c-map ) which is implemented with low-cost yet high-throughput hardware. The on-chip memories in FlexMiner are managed dynamically using heuristics derived by the compiler, and thus are fully utilized. We have evaluated FlexMiner with 4 GPM applications on a wide range of real-world graphs. Our cycle-accurate simulation shows that FlexMiner with 64 PEs achieves 10.6× speedup on average over the state-of-the-art software system executing 20 threads on a 10-core Intel CPU.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca52012.2021.00052",
+    "pages": "581-594",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA52012.2021.00052",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/ChenHXBCA21",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2021",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "social science"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "social science"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca52012.2021.00084",
+    "venue": "isca",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Snafu: An Ultra-Low-Power, Energy-Minimal CGRA-Generation Framework and Architecture.",
+    "authors": [
+      "Graham Gobieski",
+      "Ahmet Oguz Atli",
+      "Kenneth Mai",
+      "Brandon Lucia",
+      "Nathan Beckmann"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/189/0026",
+      "https://dblp.org/pid/259/3560",
+      "https://dblp.org/pid/20/513",
+      "https://dblp.org/pid/18/6801",
+      "https://dblp.org/pid/42/7272"
+    ],
+    "abstract": "Ultra-low-power (ULP) devices are becoming pervasive, enabling many emerging sensing applications. Energy-efficiency is paramount in these applications, as efficiency determines device lifetime in battery-powered deployments and performance in energy-harvesting deployments. Unfortunately, existing designs fall short because ASICs’ upfront costs are too high and prior ULP architectures are too inefficient or inflexible. We present Snafu, the first framework to flexibly generate ULP coarse-grain reconfigurable arrays (CGRAs). Snafu provides a standard interface for processing elements (PE), making it easy to integrate new types of PEs for new applications. Unlike prior high-performance, high-power CGRAs, Snafu is designed from the ground up to minimize energy consumption while maximizing flexibility. Snafu saves energy by configuring PEs and routers for a single operation to minimize switching activity; by minimizing buffering within the fabric; by implementing a statically routed, bufferless, multi-hop network; and by executing operations in-order to avoid expensive tag-token matching. We further present Snafu-Arch, a complete ULP system that integrates an instantiation of the Snafu fabric alongside a scalar RISC-V core and memory. We implement Snafu in RTL and evaluate it on an industrial sub-28 nm FinFET process across a suite of common sensing benchmarks. Snafu-Arch operates at <1 mW, orders-of-magnitude less power than most prior CGRAs. Snafu-Arch uses 41% less energy and runs 4.4× faster than the prior state-of-the-art general-purpose ULP architecture. Moreover, we conduct three comprehensive case-studies to quantify the cost of programmability in Snafu. We find that Snafu-Arch is close to ASIC designs built in the same technology, using just 2.6× more energy on average.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca52012.2021.00084",
+    "pages": "1027-1040",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA52012.2021.00084",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/GobieskiAMLB21",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2021",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "battery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "battery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca52012.2021.00071",
+    "venue": "isca",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Designing Calibration and Expressivity-Efficient Instruction Sets for Quantum Computing.",
+    "authors": [
+      "Lingling Lao",
+      "Prakash Murali",
+      "Margaret Martonosi",
+      "Dan E. Browne"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/180/8171",
+      "https://dblp.org/pid/165/5180",
+      "https://dblp.org/pid/m/MargaretMartonosi",
+      "https://dblp.org/pid/88/8412"
+    ],
+    "abstract": "Near-term quantum computing (QC) systems have limited qubit counts, high gate (instruction) error rates, and typically support a minimal instruction set having one type of two-qubit gate (2Q). To reduce program instruction counts and improve application expressivity, vendors have proposed, and shown proof-of-concept demonstrations of richer instruction sets such as XY gates (Rigetti) and fSim gates (Google). These instruction sets comprise of families of 2Q gate types parameterized by continuous qubit rotation angles. That is, it allows a large set of different physical operations to be realized on the qubits, based on the input angles. However, having such a large number of gate types is problematic because each gate type has to be calibrated periodically, across the full system, to obtain high fidelity implementations. This results in substantial recurring calibration overheads even on current systems which use only a few gate types. Our work aims to navigate this tradeoff between application expressivity and calibration overhead, and identify what instructions vendors should implement to get the best expressivity with acceptable calibration time. Studying this tradeoff is challenging because of the diversity in QC application requirements, the need to optimize applications for widely different hardware gate types and noise variations across gate types. Therefore, our work develops NuOp, a flexible compilation pass based on numerical optimization, to efficiently decompose application operations into arbitrary hardware gate types. Using NuOp and four important quantum applications, we study the instruction set proposals of Rigetti and Google, with realistic noise simulations and a calibration model. Our experiments show that implementing 4-8 types of 2Q gates is sufficient to attain nearly the same expressivity as a full continuous gate family, while reducing the calibration overhead by two orders of magnitude. With several vendors proposing rich gate families as means to higher fidelity, our work has potential to provide valuable instruction set design guidance for near-term QC systems.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca52012.2021.00071",
+    "pages": "846-859",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA52012.2021.00071",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/LaoMMB21",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2021",
+    "booktitle": "ISCA",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "quantum computing"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "quantum computing"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca52012.2021.00070",
+    "venue": "isca",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Software-Hardware Co-Optimization for Computational Chemistry on Superconducting Quantum Processors.",
+    "authors": [
+      "Gushu Li",
+      "Yunong Shi",
+      "Ali Javadi-Abhari"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/163/3591",
+      "https://dblp.org/pid/236/5902",
+      "https://dblp.org/pid/146/9595"
+    ],
+    "abstract": "Computational chemistry is the leading application to demonstrate the advantage of quantum computing in the near term. However, large-scale simulation of chemical systems on quantum computers is currently hindered due to a mismatch between the computational resource needs of the program and those available in today’s technology. In this paper we argue that significant new optimizations can be discovered by co-designing the application, compiler, and hardware. We show that multiple optimization objectives can be coordinated through the key abstraction layer of Pauli strings, which are the basic building blocks of computational chemistry programs. In particular, we leverage Pauli strings to identify critical program components that can be used to compress program size with minimal loss of accuracy. We also leverage the structure of Pauli string simulation circuits to tailor a novel hardware architecture and compiler, leading to significant execution overhead reduction by up to 99%. While exploiting the high-level domain knowledge reveals significant optimization opportunities, our hardware/software framework is not tied to a particular program instance and can accommodate the full family of computational chemistry problems with such structure. We believe the co-design lessons of this study can be extended to other domains and hardware technologies to hasten the onset of quantum advantage.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca52012.2021.00070",
+    "pages": "832-845",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA52012.2021.00070",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/LiSJ21",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2021",
+    "booktitle": "ISCA",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 物质科学",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "superconductors",
+      "quantum computing"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "superconductors"
+        ],
+        "AI for 信息科学": [
+          "quantum computing"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca52012.2021.00014",
+    "venue": "isca",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Pioneering Chiplet Technology and Design for the AMD EPYC™ and Ryzen™ Processor Families : Industrial Product.",
+    "authors": [
+      "Samuel Naffziger",
+      "Noah Beck",
+      "Thomas Burd",
+      "Kevin Lepak",
+      "Gabriel H. Loh",
+      "Mahesh Subramony",
+      "Sean White"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/68/10253",
+      "https://dblp.org/pid/58/4308",
+      "https://dblp.org/pid/20/9612",
+      "https://dblp.org/pid/38/7998",
+      "https://dblp.org/pid/03/2782",
+      "https://dblp.org/pid/251/2525",
+      "https://dblp.org/pid/08/6508"
+    ],
+    "abstract": "For decades, Moore’s Law has delivered the ability to integrate an exponentially increasing number of devices in the same silicon area at a roughly constant cost. This has enabled tremendous levels of integration, where the capabilities of computer systems that previously occupied entire rooms can now fit on a single integrated circuit. In recent times, the steady drum beat of Moore’s Law has started to slow down. Whereas device density historically doubled every 18-24 months, the rate of recent silicon process advancements has declined. While improvements in device scaling continue, albeit at a reduced pace, the industry is simultaneously observing increases in manufacturing costs. In response, the industry is now seeing a trend toward reversing direction on the traditional march toward more integration. Instead, multiple industry and academic groups are advocating that systems on chips (SoCs) be \"disintegrated\" into multiple smaller \"chiplets.\" This paper details the technology challenges that motivated AMD to use chiplets, the technical solutions we developed for our products, and how we expanded the use of chiplets from individual processors to multiple product families.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca52012.2021.00014",
+    "pages": "57-70",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA52012.2021.00014",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/NaffzigerBBLLSW21",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2021",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "circuit design"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "circuit design"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca52012.2021.00072",
+    "venue": "isca",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Albireo: Energy-Efficient Acceleration of Convolutional Neural Networks via Silicon Photonics.",
+    "authors": [
+      "Kyle Shiflett",
+      "Avinash Karanth",
+      "Razvan C. Bunescu",
+      "Ahmed Louri"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/263/7711",
+      "https://dblp.org/pid/59/6384",
+      "https://dblp.org/pid/11/936",
+      "https://dblp.org/pid/17/5827"
+    ],
+    "abstract": "With the end of Dennard scaling, highly-parallel and specialized hardware accelerators have been proposed to improve the throughput and energy-efficiency of deep neural network (DNN) models for various applications. However, collective data movement primitives such as multicast and broadcast that are required for multiply-and-accumulate (MAC) computation in DNN models are expensive, and require excessive energy and latency when implemented with electrical networks. This consequently limits the scalability and performance of electronic hardware accelerators. Emerging technology such as silicon photonics can inherently provide efficient implementation of multicast and broadcast operations, making photonics more amenable to exploit parallelism within DNN models. Moreover, when coupled with other unique features such as low energy consumption, high channel capacity with wavelength-division multiplexing (WDM), and high speed, silicon photonics could potentially provide a viable technology for scaling DNN acceleration. In this paper, we propose Albireo, an analog photonic architecture for scaling DNN acceleration. By characterizing photonic devices such as microring resonators (MRRs) and Mach-Zehnder modulators (MZM) using photonic simulators, we develop realistic device models and outline their capability for system level acceleration. Using the device models, we develop an efficient broadcast combined with multicast data distribution by leveraging parameter sharing through unique WDM dot product processing. We evaluate the energy and throughput performance of Albireo on DNN models such as ResNet18, MobileNet and VGG16. When compared to cur-rent state-of-the-art electronic accelerators, Albireo increases throughput by 110 X, and improves energy-delay product (EDP) by an average of 74 X with current photonic devices. Furthermore, by considering moderate and aggressive photonic scaling, the proposed Albireo design shows that EDP can be reduced by at least 229 X.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca52012.2021.00072",
+    "pages": "860-873",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA52012.2021.00072",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/ShiflettKBL21",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2021",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "神经网络",
+      "深度神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "circuit design"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "circuit design"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca52012.2021.00057",
+    "venue": "isca",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Superconducting Computing with Alternating Logic Elements.",
+    "authors": [
+      "Georgios Tzimpragos",
+      "Jennifer Volk",
+      "Alex Wynn",
+      "James E. Smith 0001",
+      "Timothy Sherwood"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/136/3888",
+      "https://dblp.org/pid/260/5616",
+      "https://dblp.org/pid/298/8743",
+      "https://dblp.org/pid/17/1987-1",
+      "https://dblp.org/pid/23/3778"
+    ],
+    "abstract": "Although superconducting single flux quantum (SFQ) technologies offer the potential for low-latency operation with energy dissipation of the order of attojoules per gate, their inherently pulse-driven nature and stateful cells have led to designs in which every logic gate is clocked. This means that clocked buffers must be added to equalize logic path lengths, and every gate becomes a pipeline stage. We propose a different approach, where gates are clock-free and synchronous designs have a conventional look-and-feel. Despite being clock-free, however, the gates are state machines by nature. To properly manage these state machines, the logical clock cycle is composed of two synchronous alternating phases: the first of which implements the desired function, and the second of which returns the state machines to the ground state. Moreover, to address the challenges associated with the asynchronous implementation of Boolean NOT operations in pulse-based systems, values are represented as unordered binary codes – in particular, dual-rail codes. With unordered codes, AND and OR operations are functionally complete. We demonstrate that our new approach, xSFQ, with its dual-rail construction and alternating clock phases, along with \"double-pumped\" logical latches and a timing optimization through latch decomposition, is capable of implementing arbitrary digital designs without gate-level pipelining and the overheads that come with it. We evaluate energy-delay trade-offs enabled by this approach through a mix of detailed analog circuit modeling, pulse-level discrete-event simulation, and high-level pipeline efficiency analysis. The resulting systems are shown to deliver energy-delay product (EDP) gains over conventional SFQ even with pipeline hazard ratios (HR) below 1%. For hazard ratios equal to 15% and 20% and a design resembling a RISC-V RV32I core (excluding the cost of interlock logic), xSFQ achieves 22x and 31x EDP savings, respectively.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca52012.2021.00057",
+    "pages": "651-664",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA52012.2021.00057",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/TzimpragosVWSS21",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2021",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "superconductors"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "superconductors"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca52012.2021.00058",
+    "venue": "isca",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Failure Sentinels: Ubiquitous Just-in-time Intermittent Computation via Low-cost Hardware Support for Voltage Monitoring.",
+    "authors": [
+      "Harrison Williams",
+      "Michael Moukarzel",
+      "Matthew Hicks"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/260/5883",
+      "https://dblp.org/pid/212/9448",
+      "https://dblp.org/pid/09/2334"
+    ],
+    "abstract": "Energy harvesting systems support the deployment of low-power microcontrollers untethered by constant power sources or batteries, enabling long-lived deployments in a variety of applications previously limited by power or size constraints. However, the limitations of harvested energy mean that even the lowest-power microcontrollers operate intermittently—waiting for the harvester to slowly charge a buffer capacitor and rapidly discharging the capacitor to support a brief burst of computation. The challenges of the intermittent operation brought on by harvested energy drive a variety of hardware and software techniques that first enabled long-running computation, then focused on improving performance. Many of the most promising systems demand dynamic updates of available energy to inform checkpointing and mode decisions. Unfortunately, existing energy monitoring solutions based on analog circuits (e.g., analog-to-digital converters) are ill-matched for the task because their signal processing focus sacrifices power efficiency for increased performance—performance not required by current or future intermittent computation systems. This results in existing solutions consuming as much energy as the microcontroller, stealing energy from useful computation. To create a low-power energy monitoring solution that provides just enough performance for intermittent computation use cases, we design and implement Failure Sentinels, an on-chip, fully-digital energy monitor. Failure Sentinels leverages the predictable propagation delay response of digital logic gates to supply voltage fluctuations to measure available energy. Our design space exploration shows that Failure Sentinels provides 30–50mV of resolution at sample rates up to 10kHz, while consuming less than 2µA of current. Experiments show that Failure Sentinels increases the energy available for software computation by up to 77%, compared to current solutions. We also implement a RISC-V-based FPGA prototype that validates our design space exploration and shows the overheads of incorporating Failure Sentinels into a system-on-chip.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca52012.2021.00058",
+    "pages": "665-678",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA52012.2021.00058",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/WilliamsMH21",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2021",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "battery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "battery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca52012.2021.00028",
+    "venue": "isca",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Sieve: Scalable In-situ DRAM-based Accelerator Designs for Massively Parallel k-mer Matching.",
+    "authors": [
+      "Lingxi Wu",
+      "Rasool Sharifi",
+      "Marzieh Lenjani",
+      "Kevin Skadron",
+      "Ashish Venkat"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/27/10406",
+      "https://dblp.org/pid/202/8434",
+      "https://dblp.org/pid/145/5396",
+      "https://dblp.org/pid/s/KevinSkadron",
+      "https://dblp.org/pid/76/11029"
+    ],
+    "abstract": "The rapid influx of biosequence data, coupled with the stagnation of the processing power of modern computing systems, highlights the critical need for exploring high-performance accelerators that can meet the ever-increasing throughput demands of modern bioinformatics applications. This work argues that processing in memory (PIM) is an effective solution to enhance the performance of k-mer matching, a critical bottleneck stage in standard bioinformatics pipelines, that is characterized by random access patterns and low computational intensity. This work proposes three DRAM-based in-situ k-mer matching accelerator designs (one optimized for area, one optimized for throughput, and one that strikes a balance between hardware cost and performance), dubbed Sieve, that leverage a novel data mapping scheme to allow for simultaneous comparisons of millions of DNA base pairs, lightweight matching circuitry for fast pattern matching, and an early termination mechanism that prunes unnecessary DRAM row activation to reduce latency and save energy. Evaluation of Sieve using state-of-the-art workloads with real-world datasets shows that the most aggressive design provides an average of 326x/32x speedup and 74X/48x energy savings over multi-core-CPU/GPU baselines for k-mer matching.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca52012.2021.00028",
+    "pages": "251-264",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA52012.2021.00028",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/WuSLSV21",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2021",
+    "booktitle": "ISCA",
+    "ai4s_hits": [
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "DNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "DNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca52012.2021.00061",
+    "venue": "isca",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Cambricon-Q: A Hybrid Architecture for Efficient Training.",
+    "authors": [
+      "Yongwei Zhao 0001",
+      "Chang Liu 0021",
+      "Zidong Du",
+      "Qi Guo 0001",
+      "Xing Hu 0001",
+      "Yimin Zhuang",
+      "Zhenxing Zhang",
+      "Xinkai Song",
+      "Wei Li 0008",
+      "Xishan Zhang",
+      "Ling Li 0001",
+      "Zhiwei Xu 0002",
+      "Tianshi Chen 0002"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/10/8015-1",
+      "https://dblp.org/pid/52/5716-21",
+      "https://dblp.org/pid/44/11216",
+      "https://dblp.org/pid/67/398-1",
+      "https://dblp.org/pid/49/10052-1",
+      "https://dblp.org/pid/246/8906",
+      "https://dblp.org/pid/47/197",
+      "https://dblp.org/pid/221/6104",
+      "https://dblp.org/pid/64/6025-8",
+      "https://dblp.org/pid/133/6391",
+      "https://dblp.org/pid/92/5001-1",
+      "https://dblp.org/pid/262/0620-2",
+      "https://dblp.org/pid/60/419-2"
+    ],
+    "abstract": "Deep neural network (DNN) training is notoriously time-consuming, and quantization is promising to improve the training efficiency with reduced bandwidth/storage requirements and computation costs. However, state-of-the-art quantized algorithms with negligible training accuracy loss, which require on-the-fly statistic-based quantization over a great amount of data (e.g., neurons and weights) and high-precision weight update, cannot be effectively deployed on existing DNN accelerators. To address this problem, we propose the first customized architecture for efficient quantized training with negligible accuracy loss, which is named as Cambricon-Q. Cambricon-Q features a hybrid architecture consisting of an ASIC acceleration core and a near-data-processing (NDP) engine. The acceleration core mainly targets at improving the efficiency of statistic-based quantization with specialized computing units for both statistical analysis (e.g., determining maximum) and data reformating, while the NDP engine avoids transferring the high-precision weights from the off-chip memory to the acceleration core. Experimental results show that on the evaluated benchmarks, Cambricon-Q improves the energy efficiency of DNN training by 6.41× and 1.62×, performance by 4.20× and 1.70× compared to GPU and TPU, respectively, with only ⩽ 0.4% accuracy degradation compared with full precision training.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca52012.2021.00061",
+    "pages": "706-719",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA52012.2021.00061",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/ZhaoLD00ZZSLZLX21",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2021",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "神经网络",
+      "深度神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca52012.2021.00076",
+    "venue": "isca",
+    "year": 2021,
+    "track": "unverified",
+    "title": "No-FAT: Architectural Support for Low Overhead Memory Safety Checks.",
+    "authors": [
+      "Mohamed Tarek Ibn Ziad",
+      "Miguel A. Arroyo",
+      "Evgeny Manzhosov",
+      "Ryan Piersma",
+      "Simha Sethumadhavan"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/151/4037",
+      "https://dblp.org/pid/160/0215",
+      "https://dblp.org/pid/252/5624",
+      "https://dblp.org/pid/286/7968",
+      "https://dblp.org/pid/46/652"
+    ],
+    "abstract": "Memory safety continues to be a significant software reliability and security problem, and low overhead and low complexity hardware solutions have eluded computer designers. In this paper, we explore a pathway to deployable memory safety defenses. Our technique builds on a recent trend in software: the usage of binning memory allocators. We observe that if memory allocation sizes (e.g., malloc sizes) are made an architectural feature, then it is possible to overcome many of the thorny issues with traditional approaches to memory safety such as compatibility with unsecured software and significant performance degradation. We show that our architecture, No-FAT, incurs an overhead of 8% on SPEC CPU2017 benchmarks, and our VLSI measurements show low power and area overheads. Finally, as No-FAT’s hardware is aware of the memory allocation sizes, it effectively mitigates certain speculative attacks (e.g., Spectre-V1) with no additional cost. When our solution is used for pre-deployment fuzz testing it can improve fuzz testing bandwidth by an order of magnitude compared to state-of-the-art approaches.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca52012.2021.00076",
+    "pages": "916-929",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA52012.2021.00076",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/ZiadAMPS21",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2021",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "electronic design automation"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "electronic design automation"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca52012.2021.00082",
+    "venue": "isca",
+    "year": 2021,
+    "track": "unverified",
+    "title": "ZeRØ: Zero-Overhead Resilient Operation Under Pointer Integrity Attacks.",
+    "authors": [
+      "Mohamed Tarek Ibn Ziad",
+      "Miguel A. Arroyo",
+      "Evgeny Manzhosov",
+      "Simha Sethumadhavan"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/151/4037",
+      "https://dblp.org/pid/160/0215",
+      "https://dblp.org/pid/252/5624",
+      "https://dblp.org/pid/46/652"
+    ],
+    "abstract": "A large class of today’s systems require high levels of availability and security. Unfortunately, state-of-the-art security solutions tend to induce crashes and raise exceptions when under attack, trading off availability for security. In this work, we propose ZeRØ, a pointer integrity mechanism that can continue program execution even when under attack. ZeRØ proposes unique memory instructions and a novel metadata encoding scheme to protect code and data pointers. The combination of instructions and metadata allows ZeRØ to avoid explicitly tagging every word in memory, eliminating performance overheads. Moreover, ZeRØ is a deterministic security primitive that requires minor microarchitectural changes. We show that ZeRØ is better than commercially available state-of-the-art hardware primitives, e.g., ARM’s Pointer Authentication (PAC), by a significant margin. ZeRØ incurs zero performance overheads on the SPEC CPU2017 benchmarks, and our VLSI measurements show low power and area overheads.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca52012.2021.00082",
+    "pages": "999-1012",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA52012.2021.00082",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/ZiadAMS21",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2021",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "electronic design automation"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "electronic design automation"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

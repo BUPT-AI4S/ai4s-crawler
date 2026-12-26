@@ -1,0 +1,2740 @@
+[
+  {
+    "id": "10.1145/3458817.3476179",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Error-controlled, progressive, and adaptable retrieval of scientific data with multilevel decomposition.",
+    "authors": [
+      "Xin Liang 0001",
+      "Qian Gong",
+      "Jieyang Chen",
+      "Ben Whitney",
+      "Lipeng Wan 0001",
+      "Qing Liu 0002",
+      "David Pugmire",
+      "Rick Archibald",
+      "Norbert Podhorszki",
+      "Scott Klasky"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/31/7475-1",
+      "https://dblp.org/pid/80/10104",
+      "https://dblp.org/pid/170/3360",
+      "https://dblp.org/pid/203/0823",
+      "https://dblp.org/pid/124/2262-1",
+      "https://dblp.org/pid/53/4481-2",
+      "https://dblp.org/pid/01/373",
+      "https://dblp.org/pid/10/1075",
+      "https://dblp.org/pid/28/270",
+      "https://dblp.org/pid/43/1753"
+    ],
+    "abstract": "Extreme-scale simulations and high-resolution instruments have been generating an increasing amount of data, which poses significant challenges to not only data storage during the run, but also post-processing where data will be repeatedly retrieved and analyzed for a long period of time. The challenges in satisfying a wide range of post-hoc analysis needs while minimizing the I/O overhead caused by inappropriate and/or excessive data retrieval should never be left unmanaged. In this paper, we propose a data refactoring, compressing, and retrieval framework capable of 1) fine-grained data refactoring with regard to precision; 2) incrementally retrieving and recomposing the data in terms of various error bounds; and 3) adaptively retrieving data in multi-precision and multi-resolution with respect to different analysis. With the progressive data re-composition and the adaptable retrieval algorithms, our framework significantly reduces the amount of data retrieved when multiple incremental precision are requested and/or the downstream analysis time when coarse resolution is used. Experiments show that the amount of data retrieved under the same progressively requested error bound using our framework is 64% less than that using state-of-the-art single-error-bounded approaches. Parallel experiments with up to 1, 024 cores and ~ 600 GB data in total show that our approach yields 1.36× and 2.52× performance over existing approaches in writing to and reading from persistent storage systems, respectively.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476179",
+    "pages": "88",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476179",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/0001GCWW0PAPK21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "科学数据"
+    ],
+    "ai4s_tags": [
+      "科学数据"
+    ],
+    "ai4s_keywords": [
+      "scientific data"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学数据": [
+          "scientific data"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476171",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "A next-generation discontinuous galerkin fluid dynamics solver with application to high-resolution lung airflow simulations.",
+    "authors": [
+      "Martin Kronbichler 0002",
+      "Niklas Fehn",
+      "Peter Munch",
+      "Maximilian Bergbauer",
+      "Karl-Robert Wichmann",
+      "Carolin Geitner",
+      "Momme Allalen",
+      "Martin Schulz 0001",
+      "Wolfgang A. Wall"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/13/7224-2",
+      "https://dblp.org/pid/206/0556",
+      "https://dblp.org/pid/245/2716",
+      "https://dblp.org/pid/304/5601",
+      "https://dblp.org/pid/244/1859",
+      "https://dblp.org/pid/304/6127",
+      "https://dblp.org/pid/133/8462",
+      "https://dblp.org/pid/07/6559",
+      "https://dblp.org/pid/67/1025"
+    ],
+    "abstract": "We present a novel, highly scalable and optimized solver for turbulent flows based on high-order discontinuous Galerkin discretizations of the incompressible Navier-Stokes equations aimed to minimize time-to-solution. The solver uses explicit-implicit time integration with variable step size. The central algorithmic component is the matrix-free evaluation of discretized finite element operators. The node-level performance is optimized by sum-factorization kernels for tensor-product elements with unique algorithmic choices that reduce the number of arithmetic operations, improve cache usage, and vectorize the arithmetic work across elements and faces. These ingredients are integrated into a framework scalable to the massive parallelism of supercomputers by the use of optimal-complexity linear solvers, such as mixed-precision, hybrid geometric-polynomial-algebraic multigrid solvers for the pressure Poisson problem. The application problem under consideration are fluid dynamical simulations of the human respiratory system under mechanical ventilation conditions, using unstructured/structured adaptively refined meshes for geometrically complex domains typical of biomedical engineering.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476171",
+    "pages": "21",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476171",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/0002FMBWGASW21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "dynamical systems",
+      "turbulence modelling",
+      "computational fluid dynamics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "dynamical systems",
+          "turbulence modelling",
+          "computational fluid dynamics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476137",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "LMFF: efficient and scalable layered materials force field on heterogeneous many-core processors.",
+    "authors": [
+      "Ping Gao 0005",
+      "Xiaohui Duan",
+      "Jiaxu Guo",
+      "Jin Wang",
+      "Zhenya Song",
+      "Lizhen Cui 0001",
+      "Xiangxu Meng",
+      "Xin Liu 0081",
+      "Wusheng Zhang",
+      "Ming Ma 0012",
+      "Guohui Li",
+      "Dexun Chen",
+      "Haohuan Fu",
+      "Wei Xue 0003",
+      "Weiguo Liu",
+      "Guangwen Yang 0002"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/15/828-5",
+      "https://dblp.org/pid/85/5001",
+      "https://dblp.org/pid/304/5984",
+      "https://dblp.org/pid/92/1375",
+      "https://dblp.org/pid/160/2149",
+      "https://dblp.org/pid/82/5713-1",
+      "https://dblp.org/pid/17/283",
+      "https://dblp.org/pid/76/1820-81",
+      "https://dblp.org/pid/97/261",
+      "https://dblp.org/pid/20/1028-12",
+      "https://dblp.org/pid/05/10612",
+      "https://dblp.org/pid/184/6268",
+      "https://dblp.org/pid/71/3657",
+      "https://dblp.org/pid/75/3841-3",
+      "https://dblp.org/pid/31/371",
+      "https://dblp.org/pid/67/3001-2"
+    ],
+    "abstract": "LAMMPS is one of the most popular Molecular Dynamic (MD) packages and is widely used in the field of physics, chemistry and materials simulation. Layered Materials Force Field (LMFF) is our expansion of the LAMMPS potential function based on the Tersoff potential and inter-layer potential (ILP) in LAMMPS. LMFF is designed to study layered materials such as graphene and boron hexanitride. It is universal and does not depend on any platform. We have also carried out a series of optimizations on LMFF and the optimization work is carried out on the new generation of Sunway supercomputer, called SWLMFF. Experiments show that our implementation is efficient, scalable and portable. When generic LMFF is ported to Intel Xeon Gold 6278C, 2X performance improvement is achieved. For the optimized SWLMFF, the overall performance improvement is nearly 200--330X compared to the original ILP and Tersoff potentials. And SWLMFF has good parallel efficiency of 95%-100% under weak scaling with 2.7 million atoms on a single process. The maximum atomic system simulated by SWLMFF is close to 231 atoms. And nanosecond simulations in one day can be realized.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476137",
+    "pages": "42",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476137",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/0005DGWSCMLZMLC21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [
+      "force field",
+      "\\bmolecular\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "molecule",
+      "force field"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "molecule",
+          "force field"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476153",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Discovering and balancing fundamental cycles in large signed graphs.",
+    "authors": [
+      "Ghadeer Alabandi",
+      "Jelena Tesic",
+      "Lucas Rusnak",
+      "Martin Burtscher"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/259/0084",
+      "https://dblp.org/pid/36/4814",
+      "https://dblp.org/pid/274/7018",
+      "https://dblp.org/pid/93/903"
+    ],
+    "abstract": "Computing consensus states via global sign balancing is a key step in social network analysis. This paper presents graphB+, a fast algorithm for balancing signed graphs based on a new vertex and edge labeling technique, and a parallel implementation thereof for rapidly detecting and balancing all fundamental cycles. The main benefits of graphB+ are that the labels can be computed with linear time complexity, only require a linear amount of memory, and that the running time for balancing a cycle is linear in the length of the cycle times the vertex degrees but independent of the size of the graph. We parallelized graphB+ using OpenMP and CUDA. It takes 0.85 seconds on a Titan V GPU to balance the signs on the edges of an Amazon graph with 10 million vertices and 22 million edges, amounting to over 14 million fundamental cycles identified, traversed, and balanced per second.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476153",
+    "pages": "68",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476153",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/AlabandiTRB21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "social networks"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "social networks"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476218",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Distributed multigrid neural solvers on megavoxel domains.",
+    "authors": [
+      "Aditya Balu",
+      "Sergio Botelho",
+      "Biswajit Khara",
+      "Vinay Rao",
+      "Soumik Sarkar",
+      "Chinmay Hegde",
+      "Adarsh Krishnamurthy",
+      "Santi Adavani",
+      "Baskar Ganapathysubramanian"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/192/1502",
+      "https://dblp.org/pid/270/9902",
+      "https://dblp.org/pid/252/4595",
+      "https://dblp.org/pid/192/1293",
+      "https://dblp.org/pid/33/7053",
+      "https://dblp.org/pid/39/2056",
+      "https://dblp.org/pid/70/6392",
+      "https://dblp.org/pid/271/0886",
+      "https://dblp.org/pid/90/8130"
+    ],
+    "abstract": "We consider the distributed training of large scale neural networks that serve as PDE (partial differential equation) solvers producing full field outputs. We specifically consider neural solvers for the generalized 3D Poisson equation over megavoxel domains. A scalable framework is presented that integrates two distinct advances. First, we accelerate training a large model via a method analogous to the multigrid technique used in numerical linear algebra. Here, the network is trained using a hierarchy of increasing resolution inputs in sequence, analogous to the `V', `W', `F' and `Half-V' cycles used in multigrid approaches. In conjunction with the multi-grid approach, we implement a distributed deep learning framework which significantly reduces the time to solve. We show scalability of this approach on both GPU (Azure VMs on Cloud) and CPU clusters (PSC Bridges2). This approach is deployed to train a generalized 3D Poisson solver that scales well to predict output full field solutions up to the resolution of 512 X 512 X 512 for a high dimensional family of inputs. This strategy opens up the possibility of fast and scalable training of neural PDE solvers on heterogeneous clusters.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476218",
+    "pages": "49",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476218",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/BaluBKRSHKAG21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [
+      "partial differential",
+      "\\bpdes?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "深度学习"
+    ],
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "partial differential equation",
+      "numerical analysis"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "partial differential equation",
+          "numerical analysis"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476222",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Enabling large-scale correlated electronic structure calculations: scaling the RI-MP2 method on summit.",
+    "authors": [
+      "Giuseppe M. J. Barca",
+      "Jorge L. Galvez Vallejo",
+      "David L. Poole",
+      "Melisa Alkan",
+      "Ryan Stocks",
+      "Alistair P. Rendell",
+      "Mark S. Gordon"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/284/4837",
+      "https://dblp.org/pid/284/4680",
+      "https://dblp.org/pid/p/DavidPoole",
+      "https://dblp.org/pid/284/5135",
+      "https://dblp.org/pid/304/6009",
+      "https://dblp.org/pid/54/3648",
+      "https://dblp.org/pid/76/6591"
+    ],
+    "abstract": "Second-order Møller-Plesset perturbation theory using the Resolution-of-the-Identity approximation (RI-MP2) is a state-of-the-art approach to accurately estimate many-body electronic correlation effects. This is critical for predicting the physicochemical properties of complex molecular systems; however, the scale of these calculations is limited by their extremely high computational cost. In this paper, a novel many-GPU algorithm and implementation of a molecular-fragmentation-based RI-MP2 method are presented that enable correlated calculations on over 180,000 electrons and 45,000 atoms using up to the entire Summit supercomputer in 12 minutes. The implementation demonstrates remarkable speedups with respect to other current GPU and CPU codes, excellent strong scalability on Summit achieving 89.1% parallel efficiency on 4600 nodes, and shows nearly-ideal weak scaling up to 612 nodes. This work makes feasible ab initio correlated quantum chemistry calculations on significantly larger molecular scales than before on both large supercomputing systems and on commodity clusters, with a potential for major impact on progress in chemical, physical, biological and engineering sciences.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476222",
+    "pages": "40",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476222",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/BarcaVPASRG21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [
+      "quantum chemistry",
+      "\\bmolecular\\b",
+      "quantum chemistry",
+      "many-body"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 数理科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "dynamical systems",
+      "molecule",
+      "quantum chemistry"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "dynamical systems"
+        ],
+        "AI for 物质科学": [
+          "molecule",
+          "quantum chemistry"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476202",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "FastZ: accelerating gapped whole genome alignment on GPUs.",
+    "authors": [
+      "Sree Charan Gundabolu",
+      "T. N. Vijaykumar",
+      "Mithuna Thottethodi"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/290/7572",
+      "https://dblp.org/pid/25/4266",
+      "https://dblp.org/pid/68/1138"
+    ],
+    "abstract": "Recognizing the importance of whole genome alignment (WGA), the National Institutes for Health maintains LASTZ, a sequential WGA application. As genomic data grows, there is a compelling need for scalable, high-performance WGA. Unfortunately, high-sensitivity, `gapped' alignment which uses dynamic programming (DP) is slow, whereas faster alignment with ungapped filtering is often less sensitive. We develop FastZ, a GPU-accelerated, gapped WGA software which matches gapped LASTZ in sensitivity. FastZ employs a novel inspector-executor scheme in which (a) the lightweight inspector elides DP traceback except in common, extremely short alignments, where the inspector performs limited, eager traceback to eliminate the executor, and (b) executor trimming avoids unnecessary work. Further, FastZ employs register-based cyclic-buffering to drastically reduce memory traffic, and groups DP problems by size for load balance. FastZ running on an RTX 3080 GPU and our multicore implementation of LASTZ achieve 111x and 20x speedups over the sequential LASTZ, respectively.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476202",
+    "pages": "8",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476202",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/GundaboluVT21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476172",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Distributed quantum computing with QMPI.",
+    "authors": [
+      "Thomas Häner",
+      "Damian S. Steiger",
+      "Torsten Hoefler",
+      "Matthias Troyer"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/179/2494",
+      "https://dblp.org/pid/179/2612",
+      "https://dblp.org/pid/16/3869",
+      "https://dblp.org/pid/91/2667"
+    ],
+    "abstract": "Practical applications of quantum computers require millions of physical qubits and it will be challenging for individual quantum processors to reach such qubit numbers. It is therefore timely to investigate the resource requirements of quantum algorithms in a distributed setting, where multiple quantum processors are interconnected by a coherent network. We introduce an extension of the Message Passing Interface (MPI) to enable high-performance implementations of distributed quantum algorithms. In turn, these implementations can be used for testing, debugging, and resource estimation. In addition to a prototype implementation of quantum MPI, we present a performance model for distributed quantum computing, SENDQ. The model is inspired by the classical LogP model, making it useful to inform algorithmic decisions when programming distributed quantum computers. Specifically, we consider several optimizations of two quantum algorithms for problems in physics and chemistry, and we detail their effects on performance in the SENDQ model.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476172",
+    "pages": "16",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476172",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/HanerSHT21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "quantum computing",
+      "quantum circuit"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "quantum computing",
+          "quantum circuit"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/drbsd754563.2021.00011",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Exploring Lossy Compressibility through Statistical Correlations of Scientific Datasets.",
+    "authors": [
+      "David Krasowska",
+      "Julie Bessac",
+      "Robert Underwood",
+      "Jon C. Calhoun",
+      "Sheng Di",
+      "Franck Cappello"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/310/1399",
+      "https://dblp.org/pid/204/5583",
+      "https://dblp.org/pid/178/6201",
+      "https://dblp.org/pid/252/7156",
+      "https://dblp.org/pid/76/6449",
+      "https://dblp.org/pid/c/FranckCappello"
+    ],
+    "abstract": "Lossy compression plays a growing role in scientific simulations where the cost of storing their output data can span terabytes. Using error bounded lossy compression reduces the amount of storage for each simulation; however, there is no known bound for the upper limit on lossy compressibility. Correlation structures in the data, choice of compressor and error bound are factors allowing larger compression ratios and improved quality metrics. Analyzing these three factors provides one direction towards quantifying lossy compressibility. As a first step, we explore statistical methods to characterize the correlation structures present in the data and their relationships, through functional regression models, to compression ratios. We observed a relationship between compression ratios and several statistics summarizing the correlation structure of the data, which is a first step towards evaluating the theoretical limits of lossy compressibility used to eventually predict compression performance and adapt compressors to correlation structures present in the data.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/drbsd754563.2021.00011",
+    "pages": "47-53",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DRBSD754563.2021.00011",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/KrasowskaBUCDC21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/drbsd2021",
+    "booktitle": "DRBSD@SC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "科学数据"
+    ],
+    "ai4s_keywords": [
+      "scientific data",
+      "dataset"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学数据": [
+          "scientific data",
+          "dataset"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476173",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "3D acoustic-elastic coupling with gravity: the dynamics of the 2018 palu, sulawesi earthquake and tsunami.",
+    "authors": [
+      "Lukas Krenz",
+      "Carsten Uphoff",
+      "Thomas Ulrich",
+      "Alice-Agnes Gabriel",
+      "Lauren S. Abrahams",
+      "Eric M. Dunham",
+      "Michael Bader"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/241/5870",
+      "https://dblp.org/pid/33/10267",
+      "https://dblp.org/pid/30/10905",
+      "https://dblp.org/pid/146/2825",
+      "https://dblp.org/pid/297/5309",
+      "https://dblp.org/pid/51/10812",
+      "https://dblp.org/pid/14/1333"
+    ],
+    "abstract": "We present a highly scalable 3D fully-coupled Earth & ocean model of earthquake rupture and tsunami generation and perform the first fully coupled simulation of an actual earthquake-tsunami event and a 3D benchmark problem of tsunami generation by a megathrust dynamic earthquake rupture. Multi-petascale simulations, with excellent performance demonstrated on three different platforms, allow high-resolution forward modeling. Our largest mesh has ≈261 billion degrees of freedom, resolving at least 15 Hz of the acoustic wave field. We self-consistently model seismic, acoustic and surface gravity wave propagation in elastic (Earth) and acoustic (ocean) materials sourced by physics-based non-linear earthquake dynamic rupture, thereby gaining insight into the tsunami generation process without relying on approximations that have previously been applied to permit solution of this challenging problem. Complicated geometries, including high-resolution bathymetry, coastlines and segmented earthquake faults are discretized by adaptive unstructured tetrahedral meshes. This inevitably leads to large differences in element sizes and wave speeds which can be mitigated by ADER local time-stepping and a Discontinuous Galerkin discretization yielding high-order accuracy in time and space.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476173",
+    "pages": "63",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476173",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/KrenzUUGADB21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [
+      "ocean model"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "ocean",
+      "earth system"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 地球宇宙科学": [
+          "ocean",
+          "earth system"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476169",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "SV-sim: scalable PGAS-based state vector simulation of quantum circuits.",
+    "authors": [
+      "Ang Li 0006",
+      "Bo Fang 0002",
+      "Christopher E. Granade",
+      "Guen Prawiroatmodjo",
+      "Bettina Heim",
+      "Martin Roetteler",
+      "Sriram Krishnamoorthy"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/33/2805-6",
+      "https://dblp.org/pid/86/388-2",
+      "https://dblp.org/pid/117/3671",
+      "https://dblp.org/pid/304/6174",
+      "https://dblp.org/pid/82/8033",
+      "https://dblp.org/pid/r/MartinRottler",
+      "https://dblp.org/pid/k/SriramKrishnamoorthy"
+    ],
+    "abstract": "High-performance quantum circuit simulation in a classic HPC is still imperative in the NISQ era. Observing that the major obstacle of scalable state-vector quantum simulation arises from the massively fine-grained irregular data-exchange with remote nodes, in this paper we present SV-Sim to apply the PGAS-based communication models (i.e., direct peer access for intra-node CPUs/GPUs and SHMEM for inter-node CPU/GPU clusters) for efficient generalpurpose quantum circuit simulation. Through an orchestrated design based on device functional pointer, SV-Sim is able to abstract various quantum gates across multiple heterogeneous backends, including IBM/Intel/AMD CPUs, NVIDIA/AMD GPUs, and Intel Xeon Phi, in a unified framework, but still asserting outstanding performance and tractable interface to higher-level quantum programming environments, such as IBM Qiskit, Microsoft Q# and Google Cirq. Circumventing the obstacle from the lack of polymorphism in GPUs and leveraging the device-initiated one-sided communication, SV-Sim can process circuit that are dynamically generated in Python using a single GPU/CPU kernel without the need of expensive JIT or runtime parsing, significantly simplifying the programming complexity and improving performance for QC simulation. This is especially appealing for the variational quantum algorithms given the circuits are synthesized online per iteration. Evaluations on the latest NVIDIA DGX-A100, V100-DGX-2, ALCF Theta, OLCF Spock, and OLCF Summit HPCs show that SV-Sim can deliver scalable performance on various state-of-the-art HPC platforms, offering a useful tool for quantum algorithm validation and verification. SV-Sim has been released at http://github.com/pnnl/sv-sim. A version specially tweaked for Q#/QDK is also provided.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476169",
+    "pages": "97",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476169",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/LiFGPHRK21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [
+      "quantum simulation"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 数理科学",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "dynamical systems",
+      "quantum circuit"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "dynamical systems"
+        ],
+        "AI for 信息科学": [
+          "quantum circuit"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476161",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "SW_Qsim: a minimize-memory quantum simulator with high-performance on a new Sunway supercomputer.",
+    "authors": [
+      "Fang Li",
+      "Xin Liu 0081",
+      "Yong Liu",
+      "Pengpeng Zhao 0006",
+      "Yuling Yang",
+      "Honghui Shang",
+      "Weizhe Sun",
+      "Zhen Wang",
+      "Enming Dong",
+      "Dexun Chen"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/55/2162",
+      "https://dblp.org/pid/76/1820-81",
+      "https://dblp.org/pid/29/4867",
+      "https://dblp.org/pid/67/2392-6",
+      "https://dblp.org/pid/151/5860",
+      "https://dblp.org/pid/198/9226",
+      "https://dblp.org/pid/304/5917",
+      "https://dblp.org/pid/78/6727",
+      "https://dblp.org/pid/82/10144",
+      "https://dblp.org/pid/184/6268"
+    ],
+    "abstract": "Classical simulation of quantum computation plays a critical role in numerical studies of quantum algorithms and the validation of quantum devices. Here, we introduce SW_Qsim, a tensor-network-based quantum simulator, which is designed with a two-level parallel structure for efficient implementation on the many-core New Sunway Supercomputer. We propose a minimize-memory contraction path algorithm for rectangular quantum grids to reduce the memory overhead, and provide the memory-limited simulation capacity of SW26010pro. Moreover, tensor operations are carefully optimized on the SW processor to achieve high performance. We design a fault tolerance mechanism to improve the extreme-scale parallel stability. We benchmark SW_Qsim's simulation of RQCs up to 400-qubits, achieving near-linear strong and weak scaling with up to 28.75 million cores, far beyond the previous state of the art. Our work sheds light on the development of efficient quantum algorithms for use in the physical, chemical, and engineering science fields.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476161",
+    "pages": "98",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476161",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/LiLLZYSSWDC21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "quantum circuit"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "quantum circuit"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476168",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "RIBBON: cost-effective and qos-aware deep learning model inference using a diverse pool of cloud computing instances.",
+    "authors": [
+      "Baolin Li 0001",
+      "Rohan Basu Roy",
+      "Tirthak Patel",
+      "Vijay Gadepally",
+      "Karen Gettings",
+      "Devesh Tiwari"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/72/2660-1",
+      "https://dblp.org/pid/246/6853",
+      "https://dblp.org/pid/208/1839",
+      "https://dblp.org/pid/86/7615",
+      "https://dblp.org/pid/11/3102",
+      "https://dblp.org/pid/76/9083"
+    ],
+    "abstract": "Deep learning model inference is a key service in many businesses and scientific discovery processes. This paper introduces Ribbon, a novel deep learning inference serving system that meets two competing objectives: quality-of-service (QoS) target and cost-effectiveness. The key idea behind Ribbon is to intelligently employ a diverse set of cloud computing instances (heterogeneous instances) to meet the QoS target and maximize cost savings. Ribbon devises a Bayesian Optimization-driven strategy that helps users build the optimal set of heterogeneous instances for their model inference service needs on cloud computing platforms - and, Ribbon demonstrates its superiority over existing approaches of inference serving systems using homogeneous instance pools. Ribbon saves up to 16% of the inference service cost for different learning models including emerging deep learning recommender system models and drug-discovery enabling models.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476168",
+    "pages": "24",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476168",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/LiRPGGT21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [
+      "scientific discovery"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "贝叶斯优化",
+      "深度学习"
+    ],
+    "ai4s_tags": [],
+    "ai4s_keywords": [
+      "Bayesian optimization"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "unclassified",
+      "evidence": {},
+      "method_evidence": [
+        "Bayesian optimization"
+      ]
+    }
+  },
+  {
+    "id": "10.1145/3458817.3487399",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Closing the \"quantum supremacy\" gap: achieving real-time simulation of a random quantum circuit using a new Sunway supercomputer.",
+    "authors": [
+      "Yong (Alexander) Liu",
+      "Xin (Lucy) Liu",
+      "Fang (Nancy) Li",
+      "Haohuan Fu",
+      "Yuling Yang",
+      "Jiawei Song",
+      "Pengpeng Zhao 0006",
+      "Zhen Wang",
+      "Dajia Peng",
+      "Huarong Chen",
+      "Chu Guo",
+      "Heliang Huang",
+      "Wenzhao Wu",
+      "Dexun Chen"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/304/6161",
+      "https://dblp.org/pid/304/6121",
+      "https://dblp.org/pid/304/5965",
+      "https://dblp.org/pid/71/3657",
+      "https://dblp.org/pid/151/5860",
+      "https://dblp.org/pid/179/0728",
+      "https://dblp.org/pid/67/2392-6",
+      "https://dblp.org/pid/78/6727",
+      "https://dblp.org/pid/304/5540",
+      "https://dblp.org/pid/146/8444",
+      "https://dblp.org/pid/249/2352",
+      "https://dblp.org/pid/136/5600",
+      "https://dblp.org/pid/190/6935",
+      "https://dblp.org/pid/184/6268"
+    ],
+    "abstract": "We develop a high-performance tensor-based simulator for random quantum circuits(RQCs) on the new Sunway supercomputer. Our major innovations include: (1) a near-optimal slicing scheme, and a path-optimization strategy that considers both complexity and compute density; (2) a three-level parallelization scheme that scales to about 42 million cores; (3) a fused permutation and multiplication design that improves the compute efficiency for a wide range of tensor contraction scenarios; and (4) a mixed-precision scheme to further improve the performance. Our simulator effectively expands the scope of simulatable RQCs to include the 10X10(qubits)X(1+40+1)(depth) circuit, with a sustained performance of 1.2 Eflops (single-precision), or 4.4 Eflops (mixed-precision)as a new milestone for classical simulation of quantum circuits; and reduces the simulation sampling time of Google Sycamore to 304 seconds, from the previously claimed 10,000 years.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3487399",
+    "pages": "3",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3487399",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/LiuLLFYSZWPCGHW21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "quantum circuit"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "quantum circuit"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476225",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Meeting the real-time challenges of ground-based telescopes using low-rank matrix computations.",
+    "authors": [
+      "Hatem Ltaief",
+      "Jesse Cranney",
+      "Damien Gratadour",
+      "Yuxi Hong 0001",
+      "Laurent Gatineau",
+      "David E. Keyes"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/92/397",
+      "https://dblp.org/pid/283/9841",
+      "https://dblp.org/pid/149/8399",
+      "https://dblp.org/pid/300/9177-1",
+      "https://dblp.org/pid/42/1520",
+      "https://dblp.org/pid/27/854"
+    ],
+    "abstract": "Adaptive Optics (AO) is a technology that permits to measure and mitigate the distortion effects of atmospheric turbulence on optical beams. AO must operate in real-time by controlling thousands of actuators to shape the surface of deformable mirrors deployed on ground-based telescopes to compensate for these distortions. The command vectors that trigger how each individual actuator should act to bend a portion of the mirror are obtained from Matrix-Vector Multiplications (MVM). We identify and leverage the data sparsity structure of these control matrices coming from the MAVIS instruments for the European Southern Observatory's Very Large Telescope. We provide performance evaluation on x86 and accelerator-based systems. We present the impact of tile low-rank (TLR) matrix approximations on time-to-solution for the MVM and assess the produced image quality. We achieve performance improvement up to two orders of magnitude for TLR-MVM compared to regular dense MVM, while maintaining the image quality.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476225",
+    "pages": "29",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476225",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/LtaiefCGHGK21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [
+      "atmospheric"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "atmosphere"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 地球宇宙科学": [
+          "atmosphere"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3480856",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "DistGNN: scalable distributed training for large-scale graph neural networks.",
+    "authors": [
+      "Md. Vasimuddin",
+      "Sanchit Misra",
+      "Guixiang Ma",
+      "Ramanarayan Mohanty",
+      "Evangelos Georganas",
+      "Alexander Heinecke",
+      "Dhiraj D. Kalamkar",
+      "Nesreen K. Ahmed",
+      "Sasikanth Avancha"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/157/2838",
+      "https://dblp.org/pid/40/5576",
+      "https://dblp.org/pid/66/8585",
+      "https://dblp.org/pid/205/3097",
+      "https://dblp.org/pid/121/2450",
+      "https://dblp.org/pid/84/6756",
+      "https://dblp.org/pid/95/4155",
+      "https://dblp.org/pid/33/11518",
+      "https://dblp.org/pid/35/5048"
+    ],
+    "abstract": "Full-batch training on Graph Neural Networks (GNN) to learn the structure of large graphs is a critical problem that needs to scale to hundreds of compute nodes to be feasible. It is challenging due to large memory capacity and bandwidth requirements on a single compute node and high communication volumes across multiple nodes. In this paper, we present DistGNN that optimizes the well-known Deep Graph Library (DGL) for full-batch training on CPU clusters via an efficient shared memory implementation, communication reduction using a minimum vertex-cut graph partitioning algorithm and communication avoidance using a family of delayed-update algorithms. Our results on four common GNN benchmark datasets: Reddit, OGB-Products, OGB-Papers and Proteins, show up to 3.7× speed-up using a single CPU socket and up to 97× speed-up using 128 CPU sockets, respectively, over baseline DGL implementations running on a single CPU socket.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3480856",
+    "pages": "76",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3480856",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/MdMMMGHKAA21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [
+      "\\bproteins?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "图神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "protein",
+      "graph neural network"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "protein"
+        ]
+      },
+      "method_evidence": [
+        "graph neural network"
+      ]
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476190",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Hardware acceleration of tensor-structured multilevel ewald summation method on MDGRAPE-4A, a special-purpose computer system for molecular dynamics simulations.",
+    "authors": [
+      "Gentaro Morimoto",
+      "Yohei M. Koyama",
+      "Hao Zhang",
+      "Teruhisa S. Komatsu",
+      "Yousuke Ohno",
+      "Keigo Nishida",
+      "Itta Ohmura",
+      "Hiroshi Koyama",
+      "Makoto Taiji"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/22/6107",
+      "https://dblp.org/pid/304/5938",
+      "https://dblp.org/pid/55/2270",
+      "https://dblp.org/pid/304/6112",
+      "https://dblp.org/pid/44/2333",
+      "https://dblp.org/pid/304/6347",
+      "https://dblp.org/pid/278/0394",
+      "https://dblp.org/pid/149/5950",
+      "https://dblp.org/pid/70/2611"
+    ],
+    "abstract": "We developed MDGRAPE-4A, a special-purpose computer system for molecular dynamics simulations, consisting of 512 nodes of custom system-on-a-chip LSIs with dedicated processor cores and interconnects designed to achieve strong scalability for biomolecular simulations. To reduce the global communications required for the evaluation of Coulomb interactions, we conducted a co-design of the MDGRAPE-4A and the novel algorithm, tensor-structured multilevel Ewald summation method (TME), which produced hardware modules on the custom LSI circuit for particle-grid operations and for grid-grid separable convolutions on a 3D torus network. We implemented the convolution for the top-level grid potentials by using 3D FFTs on an FPGA, along with an FPGA-based octree network to gather grid charges. The elapsed time for the long-range part of Coulomb is 50 μs, which can mostly overlap with those for the short-range part, and the additional cost is approximately 10 μs/step, which is only a 5% performance loss.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476190",
+    "pages": "43",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476190",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/MorimotoKZKONOK21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [
+      "molecular dynamics",
+      "\\bmolecular\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "molecule",
+      "molecular dynamics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "molecule",
+          "molecular dynamics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476185",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Preparing an incompressible-flow fluid dynamics code for exascale-class wind energy simulations.",
+    "authors": [
+      "Paul Mullowney",
+      "Ruipeng Li",
+      "Stephen J. Thomas",
+      "Shreyas Ananthan",
+      "Ashesh Sharma",
+      "Jon S. Rood",
+      "Alan B. Williams",
+      "Michael A. Sprague"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/57/1477",
+      "https://dblp.org/pid/03/6925",
+      "https://dblp.org/pid/45/5803",
+      "https://dblp.org/pid/227/3212",
+      "https://dblp.org/pid/284/2455",
+      "https://dblp.org/pid/304/5635",
+      "https://dblp.org/pid/06/2550",
+      "https://dblp.org/pid/284/2102"
+    ],
+    "abstract": null,
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476185",
+    "pages": "19",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476185",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "needs_abstract",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/MullowneyLTASRW21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "dynamical systems"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "dynamical systems"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3487400",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Billion atom molecular dynamics simulations of carbon at extreme conditions and experimental time and length scales.",
+    "authors": [
+      "Kien Nguyen-Cong",
+      "Jonathan T. Willman",
+      "Stan G. Moore",
+      "Anatoly B. Belonoshko",
+      "Rahulkumar Gayatri",
+      "Evan Weinberg",
+      "Mitchell A. Wood",
+      "Aidan P. Thompson",
+      "Ivan I. Oleynik"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/304/5670",
+      "https://dblp.org/pid/304/6218",
+      "https://dblp.org/pid/302/4054",
+      "https://dblp.org/pid/55/9415",
+      "https://dblp.org/pid/117/6956",
+      "https://dblp.org/pid/225/4440",
+      "https://dblp.org/pid/275/3134",
+      "https://dblp.org/pid/146/2992",
+      "https://dblp.org/pid/304/5915"
+    ],
+    "abstract": "Billion atom molecular dynamics (MD) using quantum-accurate machine-learning Spectral Neighbor Analysis Potential (SNAP) observed long-sought high pressure BC8 phase of carbon at extreme pressure (12 Mbar) and temperature (5,000 K). 24-hour, 4650 node production simulation on OLCF Summit demonstrated an unprecedented scaling and unmatched real-world performance of SNAP MD while sampling 1 nanosecond of physical time. Efficient implementation of SNAP force kernel in LAMMPS using the Kokkos CUDA backend on NVIDIA GPUs combined with excellent strong scaling (better than 97% parallel efficiency) enabled a peak computing rate of 50.0 PFLOPs (24.9% of theoretical peak) for a 20 billion atom MD simulation on the full Summit machine (27,900 GPUs). The peak MD performance of 6.21 Matom-steps/node-s is 22.9 times greater than a previous record for quantum-accurate MD. Near perfect weak scaling of SNAP MD highlights its excellent potential to advance the frontier of quantum-accurate MD to trillion atom simulations on upcoming exascale platforms.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3487400",
+    "pages": "4",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3487400",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/Nguyen-CongWMBG21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [
+      "molecular dynamics",
+      "\\bmolecular\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "molecule",
+      "molecular dynamics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "molecule",
+          "molecular dynamics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476198",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "PAGANI: a parallel adaptive GPU algorithm for numerical integration.",
+    "authors": [
+      "Ioannis Sakiotis",
+      "Kamesh Arumugam",
+      "Marc F. Paterno",
+      "Desh Ranjan",
+      "Balsa Terzic",
+      "Mohammad Zubair"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/258/7034",
+      "https://dblp.org/pid/139/3955",
+      "https://dblp.org/pid/43/2189",
+      "https://dblp.org/pid/r/DeshRanjan",
+      "https://dblp.org/pid/139/4012",
+      "https://dblp.org/pid/28/4965"
+    ],
+    "abstract": "We present a new adaptive parallel algorithm for the challenging problem of multi-dimensional numerical integration on massively parallel architectures. Adaptive algorithms have demonstrated the best performance, but efficient many-core utilization is difficult to achieve because the adaptive work-load can vary greatly across the integration space and is impossible to predict a priori. Existing parallel algorithms utilize sequential computations on independent processors, which results in bottlenecks due to the need for data redistribution and processor synchronization. Our algorithm employs a high-throughput approach in which all existing sub-regions are processed and sub-divided in parallel. Repeated sub-region classification and filtering improves upon a brute-force approach and allows the algorithm to make efficient use of computation and memory resources. A CUDA implementation shows orders of magnitude speedup over the fastest open-source CPU method and extends the achievable accuracy for difficult integrands. Our algorithm typically outperforms other existing deterministic parallel methods.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476198",
+    "pages": "83",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476198",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/SakiotisAPRTZ21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "numerical analysis"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "numerical analysis"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476220",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Scalable adaptive PDE solvers in arbitrary domains.",
+    "authors": [
+      "Kumar Saurabh",
+      "Masado Ishii",
+      "Milinda Fernando",
+      "Boshun Gao",
+      "Kendrick Tan",
+      "Ming-Chen Hsu",
+      "Adarsh Krishnamurthy",
+      "Hari Sundar",
+      "Baskar Ganapathysubramanian"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/76/473",
+      "https://dblp.org/pid/252/4612",
+      "https://dblp.org/pid/169/1086",
+      "https://dblp.org/pid/274/0994",
+      "https://dblp.org/pid/299/1726",
+      "https://dblp.org/pid/168/2218",
+      "https://dblp.org/pid/70/6392",
+      "https://dblp.org/pid/01/995",
+      "https://dblp.org/pid/90/8130"
+    ],
+    "abstract": "Efficiently and accurately simulating partial differential equations (PDEs) in and around arbitrarily defined geometries, especially with high levels of adaptivity, has significant implications for different application domains. A key bottleneck in the above process is the fast construction of a `good' adaptively-refined mesh. In this work, we present an efficient novel octree-based adaptive discretization approach capable of carving out arbitrarily shaped void regions from the parent domain: an essential requirement for fluid simulations around complex objects. Carving out objects produces an incomplete octree. We develop efficient top-down and bottom-up traversal methods to perform finite element computations on incomplete octrees. We validate the framework by (a) showing appropriate convergence analysis and (b) computing the drag coefficient for flow past a sphere for a wide range of Reynolds numbers (O(1 - 106)) encompassing the drag crisis regime. Finally, we deploy the framework on a realistic geometry on a current project to evaluate COVID-19 transmission risk in classrooms.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476220",
+    "pages": "20",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476220",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/SaurabhIFGTHKSG21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [
+      "partial differential",
+      "\\bpdes?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "partial differential equation"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "partial differential equation"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476174",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "TensorKMC: kinetic Monte Carlo simulation of 50 trillion atoms driven by deep learning on a new generation of Sunway supercomputer.",
+    "authors": [
+      "Honghui Shang",
+      "Xin Chen 0023",
+      "Xingyu Gao 0003",
+      "Rongfen Lin",
+      "Lifang Wang",
+      "Fang Li",
+      "Qian Xiao",
+      "Lei Xu 0023",
+      "Qiang Sun",
+      "Leilei Zhu",
+      "Fei Wang 0096",
+      "Yunquan Zhang",
+      "Haifeng Song 0003"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/198/9226",
+      "https://dblp.org/pid/24/1518-23",
+      "https://dblp.org/pid/32/4831-3",
+      "https://dblp.org/pid/91/11103",
+      "https://dblp.org/pid/10/1449",
+      "https://dblp.org/pid/55/2162",
+      "https://dblp.org/pid/45/6145",
+      "https://dblp.org/pid/19/360-23",
+      "https://dblp.org/pid/73/2066",
+      "https://dblp.org/pid/90/7536",
+      "https://dblp.org/pid/52/3194-96",
+      "https://dblp.org/pid/17/6660",
+      "https://dblp.org/pid/191/1782-3"
+    ],
+    "abstract": "The atomic kinetic Monte Carlo method plays an important role in multi-scale physical simulations because it bridges the micro and macro worlds. However, its accuracy is limited by empirical potentials. We therefore propose herein a triple-encoding algorithm and vacancy-cache mechanism to efficiently integrate ab initio neural network potentials (NNPs) with AKMC and implement them in our TensorKMC codes. We port our program to SW26010-pro and innovate a fast feature operator and a big fusion operator for the NNPs for fully utilizing the powerful heterogeneous computing units of the new-generation Sunway supercomputer. We further optimize memory usage. With these improvements, TensorKMC can simulate up to 54 trillions of atoms and achieve excellent strong and weak scaling performance up to 27,456,000 cores.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476174",
+    "pages": "73",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476174",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/ShangCGLWLXXSZW21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "深度学习",
+      "神经网络",
+      "蒙特卡洛采样"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "interatomic potential"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "interatomic potential"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3487397",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Anton 3: twenty microseconds of molecular dynamics simulation before lunch.",
+    "authors": [
+      "David E. Shaw",
+      "Peter J. Adams",
+      "Asaph Azaria",
+      "Joseph A. Bank",
+      "Brannon Batson",
+      "Alistair Bell",
+      "Michael Bergdorf",
+      "Jhanvi Bhatt",
+      "J. Adam Butts",
+      "Timothy Correia",
+      "Robert M. Dirks",
+      "Ron O. Dror",
+      "Michael P. Eastwood",
+      "Bruce Edwards",
+      "Amos Even",
+      "Peter Feldmann",
+      "Michael Fenn",
+      "Christopher H. Fenton",
+      "Anthony Forte",
+      "Joseph Gagliardo",
+      "Gennette Gill",
+      "Maria Gorlatova",
+      "Brian Greskamp",
+      "J. P. Grossman",
+      "Justin Gullingsrud",
+      "Anissa Harper",
+      "William Hasenplaugh",
+      "Mark Heily",
+      "Benjamin Colin Heshmat",
+      "Jeremy Hunt",
+      "Douglas J. Ierardi",
+      "Lev Iserovich",
+      "Bryan L. Jackson",
+      "Nick P. Johnson",
+      "Mollie M. Kirk",
+      "John L. Klepeis",
+      "Jeffrey S. Kuskin",
+      "Kenneth M. Mackenzie",
+      "Roy J. Mader",
+      "Richard McGowen",
+      "Adam McLaughlin",
+      "Mark A. Moraes",
+      "Mohamed H. Nasr",
+      "Lawrence J. Nociolo",
+      "Lief O'Donnell",
+      "Andrew Parker",
+      "Jon L. Peticolas",
+      "Goran Pocina",
+      "Cristian Predescu",
+      "Terry Quan",
+      "John K. Salmon",
+      "Carl Schwink",
+      "Keun Sup Shim",
+      "Naseer Siddique",
+      "Jochen Spengler",
+      "Tamas Szalay",
+      "Raymond Tabladillo",
+      "Reinhard Tartler",
+      "Andrew G. Taube",
+      "Michael Theobald",
+      "Brian Towles",
+      "William Vick",
+      "Stanley C. Wang",
+      "Michael Wazlowski",
+      "Madeleine J. Weingarten",
+      "John M. Williams",
+      "Kevin A. Yuh"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/70/662",
+      "https://dblp.org/pid/248/3921",
+      "https://dblp.org/pid/172/7909",
+      "https://dblp.org/pid/04/603",
+      "https://dblp.org/pid/99/6934",
+      "https://dblp.org/pid/304/5124",
+      "https://dblp.org/pid/82/4275",
+      "https://dblp.org/pid/304/4947",
+      "https://dblp.org/pid/27/2849",
+      "https://dblp.org/pid/304/4939",
+      "https://dblp.org/pid/58/3026",
+      "https://dblp.org/pid/23/256",
+      "https://dblp.org/pid/42/3883",
+      "https://dblp.org/pid/48/5478",
+      "https://dblp.org/pid/157/2859",
+      "https://dblp.org/pid/77/1553",
+      "https://dblp.org/pid/80/775",
+      "https://dblp.org/pid/157/2879",
+      "https://dblp.org/pid/157/2833",
+      "https://dblp.org/pid/89/5145",
+      "https://dblp.org/pid/60/4248",
+      "https://dblp.org/pid/58/7552",
+      "https://dblp.org/pid/04/2468",
+      "https://dblp.org/pid/51/2286",
+      "https://dblp.org/pid/41/2615",
+      "https://dblp.org/pid/304/5987",
+      "https://dblp.org/pid/68/3582",
+      "https://dblp.org/pid/304/5503",
+      "https://dblp.org/pid/304/6162",
+      "https://dblp.org/pid/153/7804",
+      "https://dblp.org/pid/93/328",
+      "https://dblp.org/pid/157/2851",
+      "https://dblp.org/pid/132/6269",
+      "https://dblp.org/pid/16/9118",
+      "https://dblp.org/pid/304/4818",
+      "https://dblp.org/pid/87/6018",
+      "https://dblp.org/pid/46/262",
+      "https://dblp.org/pid/10/6818",
+      "https://dblp.org/pid/304/4611",
+      "https://dblp.org/pid/39/872",
+      "https://dblp.org/pid/155/5442",
+      "https://dblp.org/pid/54/2628",
+      "https://dblp.org/pid/304/5750",
+      "https://dblp.org/pid/157/2860",
+      "https://dblp.org/pid/85/10371",
+      "https://dblp.org/pid/23/2227",
+      "https://dblp.org/pid/157/2872",
+      "https://dblp.org/pid/304/6011",
+      "https://dblp.org/pid/133/3711",
+      "https://dblp.org/pid/157/2875",
+      "https://dblp.org/pid/10/2739",
+      "https://dblp.org/pid/304/5986",
+      "https://dblp.org/pid/07/7750",
+      "https://dblp.org/pid/157/2861",
+      "https://dblp.org/pid/46/6161",
+      "https://dblp.org/pid/63/6783",
+      "https://dblp.org/pid/304/6314",
+      "https://dblp.org/pid/40/5243",
+      "https://dblp.org/pid/07/1332",
+      "https://dblp.org/pid/t/MichaelTheobald",
+      "https://dblp.org/pid/58/2244",
+      "https://dblp.org/pid/304/4505",
+      "https://dblp.org/pid/60/6764",
+      "https://dblp.org/pid/304/6151",
+      "https://dblp.org/pid/304/5164",
+      "https://dblp.org/pid/304/4690",
+      "https://dblp.org/pid/304/6349"
+    ],
+    "abstract": "Anton 3 is the newest member in a family of supercomputers specially designed for atomic-level simulation of molecules relevant to biology (e.g., DNA, proteins, and drug molecules). Anton 3 achieves order-of-magnitude improvements in time-to-solution over its predecessor, Anton 2 (the current state of the art), and is over 100-fold faster than any other currently available supercomputer, thereby enabling broad new avenues of research on critical questions in biology and drug discovery. This speedup means that a 512-node Anton 3 simulates a million atoms at over 100 microseconds per day. Furthermore, Anton 3 attains this performance while consuming an order of magnitude less energy per simulated microsecond than any other machine. Like its predecessors, Anton 3 was designed from the ground up around a new custom chip to best exploit the capabilities offered by new technologies. We present here the main architectural and algorithmic developments that were necessary to achieve such significant advances.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3487397",
+    "pages": "1",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3487397",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/ShawAABBBBBBCDD21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [
+      "molecular dynamics",
+      "\\bmolecules?\\b",
+      "\\bmolecular\\b",
+      "drug discovery",
+      "\\bproteins?\\b",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "分子动力学模拟",
+      "药物发现"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "protein",
+      "DNA",
+      "drug discovery",
+      "molecule",
+      "molecular dynamics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "protein",
+          "DNA",
+          "drug discovery"
+        ],
+        "AI for 物质科学": [
+          "molecule",
+          "molecular dynamics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476207",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Parallel construction of module networks.",
+    "authors": [
+      "Ankit Srivastava 0003",
+      "Sriram P. Chockalingam",
+      "Maneesha Aluru",
+      "Srinivas Aluru"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/90/9941-3",
+      "https://dblp.org/pid/118/5415",
+      "https://dblp.org/pid/57/1265",
+      "https://dblp.org/pid/a/SAluru"
+    ],
+    "abstract": "Module networks (MoNets) are a parameter-sharing specialization of Bayesian networks that are used for reasoning about multi-dimensional entities with concerted interactions between groups of variables. Construction of MoNets is compute-intensive, with sequential methods requiring months for learning networks with a few thousand variables. In this paper, we present the first scalable distributed-memory parallel solution for constructing MoNets by parallelizing Lemon-Tree, a widely used sequential software. We demonstrate the scalability of our parallel method on a key application of MoNets - the construction of genome-scale gene regulatory networks. Using 4096 cores, our parallel implementation constructs regulatory networks for 5, 716 and 18, 373 genes of two model organisms in 24 minutes and 4.2 hours, compared to an estimated 49 and 1561 days using Lemon-Tree for generating exactly the same networks, respectively. Our method is application-agnostic and broadly applicable to the learning of high-dimensional MoNets for any of its wide array of applications.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476207",
+    "pages": "26",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476207",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/SrivastavaCAA21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "gene regulation"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "gene regulation"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476193",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "High-throughput virtual screening of small molecule inhibitors for SARS-CoV-2 protein targets with deep fusion models.",
+    "authors": [
+      "Garrett A. Stevenson",
+      "Derek Jones",
+      "Hyojin Kim 0001",
+      "W. F. Drew Bennett",
+      "Brian J. Bennion",
+      "Monica Borucki",
+      "Feliza Bourguet",
+      "Aidan Epstein",
+      "Magdalena Franco",
+      "Brooke Harmon",
+      "Stewart He",
+      "Max P. Katz",
+      "Daniel A. Kirshner",
+      "Victoria Lao",
+      "Edmond Y. Lau",
+      "Jacky Lo",
+      "Kevin McLoughlin",
+      "Richard Mosesso",
+      "Deepa K. Murugesh",
+      "Oscar A. Negrete",
+      "Edwin A. Saada",
+      "Brent Segelke",
+      "Maxwell Stefan",
+      "Marisa W. Torres",
+      "Dina Weilhammer",
+      "Sergio Ernesto Wong",
+      "Yue Yang 0034",
+      "Adam T. Zemla",
+      "Xiaohua Zhang",
+      "Fangqiang Zhu",
+      "Felice C. Lightstone",
+      "Jonathan E. Allen"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/245/1288",
+      "https://dblp.org/pid/25/1797",
+      "https://dblp.org/pid/171/7061-1",
+      "https://dblp.org/pid/281/9732",
+      "https://dblp.org/pid/287/0850",
+      "https://dblp.org/pid/290/1813",
+      "https://dblp.org/pid/290/1181",
+      "https://dblp.org/pid/290/1477",
+      "https://dblp.org/pid/290/1658",
+      "https://dblp.org/pid/290/1281",
+      "https://dblp.org/pid/169/7696",
+      "https://dblp.org/pid/284/4988",
+      "https://dblp.org/pid/141/5267",
+      "https://dblp.org/pid/290/1744",
+      "https://dblp.org/pid/14/11028",
+      "https://dblp.org/pid/155/1529",
+      "https://dblp.org/pid/33/856",
+      "https://dblp.org/pid/290/1191",
+      "https://dblp.org/pid/290/2266",
+      "https://dblp.org/pid/227/1157",
+      "https://dblp.org/pid/290/1622",
+      "https://dblp.org/pid/290/2021",
+      "https://dblp.org/pid/290/1205",
+      "https://dblp.org/pid/19/9779",
+      "https://dblp.org/pid/290/1861",
+      "https://dblp.org/pid/241/2970",
+      "https://dblp.org/pid/54/6179-34",
+      "https://dblp.org/pid/299/6931",
+      "https://dblp.org/pid/66/362",
+      "https://dblp.org/pid/60/1123",
+      "https://dblp.org/pid/128/3438",
+      "https://dblp.org/pid/23/3447"
+    ],
+    "abstract": "Structure-based Deep Fusion models were recently shown to outperform several physics- and machine learning-based protein-ligand binding affinity prediction methods. As part of a multi-institutional COVID-19 pandemic response, over 500 million small molecules were computationally screened against four protein structures from the novel coronavirus (SARS-CoV-2), which causes COVID-19. Three enhancements to Deep Fusion were made in order to evaluate more than 5 billion docked poses on SARS-CoV-2 protein targets. First, the Deep Fusion concept was refined by formulating the architecture as one, coherently backpropagated model (Coherent Fusion) to improve binding-affinity prediction accuracy. Secondly, the model was trained using a distributed, genetic hyper-parameter optimization. Finally, a scalable, high-throughput screening capability was developed to maximize the number of ligands evaluated and expedite the path to experimental evaluation. In this work, we present both the methods developed for machine learning-based high-throughput screening and results from using our computational pipeline to find SARS-CoV-2 inhibitors.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476193",
+    "pages": "74",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476193",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/StevensonJKBBBB21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [
+      "\\bmolecules?\\b",
+      "protein structure",
+      "binding affinity",
+      "\\bproteins?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "科学知识模型",
+      "AI for 生命科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "property prediction",
+      "binding affinity prediction",
+      "protein",
+      "molecule"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学知识模型": [
+          "property prediction",
+          "binding affinity prediction"
+        ],
+        "AI for 生命科学": [
+          "protein"
+        ],
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/drbsd754563.2021.00009",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "TributaryPCA: Distributed, Streaming PCA for In Situ Dimension Reduction with Application to Space Weather Simulations.",
+    "authors": [
+      "Yu Wang",
+      "Natalie Klein",
+      "Steven Morley",
+      "Vania Jordanova",
+      "Michael Henderson",
+      "Ayan Biswas 0001",
+      "Earl Lawrence"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/02/5889",
+      "https://dblp.org/pid/299/9350",
+      "https://dblp.org/pid/310/1118",
+      "https://dblp.org/pid/310/1224",
+      "https://dblp.org/pid/51/2348",
+      "https://dblp.org/pid/137/2107-1",
+      "https://dblp.org/pid/58/4055"
+    ],
+    "abstract": "Computer simulations continue to grow in size and complexity and are moving towards exascale. Simulations at this scale can generate outputs that exceed both storage capacity and the bandwidth available for transferring to storage, making traditional offline statistical inference challenging. Therefore, it is desirable to embed statistical analyses in the simulation framework while the simulation is running - a strategy called in situ inference - to alleviate the burden of storage. In this work, we focus on adapting Principal Component Analysis (PCA) - a statistical method for reducing dimensionality of big data - to the in situ setting. We develop TributaryPCA: a distributed version of Oja's algorithm for streaming PCA that uses the Message Passing Interface (MPI) standard. Our approach significantly reduces data storage requirements of offline PCA and avoids excessive communication across compute nodes. We illustrate the method using data generated from the SHIELDS Framework for space weather simulation.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/drbsd754563.2021.00009",
+    "pages": "33-39",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DRBSD754563.2021.00009",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/WangKMJHBL21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/drbsd2021",
+    "booktitle": "DRBSD@SC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "统计推断",
+      "主成分分析"
+    ],
+    "ai4s_tags": [
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "weather forecasting",
+      "space weather"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 地球宇宙科学": [
+          "weather forecasting",
+          "space weather"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/drbsd754563.2021.00008",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Unbalanced Parallel I/O: An Often-Neglected Side Effect of Lossy Scientific Data Compression.",
+    "authors": [
+      "Xinying Wang 0001",
+      "Lipeng Wan 0001",
+      "Jieyang Chen",
+      "Qian Gong",
+      "Ben Whitney",
+      "Jinzhen Wang",
+      "Ana Gainaru",
+      "Qing Liu 0002",
+      "Norbert Podhorszki",
+      "Dongfang Zhao 0001",
+      "Feng Yan 0001",
+      "Scott Klasky"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/06/3244-1",
+      "https://dblp.org/pid/124/2262-1",
+      "https://dblp.org/pid/170/3360",
+      "https://dblp.org/pid/80/10104",
+      "https://dblp.org/pid/203/0823",
+      "https://dblp.org/pid/156/9939",
+      "https://dblp.org/pid/57/8195",
+      "https://dblp.org/pid/53/4481-2",
+      "https://dblp.org/pid/28/270",
+      "https://dblp.org/pid/25/5030-1",
+      "https://dblp.org/pid/62/3960-1",
+      "https://dblp.org/pid/43/1753"
+    ],
+    "abstract": "Lossy compression techniques have demonstrated promising results in significantly reducing the scientific data size while guaranteeing the compression error bounds. However, one important yet often neglected side effect of lossy scientific data compression is its impact on the performance of parallel I/O. Our key observation is that the compressed data size is often highly skewed across processes in lossy scientific compression. To understand this behavior, we conduct extensive experiments where we apply three lossy compressors MGARD, ZFP, and SZ, which are specifically designed and optimized for scientific data, to three real-world scientific applications Gray-Scott simulation, WarpX, and XGC. Our analysis result demonstrates that the size of the compressed data is always skewed even if the original data is evenly decomposed among processes. Such skewness widely exists in different scientific applications using different compressors as long as the information density of the data varies across processes. We then systematically study how this side effect of lossy scientific data compression impacts the performance of parallel I/O. We observe that the skewness in the sizes of the compressed data often leads to I/O imbalance, which can significantly reduce the efficiency of I/O bandwidth utilization if not properly handled. In addition, writing data concurrently to a single shared file through MPI-IO library is more sensitive to the unbalanced I/O loads. Therefore, we believe our research community should pay more attention to the unbalanced parallel I/O caused by lossy scientific data compression.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/drbsd754563.2021.00008",
+    "pages": "26-32",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/DRBSD754563.2021.00008",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/WangWCGWWGLPZYK21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/drbsd2021",
+    "booktitle": "DRBSD@SC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "科学数据"
+    ],
+    "ai4s_tags": [
+      "科学数据"
+    ],
+    "ai4s_keywords": [
+      "scientific data"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学数据": [
+          "scientific data"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476189",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Empirical evaluation of circuit approximations on noisy quantum devices.",
+    "authors": [
+      "Ellis Wilson",
+      "Frank Mueller 0001",
+      "Lindsay Bassman",
+      "Costin Iancu"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/129/5702",
+      "https://dblp.org/pid/46/2933-1",
+      "https://dblp.org/pid/281/5592",
+      "https://dblp.org/pid/97/662"
+    ],
+    "abstract": "Noisy Intermediate-Scale Quantum (NISQ) devices fail to produce outputs with sufficient fidelity for deep circuits with many gates today. Such devices suffer from read-out, multi-qubit gate and crosstalk noise combined with short decoherence times limiting circuit depth. This work develops a methodology to generate shorter circuits with fewer multi-qubit gates whose unitary transformations approximate the original reference one. It explores the benefit of such generated approximations under NISQ devices. Experimental results with Grover's algorithm, multiple-control Toffoli gates, and the Transverse Field Ising Model show that such approximate circuits produce higher fidelity results than longer, theoretically precise circuits on NISQ devices, especially when the reference circuits have many CNOT gates to begin with. With this ability to fine-tune circuits, it is demonstrated that quantum computations can be performed for more complex problems on today's devices than was feasible before, sometimes even with a gain in overall precision by up to 60%.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476189",
+    "pages": "96",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476189",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/Wilson0BI21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "statistical physics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "statistical physics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476214",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "cuTS: scaling subgraph isomorphism on distributed multi-GPU systems using trie based data structure.",
+    "authors": [
+      "Lizhi Xiang",
+      "Arif Khan 0005",
+      "Edoardo Serra",
+      "Mahantesh Halappanavar",
+      "Aravind Sukumaran-Rajam"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/304/6116",
+      "https://dblp.org/pid/121/2133",
+      "https://dblp.org/pid/26/7789",
+      "https://dblp.org/pid/41/3413",
+      "https://dblp.org/pid/132/6965"
+    ],
+    "abstract": "Subgraph isomorphism is a pattern-matching algorithm widely used in many domains such as chem-informatics, bioinformatics, databases, and social network analysis. It is computationally expensive and is a proven NP-hard problem. The massive parallelism in GPUs is well suited for solving subgraph isomorphism. However, current GPU implementations are far from the achievable performance. Moreover, the enormous memory requirement of current approaches limits the problem size that can be handled. This work analyzes the fundamental challenges associated with processing subgraph isomorphism on GPUs and develops an efficient GPU implementation. We also develop a GPU-friendly trie-based data structure to drastically reduce the intermediate storage space requirement, enabling large benchmarks to be processed. We also develop the first distributed sub-graph isomorphism algorithm for GPUs. Our experimental evaluation demonstrates the efficacy of our approach by comparing the execution time and number of cases that can be handled against the state-of-the-art GPU implementations.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476214",
+    "pages": "69",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476214",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/XiangKSHS21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "social networks"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "social networks"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3487398",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Symplectic structure-preserving particle-in-cell whole-volume simulation of tokamak plasmas to 111.3 trillion particles and 25.7 billion grids.",
+    "authors": [
+      "Jianyuan Xiao",
+      "Junshi Chen 0003",
+      "Jiangshan Zheng",
+      "Hong An",
+      "Shenghong Huang",
+      "Chao Yang 0001",
+      "Fang Li",
+      "Ziyu Zhang 0003",
+      "Yeqi Huang",
+      "Wenting Han",
+      "Xin Liu 0081",
+      "Dexun Chen",
+      "Zixi Liu",
+      "Ge Zhuang",
+      "Jiale Chen",
+      "Guoqiang Li",
+      "Xuan Sun",
+      "Qiang Chen 0005"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/165/1094",
+      "https://dblp.org/pid/120/1745-3",
+      "https://dblp.org/pid/304/6094",
+      "https://dblp.org/pid/73/5552",
+      "https://dblp.org/pid/269/2886",
+      "https://dblp.org/pid/00/5867-1",
+      "https://dblp.org/pid/55/2162",
+      "https://dblp.org/pid/90/46-3",
+      "https://dblp.org/pid/304/5959",
+      "https://dblp.org/pid/35/7652",
+      "https://dblp.org/pid/76/1820-81",
+      "https://dblp.org/pid/184/6268",
+      "https://dblp.org/pid/188/1100",
+      "https://dblp.org/pid/304/5875",
+      "https://dblp.org/pid/214/9699",
+      "https://dblp.org/pid/136/9978",
+      "https://dblp.org/pid/117/5602",
+      "https://dblp.org/pid/62/2719-5"
+    ],
+    "abstract": "We employ our recently developed explicit 2nd-order charge-conservative symplectic electromagnetic particle-in-cell (PIC) scheme in the cylindrical mesh to simulate the whole-volume magnetic confinement toroidal plasmas on the new Sunway supercomputer. From a large-scale simulation of magneticized toroidal plasma with 111.3 trillion particles and 25.7 billion grids, we have obtained a sustained performance exceeding 201.1 PFLOP/s (double precision) with the fastest iteration step achieving 298.2 PFLOP/s (double precision). For the first time, unprecedented high resolution evolution of 6D electromagnetic fully kinetic plasmas based on 2D equilibrium profiles from Experimental Advanced Superconducting Tokamak (EAST) and designed operation state of China Fusion Engineering Test Reactor (CFETR) are presented, and edge micro-instabilities can be investigated directly. This shows the possibility to study crucial problems and phenomena in the magnetic confinement toroidal plasma directly using the symplectic electromagnetic fully kinetic PIC method on world's leading supercomputers.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3487398",
+    "pages": "2",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3487398",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/XiaoCZAHYLZHHLC21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "superconductors"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "superconductors"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/scws55283.2021.00019",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "MANA-2.0: A Future-Proof Design for Transparent Checkpointing of MPI at Scale.",
+    "authors": [
+      "Yao Xu",
+      "Zhengji Zhao",
+      "Rohan Garg 0001",
+      "Harsh Khetawat",
+      "Rebecca Hartman-Baker",
+      "Gene Cooperman"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/47/5812",
+      "https://dblp.org/pid/40/4567",
+      "https://dblp.org/pid/23/4826-1",
+      "https://dblp.org/pid/242/2741",
+      "https://dblp.org/pid/16/7508",
+      "https://dblp.org/pid/c/GeneCooperman"
+    ],
+    "abstract": "MANA-2.0 is a scalable, future-proof design for transparent checkpointing of MPI-based computations. Its network transparency (“network-agnostic”) feature ensures that MANA-2.0 will provide a viable, efficient mechanism for trans-parently checkpointing MPI applications on current and future supercomputers. MANA-2.0 is an enhancement of previous work, the original MANA, which interposes MPI calls, and is a work in progress intended for production deployment. MANA-2.0 implements a series of new algorithms and features that improve MANA's scalability and reliability, enabling transparent checkpoint-restart over thousands of MPI processes. MANA-2.0 is being tested on today's Cori supercomputer at NERSC using Cray MPICH library over the Cray GNI network, but it is designed to work over any standard MPI running over an arbitrary network. Two widely-used HPC applications were selected to demonstrate the enhanced features of MANA-2.0: GROMACS, a molecular dynamics simulation code with frequent point-to-point communication, and VASP, a materials science code with frequent MPI collective communication. Perhaps the most important lesson to be learned from MANA-2.0 is a series of algorithms and data structures for library-based transformations that enable MPI-based computations over MANA-2.0 to reliably survive the checkpoint-restart transition.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/scws55283.2021.00019",
+    "pages": "68-78",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/SCWS55283.2021.00019",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/XuZ0KHC21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021ws",
+    "booktitle": "SC (Workshops)",
+    "ai4s_hits": [
+      "molecular dynamics",
+      "materials science",
+      "\\bmolecular\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "分子动力学模拟"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "molecule",
+      "materials",
+      "molecular dynamics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "molecule",
+          "materials",
+          "molecular dynamics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3476219",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Overcoming barriers to scalability in variational quantum Monte Carlo.",
+    "authors": [
+      "Tianchen Zhao",
+      "Saibal De",
+      "Brian Chen",
+      "James Stokes",
+      "Shravan K. Veerapaneni"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/217/2471",
+      "https://dblp.org/pid/254/6080",
+      "https://dblp.org/pid/36/39",
+      "https://dblp.org/pid/42/4648",
+      "https://dblp.org/pid/16/2"
+    ],
+    "abstract": "The variational quantum Monte Carlo (VQMC) method received significant attention in the recent past because of its ability to overcome the curse of dimensionality inherent in many-body quantum systems. Close parallels exist between VQMC and the emerging hybrid quantum-classical computational paradigm of variational quantum algorithms. VQMC overcomes the curse of dimensionality by performing alternating steps of Monte Carlo sampling from a parametrized quantum state followed by gradient-based optimization. While VQMC has been applied to solve high-dimensional problems, it is known to be difficult to parallelize, primarily owing to the Markov Chain Monte Carlo (MCMC) sampling step. In this work, we explore the scalability of VQMC when autoregressive models, with exact sampling, are used in place of MCMC. This approach can exploit distributed-memory, shared-memory and/or GPU parallelism in the sampling task without any bottlenecks. In particular, we demonstrate GPU-scalability of VQMC for solving up to ten-thousand dimensional combinatorial optimization problems.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3476219",
+    "pages": "62",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3476219",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/ZhaoDCSV21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [
+      "many-body"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "组合优化",
+      "蒙特卡洛采样",
+      "梯度优化"
+    ],
+    "ai4s_tags": [
+      "AI for 数理科学",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "dynamical systems",
+      "quantum physics",
+      "quantum circuit"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "dynamical systems",
+          "quantum physics"
+        ],
+        "AI for 信息科学": [
+          "quantum circuit"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3458817.3480958",
+    "venue": "sc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Scalable edge-based hyperdimensional learning system with brain-like neural adaptation.",
+    "authors": [
+      "Zhuowen Zou",
+      "Yeseong Kim",
+      "Farhad Imani",
+      "Haleh Alimohamadi",
+      "Rosario Cammarota",
+      "Mohsen Imani"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/290/8911",
+      "https://dblp.org/pid/142/9828",
+      "https://dblp.org/pid/24/10169",
+      "https://dblp.org/pid/269/0982",
+      "https://dblp.org/pid/14/9927",
+      "https://dblp.org/pid/139/8964"
+    ],
+    "abstract": "In the Internet of Things (IoT) domain, many applications are running machine learning algorithms to assimilate the data collected in the swarm of devices. Sending all data to the powerful computing environment, e.g., cloud, poses significant efficiency and scalability issues. A promising way is to distribute the learning tasks onto the IoT hierarchy, often referred to edge computing; however, the existing sophisticated algorithms such as deep learning are often overcomplex to run on less-powerful and unreliable embedded IoT devices. Hyperdimensional Computing (HDC) is a brain-inspired learning approach for efficient and robust learning on today's embedded devices. Encoding, or transforming the input data into high-dimensional representation, is the key first step of HDC before performing a learning task. All existing HDC approaches use a static encoder; thus, they still require very high dimensionality, resulting in significant efficiency loss for the edge devices with limited resources. In this paper, we have developed NeuralHD, a new HDC approach with a dynamic encoder for adaptive learning. Inspired by human neural regeneration study in neuroscience, NeuralHD identifies insignificant dimensions and regenerates those dimensions to enhance the learning capability and robustness. We also present a scalable learning framework to distribute NeuralHD computation over edge devices in IoT systems. Our solution enables edge devices capable of real-time learning from both labeled and unlabeled data. Our evaluation on a wide range of practical classification tasks shows that NeuralHD provides 5.7X and 6.1X (12.3X and 14.1X) faster and more energy-efficient training compared to the HD-based algorithms (DNNs) running on the same platform. NeuralHD also provides 4.2X and 11.6X higher robustness to noise in the unreliable network and hardware of IoT environments as compared to DNNs.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3458817.3480958",
+    "pages": "38",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3458817.3480958",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/sc/ZouKIACI21",
+    "dblp_toc": "https://dblp.org/db/conf/sc/sc2021",
+    "booktitle": "SC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "机器学习",
+      "深度学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]
