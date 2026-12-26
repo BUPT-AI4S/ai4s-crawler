@@ -18,6 +18,10 @@ class AAAITests(unittest.TestCase):
             issues = [i for i in aaai_meta._issue_links(2021) if aaai_meta._keep_label(i['label'])]
         self.assertEqual([i['url'].rsplit('/', 1)[-1] for i in issues], ['386'])
 
+    def test_student_issue_is_skipped(self):
+        self.assertFalse(aaai_meta._keep_label('Vol. 34 No. 10: Issue 10: AAAI-20 Student Tracks'))
+        self.assertTrue(aaai_meta._keep_label('Vol. 34 No. 07: AAAI-20 Technical Tracks 7'))
+
     def test_oai_window_covers_records_restamped_later(self):
         with patch.object(aaai_meta, 'get_text', return_value='<OAI-PMH/>') as fetch:
             list(aaai_meta._iter_oai(2021))
