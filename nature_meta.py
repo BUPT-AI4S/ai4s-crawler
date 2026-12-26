@@ -79,7 +79,7 @@ def crawl_nature(venue: str, year: int, limit: int | None, existing: dict, on_ne
     params = {'filter': f'from-pub-date:{year}-01-01,until-pub-date:{year}-12-31,type:journal-article',
               'rows': min(limit, 100) if limit else 100, 'cursor': '*',
               'select': CROSSREF_NATURE_FIELDS}
-    rows, seen, cursors = [], set(), set()
+    rows, seen, cursors, fetched, total = [], set(), set(), 0, None
     endpoint = CROSSREF.format(issn=issn)
 
     def enrich(job):
@@ -123,6 +123,8 @@ def crawl_nature(venue: str, year: int, limit: int | None, existing: dict, on_ne
             logger.info(f'{venue}: Crossref 期刊索引未收录，改用 ISSN 作品检索')
             message = get_json(endpoint, params=dict(params), timeout=90, retries=6)['message']
         items = message.get('items', [])
+        fetched += len(items)
+        total = message.get('total-results', total)
         if not items:
             if not rows:
                 logger.info(f'{venue} {year}: Crossref 按 ISSN 检索无该年论文')
@@ -156,4 +158,7 @@ def crawl_nature(venue: str, year: int, limit: int | None, existing: dict, on_ne
         if not next_cursor:
             break
         params['cursor'] = next_cursor
+    # Crossref cursors sometimes skip records; same tolerance as journal_meta.
+    if isinstance(total, int) and (total - fetched) * 200 > total:
+        raise RuntimeError(f'{venue} {year}: Crossref 只返回 {fetched}/{total} 条，保留断点后重试')
     return rows

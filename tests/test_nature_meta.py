@@ -36,6 +36,15 @@ class NatureTests(unittest.TestCase):
         self.assertIn('from-pub-date:2024-01-01', call.kwargs['params']['filter'])
         self.assertEqual(call.kwargs['params']['cursor'], '*')
 
+    @patch('nature_meta.map_details', side_effect=lambda enrich, jobs: [row for row, _ in jobs])
+    @patch('nature_meta.resolve_issn', return_value='2662-1347')
+    @patch('nature_meta.get_json')
+    def test_records_skipped_by_the_cursor_are_retried(self, fetch, issn, details):
+        fetch.side_effect = [{'message': {'items': [work()], 'next-cursor': 'b', 'total-results': 3}},
+                             {'message': {'items': [], 'total-results': 3}}]
+        with self.assertRaisesRegex(RuntimeError, '1/3'):
+            crawl_nature('natcancer', 2025, None, {}, lambda row: None)
+
     @patch('nature_meta.resolve_issn', return_value='3091-5244')
     @patch('nature_meta.get_json')
     def test_access_errors_are_not_treated_as_empty_journals(self, fetch, issn):
