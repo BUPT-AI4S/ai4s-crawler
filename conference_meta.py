@@ -168,6 +168,8 @@ def parse_publisher_abstract(html: str) -> str | None:
 def publisher_abstract(url: str | None) -> str | None:
     if not url:
         return None
+    # DBLP still lists ICML 2021 and older PMLR volumes with http links.
+    url = re.sub(r'^http://', 'https://', url)
     parts = urlparse(url)
     if parts.scheme != 'https' or parts.path.lower().endswith('.pdf'):
         return None
