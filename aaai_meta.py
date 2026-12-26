@@ -14,6 +14,7 @@ ARCHIVE_URL = "https://ojs.aaai.org/index.php/AAAI/issue/archive"
 SKIP_TOKENS = (
     "student abstract",
     "student research",
+    "student track",
     "demonstration",
     "demonstrations",
     "tutorial",
