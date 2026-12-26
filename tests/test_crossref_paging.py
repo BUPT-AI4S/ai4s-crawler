@@ -34,6 +34,12 @@ class CrossrefPagingTests(unittest.TestCase):
             self.crawl([page([work(1)], 'b', 3), page([], None, 3)])
         self.assertTrue(academic._is_retryable_upstream(caught.exception))
 
+    def test_list_that_ends_a_few_records_short_of_the_total_is_complete(self):
+        first = [work(i) for i in range(100)]
+        rest = [work(i) for i in range(100, 299)]
+        rows = self.crawl([page(first, 'b', 300), page(rest, 'c', 300), page([], None, 300)])
+        self.assertEqual(len(rows), 299)
+
     def test_proceedings_short_page_does_not_end_the_list(self):
         with patch('crossref_proceedings.get_json',
                    side_effect=[page([work(1)], 'b', 2), page([work(2)], 'c', 2)]):

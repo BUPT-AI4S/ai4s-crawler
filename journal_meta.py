@@ -180,7 +180,12 @@ def crawl_journal(venue, year, limit, existing, on_new, config, *, flush=None, d
         unfinished = fetched < total if isinstance(total, int) else len(items) >= params['rows']
         next_cursor = message.get('next-cursor') if unfinished else None
         if isinstance(total, int) and unfinished and not limit and not (items and next_cursor):
-            raise RuntimeError(f'{venue} {year}: Crossref 只返回 {fetched}/{total} 条，保留断点后重试')
+            # Crossref's own total can exceed what its cursor ever returns by a few records.
+            if (total - fetched) * 200 <= total:
+                logger.warning(f'{venue} {year}: Crossref 列表到头，{fetched}/{total} 条，差额按其计数误差处理')
+                next_cursor = None
+            else:
+                raise RuntimeError(f'{venue} {year}: Crossref 只返回 {fetched}/{total} 条，保留断点后重试')
         if not items:
             break
         if cursor == '*' and next_cursor and 'select' not in params:
