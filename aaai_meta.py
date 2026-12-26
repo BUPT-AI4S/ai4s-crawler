@@ -53,7 +53,8 @@ def _iter_oai(year: int):
         "verb": "ListRecords",
         "metadataPrefix": "oai_dc",
         "from": f"{year}-01-01",
-        "until": f"{year}-12-31",
+        # Datestamps follow edits, not publication: AAAI-21 was re-stamped in September 2022.
+        "until": f"{year + 1}-12-31",
     }
     while True:
         text = get_text(OAI_URL, params=params, timeout=120, sleep_s=0.2)
@@ -162,6 +163,8 @@ def _issue_links(year: int) -> list[dict]:
             if "/issue/view/" not in href:
                 continue
             label = norm_space(link.get_text(" ", strip=True)) or ""
+            if not label:
+                continue  # cover image; its block holds the description, which names IAAI/EAAI too
             parent = link.find_parent(["div", "li", "h2", "h3", "td"])
             blob = norm_space(parent.get_text(" ", strip=True)) if parent else label
             if str(year) not in blob and f"aaai-{str(year)[-2:]}" not in blob.lower():
