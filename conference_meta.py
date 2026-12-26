@@ -157,6 +157,11 @@ def parse_publisher_abstract(html: str) -> str | None:
     meta = soup.find('meta', attrs={'name': 'citation_abstract'})
     if meta and meta.get('content'):
         return norm_space(meta['content'])
+    # NeurIPS proceedings nest <p> in <p>, so the parser leaves the marked one empty before the text.
+    node = soup.select_one('p.paper-abstract')
+    if node:
+        parts = [node] + node.find_next_siblings('p')
+        return norm_space(' '.join(part.get_text(' ', strip=True) for part in parts))
     node = soup.select_one('.abstract, #abstract, .abstractSection, #Abs1-content, '
                            '.article__abstract, .acl-abstract, .field-name-field-paper-description, '
                            'section[data-title="Abstract"] .c-article-section__content')

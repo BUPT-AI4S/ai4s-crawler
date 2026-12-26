@@ -18,11 +18,11 @@ class AAAITests(unittest.TestCase):
             issues = [i for i in aaai_meta._issue_links(2021) if aaai_meta._keep_label(i['label'])]
         self.assertEqual([i['url'].rsplit('/', 1)[-1] for i in issues], ['386'])
 
-    def test_oai_window_covers_records_restamped_the_next_year(self):
+    def test_oai_window_covers_records_restamped_later(self):
         with patch.object(aaai_meta, 'get_text', return_value='<OAI-PMH/>') as fetch:
             list(aaai_meta._iter_oai(2021))
         params = fetch.call_args.kwargs['params']
-        self.assertEqual((params['from'], params['until']), ('2021-01-01', '2022-12-31'))
+        self.assertEqual((params['from'], params['until']), ('2021-01-01', '2023-12-31'))
 
 
 if __name__ == '__main__':

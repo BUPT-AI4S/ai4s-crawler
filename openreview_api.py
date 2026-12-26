@@ -368,6 +368,26 @@ def _query_accepted(client, venue_id: str, limit: Optional[int] = None):
     return client.get_all_notes(**kwargs)
 
 
+def _accepted_by_decision(venue_id: str, limit: Optional[int] = None) -> List[OpenReviewPaper]:
+    """ICLR 2020 and earlier: public submissions carry no venueid, the decision is a reply."""
+    try:
+        notes = get_openreview_client("v1").get_all_notes(
+            invitation=f"{venue_id}/-/Blind_Submission", details="directReplies")
+    except Exception as e:
+        raise OpenReviewBlocked("OpenReview API v1 不可用") from e
+    papers = []
+    for note in notes:
+        replies = (getattr(note, "details", None) or {}).get("directReplies") or []
+        decision = next((_as_text(note_content_value(reply.get("content"), "decision")) for reply in replies
+                         if str(reply.get("invitation") or "").endswith("/Decision")), None) or ""
+        if not decision.lower().startswith("accept"):
+            continue
+        paper = _parse_note(note)
+        paper.presentation = "oral" if "talk" in decision.lower() else _presentation(decision)
+        papers.append(paper)
+    return papers[:limit]
+
+
 def fetch_openreview_accepted(
     venue_id: str,
     client=None,
@@ -409,6 +429,13 @@ def fetch_openreview_accepted(
         # Both APIs failed (expired token, 401, outage): this is not an empty
         # venue. Let the caller fall back instead of recording 0 papers.
         raise OpenReviewBlocked("OpenReview API v2 与 v1 均失败")
+    # The 2020 editions of ICLR, NeurIPS and ICML carry these venueids only on title lists imported by
+    # the ML Reproducibility Challenge: no abstracts, duplicates, and more entries than were accepted.
+    listed = notes
+    notes = [note for note in listed
+             if not str(getattr(note, "invitation", None) or "").startswith("ML_Reproducibility_Challenge/")]
+    if listed and not notes and venue_id.startswith("ICLR.cc/"):
+        return _accepted_by_decision(venue_id, limit)
     papers = []
     for note in notes:
         paper = _parse_note(note)

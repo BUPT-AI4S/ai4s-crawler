@@ -53,8 +53,8 @@ def _iter_oai(year: int):
         "verb": "ListRecords",
         "metadataPrefix": "oai_dc",
         "from": f"{year}-01-01",
-        # Datestamps follow edits, not publication: AAAI-21 was re-stamped in September 2022.
-        "until": f"{year + 1}-12-31",
+        # Datestamps follow edits, not publication: AAAI-20 and AAAI-21 were re-stamped up to September 2022.
+        "until": f"{year + 2}-12-31",
     }
     while True:
         text = get_text(OAI_URL, params=params, timeout=120, sleep_s=0.2)
