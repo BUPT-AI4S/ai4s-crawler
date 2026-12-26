@@ -1,0 +1,482 @@
+[
+  {
+    "id": "10.1145/3431920.3439304",
+    "venue": "fpga",
+    "year": 2021,
+    "track": "unverified",
+    "title": "MOCHA: Multinode Cost Optimization in Heterogeneous Clouds with Accelerators.",
+    "authors": [
+      "Peipei Zhou 0001",
+      "Jiayi Sheng",
+      "Cody Hao Yu",
+      "Peng Wei 0004",
+      "Jie Wang 0022",
+      "Di Wu 0010",
+      "Jason Cong"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/150/9436",
+      "https://dblp.org/pid/133/4300",
+      "https://dblp.org/pid/144/6124",
+      "https://dblp.org/pid/24/4134-4",
+      "https://dblp.org/pid/29/5259-22",
+      "https://dblp.org/pid/52/328-10",
+      "https://dblp.org/pid/c/JasonCong"
+    ],
+    "abstract": "FPGAs have been widely deployed in public clouds, e.g., Amazon Web Services (AWS) and Huawei Cloud. However, simply offloading accelerated kernels from CPU hosts to PCIe-based FPGAs does not guarantee out-of-pocket cost savings in a pay-as-you-go public cloud. Taking Genome Analysis Toolkit (GATK) applications as case studies, although the adoption of FPGAs reduces the overall execution time, it introduces 2.56× extra cost, due to insufficient application-level speedup by Amdahl's law. To optimize the out-of-pocket cost while keeping high speedup and throughput, we propose Mocha framework as a distributed runtime system to fully utilize the accelerator resource by accelerator sharing and CPU-FPGA partial task offloading. Evaluation results on Haplotype Caller (HTC) and Mutect2 in GATK show that on AWS, Mocha saves on the application cost by 2.82x for HTC, 1.06x for Mutect2 and on Huawei Cloud by 1.22x, 1.52x respectively than straightforward CPU-FPGA integration solution with less than 5.1% performance overhead.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3431920.3439304",
+    "pages": "273-279",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3431920.3439304",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/0001SYWWWC21",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2021",
+    "booktitle": "FPGA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3431920.3439295",
+    "venue": "fpga",
+    "year": 2021,
+    "track": "unverified",
+    "title": "CoDeNet: Efficient Deployment of Input-Adaptive Object Detection on Embedded FPGAs.",
+    "authors": [
+      "Qijing Huang 0001",
+      "Dequan Wang",
+      "Zhen Dong 0003",
+      "Yizhao Gao 0002",
+      "Yaohui Cai",
+      "Tian Li",
+      "Bichen Wu",
+      "Kurt Keutzer",
+      "John Wawrzynek"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/131/4868",
+      "https://dblp.org/pid/168/4711",
+      "https://dblp.org/pid/60/1749-3",
+      "https://dblp.org/pid/132/7629-2",
+      "https://dblp.org/pid/254/0855",
+      "https://dblp.org/pid/91/7844",
+      "https://dblp.org/pid/130/1371",
+      "https://dblp.org/pid/k/KurtKeutzer",
+      "https://dblp.org/pid/w/JohnWawrzynek"
+    ],
+    "abstract": "Deploying deep learning models on embedded systems for computer vision tasks has been challenging due to limited compute resources and strict energy budgets. The majority of existing work focuses on accelerating image classification, while other fundamental vision problems, such as object detection, have not been adequately addressed. Compared with image classification, detection problems are more sensitive to the spatial variance of objects, and therefore, require specialized convolutions to aggregate spatial information. To address this need, recent work introduces dynamic deformable convolution to augment regular convolutions. Regular convolutions process a fixed grid of pixels across all the spatial locations in an image, while dynamic deformable convolution may access arbitrary pixels in the image with the access pattern being input-dependent and varying with spatial location. These properties lead to inefficient memory accesses of inputs with existing hardware. In this work, we harness the flexibility of FPGAs to develop a novel object detection pipeline with deformable convolutions. We show the speed-accuracy tradeoffs for a set of algorithm modifications including irregular-access versus limited-range and fixed-shape on a flexible hardware accelerator. We evaluate these algorithmic changes with corresponding hardware optimizations and show a 1.36x and 9.76x speedup respectively for the full and depthwise deformable convolution on hardware with minor accuracy loss. We then co-design a network called CoDeNet with the modified deformable convolution for object detection and quantize the network to 4-bit weights and 8-bit activations. With our high-efficiency implementation, our solution reaches 26.9 frames per second with a tiny model size of 0.76 MB while achieving 61.7 AP50 on the standard object detection dataset, Pascal VOC. With our higher-accuracy implementation, our model gets to 67.1 AP50 on Pascal VOC with only 2.9 MB of parameters--20.9x smaller but 10% more accurate than Tiny-YOLO.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3431920.3439295",
+    "pages": "206-216",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3431920.3439295",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/0001WDGCLWKW21",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2021",
+    "booktitle": "FPGA",
+    "ai4s_hits": [],
+    "ai4s_reason": "review_vocabulary",
+    "ai4s_vocabulary_hits": [
+      "深度学习",
+      "目标检测"
+    ],
+    "ai4s_tags": [],
+    "ai4s_keywords": [],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "unclassified",
+      "evidence": {},
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3431920.3439291",
+    "venue": "fpga",
+    "year": 2021,
+    "track": "unverified",
+    "title": "A Framework for Customizable FPGA-based Image Registration Accelerators.",
+    "authors": [
+      "Davide Conficconi",
+      "Eleonora D'Arnese",
+      "Emanuele Del Sozzo",
+      "Donatella Sciuto",
+      "Marco D. Santambrogio"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/224/1533",
+      "https://dblp.org/pid/202/6627",
+      "https://dblp.org/pid/179/3087",
+      "https://dblp.org/pid/31/1913",
+      "https://dblp.org/pid/94/5486"
+    ],
+    "abstract": "Image Registration is a highly compute-intensive optimization procedure that determines the geometric transformation to align a floating image to a reference one. Generally, the registration targets are images taken from different time instances, acquisition angles, and/or sensor types. Several methodologies are employed in the literature to address the limiting factors of this class of algorithms, among which hardware accelerators seem the most promising solution to boost performance. However, most hardware implementations are either closed-source or tailored to a specific context, limiting their application to different fields. For these reasons, we propose an open-source hardware-software framework to generate a configurable architecture for the most compute-intensive part of registration algorithms, namely the similarity metric computation. This metric is the Mutual Information, a well-known calculus from the Information Theory, used in several optimization procedures. Through different design parameters configurations, we explore several design choices of our highly-customizable architecture and validate it on multiple FPGAs. We evaluated various architectures against an optimized Matlab implementation on an Intel Xeon Gold, reaching a speedup up to 2.86x, and remarkable performance and power efficiency against other state-of-the-art approaches.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3431920.3439291",
+    "pages": "251-261",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3431920.3439291",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/ConficconiDSSS21",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2021",
+    "booktitle": "FPGA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "information theory"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "information theory"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3431920.3437119",
+    "venue": "fpga",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Scientific Applications of FPGAs at the LHC.",
+    "authors": [
+      "Philip Harris"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/176/9152"
+    ],
+    "abstract": "The next generation of high throughput data acquisition systems is capable of acquisition at rates far exceeding our ability to save data. To process data in real-time specialized computing systems are needed with incredibly high throughput so that data can be quickly assessed to determine whether it is sufficiently interesting for further processing. With a raw data rate exceeding 1 Petabit per second, particle detectors at the Large Hadron Collider at the Europe Center for Nuclear Research (CERN) contend with some of the largest data rates ever encountered. With planned upgrades in the near future, these rates will continue to grow, further complicating our ability to process data effectively to continue to understand the fundamental properties of the universe. In this talk, we present the current, FPGA-based, LHC data acquisition system, and we discuss the plenitude of data challenges that are currently being addressed. Furthermore, we discuss various aspects of the system, and we present deep learning base solutions that are quickly being adopted by the LHC. Furthermore, we discuss the lower throughput computationally complex systems and discuss how FPGAs can augment the system leading to enhanced physics performance. Throughout the talk, we discuss the scientific implications possible with an improved system. Finally, we discuss related problems in other scientific fields, including astrophysics and materials science. We present new challenges that, if solved, can open paths to new avenues of fundamental scientific research.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3431920.3437119",
+    "pages": "68",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3431920.3437119",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/Harris21",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2021",
+    "booktitle": "FPGA",
+    "ai4s_hits": [
+      "materials science"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "深度学习"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学",
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "materials",
+      "astronomy"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "materials"
+        ],
+        "AI for 地球宇宙科学": [
+          "astronomy"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3431920.3439465",
+    "venue": "fpga",
+    "year": 2021,
+    "track": "unverified",
+    "title": "SWIFT: Small-World-based Structural Pruning to Accelerate DNN Inference on FPGA.",
+    "authors": [
+      "Yufei Ma 0002",
+      "Gokul Krishnan",
+      "Yu Cao 0001",
+      "Le Ye",
+      "Ru Huang 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/32/333-2",
+      "https://dblp.org/pid/151/1165",
+      "https://dblp.org/pid/68/6563-1",
+      "https://dblp.org/pid/94/9850",
+      "https://dblp.org/pid/47/5619-1"
+    ],
+    "abstract": "State-of-the-art DNN pruning approaches achieved high sparsity. However, these methods usually do not consider the intrinsic graph property of DNNs, leading to an irregular pruned network. Consequently, hardware accelerators cannot directly benefit from such pruning, suffering additional cost on indexing, control and data paths. Inspired by the observation that the brain and real-world networks follow a Small-World model, we propose a graph-based progressive structural pruning technique, SWIFT, that integrates local clusters and global sparsity in DNNs to benefit the dataflow and workload balance of the accelerators. In particular, we propose an output stationary FPGA architecture to accelerate DNN inference and integrate it with the structural sparsity by SWIFT, so that the communication and computation of clustered zero weights are eliminated. In addition, a full mesh data router is designed to adaptively direct inputs into corresponding processing elements (PEs) for different layer configurations and skipping zero operations. The proposed SWIFT is evaluated with multiple DNNs on different datasets. It achieves sparsity ratio up to 76% for CIFAR-10, 83% for CIFAR-100, 76% for the SVHN datasets. Moreover, our proposed SWIFT FPGA accelerator achieves up to 4.4× improvement in throughput for different dense networks with a marginal hardware overhead.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3431920.3439465",
+    "pages": "148",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3431920.3439465",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/MaK0YH21",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2021",
+    "booktitle": "FPGA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3431920.3439297",
+    "venue": "fpga",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Top-down Physical Design of Soft Embedded FPGA Fabrics.",
+    "authors": [
+      "Prashanth Mohan",
+      "Oguz Atli",
+      "Onur O. Kibar",
+      "V. Mohammed Zackriya",
+      "Larry T. Pileggi",
+      "Ken Mai"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/31/1036",
+      "https://dblp.org/pid/259/3560",
+      "https://dblp.org/pid/259/3680",
+      "https://dblp.org/pid/147/2256",
+      "https://dblp.org/pid/p/LawrenceTPileggi",
+      "https://dblp.org/pid/20/513"
+    ],
+    "abstract": "In recent years, IC reverse engineering and IC fabrication supply chain security have grown to become significant economic and security threats for designers, system integrators, and end customers. Many of the existing logic locking and obfuscation techniques have shown to be vulnerable to attack once the attacker has access to the design netlist either through reverse engineering or through an untrusted fabrication facility. We introduce soft embedded FPGA redaction, a hardware obfuscation approach that allows the designer substitute security-critical IP blocks within a design with a synthesizable eFPGA fabric. This method fully conceals the logic and the routing of the critical IP and is compatible with standard ASIC flows for easy integration and process portability. To demonstrate eFPGA redaction, we obfuscate a RISC-V control path and a GPS P-code generator. We also show that the modified netlists are resilient to SAT attacks with moderate VLSI overheads. The secure RISC-V design has 1.89x area and 2.36x delay overhead while the GPS design has 1.39x area and negligible delay overhead when implemented on an industrial 22nm FinFET CMOS process.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3431920.3439297",
+    "pages": "1-10",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3431920.3439297",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/MohanAKZPM21",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2021",
+    "booktitle": "FPGA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学",
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "electronic design automation",
+      "circuit placement",
+      "economics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "electronic design automation",
+          "circuit placement"
+        ],
+        "AI for 社会科学": [
+          "economics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3431920.3437118",
+    "venue": "fpga",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Are We Alone? Searching for ET with FPGAs.",
+    "authors": [
+      "Dan Werthimer"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/04/862"
+    ],
+    "abstract": "What is the possibility of other intelligent life in the universe? Can we detect radio, infrared, or visible light signals from alien civilizations? Current and future projects searching for such signals may provide an answer. Dan will describe SETI@home, the new PANOSETI observatory, future searches, and show how FPGAs and new technologies are revolutionizing the search for extra-terrestrial intelligence (SETI). Dan will also describe the Collaboration for Astronomy Signal Processing and Electronics Research (CASPER) open source hardware, tools and libraries for FPGA based radio astronomy instrumentation that produced the first images of the black hole and discovered many fast radio bursts, pulsars, and a planet made from solid diamond. Next generation radio telescopes will be composed of hundreds to thousands of smaller telescopes; these large arrays require peta-ops per second of real time processing to combine telescope signals and generate spectral-images. Dan will describe these telescopes and their real time signal processing systems. Open source hardware, software, libraries, tools, reference designs and video training are available at http://casper.berkeley.edu",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3431920.3437118",
+    "pages": "224",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3431920.3437118",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/Werthimer21",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2021",
+    "booktitle": "FPGA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "astronomy"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 地球宇宙科学": [
+          "astronomy"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

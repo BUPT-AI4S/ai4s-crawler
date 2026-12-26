@@ -1,0 +1,213 @@
+[
+  {
+    "id": "10.1145/3466772.3467049",
+    "venue": "mobihoc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "Weak Signal Detection in 5G+ Systems: A Distributed Deep Learning Framework.",
+    "authors": [
+      "Yifan Guo 0001",
+      "Lixing Yu",
+      "Qianlong Wang 0003",
+      "Tianxi Ji",
+      "Yuguang Fang",
+      "Jin Wei-Kocsis",
+      "Pan Li 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/64/5679-1",
+      "https://dblp.org/pid/221/3310",
+      "https://dblp.org/pid/194/5940-3",
+      "https://dblp.org/pid/178/5180",
+      "https://dblp.org/pid/f/YuguangFang",
+      "https://dblp.org/pid/251/1462",
+      "https://dblp.org/pid/72/2643-1"
+    ],
+    "abstract": "Internet connected mobile devices in 5G and beyond (simply 5G+) systems are penetrating all aspects of people's daily life, transforming the way we conduct business and live. However, this rising trend has also posed unprecedented traffic burden on existing telecommunication infrastructure including cellular systems, consistently causing network congestion. Although additional spectrum resources have been allocated, exponentially increasing traffic tends to always outpace the added capacity. In order to increase the data rate and reduce the latency, 5G+ systems have heavily relied on hyperdensification and higher frequency bands, resulting in dramatically increased interference temperature, and consequently significantly more weak signals (i.e., signals with low Signal-to-Noise-plus-Interference (SINR) ratio). With traditional detection mechanisms, a large number of weak signals will not be detected, and hence be wasted, leading to poor throughput in 5G+ systems. To this end, in this paper, we develop an online weak-signal detection scheme to recover weak signals for mobile users so as to significantly boost their data rates without adding additional spectrum resource. Specifically, we first formulate weak signal detection as a high dimensional user-time signal matrix factorization problem and solve this problem by devising a novel learning model, called Dual-CNN Deep Matrix Factorization (DCDMF). Then, we design an online distributed learning framework to collaboratively train and update our proposed DCDMF model between an edge network and mobile users, with correctly decoded signals at users only. By conducting simulations on real-world traffic datasets, we demonstrate that our proposed weak signal detection scheme can achieve throughput gain of up to 3.12 times, with computing latency of 0.84 ms per KB signals on average.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3466772.3467049",
+    "pages": "201-210",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3466772.3467049",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机网络",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/mobihoc/GuoYWJFW021",
+    "dblp_toc": "https://dblp.org/db/conf/mobihoc/mobihoc2021",
+    "booktitle": "MobiHoc",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "卷积神经网络",
+      "深度学习"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "wireless communications"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "wireless communications"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3466772.3467035",
+    "venue": "mobihoc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "DeepBeam: Deep Waveform Learning for Coordination-Free Beam Management in mmWave Networks.",
+    "authors": [
+      "Michele Polese",
+      "Francesco Restuccia 0001",
+      "Tommaso Melodia"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/175/1389",
+      "https://dblp.org/pid/119/9062-1",
+      "https://dblp.org/pid/05/1629"
+    ],
+    "abstract": "Highly directional millimeter wave (mmWave) radios need to perform beam management to establish and maintain reliable links. To achieve this objective, existing solutions mostly rely on explicit coordination between the transmitter (TX) and the receiver (RX), which significantly reduces the airtime available for communication and further complicates the network protocol design. This paper advances the state of the art by presenting DeepBeam, a framework for beam management that does not require pilot sequences from the TX, nor any beam sweeping or synchronization from the RX. This is achieved by inferring (i) the Angle of Arrival (AoA) of the beam and (ii) the actual beam being used by the transmitter through waveform-level deep learning on ongoing transmissions between the TX to other receivers. In this way, the RX can associate Signal-to-Noise-Ratio (SNR) levels to beams without explicit coordination with the TX. This is possible because different beam patterns introduce different \"impairments\" to the waveform, which can be subsequently learned by a convolutional neural network (CNN). To demonstrate the generality of DeepBeam, we conduct an extensive experimental data collection campaign where we collect more than 4 TB of mmWave waveforms with (i) 4 phased array antennas at 60.48 GHz, (ii) 2 codebooks containing 24 one-dimensional beams and 12 two-dimensional beams; (iii) 3 receiver gains; (iv) 3 different AoAs; (v) multiple TX and RX locations. Moreover, we collect waveform data with two custom-designed mmWave software-defined radios with fully-digital beamforming architectures at 58 GHz. We also implement our learning models in FPGA to evaluate latency performance. Results show that DeepBeam (i) achieves accuracy of up to 96%, 84% and 77% with a 5-beam, 12-beam and 24-beam codebook, respectively; (ii) reduces latency by up to 7x with respect to the 5G NR initial beam sweep in a default configuration and with a 12-beam codebook. The waveform dataset and the full DeepBeam code repository are publicly available.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3466772.3467035",
+    "pages": "61-70",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3466772.3467035",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机网络",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/mobihoc/PoleseRM21",
+    "dblp_toc": "https://dblp.org/db/conf/mobihoc/mobihoc2021",
+    "booktitle": "MobiHoc",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "卷积神经网络",
+      "深度学习",
+      "神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "wireless communications"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "wireless communications"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3466772.3467044",
+    "venue": "mobihoc",
+    "year": 2021,
+    "track": "unverified",
+    "title": "MmWave Codebook Selection in Rapidly-Varying Channels via Multinomial Thompson Sampling.",
+    "authors": [
+      "Yi Zhang 0021",
+      "Soumya Basu 0001",
+      "Sanjay Shakkottai",
+      "Robert W. Heath Jr."
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/64/6544-21",
+      "https://dblp.org/pid/153/0318-1",
+      "https://dblp.org/pid/61/4596",
+      "https://dblp.org/pid/56/4851"
+    ],
+    "abstract": "Millimeter-wave (mmWave) communications, using directional beams, is a key enabler for high-throughput mobile ad hoc networks. These directional beams are organized into multiple codebooks according to beam resolution, with each codebook consisting of a set of equal-width beams that cover the whole angular space. The code-book with narrow beams delivers high throughput, at the expense of scanning time. Therefore overall throughput maximization is achieved by selecting a mmWave codebook that balances between beamwidth (beamforming gain) and beam alignment overhead. Further, these codebooks have some potential natural structures such as the non-decreasing instantaneous rate or the unimodal throughput as one traverses from the codebook with wide beams to the one with narrow beams. We study the codebook selection problem through a multi-armed bandit (MAB) formulation in mmWave networks with rapidly-varying channels. We develop multiple novel Thompson Sampling-based algorithms for our setting given different codebook structures with theoretical guarantees on regret. We further collect real-world (60 GHz) measurements with 12-antenna phased arrays, and show the performance benefits of our approaches in an IEEE 802.11ad/ay emulation setting.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3466772.3467044",
+    "pages": "151-160",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3466772.3467044",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2021",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机网络",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/mobihoc/Zhang0SH21",
+    "dblp_toc": "https://dblp.org/db/conf/mobihoc/mobihoc2021",
+    "booktitle": "MobiHoc",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "多臂老虎机"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "wireless communications"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "wireless communications"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]
