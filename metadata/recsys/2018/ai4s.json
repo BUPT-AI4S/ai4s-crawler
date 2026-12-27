@@ -1,0 +1,676 @@
+[
+  {
+    "id": "10.1145/3240323.3241729",
+    "venue": "recsys",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Artwork personalization at netflix.",
+    "authors": [
+      "Fernando Amat Gil",
+      "Ashok Chandrashekar",
+      "Tony Jebara",
+      "Justin Basilico"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/295/8798",
+      "https://dblp.org/pid/58/517",
+      "https://dblp.org/pid/43/4734",
+      "https://dblp.org/pid/55/3673"
+    ],
+    "abstract": "For many years, the main goal of the Netflix personalized recommendation system has been to get the right titles in front of our members at the right time. But the job of recommendation does not end there. The homepage should be able to convey to the member enough evidence of why a title may be good for her, especially for shows that the member has never heard of. One way to address this challenge is to personalize the way we portray the titles on our service. An important aspect of how to portray titles is through the artwork or imagery we display to visually represent each title. The artwork may highlight an actor that you recognize, capture an exciting moment like a car chase, or contain a dramatic scene that conveys the essence of a movie or show. It is important to select good artwork because it may be the first time a member becomes aware of a title (and sometimes the only time), so it must speak to them in a meaningful way. In this talk, we will present an approach for personalizing the artwork we use on the Netflix homepage. The system selects an image for each member and video to give better visual evidence for why the title might be appealing to that particular member. There are many challenges involved in getting artwork personalization to succeed. One challenge is that we can only select a single piece of artwork to represent each title. In contrast, typical recommendation engines present multiple items (in some order) to a member allowing us to subsequently learn about preferences between items through the specific item a member selects from the presented assortment. In contrast, we only collect feedback from the one image that was presented to each member for each title. This leads to a training paradigm based on incomplete logged bandit feedback [1]. Moreover, since the artwork selection process happens on top of a recommendation system, collecting data directly from the production experience (observational data) makes it hard to detangle whether a play was due to the recommendation or from the incremental effect of personalized evidence. Another challenge is understanding the impact of changing the artwork between sessions and if that is beneficial or confusing to the user. We also need to consider how diverse artworks perform in relation to one another. Finally, given that the popularity and audiences for titles can change or drop quickly after launch, the system needs to quickly learn how to personalize images for a new item. All these considerations naturally lead us to frame the problem as online learning with contextual multi-arm bandits. Briefly, contextual bandits are a class of online learning algorithms that balance the cost of gathering randomized training data (which is required for learning an unbiased model on an ongoing basis) with the benefits of applying the learned model to each member context (to maximize user engagement). This is known as the explore-exploit trade-off. In this setting, for a given title the set of actions is the set of available images for the title. We aim to discover the underlying unknown reward, based on probability of play, for each image given a member, a title, and some context. The context could be based on profile attributes (geo-localization, previous plays, etc), the device, time, and other factors that might affect what is the optimal image to choose in each session. With a large member base, many titles in the catalog, and multiple images per title, Netflix's product is an ideal platform to test ideas for personalization of artwork. At peak, over 20 million personalized image requests per second need to be handled with low latency. To train our model, we leveraged existing logged data from a previous system that chose images in an unpersonalized manner. We will present results comparing the contextual bandit personalization algorithms using offline policy evaluation metrics [2], such as inverse propensity scoring and doubly robust estimators [3]. We will conclude with a discussion of opportunities to expand and improve our approach. This includes developing algorithms to handle cold-start by quickly personalizing new images and new titles. We also discuss extending this personalization approach across other types of artwork we use and other evidence that describe our titles such as synopses, metadata, and trailers. Finally, we discuss potentially closing the loop by looking at how we can help artists and designers figure out what new imagery they should create to make a title even more compelling and personalizable.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3240323.3241729",
+    "pages": "487-488",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3240323.3241729",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM Conference on Recommender Systems",
+    "ccf_rank": "B",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recsys/AmatCJB18",
+    "dblp_toc": "https://dblp.org/db/conf/recsys/recsys2018",
+    "booktitle": "RecSys",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "上下文老虎机",
+      "在线学习"
+    ],
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "public policy"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "public policy"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3240323.3240337",
+    "venue": "recsys",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Recsys'18 joint workshop on interfaces and human decision making for recommender systems.",
+    "authors": [
+      "Peter Brusilovsky",
+      "Marco de Gemmis",
+      "Alexander Felfernig",
+      "Pasquale Lops",
+      "John O'Donovan",
+      "Giovanni Semeraro",
+      "Martijn C. Willemsen"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/b/PBrusilovsky",
+      "https://dblp.org/pid/28/3141",
+      "https://dblp.org/pid/71/915",
+      "https://dblp.org/pid/78/5518",
+      "https://dblp.org/pid/59/6213",
+      "https://dblp.org/pid/41/446",
+      "https://dblp.org/pid/26/7455"
+    ],
+    "abstract": "As an interactive intelligent system, recommender systems are developed to give recommendations that match users' preferences. Since the emergence of recommender systems, a large majority of research focuses on objective accuracy criteria and less attention has been paid to how users interact with the system and the efficacy of interface designs from users' perspectives. The field has reached a point where it is ready to look beyond algorithms, into users' interactions, decision making processes, and overall experience. his workshop will focus on the \"human side\" of recommender systems research. The workshop goal is to improve users' overall experience with recommender systems by integrating different theories of human decision making into the construction of recommender systems and exploring better interfaces for recommender systems.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3240323.3240337",
+    "pages": "519-520",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3240323.3240337",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM Conference on Recommender Systems",
+    "ccf_rank": "B",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recsys/BrusilovskyGFLO18",
+    "dblp_toc": "https://dblp.org/db/conf/recsys/recsys2018",
+    "booktitle": "RecSys",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "behavioural science"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "behavioural science"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3240323.3267108",
+    "venue": "recsys",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Five E's: reflecting on the design of recommendations.",
+    "authors": [
+      "Elizabeth F. Churchill"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/99/3360"
+    ],
+    "abstract": "Many case studies illustrate unintended consequences of well-intentioned systems. We have seen problems caused by information \"filter bubbles\"; problems caused by inappropriate, discriminatory or outright dangerous recommendations; issues of poor data quality leading to erroneous conclusions; and lack of clear methods, techniques, and tools for understanding how systems work and how to undo or reverse problems that have been caused. These events, case studies, and stories have led to calls for what I call the three E's of accountability in application, product, system, and service offerings - that they be more Explainable, Equitable, and Ethical. I'd like to raise two more critical E's in socio-technical system design and development processes: Expedience and Exigence. It is critical that we address these two if we are going to realize the call for the first three E's. In this talk, I will reflect on the nature of recommendation through the lens of these 5 E's to kick-start a conversation about recommendation 'design'. I will draw on the psychology of human information processing, reasoning, and decision making, and will share observations, anecdotes, and cautionary tales to motivate some directions forward for recommendation and recommender design. I will then invite us to discuss: What, concretely, can researchers, developers, and designers do to address the 5 E's?",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3240323.3267108",
+    "pages": "1",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3240323.3267108",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM Conference on Recommender Systems",
+    "ccf_rank": "B",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recsys/Churchill18",
+    "dblp_toc": "https://dblp.org/db/conf/recsys/recsys2018",
+    "booktitle": "RecSys",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "psychology"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "psychology"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3240323.3240392",
+    "venue": "recsys",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Harnessing a generalised user behaviour model for next-POI recommendation.",
+    "authors": [
+      "David Massimo",
+      "Francesco Ricci 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/151/2436",
+      "https://dblp.org/pid/r/FrancescoRicci"
+    ],
+    "abstract": "Recommender Systems (RSs) are commonly used in web applications to support users in finding items of their interest. In this paper we propose a novel RS approach that supports human decision making by leveraging data acquired in the physical world. We consider a scenario in which users' choices to visit points of interests (POIs) are tracked and used to generate recommendations for not yet visited POIs. We propose a novel approach to user behaviour modelling that is based on Inverse Reinforcement Learning (IRL). Two recommendation strategies based on the proposed behaviour model are also proposed; they generate recommendations that differ from the common approach based on user next action prediction. Our experimental analysis shows that the proposed approach outperforms state of the art models in terms of the overall utility the user gains by following the provided recommendations and the novelty of the recommended items.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3240323.3240392",
+    "pages": "402-406",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3240323.3240392",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM Conference on Recommender Systems",
+    "ccf_rank": "B",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recsys/Massimo018",
+    "dblp_toc": "https://dblp.org/db/conf/recsys/recsys2018",
+    "booktitle": "RecSys",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "强化学习"
+    ],
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "behavioural science",
+      "reinforcement learning"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "behavioural science"
+        ]
+      },
+      "method_evidence": [
+        "reinforcement learning"
+      ]
+    }
+  },
+  {
+    "id": "10.1145/3240323.3240376",
+    "venue": "recsys",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Recommendations for chemists: a case study.",
+    "authors": [
+      "Steven L. Rohall",
+      "Margaret Pancost-Heidebrecht",
+      "Bill Shirley",
+      "Douglas Bacon",
+      "Michael A. Tarselli"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/37/5688",
+      "https://dblp.org/pid/227/0739",
+      "https://dblp.org/pid/227/0797",
+      "https://dblp.org/pid/227/0763",
+      "https://dblp.org/pid/227/0720"
+    ],
+    "abstract": "Large pharmaceutical companies have a wealth of reaction and chemical structure data, but face a new problem: analyzing that corpus to yield project insights and future directions. One straight-forward approach would be to have a recommendation system to match drug structures with similar research endeavors across geographically- or organizationally-separated groups. We developed and deployed Chem Recommender, a system that suggests similar, related work to experiments that chemists have recently started. The goal of the system is to accelerate the drug discovery process by ensuring that chemists are aware of each other's work. To date, we have sent more than 8500 recommendations to over 800 medicinal chemists in our organization. The results have been positive, with several chemists reporting that the recommendations have aided their molecular syntheses.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3240323.3240376",
+    "pages": "347-351",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3240323.3240376",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM Conference on Recommender Systems",
+    "ccf_rank": "B",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recsys/RohallPSBT18",
+    "dblp_toc": "https://dblp.org/db/conf/recsys/recsys2018",
+    "booktitle": "RecSys",
+    "ai4s_hits": [
+      "\\bmolecular\\b",
+      "drug discovery"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "药物发现"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "drug discovery",
+      "molecule"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "drug discovery"
+        ],
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3240323.3240371",
+    "venue": "recsys",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Enhancing structural diversity in social networks by recommending weak ties.",
+    "authors": [
+      "Javier Sanz-Cruzado",
+      "Pablo Castells"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/218/0183",
+      "https://dblp.org/pid/c/PabloCastells"
+    ],
+    "abstract": "Contact recommendation has become a common functionality in online social platforms, and an established research topic in the social networks and recommender systems fields. Predicting and recommending links has been mainly addressed to date as an accuracy-targeting problem. In this paper we put forward a different perspective, considering that correctly predicted links may not be all equally valuable. Contact recommendation brings an opportunity to drive the structural evolution of a social network towards desirable properties of the network as a whole, beyond the sum of the isolated gains for the individual users to whom recommendations are delivered -global properties that we may want to assess and promote as explicit recommendation targets. In this perspective, we research the definition of relevant diversity metrics drawing from social network analysis concepts, and linking to prior diversity notions in recommender systems. In particular, we elaborate on the notion of weak tie recommendation as a means to enhance the structural diversity of networks. In order to show the signification of the proposed metrics, we report experiments with Twitter data illustrating how state of the art contact recommendation methods compare in terms of our metrics; we examine the tradeoff with accuracy, and we show that diverse link recommendations result in a corresponding diversity enhancement in the flow of information through the network, with potential implications in mitigating filter bubbles.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3240323.3240371",
+    "pages": "233-241",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3240323.3240371",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM Conference on Recommender Systems",
+    "ccf_rank": "B",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recsys/Sanz-CruzadoC18",
+    "dblp_toc": "https://dblp.org/db/conf/recsys/recsys2018",
+    "booktitle": "RecSys",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "social networks"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "social networks"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3240323.3240344",
+    "venue": "recsys",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Interactive recommendation via deep neural memory augmented contextual bandits.",
+    "authors": [
+      "Yilin Shen",
+      "Yue Deng 0001",
+      "Avik Ray",
+      "Hongxia Jin"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/30/383",
+      "https://dblp.org/pid/35/8109-1",
+      "https://dblp.org/pid/56/11157",
+      "https://dblp.org/pid/55/2789"
+    ],
+    "abstract": "Personalized recommendation with user interactions has become increasingly popular nowadays in many applications with dynamic change of contents (news, media, etc.). Existing approaches model user interactive recommendation as a contextual bandit problem to balance the trade-off between exploration and exploitation. However, these solutions require a large number of interactions with each user to provide high quality personalized recommendations. To mitigate this limitation, we design a novel deep neural memory augmented mechanism to model and track the history state for each user based on his previous interactions. As such, the user's preferences on new items can be quickly learned within a small number of interactions. Moreover, we develop new algorithms to leverage large amount of all users' history data for offline model training and online model fine tuning for each user with the focus of policy evaluation. Extensive experiments on different synthetic and real-world datasets validate that our proposed approach consistently outperforms a variety of state-of-the-art approaches.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3240323.3240344",
+    "pages": "122-130",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3240323.3240344",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM Conference on Recommender Systems",
+    "ccf_rank": "B",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recsys/ShenDRJ18",
+    "dblp_toc": "https://dblp.org/db/conf/recsys/recsys2018",
+    "booktitle": "RecSys",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "上下文老虎机"
+    ],
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "public policy"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "public policy"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3240323.3240350",
+    "venue": "recsys",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Multistakeholder recommendation with provider constraints.",
+    "authors": [
+      "Özge Sürer",
+      "Robin Burke",
+      "Edward C. Malthouse"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/158/0981",
+      "https://dblp.org/pid/58/2337",
+      "https://dblp.org/pid/47/5001"
+    ],
+    "abstract": "Recommender systems are typically designed to optimize the utility of the end user. In many settings, however, the end user is not the only stakeholder and this exclusive focus may produce unsatisfactory results for other stakeholders. One such setting is found in multisided platforms, which bring together buyers and sellers. In such platforms, it may be necessary to jointly optimize the value for both buyers and sellers. This paper proposes a constraint-based integer programming optimization model, in which different sets of constraints are used to reflect the goals of the different stakeholders. This model is applied as a post-processing step, so it can easily be added onto an existing recommendation system to make it multi-stakeholder aware. For computational tractability with larger data sets, we reformulate the integer problem using the Lagrangian dual and use subgradient optimization. In experiments with two data sets, we evaluate empirically the interaction between the utilities of buyers and sellers and show that our approximation can achieve good upper and lower bounds in practical situations.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3240323.3240350",
+    "pages": "54-62",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3240323.3240350",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM Conference on Recommender Systems",
+    "ccf_rank": "B",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recsys/SurerBM18",
+    "dblp_toc": "https://dblp.org/db/conf/recsys/recsys2018",
+    "booktitle": "RecSys",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "dynamical systems"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "dynamical systems"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3240323.3240357",
+    "venue": "recsys",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Generation meets recommendation: proposing novel items for groups of users.",
+    "authors": [
+      "Thanh Vinh Vo",
+      "Harold Soh"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/222/7878",
+      "https://dblp.org/pid/06/4578"
+    ],
+    "abstract": "Consider a movie studio aiming to produce a set of new movies for summer release: What types of movies it should produce? Who would the movies appeal to? How many movies should it make? Similar issues are encountered by a variety of organizations, e.g., mobile-phone manufacturers and online magazines, who have to create new (non-existent) items to satisfy groups of users with different preferences. In this paper, we present a joint problem formalization of these interrelated issues, and propose generative methods that address these questions simultaneously. Specifically, we leverage the latent space obtained by training a deep generative model---the Variational Autoencoder (VAE)---via a loss function that incorporates both rating performance and item reconstruction terms. We then apply a greedy search algorithm that utilizes this learned latent space to jointly obtain K plausible new items, and user groups that would find the items appealing. An evaluation of our methods on a synthetic dataset indicates that our approach is able to generate novel items similar to highly-desirable unobserved items. As case studies on real-world data, we applied our method on the MART abstract art and Movielens Tag Genome dataset, which resulted in promising results: small and diverse sets of novel items.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3240323.3240357",
+    "pages": "145-153",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3240323.3240357",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM Conference on Recommender Systems",
+    "ccf_rank": "B",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recsys/VoS18",
+    "dblp_toc": "https://dblp.org/db/conf/recsys/recsys2018",
+    "booktitle": "RecSys",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "变分自编码器",
+      "自编码器",
+      "深度生成模型"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "variational autoencoder"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": [
+        "variational autoencoder"
+      ]
+    }
+  },
+  {
+    "id": "10.1145/3240323.3240366",
+    "venue": "recsys",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Interpreting user inaction in recommender systems.",
+    "authors": [
+      "Qian Zhao",
+      "Martijn C. Willemsen",
+      "Gediminas Adomavicius",
+      "F. Maxwell Harper",
+      "Joseph A. Konstan"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/82/4299",
+      "https://dblp.org/pid/26/7455",
+      "https://dblp.org/pid/28/4208",
+      "https://dblp.org/pid/32/6728",
+      "https://dblp.org/pid/09/3004"
+    ],
+    "abstract": "Temporally, users browse and interact with items in recommender systems. However, for most systems, the majority of the displayed items do not elicit any action from users. In other words, the user-system interaction process includes three aspects: browsing, action, and inaction. Prior recommender systems literature has focused more on actions than on browsing or inaction. In this work, we deployed a ield survey in a live movie recommender system to interpret what inaction means from both the user's and the system's perspective, guided by psychological theories of human decision making. We further systematically study factors to infer the reasons of user inaction and demonstrate with oline data sets that this descriptive and predictive inaction model can provide beneits for recommender systems in terms of both action prediction and recommendation timing.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3240323.3240366",
+    "pages": "40-48",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3240323.3240366",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM Conference on Recommender Systems",
+    "ccf_rank": "B",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recsys/ZhaoWAHK18",
+    "dblp_toc": "https://dblp.org/db/conf/recsys/recsys2018",
+    "booktitle": "RecSys",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "psychology",
+      "behavioural science"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "psychology",
+          "behavioural science"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

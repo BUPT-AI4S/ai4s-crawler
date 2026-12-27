@@ -1,0 +1,132 @@
+[
+  {
+    "id": "10.1145/3200691.3178506",
+    "venue": "ppopp",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Making pull-based graph processing performant.",
+    "authors": [
+      "Samuel Grossman",
+      "Heiner Litz",
+      "Christos Kozyrakis"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/154/0922",
+      "https://dblp.org/pid/89/5432",
+      "https://dblp.org/pid/k/ChristoforosEKozyrakis"
+    ],
+    "abstract": "Graph processing engines following either the push-based or pull-based pattern conceptually consist of a two-level nested loop structure. Parallelizing and vectorizing these loops is critical for high overall performance and memory bandwidth utilization. Outer loop parallelization is simple for both engine types but suffers from high load imbalance. This work focuses on inner loop parallelization for pull engines, which when performed naively leads to a significant increase in conflicting memory writes that must be synchronized. Our first contribution is a scheduler-aware interface for parallel loops that allows us to optimize for the common case in which each thread executes several consecutive iterations. This eliminates most write traffic and avoids all synchronization, leading to speedups of up to 50X. Our second contribution is the Vector-Sparse format, which addresses the obstacles to vectorization that stem from the commonly-used Compressed-Sparse data structure. Our new format eliminates unaligned memory accesses and bounds checks within vector operations, two common problems when processing low-degree vertices. Vectorization with Vector-Sparse leads to speedups of up to 2.5X. Our contributions are embodied in Grazelle , a hybrid graph processing framework. On a server equipped with four Intel Xeon E7-4850 v3 processors, Grazelle respectively outperforms Ligra, Polymer, GraphMat, and X-Stream by up to 15.2X, 4.6X, 4.7X, and 66.8X.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3200691.3178506",
+    "pages": "246-260",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3178487.3178506",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM SIGPLAN Symposium on Principles & Practice of Parallel Programming",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/ppopp/GrossmanLK18",
+    "dblp_toc": "https://dblp.org/db/conf/ppopp/ppopp2018",
+    "booktitle": "PPoPP",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "polymer design"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "polymer design"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3200691.3178511",
+    "venue": "ppopp",
+    "year": 2018,
+    "track": "unverified",
+    "title": "High-performance genomic analysis framework with in-memory computing.",
+    "authors": [
+      "Xueqi Li 0001",
+      "Guangming Tan",
+      "Bingchen Wang",
+      "Ninghui Sun"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/163/2079-1",
+      "https://dblp.org/pid/80/2272",
+      "https://dblp.org/pid/65/5270",
+      "https://dblp.org/pid/23/6324"
+    ],
+    "abstract": "In this paper, we propose an in-memory computing framework (called GPF) that provides a set of genomic formats, APIs and a fast genomic engine for large-scale genomic data processing. Our GPF comprises two main components: (1) scalable genomic data formats and API. (2) an advanced execution engine that supports efficient compression of genomic data and eliminates redundancies in the execution engine of our GPF. We further present both system and algorithm-specific implementations for users to build genomic analysis pipeline without any acquaintance of Spark parallel programming. To test the performance of GPF, we built a WGS pipeline on top of our GPF as a test case. Our experimental data indicate that GPF completes Whole-Genome-Sequencing (WGS) analysis of 146.9G bases Human Platinum Genome in running time of 24 minutes, with over 50% parallel efficiency when used on 2048 CPU cores. Together, our GPF framework provides a fast and general engine for large-scale genomic data processing which supports in-memory computing.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3200691.3178511",
+    "pages": "317-328",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3178487.3178511",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM SIGPLAN Symposium on Principles & Practice of Parallel Programming",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/ppopp/LiTWS18",
+    "dblp_toc": "https://dblp.org/db/conf/ppopp/ppopp2018",
+    "booktitle": "PPoPP",
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

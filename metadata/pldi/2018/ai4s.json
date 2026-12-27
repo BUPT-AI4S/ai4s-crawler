@@ -1,0 +1,145 @@
+[
+  {
+    "id": "10.1145/3296979.3192371",
+    "venue": "pldi",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Mapping spiking neural networks onto a manycore neuromorphic architecture.",
+    "authors": [
+      "Chit-Kwan Lin",
+      "Andreas Wild",
+      "Gautham N. Chinya",
+      "Tsung-Han Lin",
+      "Mike Davies 0002",
+      "Hong Wang"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/39/7552",
+      "https://dblp.org/pid/58/8189",
+      "https://dblp.org/pid/94/3939",
+      "https://dblp.org/pid/46/6067",
+      "https://dblp.org/pid/71/1908-2",
+      "https://dblp.org/pid/83/5522"
+    ],
+    "abstract": "We present a compiler for Loihi, a novel manycore neuromorphic processor that features a programmable, on-chip learning engine for training and executing spiking neural networks (SNNs). An SNN is distinguished from other neural networks in that (1) its independent computing units, or \"neurons\", communicate with others only through spike messages; and (2) each neuron evaluates local learning rules, which are functions of spike arrival and departure timings, to modify its local state. The collective neuronal state dynamics of an SNN form a nonlinear dynamical system that can be cast as an unconventional model of computation. To realize such an SNN on Loihi requires each constituent neuron to locally store and independently update its own spike timing information. However, each Loihi core has limited resources for this purpose and these must be shared by neurons assigned to the same core. In this work, we present a compiler for Loihi that maps the neurons of an SNN onto and across Loihi's cores efficiently. We show that a poor neuron-to-core mapping can incur significant energy costs and address this with a greedy algorithm that compiles SNNs onto Loihi in a power-efficient manner. In so doing, we highlight the need for further development of compilers for this new, emerging class of architectures.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3296979.3192371",
+    "pages": "78-89",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3192366.3192371",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM SIGPLAN Conference on Programming Language Design and Implementation",
+    "ccf_rank": "A",
+    "ccf_field": "软件工程/系统软件/程序设计语言",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/pldi/LinWCLDW18",
+    "dblp_toc": "https://dblp.org/db/conf/pldi/pldi2018",
+    "booktitle": "PLDI",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "脉冲神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 数理科学",
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "dynamical systems",
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "dynamical systems"
+        ],
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3296979.3192413",
+    "venue": "pldi",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Partial control-flow linearization.",
+    "authors": [
+      "Simon Moll 0001",
+      "Sebastian Hack"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/150/7043-1",
+      "https://dblp.org/pid/96/92"
+    ],
+    "abstract": "If-conversion is a fundamental technique for vectorization. It accounts for the fact that in a SIMD program, several targets of a branch might be executed because of divergence. Especially for irregular data-parallel workloads, it is crucial to avoid if-converting non-divergent branches to increase SIMD utilization. In this paper, we present partial linearization, a simple and efficient if-conversion algorithm that overcomes several limitations of existing if-conversion techniques. In contrast to prior work, it has provable guarantees on which non-divergent branches are retained and will never duplicate code or insert additional branches. We show how our algorithm can be used in a classic loop vectorizer as well as to implement data-parallel languages such as ISPC or OpenCL. Furthermore, we implement prior vectorizer optimizations on top of partial linearization in a more general way. We evaluate the implementation of our algorithm in LLVM on a range of irregular data analytics kernels, a neutronics simulation benchmark and NAB, a molecular dynamics benchmark from SPEC2017 on AVX2, AVX512, and ARM Advanced SIMD machines and report speedups of up to 146 % over ICC, GCC and Clang O3.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3296979.3192413",
+    "pages": "543-556",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3192366.3192413",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM SIGPLAN Conference on Programming Language Design and Implementation",
+    "ccf_rank": "A",
+    "ccf_field": "软件工程/系统软件/程序设计语言",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/pldi/MollH18",
+    "dblp_toc": "https://dblp.org/db/conf/pldi/pldi2018",
+    "booktitle": "PLDI",
+    "ai4s_hits": [
+      "molecular dynamics",
+      "\\bmolecular\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "molecule",
+      "molecular dynamics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "molecule",
+          "molecular dynamics"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

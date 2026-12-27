@@ -1,0 +1,672 @@
+[
+  {
+    "id": "10.1145/3174243.3174969",
+    "venue": "fpga",
+    "year": 2018,
+    "track": "unverified",
+    "title": "FPGA-based LSTM Acceleration for Real-Time EEG Signal Processing: (Abstract Only).",
+    "authors": [
+      "Zhe Chen 0030",
+      "Andrew Howe",
+      "Hugh T. Blair",
+      "Jason Cong"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/06/4240-30",
+      "https://dblp.org/pid/214/9822",
+      "https://dblp.org/pid/49/5577",
+      "https://dblp.org/pid/c/JasonCong"
+    ],
+    "abstract": "Closed-loop neurofeedback is a growing area of research and development for novel therapies to treat brain disorders. A neurofeedback device can detect disease symptoms (such as motor tremors or seizures) in real time from electroencephalogram (EEG) signals, and respond by rapidly delivering neurofeedback stimulation that relieves these symptoms. Conventional EEG processing algorithms rely on acausal filters, which impose delays that can exceed the short feedback latency required for closed-loop stimulation. In this paper, we first introduce a method for causal filtering using long short-term memory (LSTM) networks, which radically reduces the filtering latency. We then propose a reconfigurable architecture that supports time-division multiplexing of LSTM inference engines on a prototype neurofeedback device. We implemented a 128-channel EEG signal processing design on a Zynq-7030 device, and demonstrated its feasibility. Then, we further scaled up the design onto Zynq-7045 and Virtex-690t devices to achieve high performance and energy efficient implementations for massively parallel brain signal processing. We evaluated the performance against optimized implementations on CPU and GPU at the same CMOS technology node. Experiment results show that the Virtex-690t can achieve 1.32x and 11x speed-up against the K40c GPU and the multi-thread Xeon E5-2860 CPU, respectively, while FPGA achieves 6.1x and 26.6x energy efficiency compared to the GPU and CPU.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3174243.3174969",
+    "pages": "288",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3174243.3174969",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/ChenHBC18",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2018",
+    "booktitle": "FPGA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "长短期记忆网络"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3174243.3174964",
+    "venue": "fpga",
+    "year": 2018,
+    "track": "unverified",
+    "title": "An Optimal Microarchitecture for Stencil Computation with Data Reuse and Fine-Grained Parallelism: (Abstract Only).",
+    "authors": [
+      "Yuze Chi",
+      "Peipei Zhou 0001",
+      "Jason Cong"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/169/9784",
+      "https://dblp.org/pid/150/9436",
+      "https://dblp.org/pid/c/JasonCong"
+    ],
+    "abstract": "Stencil computation is one of the most important kernels for many applications such as image processing, solving partial differential equations, and cellular automata. Nevertheless, implementing a high throughput stencil kernel is not trivial due to its nature of high memory access load and low operational intensity. In this work we adopt data reuse and fine-grained parallelism and present an optimal microarchitecture for stencil computation. The data reuse line buffers not only fully utilize the external memory bandwidth and fully reuse the input data, they also minimize the size of data reuse buffer given the number of fine-grained parallelized and fully pipelined PEs. With the proposed microarchitecture, the number of PEs can be increased to saturate all available off-chip memory bandwidth. We implement this microarchitecture with a high-level synthesis (HLS) based template instead of register transfer level (RTL) specifications, which provides great programmability. To guide the system design, we propose a performance model in addition to detailed model evaluation and optimization analysis. Experimental results from on-board execution show that our design can provide an average of 6.5x speedup over line buffer-only design with only 2.4x resource overhead. Compared with loop transformation-only design, our design can implement a fully pipelined accelerator for applications that cannot be implemented with loop transformation-only due to its high memory conflict and low design flexibility. Furthermore, our FPGA implementation provides 83% throughput of a 14-core CPU with 4x energy-efficiency.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3174243.3174964",
+    "pages": "286",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3174243.3174964",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/ChiZC18",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2018",
+    "booktitle": "FPGA",
+    "ai4s_hits": [
+      "partial differential"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "partial differential equation"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "partial differential equation"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3174243.3174968",
+    "venue": "fpga",
+    "year": 2018,
+    "track": "unverified",
+    "title": "K-Flow: A Programming and Scheduling Framework to Optimize Dataflow Execution on CPU-FPGA Platforms: (Abstract Only).",
+    "authors": [
+      "Jason Cong",
+      "Zhenman Fang",
+      "Yao Hu",
+      "Di Wu 0010"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/c/JasonCong",
+      "https://dblp.org/pid/44/10032",
+      "https://dblp.org/pid/41/8206",
+      "https://dblp.org/pid/52/328-10"
+    ],
+    "abstract": "With the slowing down of Moore's law, major cloud service providers---such as Amazon Web Services, Microsoft Azure, and Alibaba Cloud---all started deploying FPGAs in their cloud platforms to improve the performance and energy-efficiency. From the perspective of performance per unit cost in the cloud, it is essential to efficiently utilize all available CPU and FPGA resources within a requested computing instance. However, most prior studies overlook the CPU-FPGA co-optimization or require a considerable amount of manual efforts to achieve it. In this poster, we present a framework called K-Flow, which enables easy FPGA accelerator integration and efficient CPU-FPGA co-scheduling for big data applications. K-Flow abstracts an application as a widely used directed acyclic graph (DAG), and dynamically schedules a number of CPU threads and/or FPGA accelerator processing elements (PEs) to execute the dataflow tasks on each DAG node. Moreover, K-Flow provides user-friendly interfaces to program each DAG node and automates the tedious process of FPGA accelerator integration and CPU-FPGA co-optimization using the genomic read alignment application BWA-MEM as a case study. Experimental results show that K-Flow achieves a throughput that is on average 94.5% of the theoretical upper bound and 1.4x better than a straightforward FPGA integration.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3174243.3174968",
+    "pages": "287",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3174243.3174968",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/CongFH018",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2018",
+    "booktitle": "FPGA",
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3174243.3174261",
+    "venue": "fpga",
+    "year": 2018,
+    "track": "unverified",
+    "title": "DeltaRNN: A Power-efficient Recurrent Neural Network Accelerator.",
+    "authors": [
+      "Chang Gao 0002",
+      "Daniel Neil",
+      "Enea Ceolini",
+      "Shih-Chii Liu",
+      "Tobi Delbruck"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/11/8376-2",
+      "https://dblp.org/pid/154/6667",
+      "https://dblp.org/pid/201/7265",
+      "https://dblp.org/pid/10/3688",
+      "https://dblp.org/pid/d/TobiDelbruck"
+    ],
+    "abstract": "Recurrent Neural Networks (RNNs) are widely used in speech recognition and natural language processing applications because of their capability to process temporal sequences. Because RNNs are fully connected, they require a large number of weight memory accesses, leading to high power consumption. Recent theory has shown that an RNN delta network update approach can reduce memory access and computes with negligible accuracy loss. This paper describes the implementation of this theoretical approach in a hardware accelerator called \"DeltaRNN\" (DRNN). The DRNN updates the output of a neuron only when the neuron»s activation changes by more than a delta threshold. It was implemented on a Xilinx Zynq-7100 FPGA. FPGA measurement results from a single-layer RNN of 256 Gated Recurrent Unit (GRU) neurons show that the DRNN achieves 1.2 TOp/s effective throughput and 164 GOp/s/W power efficiency. The delta update leads to a 5.7x speedup compared to a conventional RNN update because of the sparsity created by the DN algorithm and the zero-skipping ability of DRNN.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3174243.3174261",
+    "pages": "21-30",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3174243.3174261",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/GaoNCLD18",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2018",
+    "booktitle": "FPGA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "循环神经网络",
+      "神经网络",
+      "自然语言处理",
+      "门控循环单元"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3174243.3174958",
+    "venue": "fpga",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Optimizations of Sequence Alignment on FPGA: A Case Study of Extended Sequence Alignment (Abstact Only).",
+    "authors": [
+      "Zheming Jin",
+      "Kazutomo Yoshii"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/124/9424",
+      "https://dblp.org/pid/34/146"
+    ],
+    "abstract": "Detecting similarities between sequences is an important part of Bioinformatics. In this poster, we explore the use of high-level synthesis tool and a field-programmable gate array (FPGA) for optimizing a sequence alignment algorithm. We demonstrate the optimization techniques to improve the performance of the extended sequence alignment algorithm in the BWA software package, a tool for mapping DNA sequences against a large reference sequence. Applying the optimizations to the algorithm using Xilinx SDAccel OpenCL-to-FPGA tool, we reduce the kernel execution time from 62.8 ms to 0.45 ms while the power consumption is approximately 11 Watts on the ADM-PCIE-8K5 FPGA platform.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3174243.3174958",
+    "pages": "285",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3174243.3174958",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/JinY18",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2018",
+    "booktitle": "FPGA",
+    "ai4s_hits": [
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "DNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "DNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3174243.3174260",
+    "venue": "fpga",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Accelerating Graph Analytics by Co-Optimizing Storage and Access on an FPGA-HMC Platform.",
+    "authors": [
+      "Soroosh Khoram",
+      "Jialiang Zhang",
+      "Maxwell Strange",
+      "Jing Li 0073"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/194/3978",
+      "https://dblp.org/pid/34/4189",
+      "https://dblp.org/pid/202/5700",
+      "https://dblp.org/pid/181/2820-73"
+    ],
+    "abstract": "Graph analytics, which explores the relationships among interconnected entities, is becoming increasingly important due to its broad applicability, from machine learning to social sciences. However, due to the irregular data access patterns in graph computations, one major challenge for graph processing systems is performance. The algorithms, softwares, and hardwares that have been tailored for mainstream parallel applications are generally not effective for massive, sparse graphs from the real-world problems, due to their complex and irregular structures. To address the performance issues in large-scale graph analytics, we leverage the exceptional random access performance of the emerging Hybrid Memory Cube (HMC) combined with the flexibility and efficiency of modern FPGAs. In particular, we develop a collaborative software/hardware technique to perform a level-synchronized Breadth First Search (BFS) on a FPGA-HMC platform. From the software perspective, we develop an architecture-aware graph clustering algorithm that exploits the FPGA-HMC platform»s capability to improve data locality and memory access efficiency. From the hardware perspective, we further improve the FPGA-HMC graph processor architecture by designing a memory request merging unit to take advantage of the increased data locality resulting from graph clustering. We evaluate the performance of our BFS implementation using the AC-510 development kit from Micron and achieve $2.8 \\times$ average performance improvement compared to the latest FPGA-HMC based graph processing system over a set of benchmarks from a wide range of applications.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3174243.3174260",
+    "pages": "239-248",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3174243.3174260",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/KhoramZSL18",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2018",
+    "booktitle": "FPGA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "机器学习",
+      "聚类",
+      "图聚类"
+    ],
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "social science"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "social science"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3174243.3174978",
+    "venue": "fpga",
+    "year": 2018,
+    "track": "unverified",
+    "title": "DATuner: An Extensible Distributed Autotuning Framework for FPGA Design and Design Automation: (Abstract Only).",
+    "authors": [
+      "Gai Liu",
+      "Ecenur Ustun",
+      "Shaojie Xiang",
+      "Chang Xu 0005",
+      "Guojie Luo",
+      "Zhiru Zhang"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/149/3915",
+      "https://dblp.org/pid/214/9817",
+      "https://dblp.org/pid/214/9811",
+      "https://dblp.org/pid/97/2966-5",
+      "https://dblp.org/pid/30/6124",
+      "https://dblp.org/pid/81/4227"
+    ],
+    "abstract": "Mainstream FPGA tools contain an extensive set of user-controlled compilation options and internal optimization strategies that significantly impact the design quality. These compilation and optimization parameters create a complex design space that human designers may not be able to effectively explore in a time-efficient manner. In this work we describe DATuner, an open-source extensible distributed autotuning framework for optimizing FPGA designs and design automation tools using an ensemble of search techniques managed by multi-armed bandit algorithms. DATuner is designed for a distributed environment that uses parallel searches to amortize the significant runtime overhead of the CAD tools. DATuner provides convenient interface for extension to user-supplied tools, which enables the end users to apply DATuner to design tools/flows of their interest. We demonstrate the effectiveness and extensibility of DATuner using three case studies, which include clock frequency optimization for FPGA compilation, fixed-point optimization, and autotuning logic synthesis transformations.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3174243.3174978",
+    "pages": "290",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3174243.3174978",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/LiuUXXLZ18",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2018",
+    "booktitle": "FPGA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "多臂老虎机"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "circuit placement"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "circuit placement"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3174243.3174266",
+    "venue": "fpga",
+    "year": 2018,
+    "track": "unverified",
+    "title": "A Lightweight YOLOv2: A Binarized CNN with A Parallel Support Vector Regression for an FPGA.",
+    "authors": [
+      "Hiroki Nakahara",
+      "Haruyoshi Yonekawa",
+      "Tomoya Fujii",
+      "Shimpei Sato"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/80/2794",
+      "https://dblp.org/pid/194/3975",
+      "https://dblp.org/pid/197/9594",
+      "https://dblp.org/pid/78/7652"
+    ],
+    "abstract": "A frame object detection problem consists of two problems: one is a regression problem to spatially separated bounding boxes, the second is the associated classification of the objects within realtime frame rate. It is widely used in the embedded systems, such as robotics, autonomous driving, security, and drones - all of which require high-performance and low-power consumption. This paper implements the YOLO (You only look once) object detector on an FPGA, which is faster and has a higher accuracy. It is based on the convolutional deep neural network (CNN), and it is a dominant part both the performance and the area. However, the object detector based on the CNN consists of a bounding box prediction (regression) and a class estimation (classification). Thus, the conventional all binarized CNN fails to recognize in most cases. In the paper, we propose a lightweight YOLOv2, which consists of the binarized CNN for a feature extraction and the parallel support vector regression (SVR) for both a classification and a localization. To our knowledge, this is the first time binarized CNN»s have been successfully used in object detection. We implement a pipelined based architecture for the lightweight YOLOv2 on the Xilinx Inc. zcu102 board, which has the Xilinx Inc. Zynq Ultrascale+ MPSoC. The implemented object detector archived 40.81 frames per second (FPS). Compared with the ARM Cortex-A57, it was 177.4 times faster, it dissipated 1.1 times more power, and its performance per power efficiency was 158.9 times better. Also, compared with the nVidia Pascall embedded GPU, it was 27.5 times faster, it dissipated 1.5 times lower power, and its performance per power efficiency was 42.9 times better. Thus, our method is suitable for the frame object detector for an embedded vision system.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3174243.3174266",
+    "pages": "31-40",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3174243.3174266",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/NakaharaYFS18",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2018",
+    "booktitle": "FPGA",
+    "ai4s_hits": [],
+    "ai4s_reason": "review_vocabulary",
+    "ai4s_vocabulary_hits": [
+      "卷积神经网络",
+      "神经网络",
+      "目标检测",
+      "深度神经网络"
+    ],
+    "ai4s_tags": [],
+    "ai4s_keywords": [],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "unclassified",
+      "evidence": {},
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3174243.3174259",
+    "venue": "fpga",
+    "year": 2018,
+    "track": "unverified",
+    "title": "CausaLearn: Automated Framework for Scalable Streaming-based Causal Bayesian Learning using FPGAs.",
+    "authors": [
+      "Bita Darvish Rouhani",
+      "Mohammad Ghasemzadeh 0002",
+      "Farinaz Koushanfar"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/157/9224",
+      "https://dblp.org/pid/67/4883-2",
+      "https://dblp.org/pid/k/FarinazKoushanfar"
+    ],
+    "abstract": "This paper proposes CausaLearn, the first automated framework that enables real-time and scalable approximation of Probability Density Function (PDF) in the context of causal Bayesian graphical models. CausaLearn targets complex streaming scenarios in which the input data evolves over time and independence cannot be assumed between data samples (e.g., continuous time-varying data analysis). Our framework is devised using a HW/SW co-design approach. We provide the first implementation of Hamiltonian Markov Chain Monte Carlo on FPGA that can efficiently sample from the steady state probability distribution at scales while considering the correlation between the observed data. CausaLearn is customizable to the limits of the underlying resource provisioning in order to maximize the effective system throughput. It uses physical profiling to abstract high-level hardware characteristics. These characteristics are integrated into our automated customization unit in order to tile, schedule, and batch the PDF approximation workload corresponding to the pertinent platform resources and constraints. We benchmark the design performance for analyzing various massive time-series data on three FPGA platforms with different computational budgets. Our extensive evaluations demonstrate up to two orders-of-magnitude runtime and energy improvements compared to the best-known prior solution. We provide an accompanying API that can be leveraged by data scientists and practitioners to automate and abstract hardware design optimization.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3174243.3174259",
+    "pages": "1-10",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3174243.3174259",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/RouhaniGK18",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2018",
+    "booktitle": "FPGA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "贝叶斯学习"
+    ],
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "dynamical systems"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "dynamical systems"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3174243.3174256",
+    "venue": "fpga",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Architecture and Circuit Design of an All-Spintronic FPGA.",
+    "authors": [
+      "Stephen M. Williams",
+      "Mingjie Lin"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/59/2269",
+      "https://dblp.org/pid/92/3220"
+    ],
+    "abstract": "Reconfigurable logic device, such as FPGA, has been well-known to be the driver of cutting-edge device technology. In the last five years, there have been extensive studies on constructing novel FPGA devices using CMOS technology combined with emerging spin- tronic devices. Unfortunately, although spintronic device technol- ogy promises desirable features such as non-volatility and high area density, its relatively slow switching speed makes it quite chal- lenging to use them as drop-in replacements for CMOS transistors. As such, to fully unlock the performance benefits of spintronic de- vices, it is imperative to develop innovative design techniques of circuit and architecture that are custom-made for building high- performance FPGA devices. In this paper, we aim at fully extracting the benefits of new spin-based device technology through innovative circuit and architecture design techniques for FPGAs. Specifically, we exploit the unique characteristics of a domain-wall logic device called the mCell to achieve a direct mapping to NAND-NOR logic and in doing so create a high-throughput non-volatile alternative to LUT-based CMOS reconfigurable logic. To empirically validate our approach, we have performed extensive HSpice circuit simulations. Our simulation results have shown that, for a similar logic capacity, the NAND-NOR FPGA design with mCell devices excels across all metrics when compared to the CMOS NAND-NOR FPGA design. Not only do we reduce average delay by about 17%, but we also improve path delay variance between different logic block configurations by about 59%, which can ease the burden on the FPGA timing analysis CAD tools by having more consistent delay between configurations. To judge the performance of our mCell FPGA in practical applications, we measured it against the Stratix IV LUT-based FPGA for the MCNC and VTR benchmark suites. Our mCell-based FPGA devices prove to be quite competitive against the CMOS LUT-based FPGA design, on average reducing delay and area by approximately 26% and 64% for the MCNC benchmark, and 13% and 55% for the VTR benchmark respectively.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3174243.3174256",
+    "pages": "41-50",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3174243.3174256",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/fpga/WilliamsL18",
+    "dblp_toc": "https://dblp.org/db/conf/fpga/fpga2018",
+    "booktitle": "FPGA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "circuit design",
+      "circuit placement"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "circuit design",
+          "circuit placement"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]
