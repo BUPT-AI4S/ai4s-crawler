@@ -1,0 +1,809 @@
+[
+  {
+    "id": "10.1145/3352460.3358268",
+    "venue": "micro",
+    "year": 2019,
+    "track": "unverified",
+    "title": "FlexLearn: Fast and Highly Efficient Brain Simulations Using Flexible On-Chip Learning.",
+    "authors": [
+      "Eunjin Baek",
+      "Hunjun Lee",
+      "Youngsok Kim",
+      "Jangwoo Kim"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/250/8937",
+      "https://dblp.org/pid/250/8881",
+      "https://dblp.org/pid/147/1001",
+      "https://dblp.org/pid/04/2187"
+    ],
+    "abstract": "To understand how the human brain works, neuroscientists heavily rely on brain simulations which incorporate the concept of time to their operating model. In the simulations, neurons transmit their signals through synapses whose weights change over time and by the activity of the associated neurons. Such changes in synaptic weights, known as learning, are thought to contribute to memory, and various learning rules exist to model different behaviors of the human brain. Due to the diverse neurons and learning rules, neuroscientists perform the simulations using highly programmable general-purpose processors. Unfortunately, the processors greatly suffer from the high computational overheads of the learning rules. As an alternative, brain simulation accelerators achieve orders of magnitude higher performance; however, they have limited flexibility and cannot support the diverse neurons and learning rules. In this paper, we present FlexLearn, a flexible on-chip learning engine to enable fast and highly efficient brain simulations. FlexLearn achieves high flexibility by supporting diverse biologically plausible sub-rules which can be combined to simulate various target learning rules. To design FlexLearn, we first identify 17 representative sub-rules which adjust the synaptic weights in different manners. Then, we design and compact the specialized datapaths for the sub-rules and identify dependencies between them to maximize parallelism. After that, we present an example flexible brain simulation processor by integrating the datapaths with the state-of-the-art flexible digital neuron and existing accelerator to support end-to-end simulations. Our evaluation using a 45-nm cell library shows that the 128-core brain simulation processor prototype with FlexLearn greatly improves the harmonic mean per-area performance and the energy efficiency by 30.07× and 126.87×, respectively, over the server-class CPU. The prototype also achieves the harmonic mean per-area speedup of 1.41× over the current state-of-the-art 128-core accelerator which supports programmable learning rules.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3352460.3358268",
+    "pages": "304-318",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3352460.3358268",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/BaekLKK19",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2019",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3352460.3358279",
+    "venue": "micro",
+    "year": 2019,
+    "track": "unverified",
+    "title": "CoSpec: Compiler Directed Speculative Intermittent Computation.",
+    "authors": [
+      "Jongouk Choi",
+      "Qingrui Liu",
+      "Changhee Jung"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/243/6495",
+      "https://dblp.org/pid/123/4248",
+      "https://dblp.org/pid/85/2308"
+    ],
+    "abstract": "Energy harvesting systems have emerged as an alternative to battery-operated embedded devices. Due to the intermittent nature of energy harvesting, researchers equip the systems with nonvolatile memory (NVM) and crash consistency mechanisms. However, prior works require non-trivial hardware modifications, e.g., a voltage monitor, nonvolatile flip-flops/scratchpad, dependence tracking modules, etc., thereby causing significant area/power/manufacturing costs. For low-cost yet performant intermittent computation, this paper presents CoSpec, a new architecture/compiler co-design scheme that works for commodity in-order processors used in energy-harvesting systems. To achieve crash consistency without requiring unconventional architectural support, CoSpec leverages speculation assuming that power failure is not going to occur and thus holds all committed stores in a store buffer (SB)---as if they were speculative---in case of mispeculation. CoSpec compiler first partitions a given program into a series of recoverable code regions with the SB size in mind, so that no region overflows the SB. When the program control reaches the end of each region, the speculation turns out to be successful, thus releasing all the buffered stores of the region to NVM. If power failure occurs during the execution of a region, all its speculative stores disappear in the volatile SB, i.e., they never affect program states in NVM. Consequently, the interrupted region can be restarted with consistent program states in the wake of power failure. To hide the latency of the SB release---i.e., essentially NVM writes---at each region boundary, CoSpec overlaps the NVM writes of the current region with the speculative execution of the next region. Such instruction level parallelism gives an illusion of out-of-order execution on top of the in-order processor, achieving a speedup of more than 1.2X when there is no power outage. Our experiments on a set of real energy harvesting traces with frequent outages demonstrate that CoSpec outperforms the state-of-the-art scheme by 1.8~3X on average.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3352460.3358279",
+    "pages": "399-412",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3352460.3358279",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/ChoiLJ19",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2019",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "battery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "battery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3352460.3358277",
+    "venue": "micro",
+    "year": 2019,
+    "track": "unverified",
+    "title": "MANIC: A Vector-Dataflow Architecture for Ultra-Low-Power Embedded Systems.",
+    "authors": [
+      "Graham Gobieski",
+      "Amolak Nagi",
+      "Nathan Serafin",
+      "Mehmet Meric Isgenc",
+      "Nathan Beckmann",
+      "Brandon Lucia"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/189/0026",
+      "https://dblp.org/pid/250/9042",
+      "https://dblp.org/pid/250/9017",
+      "https://dblp.org/pid/199/6881",
+      "https://dblp.org/pid/42/7272",
+      "https://dblp.org/pid/18/6801"
+    ],
+    "abstract": "Ultra-low-power sensor nodes enable many new applications and are becoming increasingly pervasive and important. Energy efficiency is the key determinant of the value of these devices: battery-powered nodes want their battery to last, and nodes that harvest energy should minimize their time spent recharging. Unfortunately, current devices are energy-inefficient. In this work, we present MANIC, a new, highly energy-efficient architecture targeting the ultra-low-power sensor domain. MANIC achieves high energy-efficiency while maintaining programmability and generality. MANIC introduces vector-dataflow execution, allowing it to exploit the dataflows in a sequence of vector instructions and amortize instruction fetch and decode over a whole vector of operations. By forwarding values from producers to consumers, MANIC avoids costly vector register file accesses. By carefully scheduling code and avoiding dead register writes, MANIC avoids costly vector register writes. Across seven benchmarks, MANIC is on average 2.8× more energy efficient than a scalar baseline, 38.1% more energy-efficient than a vector baseline, and gets to within 26.4% of an idealized design.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3352460.3358277",
+    "pages": "670-684",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3352460.3358277",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/GobieskiNSIBL19",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2019",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "battery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "battery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3352460.3358313",
+    "venue": "micro",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Partial Compilation of Variational Algorithms for Noisy Intermediate-Scale Quantum Machines.",
+    "authors": [
+      "Pranav Gokhale",
+      "Yongshan Ding 0001",
+      "Thomas Propson",
+      "Christopher Winkler",
+      "Nelson Leung 0002",
+      "Yunong Shi",
+      "David I. Schuster",
+      "Henry Hoffmann",
+      "Frederic T. Chong"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/207/1817",
+      "https://dblp.org/pid/64/3901-1",
+      "https://dblp.org/pid/249/2795",
+      "https://dblp.org/pid/249/2679",
+      "https://dblp.org/pid/59/9016",
+      "https://dblp.org/pid/236/5902",
+      "https://dblp.org/pid/236/5661",
+      "https://dblp.org/pid/h/HenryHoffmann",
+      "https://dblp.org/pid/c/FTChong"
+    ],
+    "abstract": "Quantum computing is on the cusp of reality with Noisy Intermediate-Scale Quantum (NISQ) machines currently under development and testing. Some of the most promising algorithms for these machines are variational algorithms that employ classical optimization coupled with quantum hardware to evaluate the quality of each candidate solution. Recent work used GRadient Descent Pulse Engineering (GRAPE) to translate quantum programs into highly optimized machine control pulses, resulting in a significant reduction in the execution time of programs. This is critical, as quantum machines can barely support the execution of short programs before failing. However, GRAPE suffers from high compilation latency, which is untenable in variational algorithms since compilation is interleaved with computation. We propose two strategies for partial compilation, exploiting the structure of variational circuits to pre-compile optimal pulses for specific blocks of gates. Our results indicate significant pulse speedups ranging from 1.5x-3x in typical benchmarks, with only a small fraction of the compilation latency of GRAPE.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3352460.3358313",
+    "pages": "266-278",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3352460.3358313",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/GokhaleDPWLSSHC19",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2019",
+    "booktitle": "MICRO",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "quantum computing"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "quantum computing"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3352460.3358289",
+    "venue": "micro",
+    "year": 2019,
+    "track": "unverified",
+    "title": "EMI Architectural Model and Core Hopping.",
+    "authors": [
+      "Daphne I. Gorman",
+      "Rafael Trapani Possignolo",
+      "Jose Renau"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/207/1822",
+      "https://dblp.org/pid/57/10596",
+      "https://dblp.org/pid/81/6097"
+    ],
+    "abstract": "Processors radiate electromagnetic interference (EMI), which affects wireless communication technologies. However, despite the fact that the EMI generated by a processor is deterministic, architecturally modeling the EMI has proven to be a complex challenge. Moreover, EMI depends on the physical layout of the processor and on the binary being executed (both the application and its compilation options). This paper proposes Model for EMI on a SoC (MESC), the first architectural framework for modeling electromagnetic emissions from a core. MESC takes into account the layout and the switching activity of a process to model the expected EMI. We validate MESC on a real system to verify its accuracy. We then use MESC to demonstrate that two different core layouts can be leveraged to reduce EMI and propose EMI Core Hopper (EMI CHopper). EMI CHopper uses a multi-core system -- where each core has the same RTL but minimally different layouts -- and proposes hopping the application between cores to reduce in-band EMI when it interferes with wireless communication. Our evaluation shows that MESC is able to predict EMI within 95% accuracy across time and across the frequency spectrum, even when using statistical sampling to obtain activity rates. Leveraging MESC, our proposed EMI CHopper reduces in-band EMI by up to 50%, with low impact on performance. MESC will enable a new stream of micro-architectural research the same way architectural level power models have enabled exploration of performance and power simulation.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3352460.3358289",
+    "pages": "899-910",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3352460.3358289",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/GormanPR19",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2019",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "wireless communications"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "wireless communications"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3352460.3358329",
+    "venue": "micro",
+    "year": 2019,
+    "track": "unverified",
+    "title": "MEDAL: Scalable DIMM based Near Data Processing Accelerator for DNA Seeding Algorithm.",
+    "authors": [
+      "Wenqin Huangfu",
+      "Xueqi Li 0001",
+      "Shuangchen Li",
+      "Xing Hu 0001",
+      "Peng Gu 0008",
+      "Yuan Xie 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/173/9349",
+      "https://dblp.org/pid/163/2079-1",
+      "https://dblp.org/pid/91/9920",
+      "https://dblp.org/pid/49/10052-1",
+      "https://dblp.org/pid/33/5231-8",
+      "https://dblp.org/pid/x/YuanXie"
+    ],
+    "abstract": "Computational genomics has proven its great potential to support precise and customized health care. However, with the wide adoption of the Next Generation Sequencing (NGS) technology, 'DNA Alignment', as the crucial step in computational genomics, is becoming more and more challenging due to the booming bio-data. Consequently, various hardware approaches have been explored to accelerate DNA seeding - the core and most time consuming step in DNA alignment. Most previous hardware approaches leverage multi-core, GPU, and FPGA to accelerate DNA seeding. However, DNA seeding is bounded by memory and above hardware approaches focus on computation. For this reason, Near Data Processing (NDP) is a better solution for DNA seeding. Unfortunately, existing NDP accelerators for DNA seeding face two grand challenges, i.e., fine-grained random memory access and scalability demand for booming bio-data. To address those challenges, we propose a practical, energy efficient, Dual-Inline Memory Module (DIMM) based, NDP Accelerator for DNA Seeding Algorithm (MEDAL), which is based on off-the-shelf DRAM components. For small databases that can be fitted within a single DRAM rank, we propose the intra-rank design, together with an algorithm-specific address mapping, bandwidth-aware data mapping, and Individual Chip Select (ICS) to address the challenge of fine-grained random memory access, improving parallelism and bandwidth utilization. Furthermore, to tackle the challenge of scalability for large databases, we propose three inter-rank designs (polling-based communication, interrupt-based communication, and Non-Volatile DIMM (NVDIMM)-based solution). In addition, we propose an algorithm-specific data compression technique to reduce memory footprint, introduce more space for the data mapping, and reduce the communication overhead. Experimental results show that for three proposed designs, on average, MEDAL can achieve 30.50x/8.37x/3.43x speedup and 289.91x/6.47x/2.89x energy reduction when compared with a 16-thread CPU baseline and two state-of-the-art NDP accelerators, respectively.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3352460.3358329",
+    "pages": "587-599",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3352460.3358329",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/HuangfuLL0G019",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2019",
+    "booktitle": "MICRO",
+    "ai4s_hits": [
+      "\\bgenomics?\\b",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "DNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "DNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3352460.3358283",
+    "venue": "micro",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Boosting the Performance of CNN Accelerators with Dynamic Fine-Grained Channel Gating.",
+    "authors": [
+      "Weizhe Hua",
+      "Yuan Zhou",
+      "Christopher De Sa",
+      "Zhiru Zhang",
+      "G. Edward Suh"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/184/1257",
+      "https://dblp.org/pid/40/7018",
+      "https://dblp.org/pid/154/6336",
+      "https://dblp.org/pid/81/4227",
+      "https://dblp.org/pid/09/5657"
+    ],
+    "abstract": "This paper proposes a new fine-grained dynamic pruning technique for CNN inference, named channel gating, and presents an accelerator architecture that can effectively exploit the dynamic sparsity. Intuitively, channel gating identifies the regions in the feature map of each CNN layer that contribute less to the classification result and turns off a subset of channels for computing the activations in these less important regions. Unlike static network pruning, which removes redundant weights or neurons prior to inference, channel gating exploits dynamic sparsity specific to each input at run time and in a structured manner. To maximize compute savings while minimizing accuracy loss, channel gating learns the gating thresholds together with weights automatically through training. Experimental results show that the proposed approach can significantly speed up state-of-the-art networks with a marginal accuracy loss, and enable a trade-off between performance and accuracy. This paper also shows that channel gating can be supported with a small set of extensions to a CNN accelerator, and implements a prototype for quantized ResNet-18 models. The accelerator shows an average speedup of 2.3× for ImageNet when the theoretical FLOP reduction is 2.8×, indicating that the hardware can effectively exploit the dynamic sparsity exposed by channel gating.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3352460.3358283",
+    "pages": "139-150",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3352460.3358283",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/HuaZSZS19",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2019",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "卷积神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3352460.3358308",
+    "venue": "micro",
+    "year": 2019,
+    "track": "unverified",
+    "title": "GenCache: Leveraging In-Cache Operators for Efficient Sequence Alignment.",
+    "authors": [
+      "Anirban Nag",
+      "C. N. Ramachandra",
+      "Rajeev Balasubramonian",
+      "Ryan Stutsman",
+      "Edouard Giacomin",
+      "Hari Kambalasubramanyam",
+      "Pierre-Emmanuel Gaillardon"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/173/5588",
+      "https://dblp.org/pid/250/8850",
+      "https://dblp.org/pid/20/6518",
+      "https://dblp.org/pid/02/1650",
+      "https://dblp.org/pid/196/3714",
+      "https://dblp.org/pid/250/8883",
+      "https://dblp.org/pid/48/9513"
+    ],
+    "abstract": "Precision Medicine will rely on frequent genomic analysis, especially for patients undergoing cancer treatments or suffering from rare diseases. Sequence alignment is invoked in multiple stages of the genomic analysis pipeline. Recent projects have introduced accelerators, GenAx and Darwin, for 2nd and 3rd generation sequencers respectively. In this work, we improve upon the GenAx design by increasing its parallelism and reducing its memory bandwidth demands. This is achieved with a combination of hardware and software innovations. We first integrate in-cache operators from prior work into the GenAx memory hierarchy; we then augment the in-cache peripheral circuit to support additional new operators. We then re-structure the sequence alignment algorithm to (i) leverage the many in-cache operators, (ii) exploit the common case in genomic datasets, (iii) use Bloom Filters to reduce futile accesses, and (iv) maximize data reuse within a re-organized memory hierarchy. While the baseline GenAx accelerator processes a batch of reads in 194 seconds while nearly saturating the 153.6 GB/s memory bandwidth, the proposed GenCache architecture processes the same batch of reads in 37 seconds at an improved energy efficiency of 8.6×, while demanding 20 GB/s average memory bandwidth. Our hardware and software techniques thus interact synergistically to target both memory and compute bottlenecks, while not affecting the outputs of the application. We show that the basic principles in GenCache can also be exploited by 3rd generation sequence aligners.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3352460.3358308",
+    "pages": "334-346",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3352460.3358308",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/NagRBSGKG19",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2019",
+    "booktitle": "MICRO",
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3352460.3358309",
+    "venue": "micro",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Neuron-Level Fuzzy Memoization in RNNs.",
+    "authors": [
+      "Franyell Silfa",
+      "Gem Dot",
+      "José-María Arnau",
+      "Antonio González 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/210/0829",
+      "https://dblp.org/pid/174/4087",
+      "https://dblp.org/pid/117/0577",
+      "https://dblp.org/pid/g/AntonioGonzalez1"
+    ],
+    "abstract": "Recurrent Neural Networks (RNNs) are a key technology for applications such as automatic speech recognition or machine translation. Unlike conventional feed-forward DNNs, RNNs remember past information to improve the accuracy of future predictions and, therefore, they are very effective for sequence processing problems. For each application run, each recurrent layer is executed many times for processing a potentially large sequence of inputs (words, images, audio frames, etc.). In this paper, we make the observation that the output of a neuron exhibits small changes in consecutive invocations. We exploit this property to build a neuron-level fuzzy memoization scheme, which dynamically caches the output of each neuron and reuses it whenever it is predicted that the current output will be similar to a previously computed result, avoiding in this way the output computations. The main challenge in this scheme is determining whether the new neuron's output for the current input in the sequence will be similar to a recently computed result. To this end, we extend the recurrent layer with a much simpler Bitwise Neural Network (BNN), and show that the BNN and RNN outputs are highly correlated: if two BNN outputs are very similar, the corresponding outputs in the original RNN layer are likely to exhibit negligible changes. The BNN provides a low-cost and effective mechanism for deciding when fuzzy memoization can be applied with a small impact on accuracy. We evaluate our memoization scheme on top of a state-of-the-art accelerator for RNNs, for a variety of different neural networks from multiple application domains. We show that our technique avoids more than 24.2% of computations, resulting in 18.5% energy savings and 1.35x speedup on average.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3352460.3358309",
+    "pages": "782-793",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3352460.3358309",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/SilfaDA019",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2019",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "循环神经网络",
+      "神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3352460.3358265",
+    "venue": "micro",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Mitigating Measurement Errors in Quantum Computers by Exploiting State-Dependent Bias.",
+    "authors": [
+      "Swamit S. Tannu",
+      "Moinuddin K. Qureshi"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/207/1837",
+      "https://dblp.org/pid/60/6934"
+    ],
+    "abstract": "Quantum computers are susceptible to errors. While quantum computers can be guarded against errors using error correction codes, near-term quantum computers will not have sufficient number of qubits to implement error correction and must perform their computation in the presence of errors. Qubit measurement is typically the most error-prone operation on a quantum computer, with measurement errors ranging from 8% to 30% reported on current machines. This goal of this paper is to mitigate measurement errors by exploiting the state-dependent bias of measurement errors. Experiments on the IBM-Q5 and IBM-Q14 machines show variation in measurement errors depending on the state being measured. For example, measuring an all-zero state on IBM-Q5 has a fidelity of 84%; however, the fidelity drops to 62% while measuring the all-one state. To improve measurement fidelity, we propose Invert-and-Measure, which transforms the system from a vulnerable state to a stronger state and then performs the measurement in the stronger state. We propose two designs for Invert-and-Measure. First, Static Invert-and-Measure (SIM), which executes two instances of the program, one with standard measurements and the other with inverted measurements and combines the results. Second, Adaptive Invert and Measure (AIM), which learns the relative bias of different states using runtime profiling and produces specialized inversions to increase the likelihood of obtaining the correct answer. Our evaluations, using IBM-Q5 and IBM-Q14, show that SIM improves the application reliability by up to 2X, and AIM by up to 3X.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3352460.3358265",
+    "pages": "279-290",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3352460.3358265",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/TannuQ19a",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2019",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "error-correcting codes"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "error-correcting codes"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3352460.3358269",
+    "venue": "micro",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Sparse Tensor Core: Algorithm and Hardware Co-Design for Vector-wise Sparse Neural Networks on Modern GPUs.",
+    "authors": [
+      "Maohua Zhu",
+      "Tao Zhang 0032",
+      "Zhenyu Gu",
+      "Yuan Xie 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/90/10050",
+      "https://dblp.org/pid/15/4777-32",
+      "https://dblp.org/pid/51/7654",
+      "https://dblp.org/pid/x/YuanXie"
+    ],
+    "abstract": "Deep neural networks have become the compelling solution for the applications such as image classification, object detection, speech recognition, and machine translation. However, the great success comes at the cost of excessive computation due to the over-provisioned parameter space. To improve the computation efficiency of neural networks, many pruning techniques have been proposed to reduce the amount of multiply-accumulate (MAC) operations, which results in high sparsity in the networks. Unfortunately, the sparse neural networks often run slower than their dense counterparts on modern GPUs due to their poor device utilization rate. In particular, as the sophisticated hardware primitives (e.g., Tensor Core) have been deployed to boost the performance of dense matrix multiplication by an order of magnitude, the performance of sparse neural networks lags behind significantly. In this work, we propose an algorithm and hardware co-design methodology to accelerate the sparse neural networks. A novel pruning algorithm is devised to improve the workload balance and reduce the decoding overhead of the sparse neural networks. Meanwhile, new instructions and micro-architecture optimization are proposed in Tensor Core to adapt to the structurally sparse neural networks. Our experimental results show that the pruning algorithm can achieve 63% performance gain with model accuracy sustained. Furthermore, the hardware optimization gives an additional 58% performance gain with negligible area overhead.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3352460.3358269",
+    "pages": "359-371",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3352460.3358269",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/ZhuZG019",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2019",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "review_vocabulary",
+    "ai4s_vocabulary_hits": [
+      "目标检测"
+    ],
+    "ai4s_tags": [],
+    "ai4s_keywords": [],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "unclassified",
+      "evidence": {},
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3352460.3358290",
+    "venue": "micro",
+    "year": 2019,
+    "track": "unverified",
+    "title": "SuperMem: Enabling Application-transparent Secure Persistent Memory with Low Overheads.",
+    "authors": [
+      "Pengfei Zuo",
+      "Yu Hua 0001",
+      "Yuan Xie 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/157/4426",
+      "https://dblp.org/pid/52/3115-1",
+      "https://dblp.org/pid/x/YuanXie"
+    ],
+    "abstract": "Non-volatile memory (NVM) suffers from security vulnerability to physical access based attacks due to non-volatility. To ensure data security in NVM, counter mode encryption is often used by considering its high security level and low decryption latency. However, the counter mode encryption incurs new persistence problem for crash consistency guarantee due to the requirement for atomically persisting both data and its counter. To address this problem, existing work requires a large battery backup or complex modifications on both hardware and software layers due to employing a writeback counter cache. The large battery backup is expensive and software-layer modifications limit the portability of applications from the un-encrypted NVM to the encrypted one. Our paper proposes SuperMem, an application-transparent secure persistent memory by leveraging a write-through counter cache to guarantee the atomicity of data and counter writes without the needs of a large battery backup and software-layer modifications. To reduce the performance overhead of a baseline write-through counter cache, SuperMem leverages a locality-aware counter write coalescing scheme to reduce the number of write requests by exploiting the spatial locality of counter storage and data writes. Moreover, SuperMem leverages a cross-bank counter storage scheme to efficiently distribute data and counter writes to different banks, thus speeding up writes by exploiting bank parallelism. Experimental results demonstrate that SuperMem improves the performance by about 2× compared with an encrypted NVM with a baseline write-through counter cache, and achieves the performance comparable to an ideal secure NVM that exhibits the optimal performance of an encrypted NVM.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3352460.3358290",
+    "pages": "479-492",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3352460.3358290",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE/ACM International Symposium on Microarchitecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/micro/Zuo0X19",
+    "dblp_toc": "https://dblp.org/db/conf/micro/micro2019",
+    "booktitle": "MICRO",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "battery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "battery"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

@@ -1,0 +1,426 @@
+[
+  {
+    "id": "10.1186/s40168-019-0622-9",
+    "venue": "j-570c36674b",
+    "year": 2019,
+    "track": null,
+    "title": "A longitudinal assessment of host-microbe-parasite interactions resolves the zebrafish gut microbiome’s link to Pseudocapillaria tomentosa infection and pathology",
+    "authors": [
+      "Christopher A. Gaulke",
+      "Mauricio L. Martins",
+      "Virginia G. Watral",
+      "Ian R. Humphreys",
+      "Sean T. Spagnoli",
+      "Michael L. Kent",
+      "Thomas J. Sharpton"
+    ],
+    "author_ids": [],
+    "abstract": "Helminth parasites represent a significant threat to the health of human and animal populations, and there is a growing need for tools to treat, diagnose, and prevent these infections. Recent work has turned to the gut microbiome as a utilitarian agent in this regard; components of the microbiome may interact with parasites to influence their success in the gut, meaning that the microbiome may encode new anthelmintic drugs. Moreover, parasite infections may restructure the microbiome's composition in consistent ways, implying that the microbiome may be useful for diagnosing infection. The innovation of these utilities requires foundational knowledge about how parasitic infection, as well as its ultimate success in the gut and impact on the host, relates to the gut microbiome. In particular, we currently possess limited insight into how the microbiome, host pathology, and parasite burden covary during infection. Identifying interactions between these parameters may uncover novel putative methods of disrupting parasite success.To identify interactions between parasite success and the microbiome, we quantified longitudinal associations between an intestinal helminth of zebrafish, Pseudocapillaria tomentosa, and the gut microbiome in 210 4-month-old 5D line zebrafish. Parasite burden and parasite-associated pathology varied in severity throughout the experiment in parasite-exposed fish, with intestinal pathologic changes becoming severe at late time points. Parasite exposure, burden, and intestinal lesions were correlated with gut microbial diversity. Robust generalized linear regression identified several individual taxa whose abundance predicted parasite burden, suggesting that gut microbiota may influence P. tomentosa success. Numerous associations between taxon abundance, burden, and gut pathologic changes were also observed, indicating that the magnitude of microbiome disruption during infection varies with infection severity. Finally, a random forest classifier accurately predicted a fish's exposure to the parasite based on the abundance of gut phylotypes, which underscores the potential for using the gut microbiome to diagnose intestinal parasite infection.These experiments demonstrate that P. tomentosa infection disrupts zebrafish gut microbiome composition and identifies potential interactions between the gut microbiota and parasite success. The microbiome may also provide a diagnostic that would enable non-destructive passive sampling for P. tomentosa and other intestinal pathogens in zebrafish facilities.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1186/s40168-019-0622-9",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://doi.org/10.1186/s40168-019-0622-9",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019-01-24",
+    "source": "crossref.org+openaire.eu",
+    "venue_type": "journal",
+    "journal_title": "Microbiome",
+    "issn": "2049-2618",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "publisher_url": "https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-019-0622-9",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "随机森林"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "biomedical imaging",
+      "microbiome"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "biomedical imaging",
+          "microbiome"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1186/s40168-019-0653-2",
+    "venue": "j-570c36674b",
+    "year": 2019,
+    "track": null,
+    "title": "Streaming histogram sketching for rapid microbiome analytics",
+    "authors": [
+      "Will PM Rowe",
+      "Anna Paola Carrieri",
+      "Cristina Alcon-Giner",
+      "Shabhonam Caim",
+      "Alex Shaw",
+      "Kathleen Sim",
+      "J. Simon Kroll",
+      "Lindsay J. Hall",
+      "Edward O. Pyzer-Knapp",
+      "Martyn D. Winn"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0003-0384-4463"
+    ],
+    "abstract": "Abstract Motivation The growth in publically available microbiome data in recent years has yielded an invaluable resource for genomic research; allowing for the design of new studies, augmentation of novel datasets and reanalysis of published works. This vast amount of microbiome data, as well as the widespread proliferation of microbiome research and the looming era of clinical metagenomics, means there is an urgent need to develop analytics that can process huge amounts of data in a short amount of time. To address this need, we propose a new method for the compact representation of microbiome sequencing data using similarity-preserving sketches of streaming k-mer spectra. These sketches allow for dissimilarity estimation, rapid microbiome catalogue searching, and classification of microbiome samples in near real-time. Results We apply streaming histogram sketching to microbiome samples as a form of dimensionality reduction, creating a compressed ‘histosketch’ that can be used to efficiently represent microbiome k-mer spectra. Using public microbiome datasets, we show that histosketches can be clustered by sample type using pairwise Jaccard similarity estimation, consequently allowing for rapid microbiome similarity searches via a locality sensitive hashing indexing scheme. Furthermore, we show that histosketches can be used to train machine learning classifiers to accurately label microbiome samples. Specifically, using a collection of 108 novel microbiome samples from a cohort of premature neonates, we trained and tested a Random Forest Classifier that could accurately predict whether the neonate had received antibiotic treatment (95% accuracy, precision 97%) and could subsequently be used to classify microbiome data streams in less than 12 seconds. We provide our implementation, Histosketching Using Little K-mers (HULK), which can histosketch a typical 2GB microbiome in 50 seconds on a standard laptop using 4 cores, with the sketch occupying 3000 bytes of disk space. Availability Our implementation (HULK) is written in Go and is available at: https://github.com/will-rowe/hulk (MIT License)",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1186/s40168-019-0653-2",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://doi.org/10.1186/s40168-019-0653-2",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019-03-16",
+    "source": "crossref.org+openaire.eu",
+    "venue_type": "journal",
+    "journal_title": "Microbiome",
+    "issn": "2049-2618",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "publisher_url": "https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-019-0653-2",
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "随机森林",
+      "机器学习",
+      "降维"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "microbiome"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "microbiome"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1186/s40168-019-0657-y",
+    "venue": "j-570c36674b",
+    "year": 2019,
+    "track": null,
+    "title": "Mining, analyzing, and integrating viral signals from metagenomic data",
+    "authors": [
+      "Tingting Zheng",
+      "Jun Li",
+      "Yueqiong Ni",
+      "Kang Kang",
+      "Maria-Anna Misiakou",
+      "Lejla Imamovic",
+      "Billy K. C. Chow",
+      "Anne A. Rode",
+      "Peter Bytzer",
+      "Morten Sommer",
+      "Gianni Panagiotou"
+    ],
+    "author_ids": [],
+    "abstract": "Viruses are important components of microbial communities modulating community structure and function; however, only a couple of tools are currently available for phage identification and analysis from metagenomic sequencing data. Here we employed the random forest algorithm to develop VirMiner, a web-based phage contig prediction tool especially sensitive for high-abundances phage contigs, trained and validated by paired metagenomic and phagenomic sequencing data from the human gut flora.VirMiner achieved 41.06% ± 17.51% sensitivity and 81.91% ± 4.04% specificity in the prediction of phage contigs. In particular, for the high-abundance phage contigs, VirMiner outperformed other tools (VirFinder and VirSorter) with much higher sensitivity (65.23% ± 16.94%) than VirFinder (34.63% ± 17.96%) and VirSorter (18.75% ± 15.23%) at almost the same specificity. Moreover, VirMiner provides the most comprehensive phage analysis pipeline which is comprised of metagenomic raw reads processing, functional annotation, phage contig identification, and phage-host relationship prediction (CRISPR-spacer recognition) and supports two-group comparison when the input (metagenomic sequence data) includes different conditions (e.g., case and control). Application of VirMiner to an independent cohort of human gut metagenomes obtained from individuals treated with antibiotics revealed that 122 KEGG orthology and 118 Pfam groups had significantly differential abundance in the pre-treatment samples compared to samples at the end of antibiotic administration, including clustered regularly interspaced short palindromic repeats (CRISPR), multidrug resistance, and protein transport. The VirMiner webserver is available at http://sbb.hku.hk/VirMiner/ .We developed a comprehensive tool for phage prediction and analysis for metagenomic samples. Compared to VirSorter and VirFinder-the most widely used tools-VirMiner is able to capture more high-abundance phage contigs which could play key roles in infecting bacteria and modulating microbial community dynamics.The European Union Clinical Trials Register, EudraCT Number: 2013-003378-28 . Registered on 9 April 2014.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1186/s40168-019-0657-y",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://doi.org/10.1186/s40168-019-0657-y",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019-03-19",
+    "source": "crossref.org+openaire.eu",
+    "venue_type": "journal",
+    "journal_title": "Microbiome",
+    "issn": "2049-2618",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "publisher_url": "https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-019-0657-y",
+    "ai4s_hits": [
+      "\\bproteins?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "随机森林",
+      "功能注释"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "protein",
+      "CRISPR design"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "protein",
+          "CRISPR design"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1186/s40168-019-0705-7",
+    "venue": "j-570c36674b",
+    "year": 2019,
+    "track": null,
+    "title": "Microbial indicators of environmental perturbations in coral reef ecosystems",
+    "authors": [
+      "Bettina Glasl",
+      "David G. Bourne",
+      "Pedro R. Frade",
+      "Torsten Thomas",
+      "Britta Schaffelke",
+      "Nicole S. Webster"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-6812-868X"
+    ],
+    "abstract": "Coral reefs are facing unprecedented pressure on local and global scales. Sensitive and rapid markers for ecosystem stress are urgently needed to underpin effective management and restoration strategies. Although the fundamental contribution of microbes to the stability and functioning of coral reefs is widely recognised, it remains unclear how different reef microbiomes respond to environmental perturbations and whether microbiomes are sensitive enough to predict environmental anomalies that can lead to ecosystem stress. However, the lack of coral reef microbial baselines hinders our ability to study the link between shifts in microbiomes and ecosystem stress. In this study, we established a comprehensive microbial reference database for selected Great Barrier Reef sites to assess the diagnostic value of multiple free-living and host-associated reef microbiomes to infer the environmental state of coral reef ecosystems.A comprehensive microbial reference database, originating from multiple coral reef microbiomes (i.e. seawater, sediment, corals, sponges and macroalgae), was generated by 16S rRNA gene sequencing for 381 samples collected over the course of 16 months. By coupling this database to environmental parameters, we showed that the seawater microbiome has the greatest diagnostic value to infer shifts in the surrounding reef environment. In fact, 56% of the observed compositional variation in the microbiome was explained by environmental parameters, and temporal successions in the seawater microbiome were characterised by uniform community assembly patterns. Host-associated microbiomes, in contrast, were five-times less responsive to the environment and their community assembly patterns were generally less uniform. By applying a suite of indicator value and machine learning approaches, we further showed that seawater microbial community data provide an accurate prediction of temperature and eutrophication state (i.e. chlorophyll concentration and turbidity).Our results reveal that free-living microbial communities have a high potential to infer environmental parameters due to their environmental sensitivity and predictability. This highlights the diagnostic value of microorganisms and illustrates how long-term coral reef monitoring initiatives could be enhanced by incorporating assessments of microbial communities in seawater. We therefore recommend timely integration of microbial sampling into current coral reef monitoring initiatives.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1186/s40168-019-0705-7",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://doi.org/10.1186/s40168-019-0705-7",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019-06-21",
+    "source": "crossref.org+openaire.eu",
+    "venue_type": "journal",
+    "journal_title": "Microbiome",
+    "issn": "2049-2618",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "publisher_url": "https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-019-0705-7",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "microbiome"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "microbiome"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1186/s40168-019-0760-0",
+    "venue": "j-570c36674b",
+    "year": 2019,
+    "track": null,
+    "title": "Quantifying the contribution of microbial immigration in engineered water systems",
+    "authors": [
+      "Ran Mei",
+      "Wen-Tso Liu"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-8700-9803"
+    ],
+    "abstract": "Abstract Immigration is a process that can influence the assembly of microbial communities in natural and engineered environments. However, it remains challenging to quantitatively evaluate the contribution of this process to the microbial diversity and function in the receiving ecosystems. Currently used methods, i.e. , counting shared microbial species, microbial source tracking, and neutral community model, rely on abundance profile to reveal the extent of overlapping between the upstream and downstream communities. Thus, they cannot suggest the quantitative contribution of immigrants to the downstream community function because activities of individual immigrants are not considered after entering the receiving environment. This limitation can be overcome by using an approach that couples a mass balance model with high-throughput DNA sequencing, i.e. , ecogenomics-based mass balance. It calculates the net growth rate of individual microbial immigrants and partitions the entire community into active populations that contribute to the community function and inactive ones that carry minimal function. Linking activities of immigrants to their abundance further provides quantification of the contribution from an upstream environment to the downstream community. Considering only active populations can improve the accuracy of identifying key environmental parameters dictating process performance using methods such as machine learning.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1186/s40168-019-0760-0",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://doi.org/10.1186/s40168-019-0760-0",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019-11-06",
+    "source": "crossref.org",
+    "venue_type": "journal",
+    "journal_title": "Microbiome",
+    "issn": "2049-2618",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "DNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "DNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1186/s40168-019-0772-9",
+    "venue": "j-570c36674b",
+    "year": 2019,
+    "track": null,
+    "title": "The subway microbiome: seasonal dynamics and direct comparison of air and surface bacterial communities",
+    "authors": [
+      "Jostein Gohli",
+      "Kari Oline Bøifot",
+      "Line Victoria Moen",
+      "Paulina Pastuszek",
+      "Gunnar Skogan",
+      "Klas I. Udekwu",
+      "Marius Dybwad"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-7273-1860"
+    ],
+    "abstract": "Abstract Background Mass transit environments, such as subways, are uniquely important for transmission of microbes among humans and built environments, and for their ability to spread pathogens and impact large numbers of people. In order to gain a deeper understanding of microbiome dynamics in subways, we must identify variables that affect microbial composition and those microorganisms that are unique to specific habitats. Methods We performed high-throughput 16S rRNA gene sequencing of air and surface samples from 16 subway stations in Oslo, Norway, across all four seasons. Distinguishing features across seasons and between air and surface were identified using random forest classification analyses, followed by in-depth diversity analyses. Results There were significant differences between the air and surface bacterial communities, and across seasons. Highly abundant groups were generally ubiquitous; however, a large number of taxa with low prevalence and abundance were exclusively present in only one sample matrix or one season. Among the highly abundant families and genera, we found that some were uniquely so in air samples. In surface samples, all highly abundant groups were also well represented in air samples. This is congruent with a pattern observed for the entire dataset, namely that air samples had significantly higher within-sample diversity. We also observed a seasonal pattern: diversity was higher during spring and summer. Temperature had a strong effect on diversity in air but not on surface diversity. Among-sample diversity was also significantly associated with air/surface, season, and temperature. Conclusions The results presented here provide the first direct comparison of air and surface bacterial microbiomes, and the first assessment of seasonal variation in subways using culture-independent methods. While there were strong similarities between air and surface and across seasons, we found both diversity and the abundances of certain taxa to differ. This constitutes a significant step towards understanding the composition and dynamics of bacterial communities in subways, a highly important environment in our increasingly urbanized and interconnect world.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1186/s40168-019-0772-9",
+    "pages": null,
+    "bibtex": null,
+    "url": "https://doi.org/10.1186/s40168-019-0772-9",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019-12-19",
+    "source": "crossref.org",
+    "venue_type": "journal",
+    "journal_title": "Microbiome",
+    "issn": "2049-2618",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "随机森林"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "microbiome"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "microbiome"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

@@ -1,0 +1,734 @@
+[
+  {
+    "id": "10.14778/3317315.3317316",
+    "venue": "vldb",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Minimizing Cost by Reducing Scaling Operations in Distributed Stream Processing.",
+    "authors": [
+      "Michael Borkowski",
+      "Christoph Hochreiner",
+      "Stefan Schulte 0002"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/188/1821",
+      "https://dblp.org/pid/143/4238",
+      "https://dblp.org/pid/s/StefanSchulte2"
+    ],
+    "abstract": "Elastic distributed stream processing systems are able to dynamically adapt to changes in the workload. Often, these systems react to the rate of incoming data, or to the level of resource utilization, by scaling up or down. The goal is to optimize the system's resource usage, thereby reducing its operational cost. However, such scaling operations consume resources on their own, introducing a certain overhead of resource usage, and therefore cost, for every scaling operation. In addition, migrations caused by scaling operations inevitably lead to brief processing gaps. Therefore, an excessive number of scaling operations should be avoided. We approach this problem by preventing unnecessary scaling operations and over-compensating reactions to short-term changes in the workload. This allows to maintain elasticity, while also minimizing the incurred overhead cost of scaling operations. To achieve this, we use advanced filtering techniques from the field of signal processing to pre-process raw system measurements, thus mitigating superfluous scaling operations. We perform a real-world testbed evaluation verifying the effects, and provide a break-even cost analysis to show the economic feasibility of our approach.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.14778/3317315.3317316",
+    "pages": "724-737",
+    "bibtex": null,
+    "url": "http://www.vldb.org/pvldb/vol12/p724-borkowski.pdf",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Very Large Data Bases",
+    "ccf_rank": "A",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/journals/pvldb/BorkowskiHS19",
+    "dblp_toc": "https://dblp.org/db/journals/pvldb/pvldb12",
+    "booktitle": "Proc. VLDB Endow.",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "economics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "economics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.14778/3364324.3364325",
+    "venue": "vldb",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Model Slicing for Supporting Complex Analytics with Elastic Inference Cost and Resource Constraints.",
+    "authors": [
+      "Shaofeng Cai",
+      "Gang Chen 0001",
+      "Beng Chin Ooi",
+      "Jinyang Gao"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/228/6099",
+      "https://dblp.org/pid/67/6383-1",
+      "https://dblp.org/pid/o/BengChinOoi",
+      "https://dblp.org/pid/131/4047"
+    ],
+    "abstract": "Deep learning models have been used to support analytics beyond simple aggregation, where deeper and wider models have been shown to yield great results. These models consume a huge amount of memory and computational operations. However, most of the large-scale industrial applications are often computational budget constrained. In practice, the peak workload of inference service could be 10x higher than the average cases, with the presence of unpredictable extreme cases. Lots of computational resources could be wasted during off-peak hours and the system may crash when the workload exceeds system capacity. How to support deep learning services with dynamic workload cost-efficiently remains a challenging problem. In this paper, we address the challenge with a general and novel training scheme called model slicing , which enables deep learning models to provide predictions within the prescribed computational resource budget dynamically. Model slicing could be viewed as an elastic computation solution without requiring more computational resources. Succinctly, each layer in the model is divided into groups of contiguous block of basic components (i.e. neurons in dense layers and channels in convolutional layers), and then partially ordered relation is introduced to these groups by enforcing that groups participated in each forward pass always starts from the first group to the dynamically-determined rightmost group. Trained by dynamically indexing the rightmost group with a single parameter slice rate , the network is engendered to build up group-wise and residual representation. Then during inference, a sub-model with fewer groups can be readily deployed for efficiency whose computation is roughly quadratic to the width controlled by the slice rate. Extensive experiments show that models trained with model slicing can effectively support on-demand workload with elastic inference cost.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.14778/3364324.3364325",
+    "pages": "86-99",
+    "bibtex": null,
+    "url": "http://www.vldb.org/pvldb/vol13/p86-cai.pdf",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Very Large Data Bases",
+    "ccf_rank": "A",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/journals/pvldb/Cai0OG19",
+    "dblp_toc": "https://dblp.org/db/journals/pvldb/pvldb13",
+    "booktitle": "Proc. VLDB Endow.",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "深度学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.14778/3352063.3352089",
+    "venue": "vldb",
+    "year": 2019,
+    "track": "unverified",
+    "title": "CAPRIO: Graph-based Integration of Indoor and Outdoor Data for Path Discovery.",
+    "authors": [
+      "Constantinos Costa",
+      "Xiaoyu Ge",
+      "Panos K. Chrysanthis"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/116/0694",
+      "https://dblp.org/pid/133/1927",
+      "https://dblp.org/pid/c/PKChrysanthis"
+    ],
+    "abstract": "Recently, navigation and localization systems have emerged to support queries like the shortest distance in either indoor or outdoor with additional constraints. These systems, however, neither combine the indoor and outdoor information nor consider the external natural conditions like the weather that one may face across an outdoor path. In this demonstration paper we present CAPRIO , which proposes and implements a novel graph representation that integrates indoor and outdoor information to discover paths that personalize outdoor exposure while minimizes the overall path length. We also demonstrate how unifying the graph algorithms for indoor and outdoor navigation enables significant optimizations that would not be possible otherwise.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.14778/3352063.3352089",
+    "pages": "1878-1881",
+    "bibtex": null,
+    "url": "http://www.vldb.org/pvldb/vol12/p1878-costa.pdf",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Very Large Data Bases",
+    "ccf_rank": "A",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/journals/pvldb/CostaGC19",
+    "dblp_toc": "https://dblp.org/db/journals/pvldb/pvldb12",
+    "booktitle": "Proc. VLDB Endow.",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "weather forecasting"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 地球宇宙科学": [
+          "weather forecasting"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.14778/3342263.3342627",
+    "venue": "vldb",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Ocean Vista: Gossip-Based Visibility Control for Speedy Geo-Distributed Transactions.",
+    "authors": [
+      "Hua Fan 0002",
+      "Wojciech M. Golab"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/64/10445-2",
+      "https://dblp.org/pid/15/5467"
+    ],
+    "abstract": "Providing ACID transactions under conflicts across globally distributed data is the Everest of transaction processing protocols. Transaction processing in this scenario is particularly costly due to the high latency of cross-continent network links, which inflates concurrency control and data replication overheads. To mitigate the problem, we introduce Ocean Vista - a novel distributed protocol that guarantees strict serializability . We observe that concurrency control and replication address different aspects of resolving the visibility of transactions, and we address both concerns using a multi-version protocol that tracks visibility using version watermarks and arrives at correct visibility decisions using efficient gossip. Gossiping the watermarks enables asynchronous transaction processing and acknowledging transaction visibility in batches in the concurrency control and replication protocols, which improves efficiency under high cross-datacenter network delays. In particular, Ocean Vista can process conflicting transactions in parallel, and supports efficient write-quorum / read-one access using one round trip in the common case. We demonstrate experimentally in a multi-data-center cloud environment that our design outperforms a leading distributed transaction processing engine (TAPIR) more than 10-fold in terms of peak throughput, albeit at the cost of additional latency for gossip. The latency penalty is generally bounded by one wide area network (WAN) round trip time (RTT), and in the best case (i.e., under light load) our system nearly breaks even with TAPIR by committing transactions in around one WAN RTT.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.14778/3342263.3342627",
+    "pages": "1471-1484",
+    "bibtex": null,
+    "url": "http://www.vldb.org/pvldb/vol12/p1471-fan.pdf",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Very Large Data Bases",
+    "ccf_rank": "A",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/journals/pvldb/FanG19",
+    "dblp_toc": "https://dblp.org/db/journals/pvldb/pvldb12",
+    "booktitle": "Proc. VLDB Endow.",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "ocean"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 地球宇宙科学": [
+          "ocean"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.14778/3352063.3352117",
+    "venue": "vldb",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Combating Fake News: A Data Management and Mining Perspective.",
+    "authors": [
+      "Laks V. S. Lakshmanan",
+      "Michael Simpson 0001",
+      "Saravanan Thirumuruganathan"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/l/LVSLakshmanan",
+      "https://dblp.org/pid/150/6218-1",
+      "https://dblp.org/pid/57/10514"
+    ],
+    "abstract": "Fake news is a major threat to global democracy resulting in diminished trust in government, journalism and civil society. The public popularity of social media and social networks has caused a contagion of fake news where conspiracy theories, disinformation and extreme views flourish. Detection and mitigation of fake news is one of the fundamental problems of our times and has attracted widespread attention. While fact checking websites such as snopes, politifact and major companies such as Google, Facebook, and Twitter have taken preliminary steps towards addressing fake news, much more remains to be done. As an interdisciplinary topic, various facets of fake news have been studied by communities as diverse as machine learning, databases, journalism, political science and many more. The objective of this tutorial is two-fold. First, we wish to familiarize the database community with the efforts by other communities on combating fake news. We provide a panoramic view of the state-of-the-art of research on various aspects including detection, propagation, mitigation, and intervention of fake news. Next, we provide a concise and intuitive summary of prior research by the database community and discuss how it could be used to counteract fake news. The tutorial covers research from areas such as data integration, truth discovery and fusion, probabilistic databases, knowledge graphs and crowdsourcing from the lens of fake news. Effective tools for addressing fake news could only be built by leveraging the synergistic relationship between database and other research communities. We hope that our tutorial provides an impetus towards such synthesis of ideas and the creation of new ones.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.14778/3352063.3352117",
+    "pages": "1990-1993",
+    "bibtex": null,
+    "url": "http://www.vldb.org/pvldb/vol12/p1990-lakshmanan.pdf",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Very Large Data Bases",
+    "ccf_rank": "A",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/journals/pvldb/LakshmananST19",
+    "dblp_toc": "https://dblp.org/db/journals/pvldb/pvldb12",
+    "booktitle": "Proc. VLDB Endow.",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "political science"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "political science"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.14778/3352063.3352077",
+    "venue": "vldb",
+    "year": 2019,
+    "track": "unverified",
+    "title": "NashDB: Fragmentation, Replication, and Provisioning using Economic Methods.",
+    "authors": [
+      "Ryan Marcus",
+      "Chi Zhang 0068",
+      "Shuai Yu",
+      "Geoffrey Kao",
+      "Olga Papaemmanouil"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/175/1473",
+      "https://dblp.org/pid/91/195-68",
+      "https://dblp.org/pid/120/8707",
+      "https://dblp.org/pid/247/8421",
+      "https://dblp.org/pid/37/3024"
+    ],
+    "abstract": "Modern elastic computing systems allow applications to scale up and down automatically, increasing capacity for workload spikes and ensuring cost savings during lulls in activity. Adapting database management systems to work on top of such elastic infrastructure is not a trivial task, and requires a deep understanding of the sophisticated interplay between data fragmentation, replica allocation, and cluster provisioning. This demonstration showcases NashDB, an end-to-end method for addressing these concerns in an automatic way. NashDB relies on economic models to maximize query performance while staying within a user's budget. This demonstration will (1) allow audience members to see how NashDB handles shifting workloads in an adaptive way, and (2) allow audience members to test NashDB themselves by constructing synthetic workloads and seeing how NashDB adapts a cluster to them in real time.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.14778/3352063.3352077",
+    "pages": "1830-1833",
+    "bibtex": null,
+    "url": "http://www.vldb.org/pvldb/vol12/p1830-marcus.pdf",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Very Large Data Bases",
+    "ccf_rank": "A",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/journals/pvldb/MarcusZYKP19",
+    "dblp_toc": "https://dblp.org/db/journals/pvldb/pvldb12",
+    "booktitle": "Proc. VLDB Endow.",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "economics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "economics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.14778/3352063.3352148",
+    "venue": "vldb",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Enabling Data Science for the Majority.",
+    "authors": [
+      "Aditya G. Parameswaran"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/40/7459"
+    ],
+    "abstract": "Despite great strides in the generation, collection, and processing of data at scale, data science is still extremely inconvenient for the vast majority of the population. The driving goal of our research, over the past half decade, has been to make it easy for individuals and teams---regardless of programming or analysis expertise---manage, analyze, make sense of, and draw insights from large datasets. In this article, we reflect on a comprehensive suite of tools that we've been building to empower everyone to perform data science more efficiently and effortlessly, including DataSpread, a scalable spreadsheet tool that combines the benefits of spreadsheets and databases, and ZenVisage, a visual exploration tool that accelerates the discovery of trends or patterns. Our tools have been developed in collaboration with experts in various disciplines, including neuroscience, battery science, genomics, astrophysics, and ad analytics. We will discuss some of the key technical challenges underlying the development of these tools, and how we addressed them, drawing from ideas in multiple disciplines. in the process, we will outline a research agenda for tool development to empower everyone to tap into the hidden potential in their datasets at scale.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.14778/3352063.3352148",
+    "pages": "2309-2322",
+    "bibtex": null,
+    "url": "http://www.vldb.org/pvldb/vol12/p2309-parameswaran.pdf",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Very Large Data Bases",
+    "ccf_rank": "A",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/journals/pvldb/Parameswaran19",
+    "dblp_toc": "https://dblp.org/db/journals/pvldb/pvldb12",
+    "booktitle": "Proc. VLDB Endow.",
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 物质科学",
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "neuroscience",
+      "battery",
+      "astronomy"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "neuroscience"
+        ],
+        "AI for 物质科学": [
+          "battery"
+        ],
+        "AI for 地球宇宙科学": [
+          "astronomy"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.14778/3352063.3352108",
+    "venue": "vldb",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Data Civilizer 2.0: A Holistic Framework for Data Preparation and Analytics.",
+    "authors": [
+      "El Kindi Rezig",
+      "Lei Cao 0004",
+      "Michael Stonebraker",
+      "Giovanni Simonini",
+      "Wenbo Tao",
+      "Samuel Madden 0001",
+      "Mourad Ouzzani",
+      "Nan Tang 0001",
+      "Ahmed K. Elmagarmid"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/96/8919",
+      "https://dblp.org/pid/17/6060-4",
+      "https://dblp.org/pid/s/MichaelStonebraker",
+      "https://dblp.org/pid/151/8293",
+      "https://dblp.org/pid/147/1253",
+      "https://dblp.org/pid/m/SamuelMadden",
+      "https://dblp.org/pid/o/MouradOuzzani",
+      "https://dblp.org/pid/27/104-1",
+      "https://dblp.org/pid/e/AKElmagarmid"
+    ],
+    "abstract": "Data scientists spend over 80% of their time (1) parameter-tuning machine learning models and (2) iterating between data cleaning and machine learning model execution. While there are existing efforts to support the first requirement, there is currently no integrated workflow system that couples data cleaning and machine learning development. The previous version of Data Civilizer was geared towards data cleaning and discovery using a set of pre-defined tools. In this paper, we introduce Data Civilizer 2.0, an end-to-end workflow system satisfying both requirements. In addition, this system also supports a sophisticated data debugger and a workflow visualization system. In this demo, we will show how we used Data Civilizer 2.0 to help scientists at the Massachusetts General Hospital build their cleaning and machine learning pipeline on their 30TB brain activity dataset.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.14778/3352063.3352108",
+    "pages": "1954-1957",
+    "bibtex": null,
+    "url": "http://www.vldb.org/pvldb/vol12/p1954-rezig.pdf",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Very Large Data Bases",
+    "ccf_rank": "A",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/journals/pvldb/RezigCSSTMOTE19",
+    "dblp_toc": "https://dblp.org/db/journals/pvldb/pvldb12",
+    "booktitle": "Proc. VLDB Endow.",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.14778/3352063.3352115",
+    "venue": "vldb",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Machine Learning Meets Big Spatial Data.",
+    "authors": [
+      "Ibrahim Sabek",
+      "Mohamed F. Mokbel"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/16/8981",
+      "https://dblp.org/pid/94/5893"
+    ],
+    "abstract": "The proliferation in amounts of generated data has propelled the rise of scalable machine learning solutions to efficiently analyze and extract useful insights from such data. Meanwhile, spatial data has become ubiquitous, e.g., GPS data, with increasingly sheer sizes in recent years. The applications of big spatial data span a wide spectrum of interests including tracking infectious disease, climate change simulation, drug addiction, among others. Consequently, major research efforts are exerted to support efficient analysis and intelligence inside these applications by either providing spatial extensions to existing machine learning solutions or building new solutions from scratch. In this 90-minutes tutorial, we comprehensively review the state-of-the-art work in the intersection of machine learning and big spatial data. We cover existing research efforts and challenges in three major areas of machine learning, namely, data analysis, deep learning and statistical inference, as well as two advanced spatial machine learning tasks, namely, spatial features extraction and spatial sampling. We also highlight open problems and challenges for future research in this area.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.14778/3352063.3352115",
+    "pages": "1982-1985",
+    "bibtex": null,
+    "url": "http://www.vldb.org/pvldb/vol12/p1982-sabek.pdf",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Very Large Data Bases",
+    "ccf_rank": "A",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/journals/pvldb/SabekM19",
+    "dblp_toc": "https://dblp.org/db/journals/pvldb/pvldb12",
+    "booktitle": "Proc. VLDB Endow.",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "机器学习",
+      "深度学习",
+      "统计推断",
+      "综述"
+    ],
+    "ai4s_tags": [
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "climate"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 地球宇宙科学": [
+          "climate"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.14778/3352063.3352107",
+    "venue": "vldb",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Raptor: Large Scale Analysis of Big Raster and Vector Data.",
+    "authors": [
+      "Samriddhi Singla",
+      "Ahmed Eldawy",
+      "Rami Alghamdi",
+      "Mohamed F. Mokbel"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/229/8687",
+      "https://dblp.org/pid/66/9726",
+      "https://dblp.org/pid/147/1260",
+      "https://dblp.org/pid/94/5893"
+    ],
+    "abstract": "With the increase in amount of remote sensing data, there have been efforts to efficiently process it to help ecologists and geographers answer queries. However, they often need to process this data in combination with vector data, for example, city boundaries. Existing efforts require one dataset to be converted to the other representation, which is extremely inefficient for large datasets. In this demonstration, we focus on the zonal statistics problem, which computes the statistics over a raster layer for each polygon in a vector layer. We demonstrate three approaches, vector-based, raster-based, and raptor-based approaches. The latter is a recent effort of combining raster and vector data without a need of any conversion. This demo will allow users to run their own queries in any of the three methods and observe the differences in their performance depending on different raster and vector dataset sizes.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.14778/3352063.3352107",
+    "pages": "1950-1953",
+    "bibtex": null,
+    "url": "http://www.vldb.org/pvldb/vol12/p1950-singla.pdf",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Very Large Data Bases",
+    "ccf_rank": "A",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/journals/pvldb/SinglaEAM19",
+    "dblp_toc": "https://dblp.org/db/journals/pvldb/pvldb12",
+    "booktitle": "Proc. VLDB Endow.",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "earth system"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 地球宇宙科学": [
+          "earth system"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.14778/3303753.3303756",
+    "venue": "vldb",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Correlation Constraint Shortest Path over Large Multi-Relation Graphs.",
+    "authors": [
+      "Xiaofei Zhang 0002",
+      "M. Tamer Özsu"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/83/4809-2",
+      "https://dblp.org/pid/o/MTamerOzsu"
+    ],
+    "abstract": "Multi-relation graphs intuitively capture the heterogeneous correlations among real-world entities by allowing multiple types of relationships to be represented as entity-connecting edges, i.e., two entities could be correlated with more than one type of relationship. This is important in various applications such as social network analysis, ecology, and bio-informatics. Existing studies on these graphs usually consider an edge label constraint perspective, where each edge contains only one label and each edge is considered independently. For example, there are lines of research focusing on reachability between two vertices under a set of edge label constraints, or finding paths whose consecutive edge labels satisfy a user-specified logical expression. This is too restricted in real graphs, and in this work, we define a generic correlation constraint on multi-relation graphs from the perspective of vertex correlations, where a correlation can be defined recursively. Specifically, we formalize and investigate the shortest path problem over large multi-relation graphs in the presence of both necessity and denial constraints, which have various real applications. We show that it is nontrivial to apply conventional graph traversal algorithms (e.g., BFS or DFS) to address the challenge. To effectively reduce the search space, we propose a Hybrid Relation Encoding method, a.k.a. HyRE, to encode both topological and relation information in a compact way. We conduct extensive experiments over large real-world graphs to validate the effectiveness and efficiency of the proposed solution.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.14778/3303753.3303756",
+    "pages": "488-501",
+    "bibtex": null,
+    "url": "http://www.vldb.org/pvldb/vol12/p488-zhang.pdf",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Very Large Data Bases",
+    "ccf_rank": "A",
+    "ccf_field": "数据库/数据挖掘/内容检索",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/journals/pvldb/ZhangO19",
+    "dblp_toc": "https://dblp.org/db/journals/pvldb/pvldb12",
+    "booktitle": "Proc. VLDB Endow.",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "social networks"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "social networks"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]
