@@ -95,6 +95,16 @@ class OldEditionTests(unittest.TestCase):
         self.assertEqual(anthology_meta._paper_urls(html, 'https://aclanthology.org/volumes/P18-2/'),
                          ['https://aclanthology.org/P18-2001/'])
 
+    def test_dblp_details_split_when_the_query_is_too_long(self):
+        import requests
+        import conference_meta
+        response = requests.Response(); response.status_code = 414
+        empty = {'results': {'bindings': []}}
+        with patch.object(conference_meta, 'get_json',
+                          side_effect=[requests.HTTPError(response=response), empty, empty]):
+            rows = conference_meta._details([{'pub': {'value': f'https://dblp.org/rec/{i}'}} for i in range(2)])
+        self.assertEqual(len(rows), 2)
+
     def test_ismb_2019_pages(self):
         items = [work(1, issue='14', page='i4-i12'), work(2, issue='14', page='2325-2330')]
         with patch.object(crossref_proceedings, '_pages', return_value=[items]):

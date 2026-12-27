@@ -99,7 +99,8 @@ def _details(primary: list[dict]) -> list[dict]:
                            headers={'Accept': 'application/sparql-results+json'}, timeout=60,
                            sleep_s=0.5, retries=2)
     except (requests.RequestException, RuntimeError) as exc:
-        if len(primary) <= 1 or not is_transient(exc):
+        too_long = getattr(getattr(exc, 'response', None), 'status_code', None) == 414
+        if len(primary) <= 1 or not (too_long or is_transient(exc)):
             raise
         middle = len(primary) // 2
         logger.warning(f'DBLP 详情查询暂时失败，拆分 {len(primary)} 条为两个较小批次')
