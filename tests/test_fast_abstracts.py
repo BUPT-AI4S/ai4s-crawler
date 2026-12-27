@@ -32,6 +32,17 @@ class FastAbstractTests(unittest.TestCase):
                 self.assertEqual(fa.import_hits(cache, stream), 1)
             self.assertEqual(list(fa.cached_abstracts(cache, ['10.1/a', '10.1/b'])), ['10.1/a'])
 
+    def test_many_sources_are_written_by_several_processes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); names = [f's{i}' for i in range(9)]
+            for name in names:
+                fa.dump_records(root / name / '2020/papers.json', [
+                    {'id': name, 'doi': f'10.1/{name}', 'venue': name, 'year': 2020, 'title': 'Paper'}])
+            fa.apply(root, 2020, {f'10.1/{name}': ('text', 'openaire.eu') for name in names},
+                     {name: {f'10.1/{name}'} for name in names})
+            self.assertEqual({fa.load_records(root / name / '2020/papers.json')[0]['abstract'] for name in names}, {'text'})
+            self.assertTrue(all((root / name / '2020/ai4s.json').exists() for name in names))
+
     def test_failing_service_leaves_papers_to_the_others(self):
         pool = fa.Pool(['a', 'b', 'c'])
         def broken(batch):
