@@ -2,9 +2,9 @@
 
 按**会议/期刊 + 年份**采集论文。使用 `--metadata-only` 只生成 JSON，不下载 PDF；新增 CCF 会议与 Nature 期刊仅支持元数据模式。
 
-在 `academic/` 目录下运行。
+在含有 `academic.py` 的仓库根目录运行。
 
-当前生产范围来自教师表的“建议结论=建议纳入”：541个来源（105个会议、436个期刊）。启用代码见 `approved_sources.py`；未纳入项保留为注释，运行入口也会过滤它们。完整名称、ISSN、建议理由与入口依据在 `teacher_sources.json`。教师确认栏仍为待确认，本次按用户指定的建议列执行。
+当前可调度 988 个来源，包含 105 个会议和 883 本期刊。`teacher-approved` 保留原教师表的 541 个来源，`ai4s-447` 只选本次增补的 447 本期刊。来源编号和启用状态见 [approved_sources.py](approved_sources.py)，名称、刊号和依据见 [teacher_sources.json](teacher_sources.json)。可调度与年度分工、审核和发布状态分开记录。
 
 2026-11-04服务器任务只补爬2024年：`-v teacher-approved -y 2024 --metadata-only --workers 64 --skip-completed`。已完成且仍在启用范围内的来源复用结果；旧来源数据保留，年度汇总仅包含本次选择。详情池为32路，各上游仍分别限速。新增期刊用已核实ISSN从Crossref枚举，OpenAlex及出版方公开页面补摘要，未承诺出版社目录和摘要全量覆盖。
 
@@ -21,8 +21,6 @@ pip install requests beautifulsoup4 lxml loguru python-dotenv openreview-py
 ## 用法
 
 ```bash
-cd academic
-
 # ICLR / NeurIPS 等走 OpenReview
 python academic.py -v iclr -y 2025 --metadata-only
 
@@ -56,6 +54,27 @@ python academic.py -v ccf-ab,wacv,nature-all -y 2024 --metadata-only --workers 4
 `--workers` 默认 1，仅用于元数据模式。不同来源各写自己的断点，全部结束后统一汇总；并发状态保存在 `metadata/<year>/run-status.json`。Crossref、OpenAlex、DBLP SPARQL 的请求在进程内共享各自的速率门控，429/503 时遵守 `Retry-After`。OpenReview SDK 的共享客户端按串行方式访问，其公开页面回退不占用客户端锁。
 
 AI4S 关键词在 `ai4s_keywords.txt`。KDD 官方 AI for Sciences 分轨即使没命中关键词也会进入 `ai4s.json`。
+
+## 单独采集新增的 447 本期刊
+
+[ai4s-447.json](ai4s-447.json) 同时用于书目采集和补摘要。该组沿用 48 个候选来源编号并新增 399 个编号。`commsmed` 和 `commsmat` 沿用原 Nature 采集器，其余 445 本使用 Crossref 采集器。每刊只调度一次，多刊号合并检索并按 DOI 去重。没有已知出版社主页的条目提供 ISSN Portal 身份页，采集使用登记的刊号。
+
+先在仓库根目录运行离线目录测试。
+
+```bash
+python -m unittest tests.test_teacher_catalog
+```
+
+按年份采集到独立目录。下列命令以 2024 年为例，另外两年分别把 `year` 改为 `2025`、`2026`。书目步骤成功后才执行同一年的摘要补全和初筛。
+
+```bash
+year=2024
+python academic.py -v ai4s-447 -y "$year" --metadata-only --bibliography-only \
+  --workers 16 --skip-completed --metadata-dir metadata-ai4s-447 && \
+python fast_abstracts.py metadata-ai4s-447 --year "$year" --manifest ai4s-447.json
+```
+
+使用 `-v ai4s-447` 时默认输出到 `metadata-ai4s-447/`。如需临时抽查某一本，例如 `-v jacs-au`，请显式指定另一处 `--metadata-dir`，避免把试跑断点或年度汇总写入正式目录。重跑同一批次可用 `--skip-completed` 续采。采完先查 `metadata-ai4s-447/<年份>/run-status.json` 和逐刊数量，再按 [交接说明](HANDOVER.md) 核对并合并。
 
 ## CCF A/B 会议
 

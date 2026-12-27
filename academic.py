@@ -16,7 +16,7 @@ logger.remove()
 logger.add(sys.stderr, diagnose=False)
 
 from aaai_meta import crawl_aaai
-from approved_sources import APPROVED_SOURCES
+from approved_sources import APPROVED_SOURCES, SOURCE_GROUPS
 from ai4s_filter import select_ai4s
 from anthology_meta import crawl_anthology
 from ccf_venues import (CONFERENCES, ALIASES as CCF_ALIASES, GROUPS as CCF_GROUPS,
@@ -80,7 +80,7 @@ def resolve_venue_id(name: str, year: int) -> str:
 
 
 def known_venues() -> set[str]:
-    return ({'teacher-approved'} | {k for k in VENUES if k != "nips"} | set(THECVF_VENUES) | set(META_ONLY_VENUES)
+    return (set(SOURCE_GROUPS) | {k for k in VENUES if k != "nips"} | set(THECVF_VENUES) | set(META_ONLY_VENUES)
             | set(NATURE_ALIASES) | set(NATURE_GROUPS) | set(CCF_ALIASES) | set(CCF_GROUPS))
 
 
@@ -381,7 +381,7 @@ def main():
     parser.add_argument("--limit", type=int, default=None, help="只拉前 N 篇，试跑用")
     parser.add_argument("--pdf-dir", default="pdfs", help="PDF 根目录，实际落到 pdfs/<venue>/<year>/")
     parser.add_argument("--metadata-only", action="store_true", help="只写元数据，不下载 PDF")
-    parser.add_argument("--metadata-dir", default="metadata", help="元数据根目录，落到 metadata/<venue>/<year>/")
+    parser.add_argument("--metadata-dir", help="元数据根目录，默认 metadata，ai4s-447 组默认 metadata-ai4s-447")
     parser.add_argument("--workers", type=int, default=1, help="同时采集的来源数，默认 1；仅元数据模式")
     parser.add_argument("--skip-completed", action="store_true", help="跳过同年已完成且结果文件齐全的来源")
     parser.add_argument("--bibliography-only", action="store_true",
@@ -390,11 +390,11 @@ def main():
     args = parser.parse_args()
 
     requested = [item.strip() for item in args.venue.split(',') if item.strip()]
-    expanded = [v for item in requested for v in (APPROVED_SOURCES if item == 'teacher-approved' else [item])]
+    expanded = [v for item in requested for v in SOURCE_GROUPS.get(item, (item,))]
     venues = expand_ccf_venues(expand_venues(expanded))
     disabled = [v for v in venues if v not in APPROVED_SOURCES]
     if disabled:
-        logger.warning(f'教师建议清单未启用的来源已跳过：{", ".join(disabled)}')
+        logger.warning(f'采集清单未启用的来源已跳过：{", ".join(disabled)}')
     venues = [v for v in venues if v in APPROVED_SOURCES]
     if not venues:
         parser.error('至少指定一个会议或期刊')
@@ -407,12 +407,13 @@ def main():
     if args.defer_journal_abstracts and not args.metadata_only:
         parser.error('--defer-journal-abstracts 仅支持 --metadata-only')
     if not args.metadata_only and any(v in JOURNALS for v in venues):
-        parser.error('Nature 期刊目前仅支持 --metadata-only')
+        parser.error('期刊目前仅支持 --metadata-only')
     if args.bibliography_only and not args.metadata_only:
         parser.error('--bibliography-only 仅支持 --metadata-only')
     os.environ['ACADEMIC_BIBLIOGRAPHY_ONLY'] = '1' if args.bibliography_only else '0'
     if args.metadata_only:
-        root = Path(args.metadata_dir)
+        default_root = 'metadata-ai4s-447' if 'ai4s-447' in requested else 'metadata'
+        root = Path(args.metadata_dir or default_root)
         failed = []
         # Start the supported official OpenReview sources first.
         venues = schedule_venues(venues)

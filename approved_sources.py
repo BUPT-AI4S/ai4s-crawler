@@ -1,5 +1,9 @@
-"""教师表建议纳入清单；其余来源保留为注释，默认不调度。"""
-APPROVED_SOURCES = (
+"""保留原教师表分组，新增期刊按独立清单调度。"""
+import json
+from pathlib import Path
+
+
+TEACHER_SOURCES = (
     'j-db72c3c601',  # Environmental Chemistry Letters
     'j-b2a795c62c',  # Science China Earth Sciences
     'j-637d3c6893',  # Environment International
@@ -543,6 +547,16 @@ APPROVED_SOURCES = (
     'j-9c7c2ba906',  # The Innovation
 )
 
+# 书目采集与 fast_abstracts.py 使用同一份增补清单。
+AI4S_447_SOURCES = tuple(json.loads(
+    Path(__file__).with_name('ai4s-447.json').read_text(encoding='utf-8')
+)['sources'])
+APPROVED_SOURCES = TEACHER_SOURCES + AI4S_447_SOURCES
+SOURCE_GROUPS = {
+    'teacher-approved': TEACHER_SOURCES,
+    'ai4s-447': AI4S_447_SOURCES,
+}
+
 # 以下来源未被本次建议纳入，保留记录；不加入 APPROVED_SOURCES。
 # 'spj-ultrafastscience',  # 补充候选：Ultrafast Science
 # 'j-6e5458755a',  # 补充候选：The Science of The Total Environment
@@ -566,10 +580,8 @@ APPROVED_SOURCES = (
 # 'npjsoilecol',  # 暂缓：npj Soil Ecology
 # 'j-665fe8ec0f',  # 暂缓：Current Forestry Reports
 # 'j-851b57d116',  # 暂缓：Reviews in Environmental Science and Bio/Technology
-# 'j-1686531bfd',  # 补充候选：IEEE Transactions on Geoscience and Remote Sensing
 # 'j-a6696dab7e',  # 暂缓：Current Climate Change Reports
 # 'spj-olar',  # 补充候选：Ocean-Land-Atmosphere Research
-# 'commsmat',  # 补充候选：Communications Materials
 # 'npjmetamat',  # 补充候选：npj Metamaterials
 # 'nature-pj',  # 补充候选：Polymer Journal
 # 'j-a3d114c36b',  # 补充候选：Chem Catalysis
@@ -578,19 +590,8 @@ APPROVED_SOURCES = (
 # 'j-c2fd137b24',  # 补充候选：Chemical Engineering Science
 # 'j-3ceb99ac46',  # 补充候选：Computational Materials Science
 # 'j-8bf921d704',  # 补充候选：Computers & Chemical Engineering
-# 'j-301985dec6',  # 补充候选：ACS Central Science
-# 'j-a4d6e94493',  # 补充候选：ACS Nano
-# 'j-57fdf66acb',  # 补充候选：Advanced Functional Materials
-# 'j-e9df882b6e',  # 补充候选：Advanced Materials
-# 'j-68483fd883',  # 补充候选：Angewandte Chemie International Edition
-# 'j-f2809cf9cd',  # 补充候选：Chemical Reviews
-# 'j-d48594a04d',  # 补充候选：Chemical Science
-# 'j-b3bd439b46',  # 补充候选：Chemical Society Reviews
 # 'j-a6648ce51f',  # 补充候选：Chemistry of Materials
-# 'j-9f6d0b4963',  # 补充候选：Digital Discovery
-# 'j-c3bb7ec73a',  # 补充候选：Journal of Chemical Information and Modeling
 # 'j-69bc6ac864',  # 补充候选：Journal of Chemical Theory and Computation
-# 'j-239c7d332f',  # 补充候选：Journal of the American Chemical Society
 # 'npjbiocatal',  # 暂缓：npj Biocatalysis
 # 'npjphotocatal',  # 暂缓：npj Photocatalysis
 # 'j-30ce503fad',  # 暂缓：Electrochemical Energy Reviews
@@ -599,7 +600,6 @@ APPROVED_SOURCES = (
 # 'j-5f7da8f493',  # 暂缓：Progress in Lipid Research
 # 'npjrobot',  # 补充候选：npj Robotics
 # 'j-a22fc94b94',  # 补充候选：IEEE Robotics and Automation Letters
-# 'j-a66eea4387',  # 补充候选：IEEE Transactions on Robotics
 # 'corl',  # 暂缓：Conference on Robot Learning
 # 'cogsci',  # 暂缓：Annual Meeting of the Cognitive Science Society
 # 'wine',  # 暂缓：Conference on Web and Internet Economics
@@ -609,7 +609,6 @@ APPROVED_SOURCES = (
 # 'commseng',  # 补充候选：Communications Engineering
 # 'gecco',  # 暂缓：Genetic and Evolutionary Computation Conference
 # 'j-a9e96933ba',  # 暂缓：GREEN ENERGY AND INTELLIGENT TRANSPORTATION
-# 'j-2d54e9e9d0',  # 暂缓：JOURNAL OF INDUSTRIAL INFORMATION INTEGRATION
 # 'ijcnn',  # 补充候选：International Joint Conference on Neural Networks
 # 'acml',  # 暂缓：Asian Conference on Machine Learning
 # 'icann',  # 暂缓：International Conference on Artificial Neural Networks
@@ -656,11 +655,8 @@ APPROVED_SOURCES = (
 # 'ismar',  # 暂缓：International Symposium on Mixed and Augmented Reality
 # 'pg',  # 暂缓：Pacific Conference on Computer Graphics and Applications
 # 'spm',  # 暂缓：Symposium on Solid and Physical Modeling
-# 'j-eea156e193',  # 补充候选：GigaScience
 # 'j-68da5d732a',  # 补充候选：Cell Reports Methods
-# 'j-4d34f7a2b0',  # 补充候选：Patterns
 # 'j-d21769e19b',  # 补充候选：ACM Transactions on Knowledge Discovery from Data
-# 'j-cc1fc20e2d',  # 补充候选：IEEE Transactions on Knowledge and Data Engineering
 # 'wsdm',  # 暂缓：ACM International Conference on Web Search and Data Mining
 # 'icde',  # 暂缓：IEEE International Conference on Data Engineering
 # 'dasfaa',  # 暂缓：International Conference on Database Systems for Advanced Applications
@@ -673,10 +669,6 @@ APPROVED_SOURCES = (
 # 'colm',  # 暂缓：Conference on Language Modeling
 # 'j-b21279a93a',  # 补充候选：Quantitative Science Studies
 # 'nesy',  # 暂缓：International Conference on Neurosymbolic Learning and Reasoning
-# 'j-949f7bec3f',  # 补充候选：ACM Computing Surveys
-# 'j-3c70509180',  # 补充候选：IEEE Transactions on Evolutionary Computation
-# 'j-f583f91ba0',  # 补充候选：IEEE Transactions on Neural Networks and Learning Systems
-# 'j-3450721b9d',  # 补充候选：IEEE Transactions on Pattern Analysis and Machine Intelligence
 # 'j-680c2237d5',  # 补充候选：Journal of Machine Learning Research
 # 'j-2e4f8bd724',  # 补充候选：Applied Intelligence
 # 'j-5912944ab3',  # 补充候选：Neural Computing and Applications
@@ -687,7 +679,6 @@ APPROVED_SOURCES = (
 # 'j-37f5e0cab9',  # 补充候选：Transactions on Machine Learning Research
 # 'npjcleanenergy',  # 补充候选：npj Clean Energy
 # 'npjenergymats',  # 补充候选：npj Energy Materials
-# 'j-fe93cecc28',  # 补充候选：Energy and AI
 # 'j-8ecdcf78fa',  # 补充候选：Energy & Environmental Science
 # 'npjelectsysres',  # 暂缓：npj Energy Systems and Resilience
 # 'j-4509d0b256',  # 暂缓：Energy Material Advances
@@ -706,7 +697,6 @@ APPROVED_SOURCES = (
 # 'npjenvsocsci',  # 暂缓：npj Environmental Social Sciences
 # 'spj-ehs',  # 补充候选：Ecosystem Health and Sustainability
 # 'commshealth',  # 补充候选：Communications Health
-# 'commsmed',  # 补充候选：Communications Medicine
 # 'naturehealth',  # 补充候选：Nature Health
 # 'natmentalhealth',  # 补充候选：Nature Mental Health
 # 'npjadvmanuf',  # 补充候选：npj Advanced Manufacturing
@@ -745,28 +735,17 @@ APPROVED_SOURCES = (
 # 'j-4d6ad57450',  # 补充候选：BioDesign Research
 # 'j-4268ecb123',  # 补充候选：Computational and Structural Biotechnology Journal
 # 'j-0525f40568',  # 补充候选：Cell Biomaterials
-# 'j-88c0f6266b',  # 补充候选：Cell Genomics
 # 'j-3af9c228f4',  # 补充候选：Biophysical Journal
 # 'j-b07ab475f0',  # 补充候选：Human Genetics and Genomics Advances
 # 'j-67e951c2e5',  # 补充候选：Molecular Therapy — Methods & Clinical Development
 # 'j-43ec917d32',  # 补充候选：The Lancet Regional Health - Americas
-# 'j-4a28339855',  # 补充候选：The Lancet Regional Health - Southeast Asia
 # 'j-7b7eedfada',  # 补充候选：Computers in Biology and Medicine
 # 'j-7cd0deae63',  # 补充候选：Journal of Biomedical Informatics
 # 'j-ed1b6b5acc',  # 补充候选：Bioinformatics
 # 'j-be3892c033',  # 补充候选：BMJ
-# 'j-29a8fd9812',  # 补充候选：Briefings in Bioinformatics
-# 'j-a2a4c86493',  # 补充候选：IEEE Journal of Biomedical and Health Informatics
-# 'j-59177541f9',  # 补充候选：IEEE Transactions on Biomedical Engineering
-# 'j-a5410147da',  # 补充候选：IEEE Transactions on Medical Imaging
-# 'j-a479480dc4',  # 补充候选：JAMA
 # 'j-fc68afbde2',  # 补充候选：NEJM AI
-# 'j-aa4951a524',  # 补充候选：Nucleic Acids Research
-# 'j-d921d2ae3e',  # 补充候选：PLoS Biology
 # 'j-81fef52ed0',  # 补充候选：PLoS Computational Biology
 # 'j-66e46642fc',  # 补充候选：PLoS Genetics
-# 'j-f5eb35c2ed',  # 补充候选：PLoS Medicine
-# 'j-d9b5ac56cb',  # 补充候选：Radiology Artificial Intelligence
 # 'j-bc46f9e3a8',  # 补充候选：The New England Journal of Medicine
 # 'acm-bcb',  # 暂缓：ACM Conference on Bioinformatics, Computational Biology, and Health Informatics
 # 'chil',  # 暂缓：Conference on Health, Inference, and Learning
@@ -809,7 +788,6 @@ APPROVED_SOURCES = (
 # 'nature-sigtrans',  # 暂缓：SIGNAL TRANSDUCTION AND TARGETED THERAPY
 # 'nature-ja',  # 暂缓：The Journal of Antibiotics
 # 'j-0f9af82bfb',  # 暂缓：Science Signaling
-# 'j-744a74032c',  # 暂缓：BME Frontiers
 # 'j-14206a3533',  # 暂缓：Angiogenesis
 # 'j-4cafd90e4b',  # 暂缓：Biological Research
 # 'j-729ebff637',  # 暂缓：Cancer and Metastasis Reviews
@@ -817,7 +795,6 @@ APPROVED_SOURCES = (
 # 'j-a737560684',  # 暂缓：Fungal Diversity
 # 'j-f13260538a',  # 暂缓：Seminars in Immunopathology
 # 'j-15b33dc45b',  # 暂缓：Cytokine & Growth Factor Reviews
-# 'j-26e867c25f',  # 暂缓：JACC Cardiovascular Imaging
 # 'j-7bda0e0eda',  # 暂缓：Progress in Retinal and Eye Research
 # 'j-cdad3c6aec',  # 暂缓：Seminars in Immunology
 # 'npjbiolphysmech',  # 补充候选：npj Biological Physics and Mechanics
@@ -825,11 +802,8 @@ APPROVED_SOURCES = (
 # 'j-006b8c5903',  # 补充候选：Newton
 # 'j-0cff477bcb',  # 补充候选：Journal of Computational Science
 # 'j-697a8c3ea6',  # 补充候选：Machine Learning Science and Technology
-# 'j-6134caba4b',  # 补充候选：Physical Review Letters
-# 'j-c1df51cc17',  # 补充候选：Physical Review Research
 # 'j-b17d143a2d',  # 补充候选：Physical Review X
 # 'j-3d890ee256',  # 补充候选：SIAM Journal on Mathematics of Data Science
-# 'j-4b079da7ee',  # 补充候选：SIAM Journal on Scientific Computing
 # 'npjstructeng',  # 暂缓：npj Structural Engineering
 # 'npjthermscieng',  # 暂缓：npj Thermal Science and Engineering
 # 'j-f50657d29a',  # 暂缓：Living Reviews in Solar Physics
@@ -886,21 +860,13 @@ APPROVED_SOURCES = (
 # 'j-945993e932',  # 补充候选：Frontiers of Information Technology & Electronic Engineering
 # 'j-988beb915d',  # 补充候选：Computer Communications
 # 'j-edbd772c3e',  # 补充候选：ICT Express
-# 'j-45e5b14725',  # 补充候选：IEEE Communications Surveys & Tutorials
-# 'j-c2d07012e9',  # 补充候选：IEEE Internet of Things Journal
-# 'j-2171d9d29e',  # 补充候选：IEEE Journal on Selected Areas in Communications
-# 'j-6b255f4362',  # 补充候选：IEEE Transactions on Communications
 # 'j-01ff6b321b',  # 补充候选：IEEE Transactions on Signal Processing
-# 'j-6f4955aab1',  # 补充候选：IEEE Transactions on Wireless Communications
 # 'natprogoptphoton',  # 暂缓：Nature Progress Optics & Photonics
 # 'npjintgrelect',  # 暂缓：npj Integrated Electronics
 # 'npjpowerelect',  # 暂缓：npj Power Electronics
 # 'npjselfpowelect',  # 暂缓：npj Self-Powered Electronics
 # 'j-36fac3e093',  # 暂缓：Advanced Devices & Instrumentation
-# 'j-423e2dd439',  # 暂缓：DIGITAL COMMUNICATIONS AND NETWORKS
 # 'j-8d0ae5771c',  # 暂缓：INTERNET OF THINGS
 # 'scirev',  # 补充候选：Scientific Reviews
 # 'j-485a04fef4',  # 补充候选：Nexus
-# 'j-1291b1ecf4',  # 补充候选：National Science Review
 # 'j-4ac86cfc4b',  # 补充候选：PNAS Nexus
-# 'j-5206bf3cc0',  # 补充候选：Proceedings of the National Academy of Sciences

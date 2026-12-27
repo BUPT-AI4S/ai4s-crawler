@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import academic
-from approved_sources import APPROVED_SOURCES
+from approved_sources import AI4S_447_SOURCES, APPROVED_SOURCES, TEACHER_SOURCES
 from nature_journals import JOURNALS
 from journal_meta import crawl_journal
 
@@ -75,11 +75,55 @@ class TeacherCatalogTests(unittest.TestCase):
     def test_exact_workbook_selection_has_a_route_and_no_deferred_sources(self):
         raw = json.loads(Path('teacher_sources.json').read_text(encoding='utf-8'))
         selected = {r['code'] for r in raw['sources'] if r['recommendation'] == '建议纳入'}
-        self.assertEqual(len(selected), 541)
+        self.assertEqual(raw['approved_count'], 988)
+        self.assertEqual(len(selected), raw['approved_count'])
+        self.assertEqual(len(APPROVED_SOURCES), len(selected))
         self.assertEqual(set(APPROVED_SOURCES), selected)
-        self.assertEqual(len(selected & JOURNALS.keys()), 436)
+        self.assertEqual(len(selected & JOURNALS.keys()), 883)
         self.assertFalse(selected - academic.known_venues())
         self.assertNotIn('fast', selected)
+
+    def test_ai4s_447_manifest_matches_registered_journals_and_issns(self):
+        manifest = json.loads(Path('ai4s-447.json').read_text(encoding='utf-8'))
+        catalog = json.loads(Path('teacher_sources.json').read_text(encoding='utf-8'))
+        sources = {row['code']: row for row in catalog['sources']}
+        self.assertEqual(len(sources), len(catalog['sources']))
+        self.assertEqual(len(TEACHER_SOURCES), 541)
+        self.assertEqual(len(set(AI4S_447_SOURCES)), 447)
+        self.assertTrue(set(TEACHER_SOURCES).isdisjoint(AI4S_447_SOURCES))
+        self.assertEqual(set(manifest['source_titles']), set(AI4S_447_SOURCES))
+        seen = set()
+        for code in AI4S_447_SOURCES:
+            with self.subTest(code=code):
+                journal, row = JOURNALS[code], sources[code]
+                self.assertTrue(row['enabled'])
+                self.assertEqual(row['kind'], '期刊')
+                self.assertEqual(row['title'], manifest['source_titles'][code])
+                self.assertEqual(journal['title'], row['title'])
+                if code in ('commsmed', 'commsmat'):
+                    issns = [journal['issn']]
+                else:
+                    self.assertEqual(journal['provider'], 'crossref')
+                    issns = journal['issns']
+                self.assertEqual(issns, row['identity'].split('; '))
+                for issn in issns:
+                    self.assertNotIn(issn, seen)
+                    self.assertRegex(issn, r'^\d{4}-\d{3}[0-9X]$')
+                    digits = [10 if c == 'X' else int(c) for c in issn.replace('-', '')]
+                    self.assertEqual(sum(d * (8 - i) for i, d in enumerate(digits)) % 11, 0)
+                    seen.add(issn)
+
+    def test_ai4s_447_group_is_isolated_and_deduplicated(self):
+        argv = ['academic.py', '-v', 'ai4s-447,jacs-au,commsmed', '-y', '2025',
+                '--metadata-only', '--bibliography-only', '--skip-completed']
+        with patch('sys.argv', argv), patch.dict('os.environ'), \
+                patch('academic.load_records', return_value=[]), \
+                patch('academic.crawl_metadata_venue', return_value=[]) as crawl, \
+                patch('academic.write_run_status'), patch('academic.write_merged') as merge:
+            academic.main()
+        self.assertEqual([call.args[0] for call in crawl.call_args_list], list(AI4S_447_SOURCES))
+        self.assertTrue(all(call.args[3] == Path('metadata-ai4s-447') for call in crawl.call_args_list))
+        merge.assert_called_once_with(Path('metadata-ai4s-447'), 2025, list(AI4S_447_SOURCES))
 
     @patch('journal_meta.openalex_abstracts', return_value={})
     @patch('journal_meta.publisher_details', return_value={})

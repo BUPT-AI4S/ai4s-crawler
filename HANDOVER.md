@@ -21,7 +21,7 @@
 | 2018 | 481 | 172,596 | 136,516 | 3,771 | 已发布 |
 
 - 数字来自各年 `metadata/<年份>/snapshot.json`，以仓库里的文件为准。
-- 2018 到 2023 年用同一份清单：老师确认的 481 个来源。代码里启用的共 541 个（105 个会议、436 个期刊），见 `approved_sources.py`。
+- 2018 到 2023 年用同一份清单：老师确认的 481 个来源。原 `teacher-approved` 组保留 541 个来源。另有 [447 本增补期刊](ai4s-447.json) 在独立组 `ai4s-447` 中启用，两组合计 988 个来源（105 个会议、883 本期刊）。增补组未并入上表，运行方式见 [采集说明](CRAWLER.md)。
 - 2018 到 2023 年还没有分工表（`reviews/source-assignments-<年份>.json`），负责人待老师确认。
 
 ### 已知缺口
@@ -35,7 +35,7 @@
 
 ### 2.1 先查是否已经登记
 
-`approved_sources.py` 里有 360 个来源是注释状态（“补充候选”“暂缓”等），其中 87 个期刊已经在采集注册表里。要加的期刊如果在这里面，取消那一行的注释就能用，不用再登记。
+`approved_sources.py` 里有 312 个来源是注释状态（“补充候选”“暂缓”等），其中 85 个期刊已经在采集注册表里。要加的期刊如果在这里面，复用已有编号和采集配置，按下方步骤同步启用状态。
 
 ### 2.2 登记
 
@@ -61,10 +61,10 @@
      ```
 
    - `issns` 把印刷版和电子版都写上。**期刊改过名的，旧 ISSN 也要写**，否则早年会是 0 篇。例：Humanities and Social Sciences Communications 在 2020 年以前叫 Palgrave Communications，漏写旧 ISSN 时 2018、2019 年都是 0 篇。
-2. `approved_sources.py` 的 `APPROVED_SOURCES` 加上编号。没加的来源会被跳过。
-3. `teacher_sources.json` 的 `sources` 加一条，`recommendation` 填“建议纳入”，其他字段参照已有条目。
+2. 将编号加入对应的来源组，在 `approved_sources.py` 中确保它属于 `APPROVED_SOURCES`。单独的增补批次使用独立清单，保留原教师表组的范围。
+3. 在 `teacher_sources.json` 的 `sources` 新增或更新记录，`recommendation` 填“建议纳入”，`enabled` 设为 `true`，并同步 `approved_count`。
 
-然后更新 `tests/test_teacher_catalog.py` 里的总数（541 和 436），再运行：
+然后更新 `tests/test_teacher_catalog.py` 里的总数（当前 988 个来源、883 本期刊），再运行：
 
 ```bash
 python -m unittest tests.test_teacher_catalog
