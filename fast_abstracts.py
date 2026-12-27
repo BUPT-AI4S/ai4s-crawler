@@ -165,8 +165,22 @@ def cached_abstracts(cache_path, dois):
     return found
 
 
-def run(root, year, sources, titles, workers):
-    cache_path = root / 'journal-abstract-cache.sqlite3'
+def import_hits(cache_path, stream):
+    """Store what abstract_worker.py found elsewhere; the next run applies it from the cache."""
+    hits = {}
+    for line in stream:
+        item = json.loads(line)
+        text = _openaire_text(item.get('text'))
+        if len(text or '') > 200 and _doi_key(item.get('doi')):
+            hits[_doi_key(item['doi'])] = text
+    with closing(sqlite3.connect(cache_path, timeout=120)) as cache, cache:
+        cache.execute('CREATE TABLE IF NOT EXISTS abstracts (doi TEXT PRIMARY KEY, abstract TEXT, source TEXT)')
+        cache.executemany('INSERT OR IGNORE INTO abstracts VALUES (?, ?, ?)',
+                          [(doi, text, 'openaire.eu') for doi, text in hits.items()])
+    return len(hits)
+
+
+def missing(root, year, sources, titles):
     by_source, ai, medical = {}, [], set()
     order = []
     for source in sources:
@@ -183,7 +197,12 @@ def run(root, year, sources, titles, workers):
             if has_ai_evidence({'title': row.get('title')}):
                 ai.append(doi)
     first = set(ai)
-    order = list(dict.fromkeys(ai + [doi for doi in order if doi not in first]))
+    return by_source, first, medical, list(dict.fromkeys(ai + [doi for doi in order if doi not in first]))
+
+
+def run(root, year, sources, titles, workers):
+    cache_path = root / 'journal-abstract-cache.sqlite3'
+    by_source, first, medical, order = missing(root, year, sources, titles)
     logger.info(f'{year}: 缺摘要 {len(order)} 篇，其中标题带 AI 的 {len(first)} 篇')
     cached = cached_abstracts(cache_path, order)
     apply(root, year, cached, by_source)
@@ -232,11 +251,28 @@ def run(root, year, sources, titles, workers):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('root', type=Path)
-    parser.add_argument('--year', type=int, required=True)
-    parser.add_argument('--manifest', type=Path, required=True)
+    parser.add_argument('--year', type=int)
+    parser.add_argument('--manifest', type=Path)
+    parser.add_argument('--import-hits', action='store_true', help='从标准输入读 abstract_worker.py 的结果，写入摘要缓存')
+    parser.add_argument('--list-missing', action='store_true',
+                        help='只列出已采完来源中缺摘要的 DOI，交给 abstract_worker.py')
     parser.add_argument('--workers', type=int, default=12, help='同时发给 OpenAIRE 的请求数')
     args = parser.parse_args()
+    cache_path = args.root / 'journal-abstract-cache.sqlite3'
+    if args.import_hits:
+        print(import_hits(cache_path, sys.stdin))
+        return
+    if not (args.year and args.manifest):
+        parser.error('需要 --year 和 --manifest')
     manifest = json.loads(args.manifest.read_text(encoding='utf-8'))
+    if args.list_missing:
+        states = {row['source']: row['state'] for row in load_records(args.root / str(args.year) / 'run-status.json')}
+        ready = [source for source in manifest['sources'] if states.get(source) == 'abstract_queued']
+        _, first, medical, order = missing(args.root, args.year, ready, manifest.get('source_titles') or {})
+        cached = cached_abstracts(cache_path, order)
+        print('\n'.join(sorted((doi for doi in order if doi not in cached),
+                               key=lambda doi: (doi not in first, doi in medical))))
+        return
     run(args.root, args.year, manifest['sources'], manifest.get('source_titles') or {}, args.workers)
 
 

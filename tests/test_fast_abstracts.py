@@ -18,6 +18,20 @@ class FastAbstractTests(unittest.TestCase):
             self.assertEqual(list(fa.openaire_batch(['10.1/a', '10.1/b'])), ['10.1/a'])
         self.assertEqual(fetch.call_args.kwargs['params']['pid'], '10.1/a,10.1/b')
 
+    def test_worker_resumes_and_its_hits_are_imported(self):
+        import abstract_worker as worker
+        with tempfile.TemporaryDirectory() as tmp:
+            source, target = Path(tmp) / 'dois.txt', Path(tmp) / 'out.jsonl'
+            source.write_text('10.1/a\n10.1/b\n10.1/c\nEND\n')
+            target.write_text('{"doi": "10.1/c"}\n')
+            with patch.object(worker, 'lookup', return_value={'10.1/a': LONG}) as lookup:
+                worker.main(str(source), str(target))
+            lookup.assert_called_once_with(['10.1/a', '10.1/b'])
+            cache = Path(tmp) / 'cache.sqlite3'
+            with target.open(encoding='utf-8') as stream:
+                self.assertEqual(fa.import_hits(cache, stream), 1)
+            self.assertEqual(list(fa.cached_abstracts(cache, ['10.1/a', '10.1/b'])), ['10.1/a'])
+
     def test_failing_service_leaves_papers_to_the_others(self):
         pool = fa.Pool(['a', 'b', 'c'])
         def broken(batch):
