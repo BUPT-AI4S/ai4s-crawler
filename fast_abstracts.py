@@ -10,12 +10,14 @@ stopped run continues where it was. Do not run it while a crawl of the same year
 """
 import argparse
 import json
+import multiprocessing
+import os
 import sqlite3
 import sys
 import threading
 import time
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
 
@@ -34,6 +36,7 @@ GRAPH = 'https://api.openaire.eu/graph/v2/researchProducts'
 EPMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest/searchPOST'
 S2 = 'https://api.semanticscholar.org/graph/v1/paper/batch'
 WRITE_EVERY = 300
+SCREEN_PROCESSES = max(1, min(16, (os.cpu_count() or 2) // 4))
 BIOMEDICAL = ('medic', 'clinic', 'cancer', 'oncol', 'lancet', 'cell', 'bio', 'gene', 'genom', 'neuro', 'immun',
               'pharm', 'drug', 'health', 'disease', 'cardi', 'surg', 'psych', 'nutri', 'food', 'patholog', 'blood')
 
@@ -139,22 +142,37 @@ def write_back(root, year, new, by_source, cache_path):
 
 
 def apply(root, year, new, by_source):
+    """Write hits into their sources and screen those again. Screening is pure CPU, so several processes share it."""
+    jobs = []
     for source, dois in by_source.items():
-        if not dois & new.keys():
-            continue
-        folder = root / source / str(year)
-        rows = load_records(folder / 'papers.json')
-        if not rows:
-            raise RuntimeError(f'{source}: papers.json 读不出来，不覆盖')
-        for row in rows:
-            hit = new.get(_doi_key(row.get('doi')))
-            if hit and not _has_abstract(row):
-                row['abstract'] = hit[0]
-                row['source'] = f'{row.get("source") or "metadata"}+{hit[1]}'
-                row['screening_status'] = ('needs_article_type' if row.get('article_type') in (None, 'unknown')
-                                           else 'ready')
-        dump_records(folder / 'papers.json', rows)
-        dump_records(folder / 'ai4s.json', select_ai4s(rows))
+        hits = {doi: new[doi] for doi in dois & new.keys()}
+        if hits:
+            jobs.append((root / source / str(year), hits))
+    jobs.sort(key=lambda job: -len(job[1]))
+    if len(jobs) < 8:
+        for job in jobs:
+            apply_source(job)
+        return
+    # spawn: this process already runs threads, which do not survive a fork
+    with ProcessPoolExecutor(SCREEN_PROCESSES, mp_context=multiprocessing.get_context('spawn')) as pool:
+        for _ in pool.map(apply_source, jobs):
+            pass
+
+
+def apply_source(job):
+    folder, hits = job
+    rows = load_records(folder / 'papers.json')
+    if not rows:
+        raise RuntimeError(f'{folder}: papers.json 读不出来，不覆盖')
+    for row in rows:
+        hit = hits.get(_doi_key(row.get('doi')))
+        if hit and not _has_abstract(row):
+            row['abstract'] = hit[0]
+            row['source'] = f'{row.get("source") or "metadata"}+{hit[1]}'
+            row['screening_status'] = ('needs_article_type' if row.get('article_type') in (None, 'unknown')
+                                       else 'ready')
+    dump_records(folder / 'papers.json', rows)
+    dump_records(folder / 'ai4s.json', select_ai4s(rows))
 
 
 def cached_abstracts(cache_path, dois):
