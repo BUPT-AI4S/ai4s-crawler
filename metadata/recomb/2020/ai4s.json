@@ -1,0 +1,2322 @@
+[
+  {
+    "id": "10.1007/978-3-030-45257-5_14",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Strain-Aware Assembly of Genomes from Mixed Samples Using Flow Variation Graphs.",
+    "authors": [
+      "Jasmijn A. Baaijens",
+      "Leen Stougie",
+      "Alexander Schönhuth"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/185/7369",
+      "https://dblp.org/pid/05/1060",
+      "https://dblp.org/pid/31/3700"
+    ],
+    "abstract": "Abstract The goal of strain-aware genome assembly is to reconstruct all individual haplotypes from a mixed sample at the strain level and to provide abundance estimates for the strains. Given that the use of a reference genome can introduce significant biases, de novo approaches are most suitable for this task. So far, reference-genome-independent assemblers have been shown to reconstruct haplotypes for mixed samples of limited complexity and genomes not exceeding 10000 bp in length. Here, we present VG-Flow, a de novo approach that enables full-length haplotype reconstruction from pre-assembled contigs of complex mixed samples. Our method increases contiguity of the input assembly and, at the same time, it performs haplotype abundance estimation. VG-Flow is the first approach to require polynomial, and not exponential runtime in terms of the underlying graphs. Since runtime increases only linearly in the length of the genomes in practice, it enables the reconstruction also of genomes that are longer by orders of magnitude, thereby establishing the first de novo solution to strain-aware full-length genome assembly applicable to bacterial sized genomes. VG-Flow is based on the flow variation graph as a novel concept that both captures all diversity present in the sample and enables to cast the central contig abundance estimation problem as a flow-like, polynomial time solvable optimization problem. As a consequence, we are in position to compute maximal-length haplotypes in terms of decomposing the resulting flow efficiently using a greedy algorithm, and obtain accurate frequency estimates for the reconstructed haplotypes through linear programming techniques. Benchmarking experiments show that our method outperforms state-of-the-art approaches on mixed samples from short genomes in terms of assembly accuracy as well as abundance estimation. Experiments on longer, bacterial sized genomes demonstrate that VG-Flow is the only current approach that can reconstruct full-length haplotypes from mixed samples at the strain level in human-affordable runtime.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_14",
+    "pages": "221-222",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_14",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/BaaijensSS20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_15",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Spectral Jaccard Similarity: A New Approach to Estimating Pairwise Sequence Alignments.",
+    "authors": [
+      "Tavor Z. Baharav",
+      "Govinda M. Kamath",
+      "David N. C. Tse",
+      "Ilan Shomorony"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/242/8888",
+      "https://dblp.org/pid/26/10962",
+      "https://dblp.org/pid/t/DavidNCTse",
+      "https://dblp.org/pid/31/9223"
+    ],
+    "abstract": "Abstract A key step in many genomic analysis pipelines is the identification of regions of similarity between pairs of DNA sequencing reads. This task, known as pairwise sequence alignment, is a heavy computational burden, particularly in the context of third-generation long-read sequencing technologies, which produce noisy reads. This issue is commonly addressed via a two-step approach: first, we filter pairs of reads which are likely to have a large alignment, and then we perform computationally intensive alignment algorithms only on the selected pairs. The Jaccard similarity between the set of k -mers of each read can be shown to be a proxy for the alignment size, and is usually used as the filter. This strategy has the added benefit that the Jaccard similarities don’t need to be computed exactly, and can instead be efficiently estimated through the use of min-hashes . This is done by hashing all k -mers of a read and computing the minimum hash value (the min-hash) for each read. For a randomly chosen hash function, the probability that the min-hashes are the same for two distinct reads is precisely their k -mer Jaccard similarity. Hence, one can estimate the Jaccard similarity by computing the fraction of min-hash collisions out of the set of hash functions considered. However, when the k -mer distribution of the reads being considered is significantly non-uniform, Jaccard similarity is no longer a good proxy for the alignment size. In particular, genome-wide GC biases and the presence of common k -mers increase the probability of a min-hash collision, thus biasing the estimate of alignment size provided by the Jaccard similarity. In this work, we introduce a min-hash-based approach for estimating alignment sizes called Spectral Jaccard Similarity which naturally accounts for an uneven k -mer distribution in the reads being compared. The Spectral Jaccard Similarity is computed by considering a min-hash collision matrix (where rows correspond to pairs of reads and columns correspond to different hash functions), removing an offset, and performing a singular value decomposition . The leading left singular vector provides the Spectral Jaccard Similarity for each pair of reads. In addition, we develop an approximation to the Spectral Jaccard Similarity that can be computed with a single matrix-vector product, instead of a full singular value decomposition. We demonstrate improvements in AUC of the Spectral Jaccard Similarity based filters over Jaccard Similarity based filters on 40 datasets of PacBio reads from the NCTC collection. The code is available at https://github.com/TavorB/spectral_jaccard_similarity .",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_15",
+    "pages": "223-225",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_15",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/BaharavKTS20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "\\bgenomics?\\b",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "DNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "DNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_16",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "MosaicFlye: Resolving Long Mosaic Repeats Using Long Reads.",
+    "authors": [
+      "Anton Bankevich",
+      "Pavel A. Pevzner"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/122/8750",
+      "https://dblp.org/pid/p/PAPevzner"
+    ],
+    "abstract": "Although long-read sequencing technologies opened a new era in genome assembly, the problem of resolving unbridged repeats (i.e., repeats that are not spanned by any reads) such as long segmental duplications in the human genome remains largely unsolved, making it a major obstacle towards achieving the goal of complete genome assemblies.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_16",
+    "pages": "226-228",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_16",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/BankevichP20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_1",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Computing the Rearrangement Distance of Natural Genomes.",
+    "authors": [
+      "Leonard Bohnenkämper",
+      "Marília D. V. Braga",
+      "Daniel Doerr",
+      "Jens Stoye"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/256/1563",
+      "https://dblp.org/pid/65/6243",
+      "https://dblp.org/pid/22/10085",
+      "https://dblp.org/pid/72/3506"
+    ],
+    "abstract": "The computation of genomic distances has been a very active field of computational comparative genomics over the past 25 years. Substantial results include the polynomial-time computability of the inversion distance by Hannenhalli and Pevzner in 1995 and the introduction of the double cut and join distance by Yancopoulos et al. in 2005. Both results, however, rely on the assumption that the genomes under comparison contain the same set of unique markers (syntenic genomic regions, sometimes also referred to as genes). In 2015, Shao et al. relax this condition by allowing for duplicate markers in the analysis. This generalized version of the genomic distance problem is NP-hard, and they give an integer linear programming (ILP) solution that is efficient enough to be applied to real-world datasets. A restriction of their approach is that it can be applied only to balanced genomes that have equal numbers of duplicates of any marker. Therefore, it still needs a delicate preprocessing of the input data in which excessive copies of unbalanced markers have to be removed. In this article, we present an algorithm solving the genomic distance problem for natural genomes, in which any marker may occur an arbitrary number of times. Our method is based on a new graph data structure, the multi-relational diagram, that allows an elegant extension of the ILP by Shao et al. to count runs of markers that are under- or over-represented in one genome with respect to the other and need to be inserted or deleted, respectively. With this extension, previous restrictions on the genome configurations are lifted, for the first time enabling an uncompromising rearrangement analysis. Any marker sequence can directly be used for the distance calculation. The evaluation of our approach shows that it can be used to analyze genomes with up to a few 10,000 markers, which we demonstrate on simulated and real data.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_1",
+    "pages": "3-18",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_1",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/BohnenkamperBDS20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_17",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Bayesian Non-parametric Clustering of Single-Cell Mutation Profiles.",
+    "authors": [
+      "Nico Borgsmüller",
+      "José Bonet 0001",
+      "Francesco Marass",
+      "Abel González-Pérez",
+      "Núria López-Bigas",
+      "Niko Beerenwinkel"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/263/2144",
+      "https://dblp.org/pid/263/2093-1",
+      "https://dblp.org/pid/263/2414",
+      "https://dblp.org/pid/43/2641",
+      "https://dblp.org/pid/62/106",
+      "https://dblp.org/pid/58/2558"
+    ],
+    "abstract": "Abstract The high resolution of single-cell DNA sequencing (scDNA-seq) offers great potential to resolve intra-tumor heterogeneity by distinguishing clonal populations based on their mutation profiles. However, the increasing size of scDNA-seq data sets and technical limitations, such as high error rates and a large proportion of missing values, complicate this task and limit the applicability of existing methods. Here we introduce BnpC, a novel non-parametric method to cluster individual cells into clones and infer their genotypes based on their noisy mutation profiles. BnpC employs a Dirichlet process mixture model coupled with a Markov chain Monte Carlo sampling scheme, including a modified split-merge move and a novel posterior estimator to predict clones and genotypes. We benchmarked our method comprehensively against state-of-the-art methods on simulated data using various data sizes, and applied it to three cancer scDNA-seq data sets. On simulated data, BnpC compared favorably against current methods in terms of accuracy, runtime, and scalability. Its inferred genotypes were the most accurate, and it was the only method able to run and produce results on data sets with 10,000 cells. On tumor scDNA-seq data, BnpC was able to identify clonal populations missed by the original cluster analysis but supported by supplementary experimental data. With ever growing scDNA-seq data sets, scalable and accurate methods such as BnpC will become increasingly relevant, not only to resolve intra-tumor heterogeneity but also as a pre-processing step to reduce data size. BnpC is freely available under MIT license at https://github.com/cbg-ethz/BnpC .",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_17",
+    "pages": "229-230",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_17",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/BorgsmullerBMGL20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "single-cell",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "聚类",
+      "蒙特卡洛采样"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "DNA",
+      "single-cell"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "DNA",
+          "single-cell"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_18",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "PaccMannRL: Designing Anticancer Drugs From Transcriptomic Data via Reinforcement Learning.",
+    "authors": [
+      "Jannis Born",
+      "Matteo Manica",
+      "Ali Oskooei",
+      "Joris Cadow",
+      "María Rodríguez Martínez"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/230/4263",
+      "https://dblp.org/pid/194/3100",
+      "https://dblp.org/pid/200/3090",
+      "https://dblp.org/pid/263/2469",
+      "https://dblp.org/pid/178/8685"
+    ],
+    "abstract": "With the advent of deep generative models in computational chemistry, in silico anticancer drug design has undergone an unprecedented transformation. While state-of-the-art deep learning approaches have shown potential in generating compounds with desired chemical properties, they disregard the genetic profile and properties of the target disease. Here, we introduce the first generative model capable of tailoring anticancer compounds for a specific biomolecular profile. Using a RL framework, the transcriptomic profiles of cancer cells are used as a context for the generation of candidate molecules which is optimized through PaccMann (a previously developed drug sensitivity prediction model) to obtain effective anti-cancer compounds for the given context (i.e., transcriptomic profile). We verify our approach by investigating candidate drugs generated against specific cancer types and find the highest structural similarity to existing compounds with known efficacy against these cancer types. We envision our approach to transform in silico anticancer drug design by increasing success rates in lead compound discovery by leveraging the biomolecular characteristics of the disease.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_18",
+    "pages": "231-233",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_18",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/BornMOCM20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "\\bmolecules?\\b",
+      "drug design"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "强化学习",
+      "深度学习",
+      "药物设计"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "drug discovery",
+      "transcriptomics",
+      "molecule",
+      "reinforcement learning"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "drug discovery",
+          "transcriptomics"
+        ],
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": [
+        "reinforcement learning"
+      ]
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_19",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "CluStrat: A Structure Informed Clustering Strategy for Population Stratification.",
+    "authors": [
+      "Aritra Bose",
+      "Myson C. Burch",
+      "Agniva Chowdhury",
+      "Peristera Paschou",
+      "Petros Drineas"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/250/0857",
+      "https://dblp.org/pid/263/2606",
+      "https://dblp.org/pid/200/8520",
+      "https://dblp.org/pid/203/7687",
+      "https://dblp.org/pid/67/1567"
+    ],
+    "abstract": "Abstract Genome-wide association studies (GWAS) have been extensively used to estimate the signed effects of trait-associated alleles. Recent independent studies failed to replicate the strong evidence of selection for height across Europe implying the shortcomings of standard population stratification correction approaches. Here, we present CluStrat, a stratification correction algorithm for complex population structure that leverages the linkage disequilibrium (LD)-induced distances between individuals. CluStrat performs agglomerative hierarchical clustering using the Mahalanobis distance and then applies sketching-based randomized ridge regression on the genotype data to obtain the association statistics. With the growing size of data, computing and storing the genome wide covariance matrix is a non-trivial task. We get around this overhead by computing the GRM directly using a connection between statistical leverage scores and the Mahalanobis distance. We test CluStrat on a large simulation study of discrete and admixed, arbitrarily-structured sub-populations identifying two to three-fold more true causal variants when compared to Principal Component (PC) based stratification correction methods while trading off for a slightly higher spurious associations. Applying CluStrat on WTCCC2 Parkinson’s disease (PD) data, we identified loci mapped to a host of genes associated with PD such as BACH2, MAP2, NR4A2, SLC11A1, UNC5C to name a few. Availability and Implementation CluStrat source code and user manual is available at: https://github.com/aritra90/CluStrat",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_19",
+    "pages": "234-236",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_19",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/BoseBCPD20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "聚类"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_20",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "PWAS: Proteome-Wide Association Study.",
+    "authors": [
+      "Nadav Brandes",
+      "Nathan Linial",
+      "Michal Linial"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/187/4221",
+      "https://dblp.org/pid/l/NathanLinial",
+      "https://dblp.org/pid/13/1697"
+    ],
+    "abstract": "Abstract Over the last two decades, GWAS (Genome-Wide Association Study) has become a canonical tool for exploratory genetic research, generating countless gene-phenotype associations. Despite its accomplishments, several limitations and drawbacks still hinder its success, including low statistical power and obscurity about the causality of implicated variants. We introduce PWAS (Proteome-Wide Association Study), a new method for detecting protein-coding genes associated with phenotypes through protein function alterations. PWAS aggregates the signal of all variants jointly affecting a protein-coding gene and assesses their overall impact on the protein’s function using machine-learning and probabilistic models. Subsequently, it tests whether the gene exhibits functional variability between individuals that correlates with the phenotype of interest. By collecting the genetic signal across many variants in light of their rich proteomic context, PWAS can detect subtle patterns that standard GWAS and other methods overlook. It can also capture more complex modes of heritability, including recessive inheritance. Furthermore, the discovered associations are supported by a concrete molecular model, thus reducing the gap to inferring causality. To demonstrate its applicability for a wide range of human traits, we applied PWAS on a cohort derived from the UK Biobank (~330K individuals) and evaluated it on 49 prominent phenotypes. We compared PWAS to existing methods, proving its capacity to recover causal protein-coding genes and highlighting new associations with plausible biological mechanism.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_20",
+    "pages": "237-239",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_20",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/BrandesLL20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "\\bmolecular\\b",
+      "\\bproteins?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "protein",
+      "genomics",
+      "proteomics",
+      "molecule"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "protein",
+          "genomics",
+          "proteomics"
+        ],
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_21",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Estimating the Rate of Cell Type Degeneration from Epigenetic Sequencing of Cell-Free DNA.",
+    "authors": [
+      "Christa Caggiano",
+      "Barbara Celona",
+      "Fleur Garton",
+      "Joel Mefford",
+      "Brian Black",
+      "Catherine Lomen-Hoerth",
+      "Andrew Dahl",
+      "Noah Zaitlen"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/263/2438",
+      "https://dblp.org/pid/263/2615",
+      "https://dblp.org/pid/263/2038",
+      "https://dblp.org/pid/240/6355",
+      "https://dblp.org/pid/263/2421",
+      "https://dblp.org/pid/263/2706",
+      "https://dblp.org/pid/263/2405",
+      "https://dblp.org/pid/08/6902"
+    ],
+    "abstract": "Abstract Circulating cell-free DNA (cfDNA) in the bloodstream originates from dying cells and is a promising non-invasive biomarker for cell death. Here, we develop a method to accurately estimate the relative abundances of cell types contributing to cfDNA. We leverage the distinct DNA methylation profile of each cell type throughout the body. Decomposing the cfDNA mixture is difficult, as fragments from relevant cell types may only be present in a small amount. We propose an algorithm, CelFiE, that estimates cell type proportion from both whole genome cfDNA input and reference data. CelFiE accommodates low coverage data, does not rely on CpG site curation, and estimates contributions from multiple unknown cell types that are not available in reference data. In simulations we show that CelFiE can accurately estimate known and unknown cell type of origin of cfDNA mixtures in low coverage and noisy data. Simulations also demonstrate that we can effectively estimate cfDNA originating from rare cell types composing less than 0.01% of the total cfDNA. To validate CelFiE, we use a positive control: cfDNA extracted from pregnant and non-pregnant women. CelFiE estimates a large placenta component specifically in pregnant women ( p = 9.1 × 10 −5 ). Finally, we use CelFiE to decompose cfDNA from ALS patients and age matched controls. We find increased cfDNA concentrations in ALS patients ( p = 3.0 × 10 −3 ). Specifically, CelFiE estimates increased skeletal muscle component in the cfDNA of ALS patients ( p = 2.6 × 10 −3 ), which is consistent with muscle impairment characterizing ALS. Quantification of skeletal muscle death in ALS is novel, and overall suggests that CelFiE may be a useful tool for biomarker discovery and monitoring of disease progression.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_21",
+    "pages": "240-242",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_21",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/CaggianoCGMBLDZ20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "生物标志物发现"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "DNA",
+      "epigenomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "DNA",
+          "epigenomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_22",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Potpourri: An Epistasis Test Prioritization Algorithm via Diverse SNP Selection.",
+    "authors": [
+      "Gizem Caylak",
+      "A. Ercüment Çiçek"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/263/2236",
+      "https://dblp.org/pid/47/11102"
+    ],
+    "abstract": "Genome-wide association studies (GWAS) have been an important tool for susceptibility gene discovery in genetic disorders and investigating the interplay among multiple loci has played an imporatant role. Such interactions between two or more loci is called epistasis and it has a major role in complex genetic traits.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_22",
+    "pages": "243-244",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_22",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/CaylakC20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_23",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Privacy-Preserving Biomedical Database Queries with Optimal Privacy-Utility Trade-Offs.",
+    "authors": [
+      "Hyunghoon Cho",
+      "Sean Simmons 0001",
+      "Ryan Kim",
+      "Bonnie Berger"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/160/6954",
+      "https://dblp.org/pid/20/7399",
+      "https://dblp.org/pid/82/10275",
+      "https://dblp.org/pid/b/BonnieBerger"
+    ],
+    "abstract": "Abstract Sharing data across research groups is an essential driver of biomedical research. In particular, biomedical databases with interactive query-answering systems allow users to retrieve information from the database using restricted types of queries (e.g. number of subjects satisfying certain criteria). While these systems aim to facilitate the sharing of aggregate biomedical insights without divulging sensitive individual-level data, they can still leak private information about the individuals in the database through the query answers. Existing strategies to mitigate such risks either provide insufficient levels of privacy or greatly diminish the usefulness of the database. Here, we draw upon recent advances in differential privacy to introduce privacy-preserving query-answering mechanisms for biomedical databases that provably maximize the expected utility of the system while achieving formal privacy guarantees. We demonstrate the accuracy improvement of our methods over existing approaches for a range of use cases, including count, membership, and association queries. Notably, our new theoretical results extend the proof of optimality of the underlying mechanism, previously known only for count queries with symmetric utility functions, to asymmetric utility functions needed for count queries in cohort discovery workflows as well as membership queries—a core functionality of the Beacon Project recently launched by the Global Alliance for Genomics and Health (GA4GH). Our work presents a path towards biomedical query-answering systems that achieve the best privacy-utility trade-offs permitted by the theory of differential privacy.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_23",
+    "pages": "245-247",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_23",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/Cho0KB20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "差分隐私"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_2",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Deep Large-Scale Multi-task Learning Network for Gene Expression Inference.",
+    "authors": [
+      "Kamran Ghasedi Dizaji",
+      "Wei Chen 0074",
+      "Heng Huang 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/159/2853",
+      "https://dblp.org/pid/181/2832-74",
+      "https://dblp.org/pid/03/281"
+    ],
+    "abstract": "Gene expressions profiling empowers many biological studies in various fields by comprehensive characterization of cellular status under different experimental conditions. Despite the recent advances in high-throughput technologies, profiling the whole-genome set is still challenging and expensive. Based on the fact that there is high correlation among the expression patterns of different genes, the above issue can be addressed by a cost-effective approach that collects only a small subset of genes, called landmark genes, as the representative of the entire genome set and estimates the remaining ones, called target genes, via the computational model. Several shallow and deep regression models have been presented in the literature for inferring the expressions of target genes. However, the shallow models suffer from underfitting due to their insufficient capacity in capturing the complex nature of gene expression data, and the existing deep models are prone to overfitting due to the lack of using the interrelations of target genes in the learning framework. To address these challenges, we formulate the gene expression inference as a multi-task learning problem and propose a novel deep multi-task learning algorithm with automatically learning the biological interrelations among target genes and utilizing such information to enhance the prediction. In particular, we employ a multi-layer sub-network with low dimensional latent variables for learning the interrelations among target genes (i.e. distinct predictive tasks), and impose a seamless and easy to implement regularization on deep models. Unlike the conventional complicated multi-task learning methods, which can only deal with tens or hundreds of tasks, our proposed algorithm can effectively learn the interrelations from the large-scale (\\(\\sim \\)10,000) tasks on the gene expression inference problem, and does not suffer from cost-prohibitive operations. Experimental results indicate the superiority of our method compared to the existing gene expression inference models and alternative multi-task learning algorithms on two large-scale datasets.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_2",
+    "pages": "19-36",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_2",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/DizajiCH20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "gene expression"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "多任务学习",
+      "正则化学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "gene expression"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "gene expression"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_4",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Multiple Competition-Based FDR Control and Its Application to Peptide Detection.",
+    "authors": [
+      "Kristen Emery",
+      "Syamand Hasam",
+      "William Stafford Noble",
+      "Uri Keich"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/263/2408",
+      "https://dblp.org/pid/263/2680",
+      "https://dblp.org/pid/08/978",
+      "https://dblp.org/pid/k/UriKeich"
+    ],
+    "abstract": "Competition-based FDR control has been commonly used for over a decade in the computational mass spectrometry community [5]. Recently, the approach has gained significant popularity in other fields after Barber and Candes laid its theoretical foundation in a more general setting that included the feature selection problem [1]. In both cases, the competition is based on a head-to-head comparison between an observed score and a corresponding decoy/knockoff. We recently demonstrated some advantages of using multiple rather than a single decoy when addressing the problem of assigning peptide sequences to observed mass spectra [17]. In this work, we consider a related problem—detecting peptides based on a collection of mass spectra—and we develop a new framework for competition-based FDR control using multiple null scores. Within this framework, we offer several methods, all of which are based on a novel procedure that rigorously controls the FDR in the finite sample setting. Using real data to study the peptide detection problem we show that, relative to existing single-decoy methods, our approach can increase the number of discovered peptides by up to 50% at small FDR thresholds.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_4",
+    "pages": "54-71",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_4",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/EmeryHNK20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "\\bpeptide\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "特征选择"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "peptide"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "peptide"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_24",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Iterative Refinement of Cellular Identity from Single-Cell Data Using Online Learning.",
+    "authors": [
+      "Chao Gao",
+      "Joshua D. Welch"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/86/5355",
+      "https://dblp.org/pid/123/6991"
+    ],
+    "abstract": "Recent experimental advances have enabled high-throughput single-cell measurement of gene expression, chromatin accessibility and DNA methylation. We previously employed integrative non-negative matrix factorization (iNMF) to jointly align multiple single-cell datasets (\\(X_i\\)) and learn interpretable low-dimensional representations using dataset-specific (\\(V_i)\\) and shared metagene factors (W) and cell factor loadings (\\(H_i\\)). We developed an alternating nonnegative least squares (ANLS) algorithm to solve the iNMF optimization problem [2]:",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_24",
+    "pages": "248-250",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_24",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/GaoW20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "single-cell",
+      "gene expression",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "在线学习",
+      "非负矩阵分解"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "DNA",
+      "single-cell",
+      "gene expression",
+      "epigenomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "DNA",
+          "single-cell",
+          "gene expression",
+          "epigenomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_5",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Supervised Adversarial Alignment of Single-Cell RNA-seq Data.",
+    "authors": [
+      "Songwei Ge",
+      "Haohan Wang",
+      "Amir Alavi",
+      "Eric P. Xing",
+      "Ziv Bar-Joseph"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/228/2581",
+      "https://dblp.org/pid/132/4066",
+      "https://dblp.org/pid/199/1374",
+      "https://dblp.org/pid/36/3855",
+      "https://dblp.org/pid/66/6963"
+    ],
+    "abstract": "Dimensionality reduction is an important first step in the analysis of single-cell RNA-sequencing (scRNA-seq) data. In addition to enabling the visualization of the profiled cells, such representations are used by many downstream analyses methods ranging from pseudo-time reconstruction to clustering to alignment of scRNA-seq data from different experiments, platforms, and laboratories. Both supervised and unsupervised methods have been proposed to reduce the dimension of scRNA-seq. However, all methods to date are sensitive to batch effects. When batches correlate with cell types, as is often the case, their impact can lead to representations that are batch rather than cell-type specific. To overcome this, we developed a domain adversarial neural network model for learning a reduced dimension representation of scRNA-seq data. The adversarial model tries to simultaneously optimize two objectives. The first is the accuracy of cell-type assignment and the second is the inability to distinguish the batch (domain). We tested the method by using the resulting representation to align several different data sets. As we show, by overcoming batch effects our method was able to correctly separate cell types, improving on several prior methods suggested for this task. Analysis of the top features used by the network indicates that by taking the batch impact into account, the reduced representation is much better able to focus on key genes for each cell type.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_5",
+    "pages": "72-87",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_5",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/GeWAXB20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "single-cell",
+      "\\brna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "神经网络",
+      "聚类",
+      "降维"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "RNA",
+      "single-cell"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "RNA",
+          "single-cell"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_6",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Bagging MSA Learning: Enhancing Low-Quality PSSM with Deep Learning for Accurate Protein Structure Property Prediction.",
+    "authors": [
+      "Yuzhi Guo",
+      "Jiaxiang Wu 0001",
+      "Hehuan Ma",
+      "Sheng Wang 0001",
+      "Junzhou Huang"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/249/0479",
+      "https://dblp.org/pid/119/6799-1",
+      "https://dblp.org/pid/263/2003",
+      "https://dblp.org/pid/85/1868-1",
+      "https://dblp.org/pid/22/1170"
+    ],
+    "abstract": "Accurate predictions of protein structure properties, e.g. secondary structure and solvent accessibility, are essential in analyzing the structure and function of a protein. PSSM (Position-Specific Scoring Matrix) features are widely used in the structure property prediction. However, some proteins may have low-quality PSSM features due to insufficient homologous sequences, leading to limited prediction accuracy. To address this limitation, we propose an enhancing scheme for PSSM features. We introduce the “Bagging MSA” method to calculate PSSM features used to train our model, and adopt a convolutional network to capture local context features and bidirectional-LSTM for long-term dependencies, and integrate them under an unsupervised framework. Structure property prediction models are then built upon such enhanced PSSM features for more accurate predictions. Empirical evaluation of CB513, CASP11, and CASP12 datasets indicate that our unsupervised enhancing scheme indeed generates more informative PSSM features for structure property prediction.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_6",
+    "pages": "88-103",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_6",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/GuoWMWH20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "protein structure",
+      "\\bproteins?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "深度学习",
+      "长短期记忆网络"
+    ],
+    "ai4s_tags": [
+      "科学知识模型",
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "property prediction",
+      "protein"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学知识模型": [
+          "property prediction"
+        ],
+        "AI for 生命科学": [
+          "protein"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_25",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "A Guided Network Propagation Approach to Identify Disease Genes that Combines Prior and New Information.",
+    "authors": [
+      "Borislav H. Hristov",
+      "Bernard Chazelle",
+      "Mona Singh 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/69/8712",
+      "https://dblp.org/pid/c/BernardChazelle",
+      "https://dblp.org/pid/73/6093-1"
+    ],
+    "abstract": "A major challenge in biomedical data science is to identify the causal genes underlying complex genetic diseases. Despite the massive influx of genome sequencing data, identifying disease-relevant genes remains difficult as individuals with the same disease may share very few, if any, genetic variants. Protein-protein interaction networks provide a means to tackle this heterogeneity, as genes causing the same disease tend to be proximal within networks. Previously, network propagation approaches have spread signal across the network from either known disease genes or genes that are newly putatively implicated in the disease (e.g., found to be mutated in exome studies or linked via genome-wide association studies). Here we introduce a general framework that considers both sources of data within a network context. Specifically, we use prior knowledge of disease-associated genes to guide random walks initiated from genes that are newly identified as perhaps disease-relevant. In large-scale testing across 24 cancer types, we demonstrate that our approach for integrating both prior and new information not only better identifies cancer driver genes than using either source of information alone but also readily outperforms other state-of-the-art network-based approaches. To demonstrate the versatility of our approach, we also apply it to genome-wide association data to identify genes functionally relevant for several complex diseases. Overall, our work suggests that guided network propagation approaches that utilize both prior and new data are a powerful means to identify disease genes.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_25",
+    "pages": "251-252",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_25",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/HristovC020",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "\\bproteins?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "protein",
+      "genomics",
+      "protein interaction"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "protein",
+          "genomics",
+          "protein interaction"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_7",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "AStarix: Fast and Optimal Sequence-to-Graph Alignment.",
+    "authors": [
+      "Pesho Ivanov",
+      "Benjamin Bichsel",
+      "Harun Mustafa",
+      "André Kahles",
+      "Gunnar Rätsch",
+      "Martin T. Vechev"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/227/9124",
+      "https://dblp.org/pid/187/8970",
+      "https://dblp.org/pid/235/6534",
+      "https://dblp.org/pid/17/11107",
+      "https://dblp.org/pid/33/3796",
+      "https://dblp.org/pid/93/2189"
+    ],
+    "abstract": "We present an algorithm for the optimal alignment of sequences to genome graphs . It works by phrasing the edit distance minimization task as finding a shortest path on an implicit alignment graph. To find a shortest path, we instantiate the A \\(^\\star \\) paradigm with a novel domain-specific heuristic function that accounts for the upcoming subsequence in the query to be aligned, resulting in a provably optimal alignment algorithm called AStarix . Experimental evaluation of AStarix shows that it is 1–2 orders of magnitude faster than state-of-the-art optimal algorithms on the task of aligning Illumina reads to reference genome graphs. Implementations and evaluations are available at https://github.com/eth-sri/astarix .",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_7",
+    "pages": "104-119",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_7",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/IvanovBMKRV20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_26",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "A Scalable Method for Estimating the Regional Polygenicity of Complex Traits.",
+    "authors": [
+      "Ruth Johnson",
+      "Kathryn S. Burch",
+      "Kangcheng Hou",
+      "Mario Paciuc",
+      "Bogdan Pasaniuc",
+      "Sriram Sankararaman"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/164/9489",
+      "https://dblp.org/pid/240/6376",
+      "https://dblp.org/pid/224/0057",
+      "https://dblp.org/pid/263/2028",
+      "https://dblp.org/pid/18/2191",
+      "https://dblp.org/pid/15/5327"
+    ],
+    "abstract": "Abstract A key question in human genetics is understanding the proportion of SNPs modulating a particular phenotype or the proportion of susceptibility SNPs for a disease, termed polygenicity . Previous studies have observed that complex traits tend to be highly polygenic, opposing the previous belief that only a handful of SNPs contribute to a trait. Beyond these genome-wide estimates, the distribution of polygenicity across genomic regions as well as the genomic factors that affect regional polygenicity remain poorly understood. A reason for this gap is that methods for estimating polygenicity utilize SNP effect sizes from GWAS. However, estimating regional polygenicity from GWAS effect sizes involves untangling the correlation between SNPs due to LD, leading to intractable computations for even a small number of SNPs. In this work, we propose a scalable method, BEAVR, to estimate the regional polygenicity of a trait given marginal effect sizes from GWAS and LD information. We implement a Gibbs sampler to estimate the posterior distribution of the regional polygenicity and derive a fast, algorithmic update to circumvent the computational bottlenecks associated with LD. The runtime of our algorithm is 𝒪( MK ) for M SNPs and K susceptibility SNPs, where the number of susceptibility SNPs is typically K ≪ M . By modeling the full LD structure, we show that BEAVR provides unbiased estimates of polygenicity compared to previous methods that only partially model LD. Finally, we show how estimates of regional polygenicity for BMI, eczema, and high cholesterol provide insight into the regional genetic architecture of each trait.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_26",
+    "pages": "253-254",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_26",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/JohnsonBHPPS20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_27",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Efficient and Accurate Inference of Microbial Trajectories from Longitudinal Count Data.",
+    "authors": [
+      "Tyler A. Joseph",
+      "Amey P. Pasarkar",
+      "Itsik Pe'er"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/217/7759",
+      "https://dblp.org/pid/263/2562",
+      "https://dblp.org/pid/43/6414"
+    ],
+    "abstract": "Abstract The recently completed second phase of the Human Microbiome Project has highlighted the relationship between dynamic changes in the microbiome and disease, motivating new microbiome study designs based on longitudinal sampling. Yet, analysis of such data is hindered by presence of technical noise, high dimensionality, and data sparsity. To address these challenges, we propose LUMINATE (LongitUdinal Microbiome INference And zero deTEction), a fast and accurate method for inferring relative abundances from noisy read count data. We demonstrate on synthetic data that LUMINATE is orders of magnitude faster than current approaches, with better or similar accuracy. This translates to feasibility of analyzing data at the requisite dimensionality for current studies. We further show that LUMINATE can accurately distinguish biological zeros, when a taxon is absent from the community, from technical zeros, when a taxon is below the detection threshold. We conclude by demonstrating the utility of LUMINATE for downstream analysis by using estimates of latent relative abundances to fit the parameters of a dynamical system, leading to more accurate predictions of community dynamics. Code availability https://github.com/tyjo/luminate",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_27",
+    "pages": "255-256",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_27",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/JosephPP20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 数理科学",
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "dynamical systems",
+      "microbiome"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "dynamical systems"
+        ],
+        "AI for 生命科学": [
+          "microbiome"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_28",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Identifying Causal Variants by Fine Mapping Across Multiple Studies.",
+    "authors": [
+      "Nathan LaPierre",
+      "Kodi Taraszka",
+      "Helen Huang",
+      "Rosemary He",
+      "Farhad Hormozdiari",
+      "Eleazar Eskin"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/126/1993",
+      "https://dblp.org/pid/263/2291",
+      "https://dblp.org/pid/263/2590",
+      "https://dblp.org/pid/263/2623",
+      "https://dblp.org/pid/09/6555",
+      "https://dblp.org/pid/e/EEskin"
+    ],
+    "abstract": "Abstract Increasingly large Genome-Wide Association Studies (GWAS) have yielded numerous variants associated with many complex traits, motivating the development of “fine mapping” methods to identify which of the associated variants are causal. Additionally, GWAS of the same trait for different populations are increasingly available, raising the possibility of refining fine mapping results further by leveraging different linkage disequilibrium (LD) structures across studies. Here, we introduce multiple study causal variants identification in associated regions (MsCAVIAR), a method that extends the popular CAVIAR fine mapping framework to a multiple study setting using a random effects model. MsCAVIAR only requires summary statistics and LD as input, accounts for uncertainty in association statistics using a multivariate normal model, allows for multiple causal variants at a locus, and explicitly models the possibility of different SNP effect sizes in different populations. In a trans-ethnic, trans-biobank Type 2 Diabetes analysis, we show that MsCAVIAR returns causal set sizes that are over 20% smaller than those given by current state of the art methods for trans-ethnic fine-mapping.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_28",
+    "pages": "257-258",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_28",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/LaPierreTHHHE20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_29",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "MONN: A Multi-objective Neural Network for Predicting Pairwise Non-covalent Interactions and Binding Affinities Between Compounds and Proteins.",
+    "authors": [
+      "Shuya Li",
+      "Fangping Wan",
+      "Hantao Shu",
+      "Tao Jiang 0001",
+      "Dan Zhao 0004",
+      "Jianyang Zeng 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/253/4507",
+      "https://dblp.org/pid/232/6314",
+      "https://dblp.org/pid/263/2209",
+      "https://dblp.org/pid/j/TaoJiang-1",
+      "https://dblp.org/pid/10/3489-4",
+      "https://dblp.org/pid/59/6722-1"
+    ],
+    "abstract": "Abstract Computational approaches for inferring the mechanisms of compound-protein interactions (CPIs) can greatly facilitate drug development. Recently, although a number of deep learning based methods have been proposed to predict binding affinities and attempt to capture local interaction sites in compounds and proteins through neural attentions, they still lack a systematic evaluation on the interpretability of the identified local features. In addition, in these previous approaches, the exact matchings between interaction sites from compounds and proteins, which are generally important for understanding drug mechanisms of action, still remain unknown. Here, we compiled the first benchmark dataset containing the inter-molecular non-covalent interactions for more than 10,000 compound-protein pairs, and used it to systematically evaluate the interpretability of neural attentions in existing prediction models. We developed a multi-objective neural network, called MONN, to predict both non-covalent interactions and binding affinity for a given compound-protein pair. MONN uses convolution neural networks on molecular graphs of compounds and primary sequences of proteins to effectively capture the intrinsic features from both inputs, and also takes advantage of the predicted non-covalent interactions to further boost the accuracy of binding affinity prediction. Comprehensive evaluation demonstrated that while the previous neural attention based approaches fail to exhibit satisfactory interpretability results without extra supervision, MONN can successfully predict non-covalent interactions on our benchmark dataset as well as another independent dataset derived from the Protein Data Bank (PDB). Moreover, MONN can outperform other state-of-the-art methods in predicting compound-protein binding affinities. In addition, the pairwise interactions predicted by MONN displayed compatible and accordant patterns in chemical properties, which provided another evidence to support the strong predictive power of MONN. These results suggested that MONN can offer a powerful tool in predicting binding affinities of compound-protein pairs and also provide useful insights into understanding the molecular mechanisms of compound-protein interactions, which thus can greatly advance the drug discovery process. The source code of the MONN model and the dataset creation process can be downloaded from https://github.com/lishuya17/MONN .",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_29",
+    "pages": "259-260",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_29",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/LiWSJZZ20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "molecular graph",
+      "\\bmolecular\\b",
+      "drug discovery",
+      "binding affinity",
+      "\\bproteins?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "深度学习",
+      "神经网络",
+      "药物发现"
+    ],
+    "ai4s_tags": [
+      "科学知识模型",
+      "AI for 生命科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "property prediction",
+      "binding affinity prediction",
+      "protein",
+      "drug discovery",
+      "molecule"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学知识模型": [
+          "property prediction",
+          "binding affinity prediction"
+        ],
+        "AI for 生命科学": [
+          "protein",
+          "drug discovery"
+        ],
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_30",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Evolutionary Context-Integrated Deep Sequence Modeling for Protein Engineering.",
+    "authors": [
+      "Yunan Luo",
+      "Lam Vo",
+      "Hantian Ding",
+      "Yufeng Su",
+      "Yang Liu 0097",
+      "Wesley Wei Qian",
+      "Huimin Zhao 0007",
+      "Jian Peng 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/225/8950",
+      "https://dblp.org/pid/263/2629",
+      "https://dblp.org/pid/242/8095",
+      "https://dblp.org/pid/164/9218",
+      "https://dblp.org/pid/51/3710-97",
+      "https://dblp.org/pid/263/2040",
+      "https://dblp.org/pid/91/6896-7",
+      "https://dblp.org/pid/29/4181-1"
+    ],
+    "abstract": "Abstract Protein engineering seeks to design proteins with improved or novel functions. Compared to rational design and directed evolution approaches, machine learning-guided approaches traverse the fitness landscape more effectively and hold the promise for accelerating engineering and reducing the experimental cost and effort. A critical challenge here is whether we are capable of predicting the function or fitness of unseen protein variants. By learning from the sequence and large-scale screening data of characterized variants, machine learning models predict functional fitness of sequences and prioritize new variants that are very likely to demonstrate enhanced functional properties, thereby guiding and accelerating rational design and directed evolution. While existing generative models and language models have been developed to predict the effects of mutation and assist protein engineering, the accuracy of these models is limited due to their unsupervised nature of the general sequence contexts they captured that is not specific to the protein being engineered. In this work, we propose ECNet, a deep-learning algorithm to exploit evolutionary contexts to predict functional fitness for protein engineering. Our method integrated local evolutionary context from homologous sequences that explicitly model residue-residue epistasis for the protein of interest, as well as the global evolutionary context that encodes rich semantic and structural features from the enormous protein sequence universe. This biologically motivated sequence modeling approach enables accurate mapping from sequence to function and provides generalization from low-order mutants to higher-orders. Through extensive benchmark experiments, we showed that our method outperforms existing methods on ∼50 deep mutagenesis scanning and random mutagenesis datasets, demonstrating its potential of guiding and expediting protein engineering.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_30",
+    "pages": "261-263",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_30",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/LuoVDS0QZ020",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "\\bproteins?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "protein",
+      "protein design"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "protein",
+          "protein design"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_9",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "RoboCOP: Multivariate State Space Model Integrating Epigenomic Accessibility Data to Elucidate Genome-Wide Chromatin Occupancy.",
+    "authors": [
+      "Sneha Mitra",
+      "Jianling Zhong",
+      "David M. MacAlpine",
+      "Alexander J. Hartemink"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/177/0006",
+      "https://dblp.org/pid/142/5065",
+      "https://dblp.org/pid/196/5321",
+      "https://dblp.org/pid/64/1983"
+    ],
+    "abstract": "Chromatin is the tightly packaged structure of DNA and protein within the nucleus of a cell. The arrangement of different protein complexes along the DNA modulates and is modulated by gene expression. Measuring the binding locations and level of occupancy of different transcription factors (TFs) and nucleosomes is therefore crucial to understanding gene regulation. Antibody-based methods for assaying chromatin occupancy are capable of identifying the binding sites of specific DNA binding factors, but only one factor at a time. On the other hand, epigenomic accessibility data like ATAC-seq, DNase-seq, and MNase-seq provide insight into the chromatin landscape of all factors bound along the genome, but with minimal insight into the identities of those factors. Here, we present RoboCOP, a multivariate state space model that integrates chromatin information from epigenomic accessibility data with nucleotide sequence to compute genome-wide probabilistic scores of nucleosome and TF occupancy, for hundreds of different factors at once. RoboCOP can be applied to any epigenomic dataset that provides quantitative insight into chromatin accessibility in any organism, but here we apply it to MNase-seq data to elucidate the protein-binding landscape of nucleosomes and 150 TFs across the yeast genome. Using available protein-binding datasets from the literature, we show that our model more accurately predicts the binding of these factors genome-wide.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_9",
+    "pages": "136-151",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_9",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+europepmc.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/MitraZMH20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "gene expression",
+      "antibody",
+      "\\bproteins?\\b",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "protein",
+      "genomics",
+      "DNA",
+      "gene expression",
+      "antibody",
+      "epigenomics",
+      "gene regulation"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "protein",
+          "genomics",
+          "DNA",
+          "gene expression",
+          "antibody",
+          "epigenomics",
+          "gene regulation"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_32",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Reconstructing Genotypes in Private Genomic Databases from Genetic Risk Scores.",
+    "authors": [
+      "Brooks Paige",
+      "James Bell 0001",
+      "Aurélien Bellet",
+      "Adrià Gascón",
+      "Daphne Ezer"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/143/7344",
+      "https://dblp.org/pid/238/0043",
+      "https://dblp.org/pid/61/8017",
+      "https://dblp.org/pid/90/3256",
+      "https://dblp.org/pid/167/1947"
+    ],
+    "abstract": "Abstract Some organisations like 23andMe and the UK Biobank have large genomic databases that they re-use for multiple different genome-wide association studies (GWAS). Even research studies that compile smaller genomic databases often utilise these databases to investigate many related traits. It is common for the study to report a genetic risk score (GRS) model for each trait within the publication. Here we show that under some circumstances, these GRS models can be used to recover the genetic variants of individuals in these genomic databases—a reconstruction attack. In particular, if two GRS models are trained using a largely overlapping set of participants, then it is often possible to determine the genotype for each of the individuals who were used to train one GRS model, but not the other. We demonstrate this theoretically and experimentally by analysing the Cornell Dog Genome database. The accuracy of our reconstruction attack depends on how accurately we can estimate the rate of co-occurrence of pairs of SNPs within the private database, so if this aggregate information is ever released, it would drastically reduce the security of a private genomic database. Caution should be applied when using the same database for multiple analysis, especially when a small number of individuals are included or excluded from one part of the study.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_32",
+    "pages": "266-268",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_32",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/PaigeBBGE20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "科学数据",
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "scientific database",
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学数据": [
+          "scientific database"
+        ],
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_11",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "NetMix: A Network-Structured Mixture Model for Reduced-Bias Estimation of Altered Subnetworks.",
+    "authors": [
+      "Matthew A. Reyna",
+      "Uthsav Chitra",
+      "Rebecca Elyanow",
+      "Benjamin J. Raphael"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/156/7586",
+      "https://dblp.org/pid/239/5885",
+      "https://dblp.org/pid/212/0293",
+      "https://dblp.org/pid/23/3243"
+    ],
+    "abstract": "Abstract A classic problem in computational biology is the identification of altered subnetworks: subnetworks of an interaction network that contain genes/proteins that are differentially expressed, highly mutated, or otherwise aberrant compared to other genes/proteins. Numerous methods have been developed to solve this problem under various assumptions, but the statistical properties of these methods are often unknown. For example, some widely-used methods are reported to output very large subnetworks that are difficult to interpret biologically. In this work, we formulate the identification of altered subnetworks as the problem of estimating the parameters of a class of probability distributions which we call the Altered Subset Distribution (ASD). We derive a connection between a popular method, jActiveModules, and the maximum likelihood estimator (MLE) of the ASD. We show that the MLE is statistically biased , explaining the large subnetworks output by jActiveModules. We introduce NetMix, an algorithm that uses Gaussian mixture models to obtain less biased estimates of the parameters of the ASD. We demonstrate that NetMix outperforms existing methods in identifying altered subnetworks on both simulated and real data, including the identification of differentially expressed genes from both microarray and RNA-seq experiments and the identification of cancer driver genes in somatic mutation data. Availability NetMix is available online at https://github.com/raphael-group/netmix . Contact braphael@princeton.edu",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_11",
+    "pages": "169-185",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_11",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/ReynaCER20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "\\bproteins?\\b",
+      "\\brna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "protein",
+      "RNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "protein",
+          "RNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_33",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "d-PBWT: Dynamic Positional Burrows-Wheeler Transform.",
+    "authors": [
+      "Ahsan Sanaullah",
+      "Degui Zhi",
+      "Shaojie Zhang 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/263/1906",
+      "https://dblp.org/pid/64/2908",
+      "https://dblp.org/pid/42/3657-1"
+    ],
+    "abstract": "Abstract Durbin’s PBWT, a scalable data structure for haplotype matching, has been successfully applied to identical by descent (IBD) segment identification and genotype imputation. Once the PBWT of a haplotype panel is constructed, it supports efficient retrieval of all shared long segments among all individuals (long matches) and efficient query between an external haplotype and the panel. However, the standard PBWT is an array-based static data structure and does not support dynamic updates of the panel. Here, we generalize the static PBWT to a dynamic data structure, d-PBWT, where the reverse prefix sorting at each position is represented by linked lists. We developed efficient algorithms for insertion and deletion of individual haplotypes. In addition, we verified that d-PBWT can support all algorithms of PBWT. In doing so, we systematically investigated variations of set maximal match and long match query algorithms: while they all have average case time complexity independent of database size, they have different worst case complexities, linear time complexity with the size of the genome, and dependency on additional data structures.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_33",
+    "pages": "269-270",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_33",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/SanaullahZZ20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_12",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Stochastic Sampling of Structural Contexts Improves the Scalability and Accuracy of RNA 3D Module Identification.",
+    "authors": [
+      "Roman Sarrazin-Gendron",
+      "Hua-Ting Yao",
+      "Vladimir Reinharz",
+      "Carlos G. Oliver",
+      "Yann Ponty",
+      "Jérôme Waldispühl"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/263/2479",
+      "https://dblp.org/pid/249/0210",
+      "https://dblp.org/pid/49/11537",
+      "https://dblp.org/pid/205/3100",
+      "https://dblp.org/pid/p/YannPonty",
+      "https://dblp.org/pid/73/6365"
+    ],
+    "abstract": "Abstract RNA structures possess multiple levels of structural organization. Secondary structures are made of canonical (i.e. Watson-Crick and Wobble) helices, connected by loops whose local conformations are critical determinants of global 3D architectures. Such local 3D structures consist of conserved sets of non-canonical base pairs, called RNA modules. Their prediction from sequence data is thus a milestone toward 3D structure modelling. Unfortunately, the computational efficiency and scope of the current 3D module identification methods are too limited yet to benefit from all the knowledge accumulated in modules databases. Here, we introduce BayesPairing 2 , a new sequence search algorithm leveraging secondary structure tree decomposition which allows to reduce the computational complexity and improve predictions on new sequences. We benchmarked our methods on 75 modules and 6380 RNA sequences, and report accuracies that are comparable to the state of the art, with considerable running time improvements. When identifying 200 modules on a single sequence, BayesPairing 2 is over 100 times faster than its previous version, opening new doors for genome-wide applications.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_12",
+    "pages": "186-201",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_12",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/Sarrazin-Gendron20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "\\brna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "RNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "RNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_34",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "A Mixture Model for Signature Discovery from Sparse Mutation Data.",
+    "authors": [
+      "Itay Sason",
+      "Yuexi Chen",
+      "Mark D. M. Leiserson",
+      "Roded Sharan"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/238/9810",
+      "https://dblp.org/pid/178/3661",
+      "https://dblp.org/pid/23/6320",
+      "https://dblp.org/pid/05/902"
+    ],
+    "abstract": "Abstract Mutational signatures are key to understanding the processes that shape cancer genomes, yet their analysis requires relatively rich whole-genome or whole-exome mutation data. Recently, orders-of-magnitude sparser gene-panel-sequencing data have become increasingly available in the clinic. To deal with such sparse data, we suggest a novel mixture model, . In application to simulated and real gene-panel sequences, is shown to outperform current approaches and yield mutational signatures and patient stratifications that are in higher agreement with the literature. We further demonstrate its utility in several clinical settings, successfully predicting therapy benefit and patient groupings from MSK-IMPACT pan-cancer data. Availability: https://github.com/itaysason/Mix-MMM .",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_34",
+    "pages": "271-272",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_34",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/SasonCLS20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_35",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Single-Cell Tumor Phylogeny Inference with Copy-Number Constrained Mutation Losses.",
+    "authors": [
+      "Gryte Satas",
+      "Simone Zaccaria",
+      "Geoffrey Mon",
+      "Benjamin J. Raphael"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/155/1370",
+      "https://dblp.org/pid/140/3270",
+      "https://dblp.org/pid/194/7690",
+      "https://dblp.org/pid/23/3243"
+    ],
+    "abstract": "Abstract Motivation Single-cell DNA sequencing enables the measurement of somatic mutations in individual tumor cells, and provides data to reconstruct the evolutionary history of the tumor. Nearly all existing methods to construct phylogenetic trees from single-cell sequencing data use single-nucleotide variants (SNVs) as markers. However, most solid tumors contain copy-number aberrations (CNAs) which can overlap loci containing SNVs. Particularly problematic are CNAs that delete an SNV, thus returning the SNV locus to the unmutated state. Such mutation losses are allowed in some models of SNV evolution, but these models are generally too permissive, allowing mutation losses without evidence of a CNA overlapping the locus. Results We introduce a novel loss-supported evolutionary model, a generalization of the infinite sites and Dollo models, that constrains mutation losses to loci with evidence of a decrease in copy number. We design a new algorithm, S ingle- C ell A lgorithm for R econstructing the L oss-supported E volution of T umors (S carlet ), that infers phylogenies from single-cell tumor sequencing data using the loss-supported model and a probabilistic model of sequencing errors and allele dropout. On simulated data, we show that S carlet outperforms current single-cell phylogeny methods, recovering more accurate trees and correcting errors in SNV data. On single-cell sequencing data from a metastatic colorectal cancer patient, S carlet constructs a phylogeny that is both more consistent with the observed copy-number data and also reveals a simpler monooclonal seeding of the metastasis, contrasting with published reports of polyclonal seeding in this patient. S carlet substantially improves single-cell phylogeny inference in tumors with CNAs, yielding new insights into the analysis of tumor evolution. Availability Software is available at github.com/raphael-group/scarlet Contact braphael@princeton.edu",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_35",
+    "pages": "273",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_35",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/SatasZMR20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "single-cell",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "DNA",
+      "single-cell"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "DNA",
+          "single-cell"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_36",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Reconstruction of Gene Regulatory Networks by Integrating Biological Model and a Recommendation System.",
+    "authors": [
+      "Yijie Wang 0004",
+      "Justin M. Fear",
+      "Isabelle Berger",
+      "Hangnoh Lee",
+      "Brian Oliver",
+      "Teresa M. Przytycka"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/91/1726-4",
+      "https://dblp.org/pid/219/4300",
+      "https://dblp.org/pid/263/2514",
+      "https://dblp.org/pid/240/6403",
+      "https://dblp.org/pid/137/1601",
+      "https://dblp.org/pid/17/6857"
+    ],
+    "abstract": "Abstract Gene Regulatory Networks (GRNs) control many aspects of cellular processes including cell differentiation, maintenance of cell type specific states, signal transduction, and response to stress. Since GRNs provide information that is essential for understanding cell function, the inference of these networks is one of the key challenges in systems biology. Leading algorithms to reconstruct GRN utilize, in addition to gene expression data, prior knowledge such as Transcription Factor (TF) DNA binding motifs or results of DNA binding experiments. However, such prior knowledge is typically incomplete hence resulting in missing values. Therefore, the integration of such incomplete prior knowledge with gene expression to elucidate the underlying GRNs remains difficult. To address this challenge we introduce NetREX-CF – Regulatory Net work R econstruction using EX pression and C ollaborative F iltering – a GRN reconstruction approach that brings together a modern machine learning strategy (Collaborative Filtering model) and a biologically justified model of gene expression (sparse Network Component Analysis based model). The Collaborative Filtering (CF) model is able to overcome the incompleteness of the prior knowledge and make edge recommends for building the GRN. Complementing CF, the sparse Network Component Analysis (NCA) model can use gene expression data to validate the recommended edges. Here we combine these two approaches using a novel data integration method and show that the new approach outperforms the currently leading GRN reconstruction methods. Furthermore, our mathematical formalization of the model has lead to a complex optimization problem of a type that has not been attempted before. Specifically, the formulation contains ℓ 0 norm that can not be separated from other variables. To fill this gap, we introduce here a new method Generalized PALM (GPALM) that allows us to solve a broad class of non-convex optimization problems and prove its convergence.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_36",
+    "pages": "274-275",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_36",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/WangFBLOP20",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "gene expression",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "DNA",
+      "gene expression",
+      "gene regulation",
+      "systems biology"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "DNA",
+          "gene expression",
+          "gene regulation",
+          "systems biology"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1007/978-3-030-45257-5_37",
+    "venue": "recomb",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Probing Multi-way Chromatin Interaction with Hypergraph Representation Learning.",
+    "authors": [
+      "Ruochi Zhang",
+      "Jian Ma 0004"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/37/3381",
+      "https://dblp.org/pid/26/4870-4"
+    ],
+    "abstract": "Abstract Advances in high-throughput mapping of 3D genome organization have enabled genome-wide characterization of chromatin interactions. However, proximity ligation based mapping approaches for pairwise chromatin interaction such as Hi-C cannot capture multi-way interactions, which are informative to delineate higher-order genome organization and gene regulation mechanisms at single-nucleus resolution. The very recent development of ligation-free chromatin interaction mapping methods such as SPRITE and ChIA-Drop has offered new opportunities to uncover simultaneous interactions involving multiple genomic loci within the same nuclei. Unfortunately, methods for analyzing multi-way chromatin interaction data are significantly underexplored. Here we develop a new computational method, called MATCHA, based on hypergraph representation learning where multi-way chromatin interactions are represented as hyperedges. Applications to SPRITE and ChIA-Drop data suggest that MATCHA is effective to denoise the data and make de novo predictions of multi-way chromatin interactions, reducing the potential false positives and false negatives from the original data. We also show that MATCHA is able to distinguish between multi-way interaction in a single nucleus and combination of pairwise interactions in a cell population. In addition, the embeddings from MATCHA reflect 3D genome spatial localization and function. MATCHA provides a promising framework to significantly improve the analysis of multi-way chromatin interaction data and has the potential to offer unique insights into higher-order chromosome organization and function.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1007/978-3-030-45257-5_37",
+    "pages": "276-277",
+    "bibtex": null,
+    "url": "https://doi.org/10.1007/978-3-030-45257-5_37",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual International Conference on Research inComputational Molecular Biology",
+    "ccf_rank": "B",
+    "ccf_field": "交叉/综合/新兴",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/recomb/Zhang020",
+    "dblp_toc": "https://dblp.org/db/conf/recomb/recomb2020",
+    "booktitle": "RECOMB",
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "表示学习"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "gene regulation"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "gene regulation"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

@@ -1,0 +1,441 @@
+[
+  {
+    "id": "10.1109/hpca47549.2020.00056",
+    "venue": "hpca",
+    "year": 2020,
+    "track": "unverified",
+    "title": "EFLOPS: Algorithm and System Co-Design for a High Performance Distributed Training Platform.",
+    "authors": [
+      "Jianbo Dong",
+      "Zheng Cao 0003",
+      "Tao Zhang",
+      "Jianxi Ye",
+      "Shaochuang Wang",
+      "Fei Feng",
+      "Li Zhao",
+      "Xiaoyong Liu",
+      "Liuyihan Song",
+      "Liwei Peng",
+      "Yiqun Guo",
+      "Xiaowei Jiang",
+      "Lingbo Tang",
+      "Yin Du",
+      "Yingya Zhang",
+      "Pan Pan",
+      "Yuan Xie"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/32/7673",
+      "https://dblp.org/pid/11/5229-3",
+      "https://dblp.org/pid/15/4777",
+      "https://dblp.org/pid/184/0340",
+      "https://dblp.org/pid/263/7727",
+      "https://dblp.org/pid/92/140",
+      "https://dblp.org/pid/97/4708",
+      "https://dblp.org/pid/07/1821",
+      "https://dblp.org/pid/157/9216",
+      "https://dblp.org/pid/247/1264",
+      "https://dblp.org/pid/231/3937",
+      "https://dblp.org/pid/31/2484",
+      "https://dblp.org/pid/246/9488",
+      "https://dblp.org/pid/263/7648",
+      "https://dblp.org/pid/142/2510",
+      "https://dblp.org/pid/44/2104",
+      "https://dblp.org/pid/157/8128"
+    ],
+    "abstract": "Deep neural networks (DNNs) have gained tremendous attractions as compelling solutions for applications such as image classification, object detection, speech recognition, and so forth. Its great success comes with excessive trainings to make sure the model accuracy is good enough for those applications. Nowadays, it becomes challenging to train a DNN model because of 1) the model size and data size keep increasing, which usually needs more iterations to train; 2) DNN algorithms evolve rapidly, which requires the training phase to be short for a quick deployment. To address those challenges, distributed training platforms have been proposed to leverage massive server nodes for training, with the hope of significant training time reduction. Therefore, scalability is a critical performance metric to evaluate a distributed training platform. Nevertheless, our analysis reveals that traditional server clusters have poor scalability for training due to the traffic congestions within the server and beyond. The intra-server traffic on the I/O fabric can result in severe congestions and skewed quality of service as high performance devices are competing with each other. Moreover, the traffic congestions on the Ethernet for inter-server communication could also incur significant performance degradation. In this work, we devise a novel distributed training platform, EFLOPS, that adopts an algorithm and system co-design methodology to achieve good scalability. A new server architecture is proposed to alleviate the intra-server congestions. Moreover, a new network topology, BiGraph, is proposed to divide the network into two separate parts, so that there is always a direct connection between any nodes from different parts. Finally, accompany with BiGraph, a topology-aware allreduce algorithm is proposed to eliminate the traffic congestion on the direct connection. The experimental results show that eliminating the congestions on network interface can gain up to 11.3xcommunication speedup. The proposed algorithm and topology can provide further improvement up to 6.08x. The overall performance of ResNet-50 training achieves near-linear scalability, and is competitive to the top-rankings of MLPerf results.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/hpca47549.2020.00056",
+    "pages": "610-622",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/HPCA47549.2020.00056",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Symposium on High Performance Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/hpca/DongCZYWFZLSPGJ20",
+    "dblp_toc": "https://dblp.org/db/conf/hpca/hpca2020",
+    "booktitle": "HPCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "review_vocabulary",
+    "ai4s_vocabulary_hits": [
+      "目标检测"
+    ],
+    "ai4s_tags": [],
+    "ai4s_keywords": [],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "unclassified",
+      "evidence": {},
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/hpca47549.2020.00057",
+    "venue": "hpca",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Techniques for Reducing the Connected-Standby Energy Consumption of Mobile Devices.",
+    "authors": [
+      "Jawad Haj-Yahya",
+      "Yanos Sazeides",
+      "Mohammed Alser",
+      "Efraim Rotem",
+      "Onur Mutlu"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/218/1227",
+      "https://dblp.org/pid/38/1130",
+      "https://dblp.org/pid/178/2725",
+      "https://dblp.org/pid/51/7846",
+      "https://dblp.org/pid/m/OnurMutlu"
+    ],
+    "abstract": "Modern mobile devices, such as smartphones, tablets, and laptops, are idle most of the time but they remain connected to communication channels even when idle. This operation mode is called connected-standby. To increase battery life in the connected-standby mode, a mobile device enters the deepest-runtime-idle-power state (DRIPS), which minimizes power consumption and retains fast wake-up capability. In this work, we identify three sources of energy inefficiency in modern DRIPS designs and introduce three techniques to reduce the power consumption of mobile devices in connected-standby. To our knowledge, this is the first work to explicitly focus on and improve the connected-standby power management of high-performance mobile devices, with evaluations on a real system. We propose the optimized-deepest-runtime-idle-power state (ODRIPS), a mechanism that dynamically: 1) offloads the monitoring of wake-up events to low-power off-chip circuitry, which enables turning off all of the processor's clock sources, 2) offloads all of the processor's input/output functionality off-chip and power-gates the corresponding on-chip input/output functions, and 3) transfers the processor's context to a secure memory region inside DRAM, which eliminates the need to store the context using on-chip high-leakage SRAMs, thereby reducing leakage power. We implement ODRIPS in Intel's Skylake client processor and its associated Sunrise-Point chipset. An analysis of ODRIPS on a real system reveals that it reduces the platform average power consumption in connected-standby mode by 22%. We also identify an opportunity to further reduce ODRIPS power by using emerging low-power non-volatile memory (instead of DRAM) to store the processor context.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/hpca47549.2020.00057",
+    "pages": "623-636",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/HPCA47549.2020.00057",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Symposium on High Performance Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/hpca/Haj-YahyaSARM20",
+    "dblp_toc": "https://dblp.org/db/conf/hpca/hpca2020",
+    "booktitle": "HPCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "battery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "battery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/hpca47549.2020.00011",
+    "venue": "hpca",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Deep Learning Acceleration with Neuron-to-Memory Transformation.",
+    "authors": [
+      "Mohsen Imani",
+      "Mohammad Samragh Razlighi",
+      "Yeseong Kim",
+      "Saransh Gupta",
+      "Farinaz Koushanfar",
+      "Tajana Rosing"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/139/8964",
+      "https://dblp.org/pid/199/8745",
+      "https://dblp.org/pid/142/9828",
+      "https://dblp.org/pid/202/9498",
+      "https://dblp.org/pid/k/FarinazKoushanfar",
+      "https://dblp.org/pid/s/TajanaSimunic"
+    ],
+    "abstract": "Deep neural networks (DNN) have demonstrated effectiveness for various applications such as image processing, video segmentation, and speech recognition. Running state-of-theart DNNs on current systems mostly relies on either generalpurpose processors, ASIC designs, or FPGA accelerators, all of which suffer from data movements due to the limited on-chip memory and data transfer bandwidth. In this work, we propose a novel framework, called RAPIDNN, which performs neuron-to-memory transformation in order to accelerate DNNs in a highly parallel architecture. RAPIDNN reinterprets a DNN model and maps it into a specialized accelerator, which is designed using non-volatile memory blocks that model four fundamental DNN operations, i.e., multiplication, addition, activation functions, and pooling. The framework extracts representative operands of a DNN model, e.g., weights and input values, using clustering methods to optimize the model for in-memory processing. Then, it maps the extracted operands and their pre-computed results into the accelerator memory blocks. At runtime, the accelerator identifies computation results based on efficient in-memory search capability which also provides tunability of approximation to improve computation efficiency further. Our evaluation shows that RAPIDNN achieves 68.4×, 49.5× energy efficiency improvement and 48.1×, 10.9× speedup as compared to ISAAC and PipeLayer, the state-of-the-art DNN accelerators, while ensuring less than 0.5% quality loss.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/hpca47549.2020.00011",
+    "pages": "1-14",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/HPCA47549.2020.00011",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Symposium on High Performance Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/hpca/ImaniRKGKR20",
+    "dblp_toc": "https://dblp.org/db/conf/hpca/hpca2020",
+    "booktitle": "HPCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "深度学习",
+      "聚类"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/hpca47549.2020.00034",
+    "venue": "hpca",
+    "year": 2020,
+    "track": "unverified",
+    "title": "ResiRCA: A Resilient Energy Harvesting ReRAM Crossbar-Based Accelerator for Intelligent Embedded Processors.",
+    "authors": [
+      "Keni Qiu",
+      "Nicholas Jao",
+      "Mengying Zhao",
+      "Cyan Subhra Mishra",
+      "Gulsum Gudukbay",
+      "Sethu Jose",
+      "Jack Sampson",
+      "Mahmut Taylan Kandemir",
+      "Vijaykrishnan Narayanan"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/132/8163",
+      "https://dblp.org/pid/190/6807",
+      "https://dblp.org/pid/73/11467",
+      "https://dblp.org/pid/263/7470",
+      "https://dblp.org/pid/263/7638",
+      "https://dblp.org/pid/212/6421",
+      "https://dblp.org/pid/11/2192",
+      "https://dblp.org/pid/k/MahmutTKandemir",
+      "https://dblp.org/pid/v/NarayananVijaykrishnan"
+    ],
+    "abstract": "Many recent works have shown substantial efficiency boosts from performing inference tasks on Internet of Things (IoT) nodes rather than merely transmitting raw sensor data. However, such tasks, e.g., convolutional neural networks (CNNs), are very compute intensive. They are therefore challenging to complete at sensing-matched latencies in ultra-low-power and energy-harvesting IoT nodes. ReRAM crossbar-based accelerators (RCAs) are an ideal candidate to perform the dominant multiplication-and-accumulation (MAC) operations in CNNs efficiently, but conventional, performance-oriented RCAs, while energy-efficient, are power hungry and ill-optimized for the intermittent and unstable power supply of energy-harvesting IoT nodes. This paper presents the ResiRCA architecture that integrates a new, lightweight, and configurable RCA suitable for energy harvesting environments as an opportunistically executing augmentation to a baseline sense-and-transmit battery-powered IoT node. To maximize ResiRCA throughput under different power levels, we develop the ResiSchedule approach for dynamic RCA reconfiguration. The proposed approach uses loop tiling-based computation decomposition, model duplication within the RCA, and inter-layer pipelining to reduce RCA activation thresholds and more closely track execution costs with dynamic power income. Experimental results show that ResiRCA together with ResiSchedule achieve average speedups and energy efficiency improvements of 8× and 14× respectively compared to a baseline RCA with intermittency-unaware scheduling.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/hpca47549.2020.00034",
+    "pages": "315-327",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/HPCA47549.2020.00034",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Symposium on High Performance Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/hpca/QiuJZMGJSKN20",
+    "dblp_toc": "https://dblp.org/db/conf/hpca/hpca2020",
+    "booktitle": "HPCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "battery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "battery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/hpca47549.2020.00046",
+    "venue": "hpca",
+    "year": 2020,
+    "track": "unverified",
+    "title": "PIXEL: Photonic Neural Network Accelerator.",
+    "authors": [
+      "Kyle Shiflett",
+      "Dylan Wright",
+      "Avinash Karanth",
+      "Ahmed Louri"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/263/7711",
+      "https://dblp.org/pid/263/7750",
+      "https://dblp.org/pid/59/6384",
+      "https://dblp.org/pid/17/5827"
+    ],
+    "abstract": "Machine learning (ML) architectures such as Deep Neural Networks (DNNs) have achieved unprecedented accuracy on modern applications such as image classification and speech recognition. With power dissipation becoming a major concern in ML architectures, computer architects have focused on designing both energy-efficient hardware platforms as well as optimizing ML algorithms. To dramatically reduce power consumption and increase parallelism in neural network accelerators, disruptive technology such as silicon photonics has been proposed which can improve the performance-per-Watt when compared to electrical implementation. In this paper, we propose PIXEL - Photonic Neural Network Accelerator that efficiently implements the fundamental operation in neural computation, namely the multiply and accumulate (MAC) functionality using photonic components such as microring resonators (MRRs) and Mach-Zehnder interferometer (MZI). We design two versions of PIXEL - a hybrid version that multiplies optically and accumulates electrically and a fully optical version that multiplies and accumulates optically. We perform a detailed power, area and timing analysis of the different versions of photonic and electronic accelerators for different convolution neural networks (AlexNet, VGG16, and others). Our results indicate a significant improvement in the energy-delay product for both PIXEL designs over traditional electrical designs (48.4% for OE and 73.9% for OO) while minimizing latency, at the cost of increased area over electrical designs.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/hpca47549.2020.00046",
+    "pages": "474-487",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/HPCA47549.2020.00046",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Symposium on High Performance Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/hpca/ShiflettWKL20",
+    "dblp_toc": "https://dblp.org/db/conf/hpca/hpca2020",
+    "booktitle": "HPCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "机器学习",
+      "神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "circuit design",
+      "circuit placement"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "circuit design",
+          "circuit placement"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/hpca47549.2020.00051",
+    "venue": "hpca",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Enabling Highly Efficient Capsule Networks Processing Through A PIM-Based Architecture Design.",
+    "authors": [
+      "Xingyao Zhang 0002",
+      "Shuaiwen Leon Song",
+      "Chenhao Xie 0001",
+      "Jing Wang 0055",
+      "Weigong Zhang",
+      "Xin Fu 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/173/9816-2",
+      "https://dblp.org/pid/23/7512",
+      "https://dblp.org/pid/175/5479-1",
+      "https://dblp.org/pid/02/736-55",
+      "https://dblp.org/pid/90/7721",
+      "https://dblp.org/pid/18/2495-1"
+    ],
+    "abstract": "In recent years, the CNNs have achieved great successes in the image processing tasks, e.g., image recognition and object detection. Unfortunately, traditional CNN's classification is found to be easily misled by increasingly complex image features due to the usage of pooling operations, hence unable to preserve accurate position and pose information of the objects. To address this challenge, a novel neural network structure called Capsule Network has been proposed, which introduces equivariance through capsules to significantly enhance the learning ability for image segmentation and object detection. Due to its requirement of performing a high volume of matrix operations, CapsNets have been generally accelerated on modern GPU platforms that provide highly optimized software library for common deep learning tasks. However, based on our performance characterization on modern GPUs, CapsNets exhibit low efficiency due to the special program and execution features of their routing procedure, including massive unshareable intermediate variables and intensive synchronizations, which are very difficult to optimize at software level. To address these challenges, we propose a hybrid computing architecture design named PIM-CapsNet. It preserves GPU's on-chip computing capability for accelerating CNN types of layers in CapsNet, while pipelining with an off-chip in-memory acceleration solution that effectively tackles routing procedure's inefficiency by leveraging the processing-in-memory capability of today's 3D stacked memory. Using routing procedure's inherent parallellization feature, our design enables hierarchical improvements on CapsNet inference efficiency through minimizing data movement and maximizing parallel processing in memory. Evaluation results demonstrate that our proposed design can achieve substantial improvement on both performance and energy savings for CapsNet inference, with almost zero accuracy loss. The results also suggest good performance scalability in optimizing the routing procedure with increasing network size.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/hpca47549.2020.00051",
+    "pages": "542-555",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/HPCA47549.2020.00051",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Symposium on High Performance Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/hpca/ZhangSX0ZF20",
+    "dblp_toc": "https://dblp.org/db/conf/hpca/hpca2020",
+    "booktitle": "HPCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "review_vocabulary",
+    "ai4s_vocabulary_hits": [
+      "卷积神经网络",
+      "深度学习",
+      "神经网络",
+      "目标检测"
+    ],
+    "ai4s_tags": [],
+    "ai4s_keywords": [],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "unclassified",
+      "evidence": {},
+      "method_evidence": []
+    }
+  }
+]
