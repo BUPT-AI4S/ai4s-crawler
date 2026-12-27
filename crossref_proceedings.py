@@ -5,7 +5,8 @@
 - `container_titles`：论文集的完整名称，按 Crossref `container-title` 精确匹配；
 - `issn` + `issues`：会议论文刊登在期刊专辑时（如 ISSTA 的 PACMSE、ISMB 的 Bioinformatics 增刊），
   按期刊 ISSN、出版年份和期号枚举；不写 `issues` 时取该年全部；主会论文次年才见刊时
-  （如 IEEE VIS 刊于次年 1 月的 TVCG）用 `pub_year` 指定出版年份；
+  （如 IEEE VIS 刊于次年 1 月的 TVCG）用 `pub_year` 指定出版年份；与普通论文同期时用 `page_prefix`
+  按页码前缀区分（如 ISMB 2019 的 i4-i12）；
 - `isbns`：按卷出版的丛书论文集（如 LNCS），按各卷 ISBN 枚举。
 
 只采登记了的届次，不猜名称。记录字段与 DBLP 路径一致，摘要依次取 Crossref、
@@ -20,7 +21,7 @@ from loguru import logger
 
 from abstract_sources import fill_abstracts
 from ccf_venues import CONFERENCES, annotate_ccf_record
-from fetch_util import get_json
+from fetch_util import bibliography_only, get_json
 from kdd_meta import _doi_key, openalex_abstracts
 from paper_record import make_record, norm_space
 
@@ -86,11 +87,12 @@ def _container_items(title: str, year: int) -> list[dict]:
     return found
 
 
-def _issue_items(issn: str, issues: list[str], year: int) -> list[dict]:
+def _issue_items(issn: str, issues: list[str], year: int, page_prefix: str = '') -> list[dict]:
     wanted = {i.casefold() for i in issues}
     params = {'filter': f'issn:{issn},from-pub-date:{year}-01-01,until-pub-date:{year}-12-31'}
     return [it for page in _pages(params) for it in page
-            if not wanted or str(it.get('issue') or '').casefold() in wanted]
+            if (not wanted or str(it.get('issue') or '').casefold() in wanted)
+            and str(it.get('page') or '').startswith(page_prefix)]
 
 
 def _isbn_items(isbn: str) -> list[dict]:
@@ -108,7 +110,7 @@ def _record(item: dict, venue: str, year: int) -> dict | None:
     published = '-'.join(f'{int(p):02d}' if i else str(p) for i, p in enumerate(parts) if p) or str(year)
     row = make_record(
         id=doi, doi=doi, venue=venue, venue_type='conference', year=year,
-        conference_title=CONFERENCES[venue]['name'], title=title, authors=[p for p in people if p],
+        conference_title=(CONFERENCES.get(venue) or {}).get('name'), title=title, authors=[p for p in people if p],
         abstract=_abstract(item.get('abstract')), pages=item.get('page'), published=published,
         url=f'https://doi.org/{doi}', source='crossref.org', article_type='Conference Paper',
         track='unverified', booktitle=(item.get('container-title') or [None])[0],
@@ -124,7 +126,8 @@ def crawl_crossref_proceedings(venue: str, year: int, limit: int | None, existin
     for title in spec.get('container_titles') or []:
         items += _container_items(title, year)
     if spec.get('issn'):
-        items += _issue_items(spec['issn'], spec.get('issues') or [], spec.get('pub_year') or year)
+        items += _issue_items(spec['issn'], spec.get('issues') or [], spec.get('pub_year') or year,
+                              spec.get('page_prefix') or '')
     for isbn in spec.get('isbns') or []:
         items += _isbn_items(isbn)
     keep = set(spec.get('types') or ['proceedings-article', 'journal-article', 'book-chapter'])
@@ -155,7 +158,7 @@ def crawl_crossref_proceedings(venue: str, year: int, limit: int | None, existin
             row['source'] = f'crossref.org+{host}'
     from conference_meta import publisher_abstract
     for row in records:
-        if not row.get('abstract') and row.get('ccf_paper_status') != 'excluded':
+        if not row.get('abstract') and row.get('ccf_paper_status') != 'excluded' and not bibliography_only():
             try:
                 row['abstract'] = publisher_abstract(row['url'])
                 if row['abstract']:

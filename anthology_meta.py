@@ -14,6 +14,14 @@ SKIP_TOKENS = ("demo", "tutorial", "srw", "industry", "student", "workshop")
 KEEP_TOKENS = ("-long", "-short", "-main", "findings")
 
 
+# Before 2020 volumes had letter codes and one volume could hold long and short papers.
+LEGACY_VOLUMES = {
+    ("acl", 2018): (("P18-1", "long"), ("P18-2", "short")), ("acl", 2019): (("P19-1", "main"),),
+    ("emnlp", 2018): (("D18-1", "main"),), ("emnlp", 2019): (("D19-1", "main"),),
+    ("naacl", 2018): (("N18-1", "long"), ("N18-2", "short")), ("naacl", 2019): (("N19-1", "main"),),
+}
+
+
 def _volume_track(volume_id: str) -> str | None:
     slug = volume_id.split(".", 1)[-1].lower()
     if any(token in slug for token in SKIP_TOKENS):
@@ -59,7 +67,7 @@ def _paper_urls(html: str, page_url: str) -> list[str]:
     for link in soup.find_all("a", href=True):
         href = urljoin(page_url, link["href"].strip())
         path = urlparse(href).path.strip("/")
-        if not re.fullmatch(r"\d{4}\.[a-z0-9]+(?:-[a-z0-9]+)+\.[1-9]\d*", path):
+        if not re.fullmatch(r"\d{4}\.[a-z0-9]+(?:-[a-z0-9]+)+\.[1-9]\d*|[A-Z]\d\d-\d(?!000)\d{3}", path):
             continue
         if path in seen:
             continue
@@ -71,15 +79,17 @@ def _paper_urls(html: str, page_url: str) -> list[str]:
 def crawl_anthology(venue: str, year: int, limit: int | None, existing: dict, on_new) -> list[dict] | None:
     """返回 None 表示 Anthology 没有这一年的事件页。"""
     event_url = EVENT_URL.format(venue=venue, year=year)
+    legacy = LEGACY_VOLUMES.get((venue, year))
     try:
-        html = get_text(event_url, timeout=90, sleep_s=0.2)
+        html = "" if legacy else get_text(event_url, timeout=90, sleep_s=0.2)
     except requests.HTTPError as exc:
         status = exc.response.status_code if exc.response is not None else None
         if status == 404:
             logger.info(f"Anthology 没有 {venue} {year}: {event_url}")
             return None
         raise
-    volumes = _volume_links(html, event_url, year)
+    volumes = ([{"id": code, "track": track, "url": f"https://aclanthology.org/volumes/{code}/"}
+                for code, track in legacy] if legacy else _volume_links(html, event_url, year))
     if not volumes:
         logger.info(f"Anthology {venue} {year} 没有 long/short/main/findings 卷")
         return None

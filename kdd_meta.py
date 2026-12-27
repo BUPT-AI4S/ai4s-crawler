@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 
 from loguru import logger
 
-from fetch_util import get_json, get_text, is_transient
+from fetch_util import bibliography_only, get_json, get_text, is_transient
 from paper_record import make_record, norm_space, norm_title
 
 DBLP_API = "https://dblp.org/search/publ/api"
@@ -419,7 +419,7 @@ def crawl_kdd(year: int, limit: int | None, existing: dict, on_new) -> list[dict
         if cached:
             records.append(cached)
             continue
-        if doi and not paper.get("abstract"):
+        if doi and not paper.get("abstract") and not bibliography_only():
             missing.append(doi)
         records.append({
             "paper": paper,

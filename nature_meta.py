@@ -5,7 +5,7 @@ import requests
 from bs4 import BeautifulSoup
 from loguru import logger
 
-from fetch_util import get_json, get_text, map_details
+from fetch_util import bibliography_only, get_json, get_text, map_details
 from nature_journals import JOURNALS, resolve_issn
 from paper_record import make_record, norm_space
 
@@ -74,10 +74,13 @@ def crawl_nature(venue: str, year: int, limit: int | None, existing: dict, on_ne
                              defer_abstracts=defer_abstracts)
     if limit is not None and limit <= 0:
         raise ValueError('limit 必须为正整数')
-    issn = JOURNALS[venue].get('issn_by_year', {}).get(str(year)) or resolve_issn(venue)
+    fast = bibliography_only() and not limit
+    # The journal homepage is only needed for the ISSN; skip it when the registry already has one.
+    issn = (JOURNALS[venue].get('issn_by_year', {}).get(str(year)) or (fast and JOURNALS[venue].get('issn'))
+            or resolve_issn(venue))
     logger.info(f"Nature: {JOURNALS[venue]['title']} {year}, ISSN={issn}")
     params = {'filter': f'from-pub-date:{year}-01-01,until-pub-date:{year}-12-31,type:journal-article',
-              'rows': min(limit, 100) if limit else 100, 'cursor': '*',
+              'rows': min(limit, 100) if limit else 1000 if fast else 100, 'cursor': '*',
               'select': CROSSREF_NATURE_FIELDS}
     rows, seen, cursors, fetched, total = [], set(), set(), 0, None
     endpoint = CROSSREF.format(issn=issn)
@@ -85,7 +88,7 @@ def crawl_nature(venue: str, year: int, limit: int | None, existing: dict, on_ne
     def enrich(job):
         row, item = job
         pid = row['id']
-        if item is not None:
+        if item is not None and not fast:
             # Only the publisher's public HTML is used for article details.
             url = item.get('resource', {}).get('primary', {}).get('URL') or item.get('URL') or row['url']
             host = (urlparse(url).hostname or '').lower()

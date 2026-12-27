@@ -9,7 +9,7 @@ import requests
 
 from loguru import logger
 
-from fetch_util import get_json, request_get, map_details
+from fetch_util import bibliography_only, get_json, request_get, map_details
 from abstract_sources import fill_abstracts
 from kdd_meta import _doi_key, openalex_abstracts
 from nature_meta import CROSSREF_NATURE_FIELDS, record_from_crossref, parse_article_page
@@ -112,9 +112,12 @@ def crawl_journal(venue, year, limit, existing, on_new, config, *, flush=None, d
     start, end = date_range
     params = {'filter':f'from-pub-date:{year}-{start},until-pub-date:{year}-{end},type:journal-article',
               'rows': min(limit, 100) if limit else 100, 'cursor':'*'}
+    fast = bibliography_only() and defer_abstracts and not limit
     compact_sources = os.environ.get('CROSSREF_COMPACT_SOURCE_YEARS', '').split(',')
-    if f'{venue}:{year}' in compact_sources:
+    if fast or f'{venue}:{year}' in compact_sources:
         params['select'] = CROSSREF_NATURE_FIELDS + ',ISSN,issue,volume'
+    if fast:
+        params['rows'] = 1000  # ten times fewer requests; Crossref counts requests, not records
     if len(issns) > 1:
         endpoint = works
         params['filter'] += ',' + ','.join(f'issn:{issn}' for issn in issns)
@@ -169,6 +172,7 @@ def crawl_journal(venue, year, limit, existing, on_new, config, *, flush=None, d
                     params['filter'] = f"issn:{issns[0]},{params['filter']}"
                 elif status == 400 and 'select' in params:
                     params.pop('select')
+                    params['rows'] = min(params['rows'], 100)
                     logger.warning(f'{venue} {year}: Crossref 拒绝字段精简，本刊继续使用全字段')
                 else:
                     raise
@@ -237,7 +241,7 @@ def crawl_journal(venue, year, limit, existing, on_new, config, *, flush=None, d
                 return rows
             if not next_cursor:
                 break
-            if preview is None:
+            if preview is None and not fast:
                 preview = _queue_openalex_preview(missing)
                 preview_rows = [row for row, _ in jobs]
             params['cursor'] = next_cursor
