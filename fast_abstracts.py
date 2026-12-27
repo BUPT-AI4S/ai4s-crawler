@@ -78,6 +78,7 @@ class Pool:
     def __init__(self, order):
         self.order, self.found, self.lock = order, {}, threading.Lock()
         self.position = {}
+        self.stopped = threading.Event()  # ends a service that is only waiting out its rate limit
         self.new, self.hits, self.asked = {}, Counter(), Counter()
 
     def take(self, service, order, size):
@@ -115,7 +116,10 @@ def ask(pool, service, order, size, lookup, retries=4, wait=20):
                 break
             except Exception as exc:  # noqa: BLE001 - one batch must not stop the year
                 error = exc
-                time.sleep(wait * (attempt + 1))
+                if service != 'semanticscholar.org':
+                    time.sleep(wait * (attempt + 1))
+                elif pool.stopped.wait(wait * (attempt + 1)):
+                    return
         else:
             failures += 1
             logger.warning(f'{service}: 一批 {len(batch)} 篇查询失败: {str(error)[:160]}')
@@ -236,6 +240,7 @@ def run(root, year, sources, titles, workers):
                 report()
                 written = time.time()
         pool.position['semanticscholar.org'] = len(general)
+        pool.stopped.set()
     write_back(root, year, pool.drain(), by_source, cache_path)
     report()
 
