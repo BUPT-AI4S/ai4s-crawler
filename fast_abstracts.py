@@ -11,6 +11,7 @@ stopped run continues where it was. Do not run it while a crawl of the same year
 import argparse
 import json
 import multiprocessing
+import os
 import sqlite3
 import sys
 import threading
@@ -35,7 +36,7 @@ GRAPH = 'https://api.openaire.eu/graph/v2/researchProducts'
 EPMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest/searchPOST'
 S2 = 'https://api.semanticscholar.org/graph/v1/paper/batch'
 WRITE_EVERY = 300
-SCREEN_PROCESSES = 6
+SCREEN_PROCESSES = max(1, min(16, (os.cpu_count() or 2) // 4))
 BIOMEDICAL = ('medic', 'clinic', 'cancer', 'oncol', 'lancet', 'cell', 'bio', 'gene', 'genom', 'neuro', 'immun',
               'pharm', 'drug', 'health', 'disease', 'cardi', 'surg', 'psych', 'nutri', 'food', 'patholog', 'blood')
 
