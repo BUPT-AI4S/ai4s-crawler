@@ -52,13 +52,13 @@ class OpenaireSourceTest(unittest.TestCase):
         def fake(_url, params=None, **_kwargs):
             dois = [value for key, value in params if key == 'doi']
             sizes.append(len(dois))
-            if len(dois) > 25:
+            if len(dois) > 5:
                 raise RuntimeError('HTTP Error 409: Conflict')
             return {'response': {'results': {'result': []}}}
 
         get_json.side_effect = fake
         self.assertEqual(openaire_abstracts([f'10.1234/{index}' for index in range(50)]), {})
-        self.assertEqual(sizes[:3], [50, 25, 25])
+        self.assertEqual(sizes[:3], [10, 5, 5])
 
     def test_pipeline_skips_openaire_once_everything_is_resolved(self):
         openaire = Mock(return_value={})
