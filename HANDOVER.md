@@ -16,7 +16,7 @@
 | 2023 | 481 | 238,263 | 145,025 | 10,701 | 已发布 |
 | 2022 | 481 | 224,106 | 136,072 | 8,319 | 已发布 |
 | 2021 | 481 | 211,504 | 159,935 | 8,161 | 已发布 |
-| 2020 | 481 | 194,987 | 159,355 | 6,648 | 已发布 |
+| 2020 | 481 | 195,098 | 159,466 | 6,650 | 已发布 |
 | 2019、2018 | 481 | – | – | – | 正在采书目和补摘要，未发布 |
 
 - 数字来自各年 `metadata/<年份>/snapshot.json`，以仓库里的文件为准。
@@ -59,7 +59,7 @@
      python -c "import hashlib,sys; print('j-'+hashlib.sha1(sys.argv[1].encode()).hexdigest()[:10])" "Environmental Chemistry Letters"
      ```
 
-   - `issns` 把印刷版和电子版都写上。**期刊改过名的，旧 ISSN 也要写**，否则早年会是 0 篇。例：Schizophrenia 在 2021 年及以前是 npj Schizophrenia，用另一个 ISSN。
+   - `issns` 把印刷版和电子版都写上。**期刊改过名的，旧 ISSN 也要写**，否则早年会是 0 篇。例：Humanities and Social Sciences Communications 在 2020 年以前叫 Palgrave Communications，漏写旧 ISSN 时 2018、2019 年都是 0 篇。
 2. `approved_sources.py` 的 `APPROVED_SOURCES` 加上编号。没加的来源会被跳过。
 3. `teacher_sources.json` 的 `sources` 加一条，`recommendation` 填“建议纳入”，其他字段参照已有条目。
 
