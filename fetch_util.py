@@ -39,6 +39,9 @@ for _host in ('www.ebi.ac.uk', 'api.semanticscholar.org', 'proceedings.mlsys.org
               'www.roboticsproceedings.org', 'eutils.ncbi.nlm.nih.gov', 'api.openaire.eu'):
     _HOST_INTERVALS[_host] = 1.0
     _HOST_CONCURRENCY[_host] = 1
+# OpenAIRE allows 7199 requests an hour and takes about five seconds for each.
+_HOST_INTERVALS['api.openaire.eu'] = 0.51
+_HOST_CONCURRENCY['api.openaire.eu'] = 14
 _HOST_LOCKS = {host: threading.Lock() for host in _HOST_INTERVALS}
 _HOST_SLOTS = {host: threading.BoundedSemaphore(count) for host, count in _HOST_CONCURRENCY.items()}
 _REGISTRY_LOCK = threading.Lock()

@@ -11,8 +11,8 @@ from paper_record import norm_space
 
 PUBMED = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
 OPENAIRE = 'https://api.openaire.eu/search/publications'
-OPENAIRE_BATCH = 50
-OPENAIRE_BATCH_MIN = 10
+OPENAIRE_BATCH = 10  # its maximum; larger requests are refused with 400
+OPENAIRE_BATCH_MIN = 5
 OPENAIRE_MAX_RESULTS = 100
 _HTML_TAG = re.compile(r'<[^>]+>')
 
