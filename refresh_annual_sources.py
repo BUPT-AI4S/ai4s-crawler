@@ -10,6 +10,10 @@
 --sync   keeps the per-source files as they are (they were updated after the annual export) and
          copies their bibliography into the annual papers.json. The annual candidate list is left
          alone, because owners edit it directly during review.
+--add    brings sources that the year does not have yet into its snapshot and candidate list, from
+         metadata/<source>/<year>/{papers,ai4s}.json collected beforehand.
+
+The annual papers.json of 2018-2023 is not in the repository; without it only the other files change.
 
 The snapshot keeps captured_at, so existing reviews and feedback stay valid. Per-source counts,
 totals (by difference) and annual file digests are updated, and a block named
@@ -160,15 +164,21 @@ def main():
     ap.add_argument('--crawl', default='')
     ap.add_argument('--merge', default='')
     ap.add_argument('--sync', default='')
+    ap.add_argument('--add', default='', help='new sources whose files are already in metadata/<source>/<year>')
     ap.add_argument('--tag', required=True, help='date tag for the snapshot note, e.g. 20261215')
     args = ap.parse_args()
     crawl = [v for v in args.crawl.split(',') if v]
     sync = [v for v in args.sync.split(',') if v]
     merge = [v for v in args.merge.split(',') if v]
+    add = [v for v in args.add.split(',') if v]
     year = args.year
     annual = ROOT / 'metadata' / str(year)
     snapshot_path = annual / 'snapshot.json'
     snapshot = read_json(snapshot_path)
+
+    present = {entry['source'] for entry in snapshot['sources']}
+    if set(add) & present:
+        ap.error(f'already in {year}, use --crawl or --merge: {", ".join(sorted(set(add) & present))}')
 
     import academic
     papers, candidates, methods, before = {}, {}, {}, {}
@@ -212,8 +222,15 @@ def main():
         papers[venue] = read_json(ROOT / 'metadata' / venue / str(year) / 'papers.json')
         methods[venue] = {'method': 'sync_from_source_file'}
 
+    for venue in add:
+        source_dir = ROOT / 'metadata' / venue / str(year)
+        papers[venue], candidates[venue] = (read_json(source_dir / name) for name in ('papers.json', 'ai4s.json'))
+        methods[venue] = {'method': 'add_source'}
+
     removed_candidates = replace_candidates(annual / 'ai4s.json', candidates) if candidates else {}
-    removed_papers = replace_papers(annual / 'papers.json', papers)
+    annual_papers = annual / 'papers.json'
+    has_annual = annual_papers.exists() and annual_papers.stat().st_size > 1000  # smaller: an LFS pointer
+    removed_papers = replace_papers(annual_papers, papers) if has_annual else {}
 
     annual_counts = {}
     for row in annual_candidates.load(annual):
@@ -237,7 +254,7 @@ def main():
         entry.update(papers=len(rows), with_abstract=with_abstract, missing_files=[],
                      ai4s=annual_counts.get(venue, 0),
                      duplicate_ids=len(rows) - len({r['id'] for r in rows}))
-        if venue in crawl or venue in merge:
+        if venue in crawl or venue in merge or venue in add:
             entry['state'] = 'completed' if with_abstract == len(rows) else 'abstract_incomplete'
         for key in ('papers', 'with_abstract', 'ai4s'):
             snapshot['totals'][key] += (entry[key] or 0) - (current[key] or 0)
@@ -248,7 +265,10 @@ def main():
     snapshot['states'] = {}
     for e in snapshot['sources']:
         snapshot['states'][e['state']] = snapshot['states'].get(e['state'], 0) + 1
-    snapshot['annual_files']['papers.json'] = digest(annual / 'papers.json')
+    if has_annual:
+        snapshot['annual_files']['papers.json'] = digest(annual_papers)
+    else:
+        snapshot['annual_files'].pop('papers.json', None)  # it no longer matches this snapshot
     if annual_candidates.is_split(annual):
         snapshot['annual_files'].pop('ai4s.json', None)
         snapshot['annual_files']['ai4s/'] = annual_candidates.digest(annual)
