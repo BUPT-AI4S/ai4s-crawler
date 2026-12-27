@@ -1,0 +1,167 @@
+[
+  {
+    "id": "10.1145/3332466.3374532",
+    "venue": "ppopp",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Neighbor-list-free molecular dynamics on sunway TaihuLight supercomputer.",
+    "authors": [
+      "Xiaohui Duan",
+      "Ping Gao 0005",
+      "Meng Zhang",
+      "Tingjian Zhang",
+      "Hongsong Meng",
+      "Yuxuan Li",
+      "Bertil Schmidt",
+      "Haohuan Fu",
+      "Lin Gan 0001",
+      "Wei Xue 0003",
+      "Guangwen Yang 0002",
+      "Weiguo Liu"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/85/5001",
+      "https://dblp.org/pid/15/828-5",
+      "https://dblp.org/pid/04/6901",
+      "https://dblp.org/pid/202/8402",
+      "https://dblp.org/pid/248/5044",
+      "https://dblp.org/pid/17/7624",
+      "https://dblp.org/pid/80/1737",
+      "https://dblp.org/pid/71/3657",
+      "https://dblp.org/pid/120/9592-1",
+      "https://dblp.org/pid/75/3841-3",
+      "https://dblp.org/pid/67/3001-2",
+      "https://dblp.org/pid/31/371"
+    ],
+    "abstract": "Molecular dynamics (MD) simulations are playing an increasingly important role in many research areas. Pair-wise potentials are widely used in MD simulations of bio-molecules, polymers, and nano-scale materials. Due to a low compute-to-memory-access ratio, their calculation is often bounded by memory transfer speeds. Sunway TaihuLight is one of the fastest supercomputers featuring a custom SW26010 many-core processor. Since the SW26010 has some critical limitations regarding main memory bandwidth and scratchpad memory size, it is considered as a good platform to investigate the optimization of pair-wise potentials especially in terms of data reusage. MD algorithms often use a neighbor-list data structure to reduce the computational workload. In this paper, we show that a cell-list-based approach is more suitable for the SW26010 processor. We apply a number of novel optimization methods including self-adaptable replica-summation for conflict-free parallelization, parameter profiles for flexible vectorization, and particle-cell cutoff checking filters for reducing the computational workload. We also established an open source standalone framework featuring the techniques above, ESMD1, which is at least 50% faster than the latest existing LAMMPS port on a single TaihuLight node. Furthermore, EMSD achieves a weak scaling efficiency of 88% on 4,096 nodes.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3332466.3374532",
+    "pages": "413-414",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3332466.3374532",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM SIGPLAN Symposium on Principles & Practice of Parallel Programming",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/ppopp/Duan0ZZMLSFGXYL20",
+    "dblp_toc": "https://dblp.org/db/conf/ppopp/ppopp2020",
+    "booktitle": "PPoPP",
+    "ai4s_hits": [
+      "molecular dynamics",
+      "\\bmolecules?\\b",
+      "\\bmolecular\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "molecule",
+      "molecular dynamics",
+      "polymer design"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "molecule",
+          "molecular dynamics",
+          "polymer design"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3332466.3374525",
+    "venue": "ppopp",
+    "year": 2020,
+    "track": "unverified",
+    "title": "waveSZ: a hardware-algorithm co-design of efficient lossy compression for scientific data.",
+    "authors": [
+      "Jiannan Tian",
+      "Sheng Di",
+      "Chengming Zhang 0006",
+      "Xin Liang 0001",
+      "Sian Jin",
+      "Dazhao Cheng",
+      "Dingwen Tao",
+      "Franck Cappello"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/234/8464",
+      "https://dblp.org/pid/76/6449",
+      "https://dblp.org/pid/78/5836-6",
+      "https://dblp.org/pid/31/7475-1",
+      "https://dblp.org/pid/179/2286",
+      "https://dblp.org/pid/140/9578",
+      "https://dblp.org/pid/162/0802",
+      "https://dblp.org/pid/c/FranckCappello"
+    ],
+    "abstract": "Error-bounded lossy compression is critical to the success of extreme-scale scientific research because of ever-increasing volumes of data produced by today's high-performance computing (HPC) applications. Not only can error-controlled lossy compressors significantly reduce the I/O and storage burden but they can retain high data fidelity for post analysis. Existing state-of-the-art lossy compressors, however, generally suffer from relatively low compression and decompression throughput (up to hundreds of megabytes per second on a single CPU core), which considerably restrict the adoption of lossy compression by many HPC applications especially those with a fairly high data production rate. In this paper, we propose a highly efficient lossy compression approach based on field programmable gate arrays (FPGAs) under the state-of-the-art lossy compression model SZ. Our contributions are fourfold. (1) We adopt a wavefront memory layout to alleviate the data dependency during the prediction for higher-dimensional predictors, such as the Lorenzo predictor. (2) We propose a co-design framework named waveSZ based on the wavefront memory layout and the characteristics of SZ algorithm and carefully implement it by using high-level synthesis. (3) We propose a hardware-algorithm co-optimization method to improve the performance. (4) We evaluate our proposed waveSZ on three real-world HPC simulation datasets from the Scientific Data Reduction Benchmarks and compare it with other state-of-the-art methods on both CPUs and FPGAs. Experiments show that our waveSZ can improve SZ's compression throughput by 6.9X ~ 8.7X over the production version running on a state-of-the-art CPU and improve the compression ratio and throughput by 2.1X and 5.8X on average, respectively, compared with the state-of-the-art FPGA design.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3332466.3374525",
+    "pages": "74-88",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3332466.3374525",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "ACM SIGPLAN Symposium on Principles & Practice of Parallel Programming",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/ppopp/TianDZLJCTC20",
+    "dblp_toc": "https://dblp.org/db/conf/ppopp/ppopp2020",
+    "booktitle": "PPoPP",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "科学数据"
+    ],
+    "ai4s_tags": [
+      "科学数据"
+    ],
+    "ai4s_keywords": [
+      "scientific data"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学数据": [
+          "scientific data"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

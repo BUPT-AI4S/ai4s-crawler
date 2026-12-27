@@ -1,0 +1,733 @@
+[
+  {
+    "id": "10.1109/isca45697.2020.00028",
+    "venue": "isca",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Printed Microprocessors.",
+    "authors": [
+      "Nathaniel Bleier",
+      "Muhammad Husnain Mubarik",
+      "Farhan Rasheed",
+      "Jasmin Aghassi-Hagmann",
+      "Mehdi B. Tahoori",
+      "Rakesh Kumar 0002"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/270/3843",
+      "https://dblp.org/pid/270/3851",
+      "https://dblp.org/pid/214/9904",
+      "https://dblp.org/pid/214/9897",
+      "https://dblp.org/pid/55/3589",
+      "https://dblp.org/pid/98/4371-2"
+    ],
+    "abstract": "Printed electronics holds the promise of meeting the cost and conformality needs of emerging disposable and ultra-low cost margin applications. Recent printed circuits technologies also have low supply voltage and can, therefore, be battery-powered. In this paper, we explore the design space of microprocessors implemented in such printing technologies - these printed microprocessors will be needed for battery-powered applications with requirements of low cost, conformality, and programmability. To enable this design space exploration, we first present the standard cell libraries for EGFET and CNT-TFT printed technologies - to the best of our knowledge, these are the first synthesis and physical design ready standard cell libraries for any low voltage printing technology. We then present an area, power, and delay characterization of several off-the-shelf low gate count microprocessors (Z80, light8080, ZPU, and openMSP430) in EGFET and CNT-TFT technologies. Our characterization shows that several printing applications can be feasibly targeted by battery-powered printed microprocessors. However, our results also show the need to significantly reduce area and power of such printed microprocessors. We perform a design space exploration of printed microprocessor architectures over multiple parameters - datawidths, pipeline depth, etc. We show that the best cores outperform pre-existing cores by at least one order of magnitude in terms of power and area. Finally, we show that printing-specific architectural and low-level optimizations further improve area and power characteristics of low voltage battery-compatible printed microprocessors. Program-specific ISA, for example, improves power, and area by up to 4.18x and 1.93x respectively. Crosspoint-based instruction ROM outperforms a RAM-based design by 5.77x, 16.8x, and 2.42x respectively in terms of power, area, and delay.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca45697.2020.00028",
+    "pages": "213-226",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA45697.2020.00028",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/BleierMRATK20",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2020",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "battery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "battery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca45697.2020.00052",
+    "venue": "isca",
+    "year": 2020,
+    "track": "unverified",
+    "title": "AccQOC: Accelerating Quantum Optimal Control Based Pulse Generation.",
+    "authors": [
+      "Jinglei Cheng",
+      "Haoqing Deng",
+      "Xuehai Qian"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/232/0135",
+      "https://dblp.org/pid/270/3878",
+      "https://dblp.org/pid/42/5189"
+    ],
+    "abstract": "In the last decades, we have witnessed the rapid growth of Quantum Computing. In the current Noisy Intermediate-Scale Quantum (NISQ) era, the capability of a quantum machine is limited by the decoherence time, gate fidelity and the number of Qubits. Current quantum computing applications are far from the real “quantum supremacy” due to the fragile physical Qubits, which can only be entangled for a few microseconds. Recent works use quantum optimal control to reduce the latency of quantum circuits, thereby effectively increasing quantum volume. However, the key challenge of this technique is the large overhead due to long compilation time. In this paper, we propose AccQOC, a comprehensive static/dynamic hybrid workflow to transform gate groups (equivalent to matrices) to pulses using QOC (Quantum Optimal Control) with a reasonable compilation time budget. AccQOC is composed of static pre-compilation and accelerated dynamic compilation. After the quantum program is mapped to the quantum circuit with our heuristic mapping algorithm considering crosstalk, we leverage static pre-compilation to generate pulses for the frequently used groups to eliminate the dynamic compilation time for them. The pulse is generated using QOC with binary search to determine the latency. For a new program, we use the same policy to generate groups, thus avoid incurring overhead for the “covered” groups. The dynamic compilation deals with “un-covered” groups with accelerated pulse generation. The key insight is that the pulse of a group can be generated faster based on the generated pulse of a similar group. We propose to reduce the compilation time by generating an ordered sequence of groups in which the sum of similarity among consecutive groups in the sequence is minimized. We can find the sequence by constructing a similarity graph - a complete graph in which each vertex is a gate group and the weight of an edge is the similarity between the two groups it connects, then construct a Minimum Spanning Tree (MST) for SG. With the methodology of AccQOC, we reached a balanced point of compilation time and overall latency. The results show that accelerated compilation based on MST achieves 9.88× compilation speedup compared to the standard compilation of each group while maintaining an average 2.43× latency reduction compared with gate-based compilation.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca45697.2020.00052",
+    "pages": "543-555",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA45697.2020.00052",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/ChengDQ20",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2020",
+    "booktitle": "ISCA",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "quantum computing",
+      "quantum circuit"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "quantum computing",
+          "quantum circuit"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca45697.2020.00029",
+    "venue": "isca",
+    "year": 2020,
+    "track": "unverified",
+    "title": "SysScale: Exploiting Multi-domain Dynamic Voltage and Frequency Scaling for Energy Efficient Mobile Processors.",
+    "authors": [
+      "Jawad Haj-Yahya",
+      "Mohammed Alser",
+      "Jeremie S. Kim",
+      "Abdullah Giray Yaglikçi",
+      "Nandita Vijaykumar",
+      "Efraim Rotem",
+      "Onur Mutlu"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/218/1227",
+      "https://dblp.org/pid/178/2725",
+      "https://dblp.org/pid/148/9733",
+      "https://dblp.org/pid/147/4019",
+      "https://dblp.org/pid/163/0027",
+      "https://dblp.org/pid/51/7846",
+      "https://dblp.org/pid/m/OnurMutlu"
+    ],
+    "abstract": "There are three domains in a modern thermally-constrained mobile system-on-chip (SoC): compute, IO, and memory. We observe that a modern SoC typically allocates a fixed power budget, corresponding to worst-case performance demands, to the IO and memory domains even if they are underutilized. The resulting unfair allocation of the power budget across domains can cause two major issues: 1) the IO and memory domains can operate at a higher frequency and voltage than necessary, increasing power consumption and 2) the unused power budget of the IO and memory domains cannot be used to increase the throughput of the compute domain, hampering performance. To avoid these issues, it is crucial to dynamically orchestrate the distribution of the SoC power budget across the three domains based on their actual performance demands. We propose SysScale, a new multi-domain power management technique to improve the energy efficiency of mobile SoCs. SysScale is based on three key ideas. First, SysScale introduces an accurate algorithm to predict the performance (e.g., bandwidth and latency) demands of the three SoC domains. Second, SysScale uses a new DVFS (dynamic voltage and frequency scaling) mechanism to distribute the SoC power to each domain according to the predicted performance demands. This mechanism is designed to minimize the significant latency overheads associated with applying DVFS across multiple domains. Third, in addition to using a global DVFS mechanism, SysScale uses domain-specialized techniques to optimize the energy efficiency of each domain at different operating points. We implement SysScale on an Intel Skylake microprocessor for mobile devices and evaluate it using a wide variety of SPEC CPU2006, graphics (3DMark), and battery life workloads (e.g., video playback). On a 2-core Skylake, SysScale improves the performance of SPEC CPU2006 and 3DMark workloads by up to 16% and 8.9% (9.2% and 7.9% on average), respectively. For battery life workloads, which typically have fixed performance demands, SysScale reduces the average power consumption by up to 10.7% (8.5% on average), while meeting performance demands.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca45697.2020.00029",
+    "pages": "227-240",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA45697.2020.00029",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/Haj-YahyaAKYVRM20",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2020",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "battery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "battery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca45697.2020.00031",
+    "venue": "isca",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Genesis: A Hardware Acceleration Framework for Genomic Data Analysis.",
+    "authors": [
+      "Tae Jun Ham",
+      "David Bruns-Smith",
+      "Brendan Sweeney",
+      "Yejin Lee 0001",
+      "Seong Hoon Seo",
+      "U. Gyeong Song",
+      "Young H. Oh",
+      "Krste Asanovic",
+      "Jae W. Lee",
+      "Lisa Wu Wills"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/130/7622",
+      "https://dblp.org/pid/191/0533",
+      "https://dblp.org/pid/238/2083",
+      "https://dblp.org/pid/185/6602-1",
+      "https://dblp.org/pid/270/3933",
+      "https://dblp.org/pid/270/3831",
+      "https://dblp.org/pid/149/4002",
+      "https://dblp.org/pid/a/KrsteAsanovic",
+      "https://dblp.org/pid/21/4685",
+      "https://dblp.org/pid/23/3943"
+    ],
+    "abstract": "In this paper, we describe our vision to accelerate algorithms in the domain of genomic data analysis by proposing a framework called Genesis (genome analysis) that contains an interface and an implementation of a system that processes genomic data efficiently. This framework can be deployed in the cloud and exploit the FPGAs-as-a-service paradigm to provide cost-efficient secondary DNA analysis. We propose conceptualizing genomic reads and associated read attributes as a very large relational database and using extended SQL as a domain-specific language to construct queries that form various data manipulation operations. To accelerate such queries, we design a Genesis hardware library which consists of primitive hardware modules that can be composed to construct a dataflow architecture specialized for those queries. As a proof of concept for the Genesis framework, we present the architecture and the hardware implementation of several genomic analysis stages in the secondary analysis pipeline corresponding to the best known software analysis toolkit, GATK4 workflow proposed by the Broad Institute. We walk through the construction of genomic data analysis operations using a sequence of SQL-style queries and show how Genesis hardware library modules can be utilized to construct the hardware pipelines designed to accelerate such queries. We exploit parallelism and data reuse by utilizing a dataflow architecture along with the use of on-chip scratchpads as well as non-blocking APIs to manage the accelerators, allowing concurrent execution of the accelerator and the host. Our accelerated system deployed on the cloud FPGA performs up to 19.3× better than GATK4 running on a commodity multi-core Xeon server and obtains up to 15× better cost savings. We believe that if a software algorithm can be mapped onto a hardware library to utilize the underlying accelerator(s) using an already-standardized software interface such as SQL, while allowing the efficient mapping of such interface to primitive hardware modules as we have demonstrated here, it will expedite the acceleration of domainspecific algorithms and allow the easy adaptation of algorithm changes.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca45697.2020.00031",
+    "pages": "254-267",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA45697.2020.00031",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/HamBSLSSOALW20",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2020",
+    "booktitle": "ISCA",
+    "ai4s_hits": [
+      "\\bgenomics?\\b",
+      "\\bdna\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "DNA"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics",
+          "DNA"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca45697.2020.00053",
+    "venue": "isca",
+    "year": 2020,
+    "track": "unverified",
+    "title": "NISQ+: Boosting quantum computing power by approximating quantum error correction.",
+    "authors": [
+      "Adam Holmes",
+      "Mohammad Reza Jokar",
+      "Ghasem Pasandi",
+      "Yongshan Ding 0001",
+      "Massoud Pedram",
+      "Frederic T. Chong"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/159/0063",
+      "https://dblp.org/pid/176/6942",
+      "https://dblp.org/pid/169/9032",
+      "https://dblp.org/pid/64/3901-1",
+      "https://dblp.org/pid/p/MassoudPedram",
+      "https://dblp.org/pid/c/FTChong"
+    ],
+    "abstract": "Quantum computers are growing in size, and design decisions are being made now that attempt to squeeze more computation out of these machines. In this spirit, we design a method to boost the computational power of nearterm quantum computers by adapting protocols used in quantum error correction to implement “Approximate Quantum Error Correction (AQEC):” By approximating fully-fledged error correction mechanisms, we can increase the compute volume (qubits $\\times$ gates, or “Simple Quantum Volume (SQV)”) of near-term machines. The crux of our design is a fast hardware decoder that can approximately decode detected error syndromes rapidly. Specifically, we demonstrate a proof-of-concept that approximate error decoding can be accomplished online in near-term quantum systems by designing and implementing a novel algorithm in superconducting Single Flux Quantum (SFQ) logic technology. This avoids a critical decoding backlog, hidden in all offline decoding schemes, that leads to idle time exponential in the number of T gates in a program [58]. Our design utilizes one SFQ processing module per physical quantum bit. Employing state-of-the-art SFQ synthesis tools, we show that the circuit area, power, and latency are within the constraints of typical, contemporary quantum system designs. Under a pure dephasing error model, the proposed accelerator and AQEC solution is able to expand SQV by factors between 3,402 and 11,163 on expected near-term machines. The decoder achieves a 5% accuracy threshold as well as pseudo-thresholds of approximately 5%, 4.75%, 4.5%, and 3.5% physical error rates for code distances 3, 5, 7, and 9, respectively. Decoding solutions are achieved in a maximum of $\\sim$20 nanoseconds on the largest code distances studied. By avoiding the exponential idle time in offline decoders, we achieve a 10x reduction in required code distances to achieve the same logical performance as alternative designs.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca45697.2020.00053",
+    "pages": "556-569",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA45697.2020.00053",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/HolmesJPDPC20",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2020",
+    "booktitle": "ISCA",
+    "ai4s_hits": [
+      "quantum computing"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "量子纠错"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学",
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "superconductors",
+      "quantum computing",
+      "quantum error correction"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "superconductors"
+        ],
+        "AI for 信息科学": [
+          "quantum computing",
+          "quantum error correction"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca45697.2020.00041",
+    "venue": "isca",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Hardware-Software Co-Design for Brain-Computer Interfaces.",
+    "authors": [
+      "Ioannis Karageorgos",
+      "Karthik Sriram",
+      "Ján Veselý",
+      "Michael Wu",
+      "Marc Powell",
+      "David A. Borton",
+      "Rajit Manohar",
+      "Abhishek Bhattacharjee"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/161/0198",
+      "https://dblp.org/pid/270/3823",
+      "https://dblp.org/pid/173/9812",
+      "https://dblp.org/pid/74/4000",
+      "https://dblp.org/pid/270/3844",
+      "https://dblp.org/pid/119/4271",
+      "https://dblp.org/pid/m/RajitManohar",
+      "https://dblp.org/pid/78/4478"
+    ],
+    "abstract": "Brain-computer interfaces (BCIs) offer avenues to treat neurological disorders, shed light on brain function, and interface the brain with the digital world. Their wider adoption rests, however, on achieving adequate real-time performance, meeting stringent power constraints, and adhering to FDA-mandated safety requirements for chronic implantation. BCIs have, to date, been designed as custom ASICs for specific diseases or for specific tasks in specific brain regions. General-purpose architectures that can be used to treat multiple diseases and enable various computational tasks are needed for wider BCI adoption, but the conventional wisdom is that such systems cannot meet necessary performance and power constraints. We present HALO (Hardware Architecture for LOw-power BCIs), a general-purpose architecture for implantable BCIs. HALO enables tasks such as treatment of disorders (e.g., epilepsy, movement disorders), and records/processes data for studies that advance our understanding of the brain. We use electrophysiological data from the motor cortex of a non-human primate to determine how to decompose HALO's computational capabilities into hardware building blocks. We simplify, prune, and share these building blocks to judiciously use available hardware resources while enabling many modes of brain-computer interaction. The result is a configurable heterogeneous array of hardware processing elements (PEs). The PEs are configured by a low-power RISC-V micro-controller into signal processing pipelines that meet the target performance and power constraints necessary to deploy HALO widely and safely.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca45697.2020.00041",
+    "pages": "391-404",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA45697.2020.00041",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/KarageorgosSVWP20",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2020",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca45697.2020.00051",
+    "venue": "isca",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Architecting Noisy Intermediate-Scale Trapped Ion Quantum Computers.",
+    "authors": [
+      "Prakash Murali",
+      "Dripto M. Debroy",
+      "Kenneth R. Brown",
+      "Margaret Martonosi"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/165/5180",
+      "https://dblp.org/pid/270/3932",
+      "https://dblp.org/pid/90/5806",
+      "https://dblp.org/pid/m/MargaretMartonosi"
+    ],
+    "abstract": "Trapped ions (TI) are a leading candidate for building Noisy Intermediate-Scale Quantum (NISQ) hardware. TI qubits have fundamental advantages over other technologies such as superconducting qubits, including high qubit quality, coherence and connectivity. However, current TI systems are small in size, with 5-20 qubits and typically use a single trap architecture which has fundamental scalability limitations. To progress towards the next major milestone of 50-100 qubit TI devices, a modular architecture termed the Quantum Charge Coupled Device (QCCD) has been proposed. In a QCCD-based TI device, small traps are connected through ion shuttling. While the basic hardware components for such devices have been demonstrated, building a 50-100 qubit system is challenging because of a wide range of design possibilities for trap sizing, communication topology and gate implementations and the need to match diverse application resource requirements. Towards realizing QCCD-based TI systems with 50-100 qubits, we perform an extensive application-driven architectural study evaluating the key design choices of trap sizing, communication topology and operation implementation methods. To enable our study, we built a design toolflow which takes a QCCD architecture's parameters as input, along with a set of applications and realistic hardware performance models. Our toolflow maps the applications onto the target device and simulates their execution to compute metrics such as application run time, reliability and device noise rates. Using six applications and several hardware design points, we show that trap sizing and communication topology choices can impact application reliability by up to three orders of magnitude. Microarchitectural gate implementation choices influence reliability by another order of magnitude. From these studies, we provide concrete recommendations to tune these choices to achieve highly reliable and performant application executions. With industry and academic efforts underway to build TI devices with 50-100 qubits, our insights have the potential to influence QC hardware in the near-future and accelerate the progress towards practical QC systems.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca45697.2020.00051",
+    "pages": "529-542",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA45697.2020.00051",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/MuraliDBM20",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2020",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "superconductors"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "superconductors"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca45697.2020.00038",
+    "venue": "isca",
+    "year": 2020,
+    "track": "unverified",
+    "title": "SpinalFlow: An Architecture and Dataflow Tailored for Spiking Neural Networks.",
+    "authors": [
+      "Surya Narayanan",
+      "Karl Taht",
+      "Rajeev Balasubramonian",
+      "Edouard Giacomin",
+      "Pierre-Emmanuel Gaillardon"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/42/10515",
+      "https://dblp.org/pid/208/0333",
+      "https://dblp.org/pid/20/6518",
+      "https://dblp.org/pid/196/3714",
+      "https://dblp.org/pid/48/9513"
+    ],
+    "abstract": "Spiking neural networks (SNNs) are expected to be part of the future AI portfolio, with heavy investment from industry and government, e.g., IBM TrueNorth, Intel Loihi. While Artificial Neural Network (ANN) architectures have taken large strides, few works have targeted SNN hardware efficiency. Our analysis of SNN baselines shows that at modest spike rates, SNN implementations exhibit significantly lower efficiency than accelerators for ANNs. This is primarily because SNN dataflows must consider neuron potentials for several ticks, introducing a new data structure and a new dimension to the reuse pattern. We introduce a novel SNN architecture, SpinalFlow, that processes a compressed, time-stamped, sorted sequence of input spikes. It adopts an ordering of computations such that the outputs of a network layer are also compressed, time-stamped, and sorted. All relevant computations for a neuron are performed in consecutive steps to eliminate neuron potential storage overheads. Thus, with better data reuse, we advance the energy efficiency of SNN accelerators by an order of magnitude. Even though the temporal aspect in SNNs prevents the exploitation of some reuse patterns that are more easily exploited in ANNs, at 4-bit input resolution and 90% input sparsity, SpinalFlow reduces average energy by 1.8×, compared to a 4-bit Eyeriss baseline. These improvements are seen for a range of networks and sparsity/resolution levels; SpinalFlow consumes 5× less energy and 5.4× less time than an 8-bit version of Eyeriss. We thus show that, depending on the level of observed sparsity, SNN architectures can be competitive with ANN architectures in terms of latency and energy for inference, thus lowering the barrier for practical deployment in scenarios demanding real-time learning.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca45697.2020.00038",
+    "pages": "349-362",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA45697.2020.00038",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/NarayananTBGG20",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2020",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "脉冲神经网络",
+      "神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca45697.2020.00039",
+    "venue": "isca",
+    "year": 2020,
+    "track": "unverified",
+    "title": "NEBULA: A Neuromorphic Spin-Based Ultra-Low Power Architecture for SNNs and ANNs.",
+    "authors": [
+      "Sonali Singh",
+      "Anup Sarma",
+      "Nicholas Jao",
+      "Ashutosh Pattnaik",
+      "Sen Lu",
+      "Kezhou Yang",
+      "Abhronil Sengupta",
+      "Vijaykrishnan Narayanan",
+      "Chita R. Das"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/213/5077",
+      "https://dblp.org/pid/139/7923",
+      "https://dblp.org/pid/190/6807",
+      "https://dblp.org/pid/169/7812",
+      "https://dblp.org/pid/224/0390",
+      "https://dblp.org/pid/254/1246",
+      "https://dblp.org/pid/12/10604",
+      "https://dblp.org/pid/v/NarayananVijaykrishnan",
+      "https://dblp.org/pid/d/ChitaRDas"
+    ],
+    "abstract": "Brain-inspired cognitive computing has so far followed two major approaches - one uses multi-layered artificial neural networks (ANNs) to perform pattern-recognition-related tasks, whereas the other uses spiking neural networks (SNNs) to emulate biological neurons in an attempt to be as efficient and fault-tolerant as the brain. While there has been considerable progress in the former area due to a combination of effective training algorithms and acceleration platforms, the latter is still in its infancy due to the lack of both. SNNs have a distinct advantage over their ANN counterparts in that they are capable of operating in an event-driven manner, thus consuming very low power. Several recent efforts have proposed various SNN hardware design alternatives, however, these designs still incur considerable energy overheads. In this context, this paper proposes a comprehensive design spanning across the device, circuit, architecture and algorithm levels to build an ultra low-power architecture for SNN and ANN inference. For this, we use spintronics-based magnetic tunnel junction (MTJ) devices that have been shown to function as both neuro-synaptic crossbars as well as thresholding neurons and can operate at ultra low voltage and current levels. Using this MTJ-based neuron model and synaptic connections, we design a low power chip that has the flexibility to be deployed for inference of SNNs, ANNs as well as a combination of SNN-ANN hybrid networks - a distinct advantage compared to prior works. We demonstrate the competitive performance and energy efficiency of the SNNs as well as hybrid models on a suite of workloads. Our evaluations show that the proposed design, NEBULA, is up to 7.9× more energy efficient than a state-of-the-art design, ISAAC, in the ANN mode. In the SNN mode, our design is about 45× more energy-efficient than a contemporary SNN architecture, INXS. Power comparison between NEBULA ANN and SNN modes indicates that the latter is at least 6.25× more power-efficient for the observed benchmarks.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca45697.2020.00039",
+    "pages": "363-376",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA45697.2020.00039",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/SinghSJPLYSND20",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2020",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "脉冲神经网络",
+      "神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/isca45697.2020.00030",
+    "venue": "isca",
+    "year": 2020,
+    "track": "unverified",
+    "title": "Déjà View: Spatio-Temporal Compute Reuse for' Energy-Efficient 360° VR Video Streaming.",
+    "authors": [
+      "Shulin Zhao 0001",
+      "Haibo Zhang 0005",
+      "Sandeepa Bhuyan",
+      "Cyan Subhra Mishra",
+      "Ziyu Ying 0001",
+      "Mahmut T. Kandemir",
+      "Anand Sivasubramaniam",
+      "Chita R. Das"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/172/2692-1",
+      "https://dblp.org/pid/99/5971-5",
+      "https://dblp.org/pid/252/1368",
+      "https://dblp.org/pid/263/7470",
+      "https://dblp.org/pid/236/6777-1",
+      "https://dblp.org/pid/k/MahmutTKandemir",
+      "https://dblp.org/pid/72/3356",
+      "https://dblp.org/pid/d/ChitaRDas"
+    ],
+    "abstract": "The emergence of virtual reality (VR) and augmented reality (AR) has revolutionized our lives by enabling a 360° artificial sensory stimulation across diverse domains, including, but not limited to, sports, media, healthcare, and gaming. Unlike the conventional planar video processing, where memory access is the main bottleneck, in 360° VR videos the compute is the primary bottleneck and contributes to more than 50% energy consumption in battery-operated VR headsets. Thus, improving the computational efficiency of the video processing pipeline in a VR is critical. While prior efforts have attempted to address this problem through acceleration using a GPU or FPGA, none of them has analyzed the 360° VR pipeline to examine if there is any scope to optimize the computation with known techniques such as memoization. Thus, in this paper, we analyze the VR computation pipeline and observe that there is significant scope to skip computations by leveraging the temporal and spatial locality in head orientation and eye correlations, respectively, resulting in computation reduction and energy efficiency. The proposed Déjà View design takes advantage of temporal reuse by memoizing head orientation and spatial reuse by establishing a relationship between left and right eye projection, and can be implemented either on a GPU or an FPGA. We propose both software modifications for existing compute pipeline and microarchitectural additions for further enhancement. We evaluate our design by implementing the software enhancements on an NVIDIA Jetson TX2 GPU board and our microarchitectural additions on a Xilinx Zynq-7000 FPGA model using five video workloads. Experimental results show that Déjà View can provide 34% computation reduction and 17% energy saving, compared to the state-of-the-art design.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/isca45697.2020.00030",
+    "pages": "241-253",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/ISCA45697.2020.00030",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Symposium on Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/isca/ZhaoZBMYKSD20",
+    "dblp_toc": "https://dblp.org/db/conf/isca/isca2020",
+    "booktitle": "ISCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "battery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "battery"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

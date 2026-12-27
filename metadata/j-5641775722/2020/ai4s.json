@@ -1,0 +1,667 @@
+[
+  {
+    "id": "10.1016/j.cpc.2019.106949",
+    "venue": "j-5641775722",
+    "year": 2020,
+    "track": null,
+    "title": "DScribe: Library of descriptors for machine learning in materials science",
+    "authors": [
+      "Lauri Himanen",
+      "Marc O.J. Jäger",
+      "Eiaki V. Morooka",
+      "Filippo Federici Canova",
+      "Yashasvi S. Ranawat",
+      "David Z. Gao",
+      "Patrick Rinke",
+      "Adam S. Foster"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0001-7799-4267",
+      "https://orcid.org/0000-0001-5371-5905"
+    ],
+    "abstract": "DScribe is a software package for machine learning that provides popular feature transformations (“descriptors”) for atomistic materials simulations. DScribe accelerates the application of machine learning for atomistic property prediction by providing user-friendly, off-the-shelf descriptor implementations. The package currently contains implementations for Coulomb matrix, Ewald sum matrix, sine matrix, Many-body Tensor Representation (MBTR), Atom-centered Symmetry Function (ACSF) and Smooth Overlap of Atomic Positions (SOAP). Usage of the package is illustrated for two different applications: formation energy prediction for solids and ionic charge prediction for atoms in organic molecules. The package is freely available under the open-source Apache License 2.0. Program Title: DScribe Program Files doi: http://dx.doi.org/10.17632/vzrs8n8pk6.1 Licensing provisions: Apache-2.0 Programming language: Python/C/C++ Supplementary material: Supplementary Information as PDF Nature of problem: The application of machine learning for materials science is hindered by the lack of consistent software implementations for feature transformations. These feature transformations, also called descriptors, are a key step in building machine learning models for property prediction in materials science. Solution method: We have developed a library for creating common descriptors used in machine learning applied to materials science. We provide an implementation the following descriptors: Coulomb matrix, Ewald sum matrix, sine matrix, Many-body Tensor Representation (MBTR), Atom-centered Symmetry Functions (ACSF) and Smooth Overlap of Atomic Positions (SOAP). The library has a python interface with computationally intensive routines written in C or C++. The source code, tutorials and documentation are provided online. A continuous integration mechanism is set up to automatically run a series of regression tests and check code coverage when the codebase is updated.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1016/j.cpc.2019.106949",
+    "pages": "106949",
+    "bibtex": null,
+    "url": "https://doi.org/10.1016/j.cpc.2019.106949",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020-02",
+    "source": "crossref.org+openalex.org",
+    "venue_type": "journal",
+    "journal_title": "Computer Physics Communications",
+    "issn": "0010-4655",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "publisher_url": "https://linkinghub.elsevier.com/retrieve/pii/S0010465519303042",
+    "ai4s_hits": [
+      "materials science",
+      "\\bmolecules?\\b",
+      "many-body"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "机器学习"
+    ],
+    "ai4s_tags": [
+      "科学知识模型",
+      "AI for 数理科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "property prediction",
+      "dynamical systems",
+      "molecule",
+      "materials"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学知识模型": [
+          "property prediction"
+        ],
+        "AI for 数理科学": [
+          "dynamical systems"
+        ],
+        "AI for 物质科学": [
+          "molecule",
+          "materials"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1016/j.cpc.2019.107064",
+    "venue": "j-5641775722",
+    "year": 2020,
+    "track": null,
+    "title": "PyFitit: The software for quantitative analysis of XANES spectra using machine-learning algorithms",
+    "authors": [
+      "A. Martini",
+      "S.A. Guda",
+      "A.A. Guda",
+      "G. Smolentsev",
+      "A. Algasov",
+      "O. Usoltsev",
+      "M.A. Soldatov",
+      "A. Bugaev",
+      "Yu. Rusalev",
+      "C. Lamberti",
+      "A.V. Soldatov"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0001-8820-2157",
+      "https://orcid.org/0000-0002-2398-1847",
+      "https://orcid.org/0000-0002-6941-4987",
+      "https://orcid.org/0000-0002-3222-1604",
+      "https://orcid.org/0000-0002-1537-3497",
+      "https://orcid.org/0000-0003-1918-7875",
+      "https://orcid.org/0000-0001-8273-2560",
+      "https://orcid.org/0000-0002-6507-6298"
+    ],
+    "abstract": "Abstract X-ray absorption near-edge spectroscopy (XANES) is becoming an extremely popular tool for material science thanks to the development of new synchrotron radiation light sources. It provides information about charge state and local geometry around atoms of interest in operando and extreme conditions. However, in contrast to X-ray diffraction, a quantitative analysis of XANES spectra is rarely performed in the research papers. The reason must be found in the larger amount of time required for the calculation of a single spectrum compared to a diffractogram. For such time-consuming calculations, in the space of several structural parameters, we developed an interpolation approach proposed originally by Smolentsev and Soldatov (2007). The current version of this software, named PyFitIt, is a major upgrade version of FitIt and it is based on machine learning algorithms. We have chosen Jupyter Notebook framework to be friendly for users and at the same time being available for remastering. The analytical work is divided into two steps. First, the series of experimental spectra are analyzed statistically and decomposed into principal components. Second, pure spectral profiles, recovered by principal components, are fitted by theoretical interpolated spectra. We implemented different schemes of choice of nodes for approximation and learning algorithms including Gradient Boosting of Random Trees, Radial Basis Functions and Neural Networks. The fitting procedure can be performed both for a XANES spectrum or for a difference spectrum, thus minimizing the systematic errors of theoretical simulations. The problem of several local minima is addressed in the framework of direct and indirect approaches. Program summary Program title: PyFitIt. Program Files doi: http://dx.doi.org/10.17632/ydkgfdc38t.1 Licensing provisions: GNU General Public License 3. Programming language: Python, Jupyter Notebook framework. Nature of problem: Quantitative structural refinements of the X-ray absorption near-edge structure spectra (XANES). Identification of the pure spectral and concentration profiles associated with an experimental XANES dataset. Solution method: The fitting procedure of the experimental XANES spectra or of their differences is realized by means of the inverse and direct approaches based on the training set and approximation machine learning algorithms. The spectral resolution method is based on the PCA technique involving the usage of a target transformation matrix. Additional comments including restrictions and unusual features: The current version is compatible with the free FDMNES program package for XANES simulations. However, users can prepare their own matrices of spectra calculated by an arbitrary software and the corresponding structural parameters to perform the fitting procedure in PyFitIt. The complete set of examples is distributed along with the program. References: PyFitIt web page: http://hpc.nano.sfedu.ru/pyfitit/",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1016/j.cpc.2019.107064",
+    "pages": "107064",
+    "bibtex": null,
+    "url": "https://doi.org/10.1016/j.cpc.2019.107064",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020-05",
+    "source": "crossref.org+openaire.eu",
+    "venue_type": "journal",
+    "journal_title": "Computer Physics Communications",
+    "issn": "0010-4655",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "publisher_url": "https://linkinghub.elsevier.com/retrieve/pii/S001046551930387X",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "机器学习",
+      "梯度提升",
+      "主成分分析"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "materials",
+      "materials characterization"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "materials",
+          "materials characterization"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1016/j.cpc.2019.107057",
+    "venue": "j-5641775722",
+    "year": 2020,
+    "track": null,
+    "title": "TensorAlloy: An automatic atomistic neural network program for alloys",
+    "authors": [
+      "Xin Chen",
+      "Xing-Yu Gao",
+      "Ya-Fan Zhao",
+      "De-Ye Lin",
+      "Wei-Dong Chu",
+      "Hai-Feng Song"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-7776-4063",
+      "https://orcid.org/0000-0002-1944-7342"
+    ],
+    "abstract": "Abstract Atomistic modeling is important for studying physical and chemical properties of materials . Recently, machine learning interaction potentials have gained much more attentions as they can provide density functional theory level predictions within negligible time. The symmetry function descriptor based atomistic neural network is the most widely used model for modeling alloys. To precisely describe complex potential energy surfaces , integrating advanced metrics, such as force or virial stress, into training can be of great help. In this work, we propose a virtual-atom approach to model the total energy of symmetry function descriptors based atomistic neural network. Our approach creates the computation graph directly from atomic positions . Thus, the derivations of forces and virial can be handled by TensorFlow automatically and efficiently. The virtual atom approach with AutoGrad within TensorFlow allows for efficient training to not just energies and forces, but also virial stress. This new approach is implemented in our open-source program TensorAlloy, which supports constructing machine learning interaction potentials for both molecules and solids. The QM7 and SNAP/Ni–Mo datasets are used to demonstrate the performances of our program. Program summary Program Title: TensorAlloy Program Files doi: http://dx.doi.org/10.17632/w8htd7vmwh.1 Licensing provisions: LGPL Programming language: Python 3.7 Nature of problem: Modeling interatomic interactions with the symmetry function descriptor based atomistic neural networks. Solution method: The TensorAlloy program is built upon TensorFlow and the virtual-atom approach. TensorAlloy can build direct computation graph from atomic positions to total energy. Atomic forces and virial stress tensors are handled by TensorFlow automatically and efficiently. Additional comments including restrictions and unusual features: This program needs TensorFlow 1.13.*. Neither newer or older TensorFlow is supported.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1016/j.cpc.2019.107057",
+    "pages": "107057",
+    "bibtex": null,
+    "url": "https://doi.org/10.1016/j.cpc.2019.107057",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020-05",
+    "source": "crossref.org+openaire.eu",
+    "venue_type": "journal",
+    "journal_title": "Computer Physics Communications",
+    "issn": "0010-4655",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "publisher_url": "https://linkinghub.elsevier.com/retrieve/pii/S0010465519303820",
+    "ai4s_hits": [
+      "density functional",
+      "\\bmolecules?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "机器学习",
+      "神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "molecule",
+      "atomistic modelling",
+      "density functional theory"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "molecule",
+          "atomistic modelling",
+          "density functional theory"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1016/j.cpc.2019.107089",
+    "venue": "j-5641775722",
+    "year": 2020,
+    "track": null,
+    "title": "AllScale toolchain pilot applications: PDE based solvers using a parallel development environment",
+    "authors": [
+      "Fearghal O’Donncha",
+      "Roman Iakymchuk",
+      "Albert Akhriev",
+      "Philipp Gschwandtner",
+      "Peter Thoman",
+      "Thomas Heller",
+      "Xavier Aguilar",
+      "Kiril Dichev",
+      "Charles Gillan",
+      "Stefano Markidis",
+      "Erwin Laure",
+      "Emanuele Ragnoli",
+      "Vassilis Vassiliadis",
+      "Michael Johnston",
+      "Herbert Jordan",
+      "Thomas Fahringer"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-0275-1591",
+      "https://orcid.org/0000-0003-2414-700X",
+      "https://orcid.org/0000-0002-7774-0344",
+      "https://orcid.org/0000-0002-6310-091X",
+      "https://orcid.org/0000-0003-1337-440X"
+    ],
+    "abstract": "AllScale is a programming environment targeting highly scalable parallel applications, simplifying application development in the ExaScale era by siloing development responsibilities. The front-end AllScale API provides a simple C++ development environment and a suite of parallel constructs denoting tasks to be operated concurrently. Lower level tasks related to the machine and system level are managed by the AllScale toolchain at the core level. We present the development of two large-scale parallel applications within the AllScale API, namely, an advection- diffusion model with data assimilation and a Lagrangian space-weather simulation model based on a particle-in-cell method. Mathematical formulations and implementations are presented and we evaluate parallel constructs developed using the AllScale API. The performance of the applications from the perspective of both parallel scalability and more importantly productivity are assessed. We demonstrate how the AllScale API can greatly improve developer productivity while maintaining parallel performance in two distinct applications. Code complexity metrics demonstrate reduction in application specific implementations of up to 30% while performance tests on three different compute systems demonstrate comparable parallel scalability to an MPI version of the code.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1016/j.cpc.2019.107089",
+    "pages": "107089",
+    "bibtex": null,
+    "url": "https://doi.org/10.1016/j.cpc.2019.107089",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020-06",
+    "source": "crossref.org+openaire.eu",
+    "venue_type": "journal",
+    "journal_title": "Computer Physics Communications",
+    "issn": "0010-4655",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "publisher_url": "https://linkinghub.elsevier.com/retrieve/pii/S001046551930400X",
+    "ai4s_hits": [
+      "\\bpdes?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "扩散模型",
+      "数据同化"
+    ],
+    "ai4s_tags": [
+      "AI for 数理科学",
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "partial differential equation",
+      "dynamical systems",
+      "weather forecasting",
+      "diffusion model"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "partial differential equation",
+          "dynamical systems"
+        ],
+        "AI for 地球宇宙科学": [
+          "weather forecasting"
+        ]
+      },
+      "method_evidence": [
+        "diffusion model"
+      ]
+    }
+  },
+  {
+    "id": "10.1016/j.cpc.2020.107170",
+    "venue": "j-5641775722",
+    "year": 2020,
+    "track": null,
+    "title": "Genarris 2.0: A random structure generator for molecular crystals",
+    "authors": [
+      "Rithwik Tom",
+      "Timothy Rose",
+      "Imanuel Bier",
+      "Harriet O’Brien",
+      "Álvaro Vázquez-Mayagoitia",
+      "Noa Marom"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0001-6105-2064",
+      "https://orcid.org/0000-0003-1397-5213",
+      "https://orcid.org/0000-0002-1508-1312"
+    ],
+    "abstract": "Genarris is an open source Python package for generating random molecular crystal structures with physical constraints for seeding crystal structure prediction algorithms and training machine learning models. Here we present a new version of the code, containing several major improvements. A MPI-based parallelization scheme has been implemented, which facilitates the seamless sequential execution of user-defined workflows. A new method for estimating the unit cell volume based on the single molecule structure has been developed using a machine-learned model trained on experimental structures. A new algorithm has been implemented for generating crystal structures with molecules occupying special Wyckoff positions. A new hierarchical structure check procedure has been developed to detect unphysical close contacts efficiently and accurately. New intermolecular distance settings have been implemented for strong hydrogen bonds. To demonstrate these new features, we study two specific cases: benzene and glycine. Genarris finds the experimental structures of the two polymorphs of benzene and the three polymorphs of glycine. Program Title: Genarris 2.0 Program Files doi: http://dx.doi.org/10.17632/grx6mz4pjn.1 Licensing provisions: BSD-3 Clause Programming language: Python, C External routines/libraries: Spglib, ASE, pymatgen, SciPy, mpi4py, scikit-learn, PyTorch, FHI-aims. Nature of problem: Molecular crystal structure prediction. Solution method: Genarris 2.0 generates molecular crystal structures over the 230 space groups, on general and special Wyckoff positions, using physical constraints. Down-sampling of the generated structures may be performed subsequently, based on molecular crystal packing descriptors and an unsupervised machine learning algorithm. Lastly, ab initio structure relaxation may be performed for the final pool. Depending on the user-defined workflow implemented, Genarris may be used to generate diverse molecular crystal datasets to seed evolutionary algorithms or to train machine learning algorithms or as a standalone crystal structure prediction method. Restrictions: For crystal structure generation, the molecule of interest must be semi-rigid with no bond rotational degrees of freedom. Unusual features: Genarris 2.0 is a highly distributed program, making use of MPI for Python parallelization. The user has the ability to design and implement workflows by executing a user-defined list of procedures. Genarris 2.0 offers new features including a machine learning model for estimating the molecular volume in the solid state from the single molecule structure, structure generation in special Wyckoff positions of space groups, hierarchical structure checks including rigorous treatment of non-orthogonal structures, and clustering and down-selection workflows combining first principles simulations with machine learning.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1016/j.cpc.2020.107170",
+    "pages": "107170",
+    "bibtex": null,
+    "url": "https://doi.org/10.1016/j.cpc.2020.107170",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020-05",
+    "source": "crossref.org+openalex.org",
+    "venue_type": "journal",
+    "journal_title": "Computer Physics Communications",
+    "issn": "0010-4655",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "publisher_url": "https://linkinghub.elsevier.com/retrieve/pii/S0010465520300242",
+    "ai4s_hits": [
+      "crystal structure",
+      "\\bmolecules?\\b",
+      "\\bmolecular\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "演化优化",
+      "晶体结构生成",
+      "晶体结构预测",
+      "机器学习",
+      "聚类"
+    ],
+    "ai4s_tags": [
+      "科学知识模型",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "property prediction",
+      "structure prediction",
+      "molecule",
+      "crystal",
+      "crystal structure prediction"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学知识模型": [
+          "property prediction",
+          "structure prediction"
+        ],
+        "AI for 物质科学": [
+          "molecule",
+          "crystal",
+          "crystal structure prediction"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1016/j.cpc.2020.107402",
+    "venue": "j-5641775722",
+    "year": 2020,
+    "track": null,
+    "title": "PANNA: Properties from Artificial Neural Network Architectures",
+    "authors": [
+      "Ruggero Lot",
+      "Franco Pellegrini",
+      "Yusuf Shaidu",
+      "Emine Küçükbenli"
+    ],
+    "author_ids": [],
+    "abstract": "Prediction of material properties from first principles is often a computationally expensive task. Recently, artificial neural networks and other machine learning approaches have been successfully employed to obtain accurate models at a low computational cost by leveraging existing example data. Here, we present a software package \"Properties from Artificial Neural Network Architectures\" (PANNA) that provides a comprehensive toolkit for creating neural network models for atomistic systems. Besides the core routines for neural network training, it includes data parser, descriptor builder and force-field generator suitable for integration within molecular dynamics packages. PANNA offers a variety of activation and cost functions, regularization methods, as well as the possibility of using fully-connected networks with custom size for each atomic species. PANNA benefits from the optimization and hardware-flexibility of the underlying TensorFlow engine which allows it to be used on multiple CPU/GPU/TPU systems, making it possible to develop and optimize neural network models based on large datasets.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1016/j.cpc.2020.107402",
+    "pages": "107402",
+    "bibtex": null,
+    "url": "https://doi.org/10.1016/j.cpc.2020.107402",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020-11",
+    "source": "crossref.org+openaire.eu",
+    "venue_type": "journal",
+    "journal_title": "Computer Physics Communications",
+    "issn": "0010-4655",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "publisher_url": "https://linkinghub.elsevier.com/retrieve/pii/S0010465520301843",
+    "ai4s_hits": [
+      "molecular dynamics",
+      "\\bmolecular\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "机器学习",
+      "正则化学习",
+      "神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "molecule",
+      "materials",
+      "molecular dynamics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "molecule",
+          "materials",
+          "molecular dynamics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1016/j.cpc.2020.107415",
+    "venue": "j-5641775722",
+    "year": 2020,
+    "track": null,
+    "title": "FLAME: A library of atomistic modeling environments",
+    "authors": [
+      "Maximilian Amsler",
+      "Samare Rostami",
+      "Hossein Tahmasbi",
+      "Ehsan Rahmatizad Khajehpasha",
+      "Somayeh Faraji",
+      "Robabe Rasoulkhani",
+      "S. Alireza Ghasemi"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0001-8350-2476",
+      "https://orcid.org/0000-0002-3072-8217",
+      "https://orcid.org/0000-0001-7180-8638",
+      "https://orcid.org/0000-0001-7463-9390"
+    ],
+    "abstract": "FLAME is a software package to perform a wide range of atomistic simulations for exploring the potential energy surfaces (PES) of complex condensed matter systems. The range of methods include molecular dynamics simulations to sample free energy landscapes, saddle point searches to identify transition states, and gradient relaxations to find dynamically stable geometries. In addition to such common tasks, FLAME implements a structure prediction algorithm based on the minima hopping method (MHM) to identify the ground state structure of any system given solely the chemical composition, and a framework to train a neural network potential to reproduce the PES from $\\textit{ab initio}$ calculations. The combination of neural network potentials with the MHM in FLAME allows a highly efficient and reliable identification of the ground state as well as metastable structures of molecules and crystals, as well as of nano structures, including surfaces, interfaces, and two-dimensional materials. In this manuscript, we provide detailed descriptions of the methods implemented in the FLAME code and its capabilities, together with several illustrative examples.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1016/j.cpc.2020.107415",
+    "pages": "107415",
+    "bibtex": null,
+    "url": "https://doi.org/10.1016/j.cpc.2020.107415",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020-11",
+    "source": "crossref.org+openaire.eu",
+    "venue_type": "journal",
+    "journal_title": "Computer Physics Communications",
+    "issn": "0010-4655",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "publisher_url": "https://linkinghub.elsevier.com/retrieve/pii/S0010465520301855",
+    "ai4s_hits": [
+      "molecular dynamics",
+      "\\bmolecules?\\b",
+      "\\bmolecular\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "神经网络势能",
+      "神经网络"
+    ],
+    "ai4s_tags": [
+      "科学知识模型",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "property prediction",
+      "structure prediction",
+      "molecule",
+      "atomistic modelling",
+      "crystal",
+      "molecular dynamics",
+      "interatomic potential"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "科学知识模型": [
+          "property prediction",
+          "structure prediction"
+        ],
+        "AI for 物质科学": [
+          "molecule",
+          "atomistic modelling",
+          "crystal",
+          "molecular dynamics",
+          "interatomic potential"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1016/j.cpc.2020.107496",
+    "venue": "j-5641775722",
+    "year": 2020,
+    "track": null,
+    "title": "Deep learning for thermal plasma simulation: Solving 1-D arc model as an example",
+    "authors": [
+      "Linlin Zhong",
+      "Qi Gu",
+      "Bingyu Wu"
+    ],
+    "author_ids": [
+      "https://orcid.org/0000-0002-8135-2766"
+    ],
+    "abstract": "Numerical modelling is an essential approach to understanding the behavior of thermal plasmas in various industrial applications. We propose a deep learning method for solving the partial differential equations in thermal plasma models. In this method a deep feed-forward neural network is constructed to surrogate the solution of the model. A loss function is designed to measure the discrepancy between the neural network and the equations describing thermal plasmas. A good neural network is obtained by minimizing this loss function. We demonstrate the power of this deep learning method by solving a 1-D arc decaying model which is consist of three cases: stationary arc, transient arc without considering radial velocity, and transient arc with radial velocity respectively. The results show that the deep neural networks have excellent ability to express the differential equations describing thermal plasmas. This could bring us a new and prospective numerical tool for thermal plasma modelling.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1016/j.cpc.2020.107496",
+    "pages": "107496",
+    "bibtex": null,
+    "url": "https://doi.org/10.1016/j.cpc.2020.107496",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2020-12",
+    "source": "crossref.org+openaire.eu",
+    "venue_type": "journal",
+    "journal_title": "Computer Physics Communications",
+    "issn": "0010-4655",
+    "article_type": "unknown",
+    "screening_status": "needs_article_type",
+    "conference_title": null,
+    "ccf_rank": null,
+    "ccf_field": null,
+    "ccf_catalog_version": null,
+    "ccf_paper_status": null,
+    "dblp_key": null,
+    "dblp_toc": null,
+    "booktitle": null,
+    "publisher_url": "https://linkinghub.elsevier.com/retrieve/pii/S0010465520302320",
+    "ai4s_hits": [
+      "partial differential"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "深度学习",
+      "神经网络"
+    ],
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "partial differential equation"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "partial differential equation"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]
