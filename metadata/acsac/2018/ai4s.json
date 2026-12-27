@@ -1,0 +1,270 @@
+[
+  {
+    "id": "10.1145/3274694.3274724",
+    "venue": "acsac",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Crystal (ball): I Look at Physics and Predict Control Flow! Just-Ahead-Of-Time Controller Recovery.",
+    "authors": [
+      "Sriharsha Etigowni",
+      "Shamina Hossain-McKenzie",
+      "Maryam Kazerooni",
+      "Katherine R. Davis 0001",
+      "Saman A. Zonouz"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/177/6771",
+      "https://dblp.org/pid/81/10431",
+      "https://dblp.org/pid/121/0342",
+      "https://dblp.org/pid/127/9876",
+      "https://dblp.org/pid/89/4316"
+    ],
+    "abstract": "Recent major attacks against unmanned aerial vehicles (UAV) and their controller software necessitate domain-specific cyber-physical security protection. Existing offline formal methods for (untrusted) controller code verification usually face state-explosion. On the other hand, runtime monitors for cyber-physical UAVs often lead to too-late notifications about unsafe states that makes timely safe operation recovery impossible. We present Crystal, a just-ahead-of-time control flow predictor and proactive recovery for UAVs. Crystal monitors the execution state of the flight controller and predicts the future control flows ahead of time-based on the UAV's physical dynamics. Crystal deploys the operator's countermeasures proactively in case of an upcoming unsafe state. Crystal's just-ahead-of-time model checking explores the future control flows in parallel ahead of the UAV's actual operation by some time margin. The introduced time margin enables Crystal to accommodate operator's feedback latency by the time the actual execution reaches to the identified unsafe state. Crystal periodically queries the controller's execution state. It emulates the UAV physical dynamical model and predicts future sensor measurements (controller inputs) and upcoming feasible controller's execution paths. This drives Crystal's model-checking exploration away from unreachable future states. Crystal's selective model checking saves computational time to stay ahead of execution by concentrating on relevant upcoming control flows only. This eliminates the state-explosion problem in traditional offline formal methods. We evaluated a multi-threaded prototype of Crystal between the control station server and the UAV. Crystal was able to predict upcoming hazardous states caused by the third-party controller program and proactively restored the safe states successfully with minimal overhead.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3274694.3274724",
+    "pages": "553-565",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3274694.3274724",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual Computer Security Applications Conference",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/acsac/EtigowniHKDZ18",
+    "dblp_toc": "https://dblp.org/db/conf/acsac/acsac2018",
+    "booktitle": "ACSAC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "crystal"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "crystal"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3274694.3274731",
+    "venue": "acsac",
+    "year": 2018,
+    "track": "unverified",
+    "title": "Using Loops For Malware Classification Resilient to Feature-unaware Perturbations.",
+    "authors": [
+      "Aravind Machiry",
+      "Nilo Redini",
+      "Eric Gustafson",
+      "Yanick Fratantonio",
+      "Yung Ryn Choe",
+      "Christopher Kruegel",
+      "Giovanni Vigna"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/133/8188",
+      "https://dblp.org/pid/155/6800",
+      "https://dblp.org/pid/121/1138",
+      "https://dblp.org/pid/11/10929",
+      "https://dblp.org/pid/82/5827",
+      "https://dblp.org/pid/k/ChristopherKruegel",
+      "https://dblp.org/pid/v/GiovanniVigna"
+    ],
+    "abstract": "In the past few years, both the industry and the academic communities have developed several approaches to detect malicious Android apps. State-of-the-art research approaches achieve very high accuracy when performing malware detection on existing datasets. These approaches perform their malware classification tasks in an \"offline\" scenario, where malware authors cannot learn from and adapt their malicious apps to these systems. In real-world deployments, however, adversaries get feedback about whether their app was detected, and can react accordingly by transforming their code until they are able to influence the classification. In this work, we propose a new approach for detecting Android malware that is designed to be resilient to feature-unaware perturbations without retraining. Our work builds on two key ideas. First, we consider only a subset of the codebase of a given app, both for precision and performance aspects. For this paper, our implementation focuses exclusively on the loops contained in a given app. We hypothesize, and empirically verify, that the code contained in apps' loops is enough to precisely detect malware. This provides the additional benefits of being less prone to noise and errors, and being more performant. The second idea is to build a feature space by extracting a set of labels for each loop, and by then considering each unique combination of these labels as a different feature: The combinatorial nature of this feature space makes it prohibitively difficult for an attacker to influence our feature vector and avoid detection, without access to the specific model used for classification. We assembled these techniques into a prototype, called LoopMC, which can locate loops in applications, extract features, and perform classification, without requiring source code. We used LoopMC to classify about 20,000 benign and malicious applications. While focusing on a smaller portion of the program may seem counterintuitive, the results of these experiments are surprising: our system achieves a classification accuracy of 99.3% and 99.1% for the Malware Genome Project and VirusShare datasets respectively, which outperforms previous approaches. We also evaluated LoopMC, along with the related work, in the context of various evasion techniques, and show that our system is more resilient to evasion.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3274694.3274731",
+    "pages": "112-123",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3274694.3274731",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual Computer Security Applications Conference",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/acsac/MachiryRGFCKV18",
+    "dblp_toc": "https://dblp.org/db/conf/acsac/acsac2018",
+    "booktitle": "ACSAC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3274694.3274717",
+    "venue": "acsac",
+    "year": 2018,
+    "track": "unverified",
+    "title": "SENSS Against Volumetric DDoS Attacks.",
+    "authors": [
+      "Sivaramakrishnan Ramanathan",
+      "Jelena Mirkovic",
+      "Minlan Yu",
+      "Ying Zhang 0022"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/217/1012",
+      "https://dblp.org/pid/89/6100",
+      "https://dblp.org/pid/89/6345",
+      "https://dblp.org/pid/13/6769-22"
+    ],
+    "abstract": "Volumetric distributed denial-of-service (DDoS) attacks can bring any network to a halt. Because of their distributed nature and high volume, the victim often cannot handle these attacks alone and needs help from upstream ISPs. Today's Internet has no automated mechanism for victims to ask ISPs for help in attack handling and ISPs themselves do not offer such services. We propose SENSS, a security service for collaborative mitigation of volumetric DDoS attacks. SENSS enables the victim of an attack to request attack monitoring and filtering on demand, and to pay for the services rendered. Requests can be sent both to the immediate and to remote ISPs, in an automated and secure manner, and can be authenticated by these ISPs, without having prior trust with the victim. Simple and generic SENSS APIs enable victims to build custom detection and mitigation approaches against a variety of DDoS attacks. SENSS is deployable with today's infrastructure, and it has strong economic incentives both for ISPs and for the attack victims. It is also very effective in sparse deployment, offering full protection to direct customers of early adopters, and considerable protection to remote victims when deployed strategically. Deployment on the largest 1% of ISPs protects not just direct customers of these ISPs, but everyone on the Internet, from 90% of volumetric DDoS attacks.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3274694.3274717",
+    "pages": "266-277",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3274694.3274717",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual Computer Security Applications Conference",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/acsac/RamanathanMYZ18",
+    "dblp_toc": "https://dblp.org/db/conf/acsac/acsac2018",
+    "booktitle": "ACSAC",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 社会科学"
+    ],
+    "ai4s_keywords": [
+      "economics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 社会科学": [
+          "economics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3274694.3274696",
+    "venue": "acsac",
+    "year": 2018,
+    "track": "unverified",
+    "title": "I Know What You See: Power Side-Channel Attack on Convolutional Neural Network Accelerators.",
+    "authors": [
+      "Lingxiao Wei",
+      "Bo Luo",
+      "Yu Li 0007",
+      "Yannan Liu",
+      "Qiang Xu 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/130/1349",
+      "https://dblp.org/pid/71/2890",
+      "https://dblp.org/pid/34/2997-7",
+      "https://dblp.org/pid/120/1767",
+      "https://dblp.org/pid/43/1230-1"
+    ],
+    "abstract": "Deep learning has become the de-facto computational paradigm for various kinds of perception problems, including many privacy-sensitive applications such as online medical image analysis. No doubt to say, the data privacy of these deep learning systems is a serious concern. Different from previous research focusing on exploiting privacy leakage from deep learning models, in this paper, we present the first attack on the implementation of deep learning models. To be specific, we perform the attack on an FPGA-based convolutional neural network accelerator and we manage to recover the input image from the collected power traces without knowing the detailed parameters in the neural network. For the MNIST dataset, our power side-channel attack is able to achieve up to 89% recognition accuracy.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3274694.3274696",
+    "pages": "393-406",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3274694.3274696",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2018",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "Annual Computer Security Applications Conference",
+    "ccf_rank": "B",
+    "ccf_field": "网络与信息安全",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/acsac/WeiLLL018",
+    "dblp_toc": "https://dblp.org/db/conf/acsac/acsac2018",
+    "booktitle": "ACSAC",
+    "ai4s_hits": [],
+    "ai4s_reason": "review_vocabulary",
+    "ai4s_vocabulary_hits": [
+      "卷积神经网络",
+      "深度学习",
+      "神经网络",
+      "医学图像分析"
+    ],
+    "ai4s_tags": [],
+    "ai4s_keywords": [],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "unclassified",
+      "evidence": {},
+      "method_evidence": []
+    }
+  }
+]
