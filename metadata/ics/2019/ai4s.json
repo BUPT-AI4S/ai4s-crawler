@@ -1,0 +1,565 @@
+[
+  {
+    "id": "10.1145/3330345.3332469",
+    "venue": "ics",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Optimizing the linear fascicle evaluation algorithm for many-core systems.",
+    "authors": [
+      "Karan Aggarwal",
+      "Uday Bondhugula"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/145/3946",
+      "https://dblp.org/pid/59/3624"
+    ],
+    "abstract": "Sparse matrix-vector multiplication (SpMV) operations are commonly used in various scientific and engineering applications. The performance of the SpMV operation often depends on exploiting regularity patterns in the matrix. Various representations and optimization techniques have been proposed to minimize the memory bandwidth bottleneck arising from the irregular memory access pattern involved. Among recent representation techniques, tensor decomposition is a popular one used for very large but sparse matrices. Post sparse-tensor decomposition, the new representation involves indirect accesses, making it more challenging to optimize for massive parallelism, such as on GPUs. Computational neuroscience algorithms often involve sparse datasets while still performing long running computations on them. The Linear Fascicle Evaluation (LiFE) application is a popular neuroscience algorithm used for pruning brain connectivity graphs. The datasets employed herein involve the Sparse Tucker Decomposition (STD) --- a widely used tensor decomposition method. Using this decomposition leads to multiple irregular array references, making it very difficult to optimize for GPUs. Recent implementations of the LiFE algorithm show that its SpMV operations are the key bottleneck for performance and scaling. In this paper, we first propose data restructuring techniques to minimize the effects of irregular accesses. We then propose various optimizations to optimally map threads at the granularity of warps, thread blocks and grid, and methods to partition the computation among thread blocks to obtain fine-grained parallelism and data reuse. Our optimized GPU implementation achieves a speedup of 5.2× over a reference optimized GPU code version on NVIDIA's GeForce RTX 2080 Ti GPU, and a speedup of 9.7× over a highly optimized and parallelized CPU implementation running on a 16-core Intel Xeon Silver (Skylake-based) system.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3330345.3332469",
+    "pages": "425-437",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3330345.3332469",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Supercomputing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/ics/AggarwalB19",
+    "dblp_toc": "https://dblp.org/db/conf/ics/ics2019",
+    "booktitle": "ICS",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "张量分解"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3330345.3330346",
+    "venue": "ics",
+    "year": 2019,
+    "track": "unverified",
+    "title": "A scalable framework for adaptive computational general relativity on heterogeneous clusters.",
+    "authors": [
+      "Milinda Fernando",
+      "David Neilsen",
+      "Eric W. Hirschmann",
+      "Hari Sundar"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/169/1086",
+      "https://dblp.org/pid/170/2071",
+      "https://dblp.org/pid/241/1137",
+      "https://dblp.org/pid/01/995"
+    ],
+    "abstract": "We present a portable and highly-scalable framework that targets problems in the astrophysics and numerical relativity communities. This framework combines together the parallel Dendro octree with wavelet adaptive multiresolution and an automatic code-generation physics module to solve the Einstein equations of general relativity in the BSSNOK formulation. The goal of this work is to perform advanced, massively parallel numerical simulations of binary black hole and neutron star mergers, including Intermediate Mass Ratio Inspirals (IMRIs) of binary black holes with mass ratios on the order of 100:1. These studies will be used to study waveforms for use in LIGO data analysis and to calibrate approximate methods for generating gravitational waveforms. The key contribution of this work is the development of automatic code generators for computational relativity supporting SIMD vectorization, OpenMP, and CUDA combined with efficient distributed memory adaptive data-structures. These have enabled the development of efficient codes that demonstrate excellent weak scalability up to 131K cores on ORNL's Titan for binary mergers for mass ratios up to 100.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3330345.3330346",
+    "pages": "1-12",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3330345.3330346",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Supercomputing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/ics/FernandoNHS19",
+    "dblp_toc": "https://dblp.org/db/conf/ics/ics2019",
+    "booktitle": "ICS",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 地球宇宙科学"
+    ],
+    "ai4s_keywords": [
+      "astronomy"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 地球宇宙科学": [
+          "astronomy"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3330345.3330386",
+    "venue": "ics",
+    "year": 2019,
+    "track": "unverified",
+    "title": "O3BNN: an out-of-order architecture for high-performance binarized neural network inference with fine-grained pruning.",
+    "authors": [
+      "Tong Geng",
+      "Tianqi Wang",
+      "Chunshu Wu",
+      "Chen Yang 0010",
+      "Wei Wu 0016",
+      "Ang Li 0006",
+      "Martin C. Herbordt"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/188/5531",
+      "https://dblp.org/pid/77/6747",
+      "https://dblp.org/pid/243/1631",
+      "https://dblp.org/pid/01/2478-10",
+      "https://dblp.org/pid/95/6985-16",
+      "https://dblp.org/pid/33/2805-6",
+      "https://dblp.org/pid/87/324"
+    ],
+    "abstract": "Binarized Neural Networks (BNN) have drawn tremendous attention due to significantly reduced computational complexity and memory demand. They have especially shown great potential in cost- and power-restricted domains, such as IoT and smart edge-devices, where reaching a certain accuracy bar is often sufficient, and real-time is highly desired. In this work, we demonstrate that the highly-condensed BNN model can be shrunk significantly further by dynamically pruning irregular redundant edges. Based on two new observations on BNN-specific properties, an out-of-order (OoO) architecture - O3BNN, can curtail edge evaluation in cases where the binary output of a neuron can be determined early. Similar to Instruction-Level-Parallelism (ILP), these fine-grained, irregular, runtime pruning opportunities are traditionally presumed to be difficult to exploit. We evaluate our design on an FPGA platform using three well-known networks, including VggNet-16, AlexNet for ImageNet, and a VGG-like network for Cifar-10. Results show that the out-of-order approach can prune 27%, 16%, and 42% of the operations for the three networks respectively, without any accuracy loss, leading to at least 1.7×, 1.5×, and 2.1× speedups over state-of-the-art BNN implementations on FPGA/GPU/CPU. Since the approach is inference runtime pruning, no retraining or fine-tuning is needed. We demonstrate the design on an FPGA platform; however, this is only for showcasing the method: the approach does not rely on any FPGA-specific features and can thus be adopted by other devices as well.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3330345.3330386",
+    "pages": "461-472",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3330345.3330386",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Supercomputing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/ics/GengWWYWLH19",
+    "dblp_toc": "https://dblp.org/db/conf/ics/ics2019",
+    "booktitle": "ICS",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "神经网络",
+      "微调"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3330345.3330380",
+    "venue": "ics",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Henosis: workload-driven small array consolidation and placement for HDF5 applications on heterogeneous data stores.",
+    "authors": [
+      "Donghe Kang",
+      "Vedang Patel",
+      "Ashwati Nair",
+      "Spyros Blanas",
+      "Yang Wang 0009",
+      "Srinivasan Parthasarathy 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/231/3772",
+      "https://dblp.org/pid/192/2561",
+      "https://dblp.org/pid/243/1754",
+      "https://dblp.org/pid/65/5338",
+      "https://dblp.org/pid/w/YangWang9",
+      "https://dblp.org/pid/p/SParathasarathy"
+    ],
+    "abstract": "Scientific data analysis pipelines face scalability bottlenecks when processing massive datasets that consist of millions of small files. Such datasets commonly arise in domains as diverse as detecting supernovae and post-processing computational fluid dynamics simulations. Furthermore, applications often use inference frameworks such as TensorFlow and PyTorch whose naive I/O methods exacerbate I/O bottlenecks. One solution is to use scientific file formats, such as HDF5 and FITS, to organize small arrays in one big file. However, storing everything in one file does not fully leverage the heterogeneous data storage capabilities of modern clusters. This paper presents Henosis, a system that intercepts data accesses inside the HDF5 library and transparently redirects I/O to the in-memory Redis object store or the disk-based TileDB array store. During this process, Henosis consolidates small arrays into bigger chunks and intelligently places them in data stores. A critical research aspect of Henosis is that it formulates object consolidation and data placement as a single optimization problem. Henosis carefully constructs a graph to capture the I/O activity of a workload and produces an initial solution to the optimization problem using graph partitioning. Henosis then refines the solution using a hill-climbing algorithm which migrates arrays between data stores to minimize I/O cost. The evaluation on two real scientific data analysis pipelines shows that consolidation with Henosis makes I/O 300× faster than directly reading small arrays from TileDB and 3.5× faster than workload-oblivious consolidation methods. Moreover, jointly optimizing consolidation and placement in Henosis makes I/O 1.7× faster than strategies that perform consolidation and placement independently.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3330345.3330380",
+    "pages": "392-402",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3330345.3330380",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Supercomputing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/ics/KangPNBW019",
+    "dblp_toc": "https://dblp.org/db/conf/ics/ics2019",
+    "booktitle": "ICS",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "科学数据"
+    ],
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "dynamical systems",
+      "computational fluid dynamics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "dynamical systems",
+          "computational fluid dynamics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3330345.3330384",
+    "venue": "ics",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Deep reuse: streamline CNN inference on the fly via coarse-grained computation reuse.",
+    "authors": [
+      "Lin Ning 0001",
+      "Xipeng Shen"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/38/3526-1",
+      "https://dblp.org/pid/36/4172"
+    ],
+    "abstract": "This paper presents deep reuse, a method for speeding up CNN inferences by detecting and exploiting deep reusable computations on the fly. It empirically reveals the massive similarities among neuron vectors in activation maps, both within CNN inferences on an input and across inputs. It gives an in-depth study on how to effectively turn the similarities into beneficial computation reuse to speed up CNN inferences. The investigation covers various factors, ranging from the clustering methods for similarity detection, to clustering scopes, similarity metrics, and neuron vector granularities. The insights help create deep reuse. As an on-line method, deep reuse is easy to apply, and adapts to each CNN (compressed or not) and its input. Using no special hardware support or CNN model changes, this method speeds up inferences by 1.77--2X (up to 4.3X layer-wise) on the fly with virtually no (",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3330345.3330384",
+    "pages": "438-448",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3330345.3330384",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Supercomputing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/ics/NingS19",
+    "dblp_toc": "https://dblp.org/db/conf/ics/ics2019",
+    "booktitle": "ICS",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_vocabulary_hits": [
+      "卷积神经网络",
+      "聚类"
+    ],
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "neuroscience"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "neuroscience"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3330345.3330359",
+    "venue": "ics",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Performance optimization of reactive molecular dynamics simulations with dynamic charge distribution models on distributed memory platforms.",
+    "authors": [
+      "Kurt A. O'Hearn",
+      "Abdullah Alperen",
+      "Hasan Metin Aktulga"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/130/5794",
+      "https://dblp.org/pid/243/1681",
+      "https://dblp.org/pid/05/408"
+    ],
+    "abstract": "Reactive molecular dynamics (MD) simulations are important for high-fidelity simulations of large systems with chemical reactions. Iterative linear solvers used to dynamically determine atom polarizations in reactive MD models and redundancies related to bond order calculations constitute significant bottlenecks in terms of time-to-solution and the overall scalability of reactive force fields. The objective of this work is to address these bottlenecks. To accomplish this goal, several optimizations are explored including acceleration of the charge model solver through an effective preconditioning technique and a numerical method with reduced communication overheads, as well as initialization and data structure changes for bond order calculations. Detailed scalability analysis of these optimizations and their overall impact is presented. A single-allreduce pipelined non-blocking conjugate gradient (PIPECG) solver coupled with a sparse approximate inverse (SAI) based preconditioner has been observed to yield significant speedups over the baseline standard CG solver with Jacobi preconditioner. These results are significant as they can facilitate scalable simulations of large reactive systems, and presented techniques can be used in other polarizable MD models.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3330345.3330359",
+    "pages": "150-159",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3330345.3330359",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Supercomputing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/ics/OHearnAA19",
+    "dblp_toc": "https://dblp.org/db/conf/ics/ics2019",
+    "booktitle": "ICS",
+    "ai4s_hits": [
+      "molecular dynamics",
+      "force field",
+      "\\bmolecular\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_vocabulary_hits": [
+      "预条件方法"
+    ],
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "molecule",
+      "chemical reaction",
+      "force field",
+      "molecular dynamics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "molecule",
+          "chemical reaction",
+          "force field",
+          "molecular dynamics"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3330345.3330357",
+    "venue": "ics",
+    "year": 2019,
+    "track": "unverified",
+    "title": "A communication-avoiding 3D sparse triangular solver.",
+    "authors": [
+      "Piyush Sao",
+      "Ramakrishnan Kannan",
+      "Xiaoye Sherry Li",
+      "Richard W. Vuduc"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/142/8979",
+      "https://dblp.org/pid/98/5996",
+      "https://dblp.org/pid/25/1074",
+      "https://dblp.org/pid/v/RVuduc"
+    ],
+    "abstract": "We present a novel distributed memory algorithm to improve the strong scalability of the solution of a sparse triangular system. This operation appears in the solve phase of direct methods for solving general sparse linear systems, Ax = b. Our 3D sparse triangular solver employs several techniques, including a 3D MPI process grid, elimination tree parallelism, and data replication, all of which reduce the per-process communication when combined. We present analytical models to understand the communication cost of our algorithm and show that our 3D sparse triangular solver can reduce the per-process communication volume asymptotically by a factor of O(n1/4) and O(n1/6) for problems arising from the finite element discretizations of 2D \"planar\" and 3D \"non-planar\" PDEs, respectively. We implement our algorithm for use in SuperLU_DIST3D, using a hybrid MPI+OpenMP programming model. Our 3D triangular solve algorithm, when run on 12k cores of Cray XC30, outperforms the current state-of-the-art 2D algorithm by 7.2x for planar and 2.7x for the non-planar sparse matrices, respectively.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3330345.3330357",
+    "pages": "127-137",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3330345.3330357",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Supercomputing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/ics/SaoKLV19",
+    "dblp_toc": "https://dblp.org/db/conf/ics/ics2019",
+    "booktitle": "ICS",
+    "ai4s_hits": [
+      "\\bpdes?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 数理科学"
+    ],
+    "ai4s_keywords": [
+      "partial differential equation"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 数理科学": [
+          "partial differential equation"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1145/3330345.3330347",
+    "venue": "ics",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Parallelizing cryo-EM 3D reconstruction on GPU cluster with a partitioned and streamed model.",
+    "authors": [
+      "Kunpeng Wang",
+      "Shizhen Xu",
+      "Haohuan Fu",
+      "Hongkun Yu 0002",
+      "Wenlai Zhao",
+      "Guangwen Yang 0002"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/86/1646",
+      "https://dblp.org/pid/132/6960",
+      "https://dblp.org/pid/71/3657",
+      "https://dblp.org/pid/147/2253-2",
+      "https://dblp.org/pid/153/0665",
+      "https://dblp.org/pid/67/3001-2"
+    ],
+    "abstract": "As a vital approach to determine the structure of biomacromolecules, high-resolution cryo-electron microscopy (cryo-EM) 3D reconstruction is extremely compute-intensive, and has gradually migrated to GPU accelerators in recent years. With certain kernels already achieving high speedup and efficiency on GPUs, the reconstruction part, which inherently requires accesses of a large 3D model in different orientations, brings tough challenges to GPU architectures and has no effective GPU-based options. To fill the above gap, in this paper, we propose Stream3D, a novel GPU-based parallel design for cryo-EM 3D reconstruction. Our major idea is to reorganize the related problem space as streams of key-value pairs, so that we can achieve both the flexibility and efficiency to compute and accumulate the contribution to the final 3D model from all different 2D image inputs. In addition, we design a hybrid communication mechanism to reduce intra-node communications and enable the solving process on a larger scale. With the addition of our GPU-based reconstruction design, we are able to improve the performance of the reconstruction part itself by 9.50 times, and the performance of the entire processing part (the reconstruction part and the other parts with mature GPU options) by 2.83 times. Moreover, Stream3D enables using the approach at a large scale, with 65.32-fold speedup when using up to 80 GPUs.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1145/3330345.3330347",
+    "pages": "13-23",
+    "bibtex": null,
+    "url": "https://doi.org/10.1145/3330345.3330347",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "International Conference on Supercomputing",
+    "ccf_rank": "B",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/ics/WangXFYZY19",
+    "dblp_toc": "https://dblp.org/db/conf/ics/ics2019",
+    "booktitle": "ICS",
+    "ai4s_hits": [
+      "cryo-electron",
+      "cryo-em"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "biomedical imaging",
+      "materials characterization"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "biomedical imaging"
+        ],
+        "AI for 物质科学": [
+          "materials characterization"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]

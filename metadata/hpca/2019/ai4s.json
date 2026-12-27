@@ -1,0 +1,489 @@
+[
+  {
+    "id": "10.1109/hpca.2019.00014",
+    "venue": "hpca",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Rendering Elimination: Early Discard of Redundant Tiles in the Graphics Pipeline.",
+    "authors": [
+      "Martí Anglada",
+      "Enrique de Lucas",
+      "Joan-Manuel Parcerisa",
+      "Juan L. Aragón",
+      "Pedro Marcuello",
+      "Antonio González 0001"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/190/5132",
+      "https://dblp.org/pid/173/9802",
+      "https://dblp.org/pid/68/6550",
+      "https://dblp.org/pid/75/5591",
+      "https://dblp.org/pid/85/1247",
+      "https://dblp.org/pid/g/AntonioGonzalez1"
+    ],
+    "abstract": "GPUs are one of the most energy-consuming components for real-time rendering applications, since a large number of fragment shading computations and memory accesses are involved. Main memory bandwidth is especially taxing battery-operated devices such as smartphones. Tile-Based Rendering GPUs divide the screen space into multiple tiles that are independently rendered in on-chip buffers, thus reducing memory bandwidth and energy consumption. We have observed that, in many animated graphics workloads, a large number of screen tiles have the same color across adjacent frames. In this paper, we propose Rendering Elimination (RE), a novel micro-architectural technique that accurately determines if a tile will be identical to the same tile in the preceding frame before rasterization by means of comparing signatures. Since RE identifies redundant tiles early in the graphics pipeline, it completely avoids the computation and memory accesses of the most power consuming stages of the pipeline, which substantially reduces the execution time and the energy consumption of the GPU. For widely used Android applications, we show that RE achieves an average speedup of 1.74x and energy reduction of 43% for the GPU/Memory system, surpassing by far the benefits of Transaction Elimination, a state-of-the-art memory bandwidth reduction technique available in some commercial Tile-Based Rendering GPUs.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/hpca.2019.00014",
+    "pages": "623-634",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/HPCA.2019.00014",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Symposium on High Performance Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/hpca/AngladaLPAM019",
+    "dblp_toc": "https://dblp.org/db/conf/hpca/hpca2019",
+    "booktitle": "HPCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "battery"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "battery"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/hpca.2019.00040",
+    "venue": "hpca",
+    "year": 2019,
+    "track": "unverified",
+    "title": "eQASM: An Executable Quantum Instruction Set Architecture.",
+    "authors": [
+      "Xiang Fu 0003",
+      "Leon Riesebos",
+      "M. A. Rol",
+      "Jeroen van Straten",
+      "J. van Someren 0001",
+      "Nader Khammassi",
+      "Imran Ashraf 0002",
+      "R. F. L. Vermeulen",
+      "V. Newsum",
+      "K. K. L. Loh",
+      "J. C. de Sterke",
+      "W. J. Vlothuizen",
+      "R. N. Schouten",
+      "Carmen G. Almudéver",
+      "Leonardo DiCarlo",
+      "Koen Bertels"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/97/374-3",
+      "https://dblp.org/pid/285/9773",
+      "https://dblp.org/pid/205/2600",
+      "https://dblp.org/pid/175/4609",
+      "https://dblp.org/pid/82/6868-1",
+      "https://dblp.org/pid/120/1814",
+      "https://dblp.org/pid/12/4377-2",
+      "https://dblp.org/pid/205/2681",
+      "https://dblp.org/pid/225/4647",
+      "https://dblp.org/pid/225/4679",
+      "https://dblp.org/pid/205/3158",
+      "https://dblp.org/pid/145/4657",
+      "https://dblp.org/pid/205/2515",
+      "https://dblp.org/pid/118/7680",
+      "https://dblp.org/pid/196/7428",
+      "https://dblp.org/pid/84/2198"
+    ],
+    "abstract": "A widely-used quantum programming paradigm comprises of both the data flow and control flow. Existing quantum hardware cannot well support the control flow, significantly limiting the range of quantum software executable on the hardware. By analyzing the constraints in the control microarchitecture, we found that existing quantum assembly languages are either too high-level or too restricted to support comprehensive flow control on the hardware. Also, as observed with the quantum microinstruction set QuMIS, the quantum instruction set architecture (QISA) design may suffer from limited scalability and flexibility because of microarchitectural constraints. It is an open challenge to design a scalable and flexible QISA which provides a comprehensive abstraction of the quantum hardware. In this paper, we propose an executable QISA, called eQASM, that can be translated from quantum assembly language (QASM), supports comprehensive quantum program flow control, and is executed on a quantum control microarchitecture. With efficient timing specification, single-operation-multiple-qubit execution, and a very-long-instruction-word architecture, eQASM presents better scalability than QuMIS. The definition of eQASM focuses on the assembly level to be expressive. Quantum operations are configured at compile time instead of being defined at QISA design time. We instantiate eQASM into a 32-bit instruction set targeting a seven-qubit superconducting quantum processor. We validate our design by performing several experiments on a two-qubit quantum processor.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/hpca.2019.00040",
+    "pages": "224-237",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/HPCA.2019.00040",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openaire.eu",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Symposium on High Performance Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/hpca/FuRRSSKAVNLSVSA19",
+    "dblp_toc": "https://dblp.org/db/conf/hpca/hpca2019",
+    "booktitle": "HPCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "superconductors"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 物质科学": [
+          "superconductors"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/hpca.2019.00046",
+    "venue": "hpca",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Killi: Runtime Fault Classification to Deploy Low Voltage Caches without MBIST.",
+    "authors": [
+      "Shrikanth Ganapathy",
+      "John Kalamatianos",
+      "Bradford M. Beckmann",
+      "Steven Raasch",
+      "Lukasz G. Szafaryn"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/34/3147",
+      "https://dblp.org/pid/03/1357",
+      "https://dblp.org/pid/79/413",
+      "https://dblp.org/pid/39/2294",
+      "https://dblp.org/pid/124/2029"
+    ],
+    "abstract": "Supply voltage (VDD) scaling is one of the most effective mechanisms to reduce energy consumption in high-performance microprocessors. However, VDD scaling is challenging for SRAM-based on-chip memories such as caches due to persistent failures at low voltage (LV). Previously designed LV-enabling mechanisms require additional Memory Built-in Self-Test (MBIST) steps, employed either offline or online to identify persistent failures for every LV operating mode. However, these additional MBIST steps are time consuming, resulting in extended boot time or delayed power state transitions. Furthermore, most prior techniques combine MBIST-based solutions with customized Error Correction Codes (ECC), which suffer from non-trivial area or performance overheads. In this paper, we highlight the practical challenges for deploying LV techniques and propose a new low-cost error protection scheme, called Killi, which leverages conventional ECC and parity to enable LV operation. Foremost, the failing lines are discovered dynamically at runtime using both parity and ECC, negating the need for extra MBIST testing. Killi then provides on demand error protection by decoupling cheap error detection from expensive error correction. Killi provides error detection capability to all lines using parity but employs Single Error Correction, Double Error Detection (SECDED) ECC for a subset of the lines with a single LV fault. All lines with more than one fault are disabled. We evaluate this completely hardware enclosed solution on a GPU write-through L2 cache and show that the Vmin (minimum reliable VDD) can be reduced to 62.5% of nominal VDD when operating at 1GHz with only a maximum of 0.8% performance degradation. As a result, an 8CU GPU with Killi can reduce the power consumption of the L2 cache by 59.3% compared to the baseline L2 cache running at nominal VDD. In addition, Killi reduces the error protection area overhead by 50% compared to SECDED ECC.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/hpca.2019.00046",
+    "pages": "304-316",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/HPCA.2019.00046",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Symposium on High Performance Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/hpca/GanapathyKBRS19",
+    "dblp_toc": "https://dblp.org/db/conf/hpca/hpca2019",
+    "booktitle": "HPCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "taxonomy_rule",
+    "ai4s_tags": [
+      "AI for 信息科学"
+    ],
+    "ai4s_keywords": [
+      "error-correcting codes"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 信息科学": [
+          "error-correcting codes"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/hpca.2019.00050",
+    "venue": "hpca",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Darwin-WGA: A Co-processor Provides Increased Sensitivity in Whole Genome Alignments with High Speedup.",
+    "authors": [
+      "Yatish Turakhia",
+      "Sneha D. Goenka",
+      "Gill Bejerano",
+      "William J. Dally"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/129/7577",
+      "https://dblp.org/pid/238/2079",
+      "https://dblp.org/pid/b/GillBejerano",
+      "https://dblp.org/pid/d/WJDally"
+    ],
+    "abstract": "Whole genome alignment (WGA) is an indispensable tool in comparative genomics to study how different life-forms have been shaped by evolution at the molecular level. Existing software whole genome aligners require several CPU weeks to compare a pair of mammalian genomes and still miss several biologically-meaningful, high-scoring alignment regions. These aligners are based on the seed-filter-and-extend paradigm with an ungapped filtering stage. Ungapped filtering is responsible for the low sensitivity of these aligners but is used because it is 200× faster than performing gapped alignment, using dynamic programming, in software. In this paper, we show that both performance and sensitivity can be greatly improved by using a hardware accelerator for WGA. Using the genomes of two roundworms (C. elegans and C. Briggsae) and four fruit flies (D. melanogaster, D. simulans, D. yakuba, and D. pseudoobscura), we show that replacing ungapped filtering with gapped filtering increases the number of matching base-pairs in alignments by up to 3×. Our accelerator, Darwin-WGA, is the first hardware accelerator for whole genome alignment and accelerates the gapped filtering stage. Darwin-WGA also employs GACT-X, a novel algorithm used in the extension stage to align arbitrarily long genome sequences using a small on-chip memory, that provides better quality alignments at 2× improvement in memory and speed over the previously published GACT algorithm. Implemented on an FPGA, Darwin-WGA provides up to 24× improvement (performance/$) in WGA over iso-sensitive software. An ASIC implementation of the proposed architecture on TSMC 40nm technology takes around 43W power with 36mm2 area. It achieves up to 10× performance/watt improvement on whole genome alignments over state-of-the-art software at higher sensitivity, and up to 1,500× performance/watt improvement compared to iso-sensitive software. Darwin-WGA is released under open-source MIT license and is available from https://github.com/gsneha26/Darwin-WGA.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/hpca.2019.00050",
+    "pages": "359-372",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/HPCA.2019.00050",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Symposium on High Performance Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/hpca/TurakhiaGBD19",
+    "dblp_toc": "https://dblp.org/db/conf/hpca/hpca2019",
+    "booktitle": "HPCA",
+    "ai4s_hits": [
+      "\\bmolecular\\b",
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学",
+      "AI for 物质科学"
+    ],
+    "ai4s_keywords": [
+      "genomics",
+      "molecule"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ],
+        "AI for 物质科学": [
+          "molecule"
+        ]
+      },
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/hpca.2019.00048",
+    "venue": "hpca",
+    "year": 2019,
+    "track": "unverified",
+    "title": "Machine Learning at Facebook: Understanding Inference at the Edge.",
+    "authors": [
+      "Carole-Jean Wu",
+      "David Brooks 0001",
+      "Kevin Chen",
+      "Douglas Chen",
+      "Sy Choudhury",
+      "Marat Dukhan",
+      "Kim M. Hazelwood",
+      "Eldad Isaac",
+      "Yangqing Jia",
+      "Bill Jia",
+      "Tommer Leyvand",
+      "Hao Lu",
+      "Yang Lu 0013",
+      "Lin Qiao",
+      "Brandon Reagen",
+      "Joe Spisak",
+      "Fei Sun 0002",
+      "Andrew Tulloch",
+      "Peter Vajda",
+      "Xiaodong Wang 0020",
+      "Yanghan Wang",
+      "Bram Wasti",
+      "Yiming Wu 0013",
+      "Ran Xian",
+      "Sungjoo Yoo",
+      "Peizhao Zhang"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/26/9655",
+      "https://dblp.org/pid/30/135",
+      "https://dblp.org/pid/39/1303",
+      "https://dblp.org/pid/238/2088",
+      "https://dblp.org/pid/238/2103",
+      "https://dblp.org/pid/121/2427",
+      "https://dblp.org/pid/77/1117",
+      "https://dblp.org/pid/238/2105",
+      "https://dblp.org/pid/19/2618",
+      "https://dblp.org/pid/177/3681",
+      "https://dblp.org/pid/44/3040",
+      "https://dblp.org/pid/72/5422",
+      "https://dblp.org/pid/16/6317-13",
+      "https://dblp.org/pid/442/1585",
+      "https://dblp.org/pid/135/8203",
+      "https://dblp.org/pid/238/2081",
+      "https://dblp.org/pid/51/394-2",
+      "https://dblp.org/pid/177/9077",
+      "https://dblp.org/pid/44/5953",
+      "https://dblp.org/pid/07/1021-20",
+      "https://dblp.org/pid/232/1996",
+      "https://dblp.org/pid/220/3931",
+      "https://dblp.org/pid/91/4697-13",
+      "https://dblp.org/pid/153/2452",
+      "https://dblp.org/pid/82/6218",
+      "https://dblp.org/pid/23/8011"
+    ],
+    "abstract": "At Facebook, machine learning provides a wide range of capabilities that drive many aspects of user experience including ranking posts, content understanding, object detection and tracking for augmented and virtual reality, speech and text translations. While machine learning models are currently trained on customized data-center infrastructure, Facebook is working to bring machine learning inference to the edge. By doing so, user experience is improved with reduced latency (inference time) and becomes less dependent on network connectivity. Furthermore, this also enables many more applications of deep learning with important features only made available at the edge. This paper takes a data-driven approach to present the opportunities and design challenges faced by Facebook in order to enable machine learning inference locally on smart phones and other edge platforms.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/hpca.2019.00048",
+    "pages": "331-344",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/HPCA.2019.00048",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Symposium on High Performance Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/hpca/WuBCCCDHIJJLLLQ19",
+    "dblp_toc": "https://dblp.org/db/conf/hpca/hpca2019",
+    "booktitle": "HPCA",
+    "ai4s_hits": [],
+    "ai4s_reason": "review_vocabulary",
+    "ai4s_vocabulary_hits": [
+      "机器学习",
+      "深度学习",
+      "目标检测"
+    ],
+    "ai4s_tags": [],
+    "ai4s_keywords": [],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "unclassified",
+      "evidence": {},
+      "method_evidence": []
+    }
+  },
+  {
+    "id": "10.1109/hpca.2019.00044",
+    "venue": "hpca",
+    "year": 2019,
+    "track": "unverified",
+    "title": "FPGA Accelerated INDEL Realignment in the Cloud.",
+    "authors": [
+      "Lisa Wu 0001",
+      "David Bruns-Smith",
+      "Frank A. Nothaft",
+      "Qijing Huang 0001",
+      "Sagar Karandikar",
+      "Johnny Le",
+      "Andrew Lin",
+      "Howard Mao",
+      "Brendan Sweeney",
+      "Krste Asanovic",
+      "David A. Patterson 0001",
+      "Anthony D. Joseph"
+    ],
+    "author_ids": [
+      "https://dblp.org/pid/23/3943",
+      "https://dblp.org/pid/191/0533",
+      "https://dblp.org/pid/117/0589",
+      "https://dblp.org/pid/131/4868",
+      "https://dblp.org/pid/145/2275",
+      "https://dblp.org/pid/238/2101",
+      "https://dblp.org/pid/14/8146",
+      "https://dblp.org/pid/192/6332",
+      "https://dblp.org/pid/238/2083",
+      "https://dblp.org/pid/a/KrsteAsanovic",
+      "https://dblp.org/pid/p/DAPatterson",
+      "https://dblp.org/pid/30/2317"
+    ],
+    "abstract": "The amount of data being generated in genomics is predicted to be between 2 and 40 exabytes per year for the next decade, making genomic analysis the new frontier and the new challenge for precision medicine. This paper explores targeted deployment of hardware accelerators in the cloud to improve the runtime and throughput of immensescale genomic data analyses. In particular, INDEL (INsertion/DELetion) realignment is a critical operation that enables diagnostic testings of cancer through error correction prior to variant calling. It is the slowest part of the somatic (cancer) genomic analysis pipeline, the alignment refinement pipeline, and represents roughly one-third of the execution time of timesensitive diagnostics for acute cancer patients. To accelerate genomic analysis, this paper describes a hardware accelerator for INDEL realignment (IR), and a hardware-software framework leveraging FPGAs-as-a-service in the cloud. We chose to implement genomics analytics on FPGAs because genomic algorithms are still rapidly evolving (e.g. the de facto standard “GATK Best Practices” has had five releases since January of this year). We chose to deploy genomics accelerators in the cloud to reduce capital expenditure and to provide a more quantitative performance and cost analysis. We built and deployed a sea of IR accelerators using our hardware-software accelerator development framework on AWS EC2 F1 instances. We show that our IR accelerator system performed 81× better than multi-threaded genomic analysis software while being 32× more cost efficient.",
+    "keywords": [],
+    "tldr": null,
+    "primary_area": null,
+    "presentation": null,
+    "doi": "10.1109/hpca.2019.00044",
+    "pages": "277-290",
+    "bibtex": null,
+    "url": "https://doi.org/10.1109/HPCA.2019.00044",
+    "pdf_url": null,
+    "code_url": null,
+    "project_url": null,
+    "published": "2019",
+    "source": "sparql.dblp.org+openalex.org",
+    "venue_type": "conference",
+    "journal_title": null,
+    "issn": null,
+    "article_type": "Conference Paper",
+    "screening_status": "ready",
+    "conference_title": "IEEE International Symposium on High Performance Computer Architecture",
+    "ccf_rank": "A",
+    "ccf_field": "计算机体系结构/并行与分布计算/存储系统",
+    "ccf_catalog_version": "2026-v7",
+    "ccf_paper_status": "unverified",
+    "dblp_key": "https://dblp.org/rec/conf/hpca/WuBNHKLLMSAPJ19",
+    "dblp_toc": "https://dblp.org/db/conf/hpca/hpca2019",
+    "booktitle": "HPCA",
+    "ai4s_hits": [
+      "\\bgenomics?\\b"
+    ],
+    "ai4s_reason": "keyword",
+    "ai4s_tags": [
+      "AI for 生命科学"
+    ],
+    "ai4s_keywords": [
+      "genomics"
+    ],
+    "ai4s_tagging": {
+      "taxonomy_version": "1.2",
+      "basis": "metadata_rules",
+      "status": "needs_review",
+      "evidence": {
+        "AI for 生命科学": [
+          "genomics"
+        ]
+      },
+      "method_evidence": []
+    }
+  }
+]
