@@ -369,7 +369,9 @@ def _query_accepted(client, venue_id: str, limit: Optional[int] = None):
 
 
 def _accepted_by_decision(venue_id: str, limit: Optional[int] = None) -> List[OpenReviewPaper]:
-    """ICLR 2020 and earlier: public submissions carry no venueid, the decision is a reply."""
+    """ICLR 2020 and earlier: public submissions carry no venueid, the decision is a reply.
+
+    2018 files it as Acceptance_Decision, 2019 as the recommendation of the Meta_Review."""
     try:
         notes = get_openreview_client("v1").get_all_notes(
             invitation=f"{venue_id}/-/Blind_Submission", details="directReplies")
@@ -378,8 +380,11 @@ def _accepted_by_decision(venue_id: str, limit: Optional[int] = None) -> List[Op
     papers = []
     for note in notes:
         replies = (getattr(note, "details", None) or {}).get("directReplies") or []
-        decision = next((_as_text(note_content_value(reply.get("content"), "decision")) for reply in replies
-                         if str(reply.get("invitation") or "").endswith("/Decision")), None) or ""
+        decision = ""
+        for reply in replies:
+            kind = str(reply.get("invitation") or "").rsplit("/", 1)[-1]
+            field = {"Decision": "decision", "Acceptance_Decision": "decision", "Meta_Review": "recommendation"}.get(kind)
+            decision = (_as_text(note_content_value(reply.get("content"), field)) if field else None) or decision
         if not decision.lower().startswith("accept"):
             continue
         paper = _parse_note(note)
@@ -434,7 +439,8 @@ def fetch_openreview_accepted(
     listed = notes
     notes = [note for note in listed
              if not str(getattr(note, "invitation", None) or "").startswith("ML_Reproducibility_Challenge/")]
-    if listed and not notes and venue_id.startswith("ICLR.cc/"):
+    if not notes and (listed or venue_id in ("ICLR.cc/2018/Conference", "ICLR.cc/2019/Conference")) \
+            and venue_id.startswith("ICLR.cc/"):
         return _accepted_by_decision(venue_id, limit)
     papers = []
     for note in notes:

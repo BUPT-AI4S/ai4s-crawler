@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 
 from loguru import logger
 
-from fetch_util import get_json, get_text
+from fetch_util import bibliography_only, get_json, get_text
 from kdd_meta import _doi_key, _strip_jats, semantic_scholar_abstracts
 from paper_record import norm_space
 
@@ -145,6 +145,8 @@ def fill_abstracts(dois, openalex, include_openaire=False):
 
     OpenAIRE 每条查询要 5–30 秒且响应可达数 MB，只对摘要缺口集中的期刊链路开启。
     """
+    if bibliography_only():
+        return {}
     remaining = list(dict.fromkeys(key for doi in dois if (key := _doi_key(doi))))
     results = {}
     lookups = [('openalex.org', openalex), ('europepmc.org', europe_pmc_abstracts),

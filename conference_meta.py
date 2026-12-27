@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 from loguru import logger
 
 from ccf_venues import CONFERENCES, annotate_ccf_record
-from fetch_util import HEADERS, get_json, is_transient, map_details, request_get
+from fetch_util import HEADERS, bibliography_only, get_json, is_transient, map_details, request_get
 from abstract_sources import fill_abstracts
 from kdd_meta import _doi_key, openalex_abstracts
 from paper_record import make_record, norm_space
@@ -247,6 +247,10 @@ def crawl_conference(venue: str, year: int, limit: int | None, existing: dict, o
                 row['abstract'], host = match
                 row['source'] = f'sparql.dblp.org+{host}'
             # 已知非长文只保留书目，不额外请求摘要。
+            # Rows without a DOI cannot be looked up later, so their page is read even then.
+            if bibliography_only() and row.get('doi'):
+                row['screening_status'] = 'ready' if row.get('abstract') else 'needs_abstract'
+                return row
             if not row.get('abstract') and row.get('doi') and row.get('ccf_paper_status') != 'excluded':
                 try:
                     row['abstract'] = crossref_abstract(row['doi'])

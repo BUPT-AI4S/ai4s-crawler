@@ -50,6 +50,11 @@ _HTTP_LOCAL = threading.local()
 _DETAIL_POOL = ThreadPoolExecutor(max_workers=32, thread_name_prefix='paper-detail')
 
 
+def bibliography_only() -> bool:
+    """Set by `academic.py --bibliography-only`: list the papers now, look abstracts up by DOI in a later run."""
+    return os.environ.get('ACADEMIC_BIBLIOGRAPHY_ONLY') == '1'
+
+
 def map_details(function, rows):
     """Keep at most four pending details per source; write results in source order."""
     iterator = iter(rows)

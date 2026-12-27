@@ -227,6 +227,9 @@ def _crawl_one_metadata(venue: str, year: int, limit: int | None, existing: dict
     if key == "eccv":
         return crawl_eccv(year, limit, existing, on_new)
     if key in OPENACCESS_META:
+        from crossref_proceedings import crawl_crossref_proceedings, spec_for
+        if spec_for(key, year):  # WACV is on CVF Open Access from 2020 only
+            return crawl_crossref_proceedings(key, year, limit, existing, on_new)
         return crawl_openaccess_metadata(key, year, limit, existing, on_new)
     if key in ANTHOLOGY_VENUES:
         found = crawl_anthology(key, year, limit, existing, on_new)
@@ -343,7 +346,7 @@ def write_merged(root: Path, year: int, venues=None) -> None:
 
 
 # Conferences without an edition in a year, beyond the biennial rule in main().
-NOT_HELD = {('naacl', 2020), ('coling', 2021), ('ecai', 2021), ('coling', 2023), ('naacl', 2023)}
+NOT_HELD = {('cidr', 2018), ('coling', 2019), ('ecai', 2019), ('kr', 2019), ('osdi', 2019), ('naacl', 2020), ('coling', 2021), ('ecai', 2021), ('coling', 2023), ('naacl', 2023)}
 
 
 def write_run_status(root: Path, year: int, states: dict) -> None:
@@ -381,6 +384,8 @@ def main():
     parser.add_argument("--metadata-dir", default="metadata", help="元数据根目录，落到 metadata/<venue>/<year>/")
     parser.add_argument("--workers", type=int, default=1, help="同时采集的来源数，默认 1；仅元数据模式")
     parser.add_argument("--skip-completed", action="store_true", help="跳过同年已完成且结果文件齐全的来源")
+    parser.add_argument("--bibliography-only", action="store_true",
+                        help="只采书目，摘要留到以后：去掉本参数、加 --skip-completed 再跑一次即补")
     parser.add_argument("--defer-journal-abstracts", action="store_true", help="期刊书目与摘要分开采集")
     args = parser.parse_args()
 
@@ -403,6 +408,9 @@ def main():
         parser.error('--defer-journal-abstracts 仅支持 --metadata-only')
     if not args.metadata_only and any(v in JOURNALS for v in venues):
         parser.error('Nature 期刊目前仅支持 --metadata-only')
+    if args.bibliography_only and not args.metadata_only:
+        parser.error('--bibliography-only 仅支持 --metadata-only')
+    os.environ['ACADEMIC_BIBLIOGRAPHY_ONLY'] = '1' if args.bibliography_only else '0'
     if args.metadata_only:
         root = Path(args.metadata_dir)
         failed = []
@@ -425,7 +433,7 @@ def main():
                 logger.warning('旧来源状态暂不可读，将按论文断点继续')
         venues.sort(key=lambda venue: venue not in retry_sources)
         status_lock = threading.Lock()
-        deferred = {v for v in venues if args.defer_journal_abstracts
+        deferred = {v for v in venues if (args.defer_journal_abstracts or args.bibliography_only)
                     and JOURNALS.get(v, {}).get('provider') == 'crossref'}
 
         def update(venue, state):
@@ -451,7 +459,7 @@ def main():
                 options = {'defer_abstracts': True} if venue in deferred else {}
                 if venue in deferred and args.skip_completed:
                     options['resume_bibliography'] = True
-                crawl_metadata_venue(venue, args.year, args.limit, root, **options)
+                rows = crawl_metadata_venue(venue, args.year, args.limit, root, **options)
             except Exception as exc:
                 logger.exception(f"{venue} 元数据抓取失败")
                 if _is_retryable_upstream(exc):
@@ -459,7 +467,9 @@ def main():
                     return 'retryable'
                 update(venue, 'failed')
                 return 'failed'
-            update(venue, 'not_held' if venue == 'iccv' and args.year == 2024 else 'completed')
+            waiting = args.bibliography_only and any(not (row.get('abstract') or '').strip() for row in rows)
+            update(venue, 'not_held' if venue == 'iccv' and args.year == 2024 else
+                   'abstract_queued' if waiting else 'completed')
             return 'ok'
 
         logger.info(f'元数据来源 {len(venues)} 个，同时处理 {min(args.workers, len(venues))} 个')
@@ -476,7 +486,7 @@ def main():
 
             def note(venue, status):
                 if status == 'ok':
-                    if args.limit is None and states[venue] in ('completed', 'abstract_queued', 'backfilling'):
+                    if args.limit is None and not args.bibliography_only and states[venue] in ('completed', 'abstract_queued', 'backfilling'):
                         batch.append(venue)
                         if len(batch) == 8:
                             backfills.append(backfill_pool.submit(supplement, batch[:]))

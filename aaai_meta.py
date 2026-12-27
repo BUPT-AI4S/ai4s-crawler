@@ -28,6 +28,16 @@ SKIP_TOKENS = (
 )
 
 
+# Up to 2019 one issue holds everything, so the section (OAI setSpec) tells the programs apart.
+SKIP_SETS = {"BSP", "CHAL", "DC", "DCTA", "DEMO", "DEPL", "DP", "DTA", "EMRG", "EP", "HOT", "MAA", "PP", "SA",
+             "SIS", "SMT", "SRM", "ST", "TP"}
+
+
+def _keep_set(spec: str) -> bool:
+    code = spec.split(":")[-1].upper()
+    return code not in SKIP_SETS and not code.startswith(("IAAI", "EAAI"))
+
+
 def _keep_label(label: str) -> bool:
     low = (label or "").lower()
     return not any(token in low for token in SKIP_TOKENS)
@@ -55,7 +65,7 @@ def _iter_oai(year: int):
         "metadataPrefix": "oai_dc",
         "from": f"{year}-01-01",
         # Datestamps follow edits, not publication: AAAI-20 and AAAI-21 were re-stamped up to September 2022.
-        "until": f"{year + 2}-12-31",
+        "until": f"{max(year + 2, 2023)}-12-31",
     }
     while True:
         text = get_text(OAI_URL, params=params, timeout=120, sleep_s=0.2)
@@ -103,7 +113,10 @@ def _record_from_oai(node: ET.Element, year: int) -> dict | None:
     year_hit = f"aaai.v{volume}" in doi_hint or f"aaai-{year % 100:02d}" in label.lower() or f"({year})" in label
     if not year_hit:
         return None
-    if not _keep_label(label or " ".join(titles)):
+    if year <= 2019:
+        if not all(_keep_set(spec) for spec in _local_texts(header, "setSpec")):
+            return None
+    elif not _keep_label(label or " ".join(titles)):
         return None
     doi = None
     url = None

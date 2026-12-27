@@ -6,6 +6,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import crossref_proceedings as cp
+from thecvf import THECVF_VENUES
 
 
 def item(doi, title, abstract=None, container='Proc X', kind='proceedings-article', issue=None):
@@ -57,7 +58,7 @@ class CrossrefProceedingsTests(unittest.TestCase):
         specs = cp.load_specs()
         self.assertIn('2026', specs['cikm'])
         for venue in specs:
-            self.assertIn(venue, cp.CONFERENCES)
+            self.assertTrue(venue in cp.CONFERENCES or venue in THECVF_VENUES, venue)
 
 
 if __name__ == '__main__':
